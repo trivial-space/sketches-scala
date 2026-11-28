@@ -2,16 +2,23 @@
 // Build every sketch, each in isolation (only its own dir + shared src +
 // trivalibs/src contribute to its bundle). Walks sketches/ for any directory
 // holding a .scala file and compiles them one by one.
-// Usage: bun scripts/sketches.ts [path/from/sketches] [--continue|-k]
+// Usage: bun scripts/sketches.ts [path/from/sketches] [--continue|-k] [--stale] [-- <scala-cli args>]
 //   optional path scopes the walk to a subtree (e.g. "rooms")
 //   --continue / -k keeps going after a failure instead of stopping
+//   --stale only rebuilds sketches whose sources (own dir, src/, trivalibs/src,
+//     project.scala) are newer than their main.js — what dev-lane sessions
+//     (sketch:watch, sketch:dev) leave behind
 
 import { existsSync, readdirSync } from 'node:fs'
 import { join, normalize, relative } from 'node:path'
-import { sketchPackageArgs } from './build.ts'
+import { formatMs, releaseStale, sketchPackageArgs } from './build.ts'
 
-const argv = process.argv.slice(2)
+const allArgs = process.argv.slice(2)
+const sep = allArgs.indexOf('--')
+const argv = sep >= 0 ? allArgs.slice(0, sep) : allArgs
+const extra = sep >= 0 ? allArgs.slice(sep + 1) : []
 const keepGoing = argv.includes('--continue') || argv.includes('-k')
+const staleOnly = argv.includes('--stale')
 const rawRoot = argv.find((a) => !a.startsWith('-'))
 
 const root = rawRoot
@@ -44,18 +51,21 @@ const findSketchDirs = (dir: string, acc: string[] = []): string[] => {
 	return acc
 }
 
-const sketchDirs = findSketchDirs(root).sort()
-if (sketchDirs.length === 0) {
+const allDirs = findSketchDirs(root).sort()
+if (allDirs.length === 0) {
 	console.error(`no sketches found under ${root}`)
 	process.exit(1)
 }
-
-const formatMs = (ms: number) =>
-	ms < 1000 ? `${ms.toFixed(0)}ms` : `${(ms / 1000).toFixed(2)}s`
+const sketchDirs = staleOnly ? allDirs.filter(releaseStale) : allDirs
+if (sketchDirs.length === 0) {
+	console.log(`All ${allDirs.length} sketches up to date.`)
+	process.exit(0)
+}
 
 const build = async (sketchDir: string): Promise<boolean> => {
 	const start = performance.now()
-	const proc = Bun.spawn(['scala-cli', ...sketchPackageArgs(sketchDir)], {
+	const args = sketchPackageArgs(sketchDir, { extra })
+	const proc = Bun.spawn(['scala-cli', ...args], {
 		stdout: 'inherit',
 		stderr: 'inherit',
 		stdin: 'inherit',

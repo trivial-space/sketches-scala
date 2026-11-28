@@ -4,6 +4,7 @@
 	"scripts": {
 		"sketch": "bun scripts/sketch.ts",
 		"sketch:watch": "bun scripts/sketch.ts --watch",
+		"sketch:dev": "bun scripts/sketch.ts --dev",
 		"sketches": "bun scripts/sketches.ts",
 		"test": "scala-cli test src trivalibs/src test project.scala",
 		"ide:reset": "bun scripts/ide-reset.ts",

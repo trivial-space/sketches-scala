@@ -1,7 +1,8 @@
 # Sketch dev build — a fast lane for live coding
 
-**Status: plan with measurements, nothing changed in the build yet.** Follow-up
-to the compile-time section of the ClojureScript port research (§2 "Where the 10
+**Status: phases 1–3 implemented 2026-11-28 (§5.1), except the GPU sweep of
+phase 2 and the host timings of phase 3, which need the browser.** Follow-up to
+the compile-time section of the ClojureScript port research (§2 "Where the 10
 seconds go" in that repo's `documents/research/clojurescript-port-research.md`),
 which left two experiments open: a prebuilt library artifact and
 `smallestmodules` with the dev linker. Both were run for this plan (§2).
@@ -21,6 +22,9 @@ session (§6).
   is why this plan goes first.
 - [done/repo-reorg-plan.md](done/repo-reorg-plan.md) — how `scripts/sketch.ts`
   and the isolated per-sketch inputs came about.
+- [cloud-dev-environment-plan.md](cloud-dev-environment-plan.md) — the dev lane
+  in Claude Code cloud sessions; asks phase 1 for a content-keyed jar instead of
+  the mtime check (its §3.5).
 
 ---
 
@@ -225,6 +229,7 @@ takes `<sketch dir> src project.scala --jar dev-out/.lib/trivalibs.jar`.
 - **Staleness.** `scripts/build.ts` gets `ensureLibJar()`: rebuild when any file
   under `trivalibs/src` or `project.scala` is newer than the jar. Called at
   watch start (about 11 s on a warm bloop when stale, nothing otherwise).
+  Implemented with a content key instead of mtimes (§5.1).
 - **trivalibs edited during a watch.** The watch script also watches
   `trivalibs/src` and rebuilds the jar on change. Whether scala-cli's own
   watcher picks up a replaced `--jar` or the child has to be restarted is a
@@ -375,6 +380,58 @@ someone works on them.
 - Exit: a table here; defaults fixed; `CLAUDE.md` / `README.md` build sections
   updated, including the file-split guideline (§4.6).
 
+### 5.1 Implementation notes (phases 1–3)
+
+What was built, and where it differs from §4:
+
+- **Scripts.** `scripts/build.ts`: `devPackageArgs`, `ensureLibJar`,
+  `devSplitArgs` (§8.3), `releaseStale`. `scripts/sketch.ts`: `--dev` (one-shot,
+  `bun run sketch:dev`), `--watch`, `--full`, `--lib-src`; anything after `--`
+  goes to scala-cli (sandboxed agents pass `--bloop-daemon-dir` there).
+  `scripts/sketches.ts --stale`. `.gitignore`: `dev-out`.
+- **Replaced `--jar` (the §4.2 question):** `package -w` does not notice it. It
+  does pick the new jar up on a re-run, so the watch script rebuilds the jar and
+  presses Enter in the watch (scala-cli's stdin is piped and the user's
+  keystrokes forwarded). No restart; the linker stays warm. Verified: a string
+  changed in `painter.scala` showed up in `dev-out/rooms/columns/` with no
+  sketch edit.
+- **Content-keyed jar** instead of the mtime check, as
+  [cloud-dev-environment-plan.md](cloud-dev-environment-plan.md) §3.5 asks: the
+  key is a sha256 of paths + contents of every `.scala` under `trivalibs/src`
+  plus `project.scala`, stored in `dev-out/.lib/trivalibs.key`. Hashing the
+  files directly rather than git trees covers dirty and untracked files without
+  a git call; 9 ms. `bun scripts/lib-key.ts` prints it. `ensureLibJar` copies
+  `~/.cache/sketches/trivalibs-<key>.jar` when present (lookup only, nothing is
+  written there). A save without a content change rebuilds nothing. `--stale`
+  still compares mtimes.
+- **Pruning.** The linker rewrites changed modules but never deletes modules
+  that dropped out (a removed class; switching between `dev` and `--full` left
+  93 + 89 files mixed). After each build `pruneDevOut` walks the imports from
+  `main.js` and deletes every module it no longer reaches, so `dev-out/<path>/`
+  is exactly what runs. Then the stamp.
+- **Vite plugin** (`vite.config.ts`) as §4.3, both rules. Two additions: on a
+  stamp (or committed `main.js`) change it invalidates the module graph before
+  the reload, otherwise the cached HTML proxy module keeps the old resolution;
+  and the reload is sent for that sketch's page only. Verified with curl in the
+  sandbox: dev build served, `touch main.js` flips to the committed file, a new
+  stamp flips back (`?t=` cache-busted), module writes alone trigger nothing.
+- **Dev-lane build sweep:** all 22 sketches compile and link in the dev lane
+  (sandbox, private bloop). Runtime under checked casts is **not tested** — the
+  GPU half of phase 2 is open.
+
+Sandbox timings (private bloop, `rooms/columns`; host timings are phase 3's open
+half): `Pillars.scala` edit 4.0 s to "Wrote" on a barely warm bloop; jar rebuild
+after a `painter.scala` edit 3–14 s, then the re-run 15–17 s (zinc recompiles
+the sketch and `src/` against the changed API); one-shot `sketch:dev` of a
+cached project 0.8–1.7 s.
+
+Open from phases 2–3:
+
+- Open every sketch from `dev-out/` in the browser; list or fix what throws.
+- Host timings for §2.1–2.2 plus Vite reload and first frame.
+- `smallestmodules` stays the default by decision (§8.3); the request count per
+  reload is the number to watch.
+
 ### Phase 4 — split one sketch, hand the rest to trivalibs
 
 - Split `rooms/columns` or one room template along §4.6 and time the three edit
@@ -432,11 +489,18 @@ What an agent repeats in a session, and the cheapest correct tool for each:
 
 ---
 
-## 8. Open decisions
+## 8. Decisions
 
-1. **`main.js` location** (§4.5): keep beside the source (this plan), or move
-   release artifacts to a committed `dist/`.
-2. **`sketch:watch` no longer writing `main.js`** (§4.1): accepted here with the
-   exit note and `--stale`; the alternative is a release build on watch exit.
-3. **Dev default split style** (phase 3): `smallestmodules` or
-   `smallmodulesfor`.
+Settled 2026-11-28, all following the recommendations above.
+
+1. **`main.js` stays beside its source** (§4.5). No `dist/` for release
+   artifacts; Cloudflare keeps running `vite build` over the committed files.
+2. **`sketch:watch` does not write `main.js`** (§4.1), and nothing writes it on
+   watch exit either. The release build is a deliberate, separate call:
+   `bun run sketch <path>`, or `bun run sketches --stale` for everything whose
+   sources moved on. The exit note says so.
+3. **The dev lane defaults to `smallestmodules`**: the point of the dev build is
+   to see and inspect every contributing class in its own file. The choice sits
+   in one constant, `devSplitArgs` in `scripts/build.ts`, which also holds the
+   `smallmodulesfor` alternative, so it can be switched there if 290 requests
+   per reload turn out to hurt.
