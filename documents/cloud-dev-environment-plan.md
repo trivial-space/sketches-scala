@@ -43,13 +43,14 @@ later (needs a clean git state and the branch pushed).
 2. **Project rules live in host memory.** Several auto-memories are repo rules,
    not personal ones: no state-changing git, the trivalibs-vs-sketches
    verification split, keep prettier reflows, test extracted geometry helpers,
-   geometry constants are live, use Metals for definitions, sketch loop style.
-   The global `~/.claude/CLAUDE.md` (terse replies, `Edit` over scripts) is
-   host-only too. Cloud Claude knows none of it.
+   geometry constants are live, sketch loop style. (Metals first is already in
+   `CLAUDE.md`, "Navigating Scala code".) The global `~/.claude/CLAUDE.md`
+   (terse replies, `Edit` over scripts) is host-only too. Cloud Claude knows
+   none of it.
 3. **No Metals.** `.mcp.json` is ignored and points at `localhost:33559`, so
-   nothing breaks, but the compile check of
+   nothing breaks, but neither the compile check of
    [sketch-dev-build-plan.md §6](sketch-dev-build-plan.md#6-the-agent-loop)
-   (Metals `compile-file`) is not available.
+   (Metals `compile-file`) nor symbol navigation is available (§3.8).
 4. **Submodule.** Fetch URL is https (fine), push URL is `git@github.com:` (no
    ssh in the VM). Pushing a trivalibs change needs `trivalibs-scala` attached
    to the session.
@@ -111,6 +112,12 @@ scala-cli --power package --library trivalibs/src project.scala \
 scala-cli --power bloop exit || true
 
 apt-get install -y mesa-vulkan-drivers || true   # lavapipe, for §3.6 C
+
+# headless Metals, §3.8
+curl -fsSL https://github.com/coursier/coursier/releases/latest/download/cs-x86_64-pc-linux.gz \
+  | gunzip > /usr/local/bin/cs
+chmod +x /usr/local/bin/cs
+cs install --install-dir /usr/local/bin metals-mcp
 ```
 
 Cold, all from source, this was 42 s on the host (dev-build plan §2.4); with
@@ -141,8 +148,9 @@ Committed `.claude/settings.json`, guarded so it does nothing on the host:
 `session-start.sh`: exit unless `CLAUDE_CODE_REMOTE=true`; init the submodule if
 `trivalibs/src` is empty (covers a clone that skipped it); rewrite
 `git@github.com:` to `https://github.com/` via `url.<…>.insteadOf` so pushes go
-through the proxy; start bloop in the background so the first compile does not
-pay the cold start.
+through the proxy; run `scala-cli setup-ide` with the `ide:reset` inputs so
+`.bsp/` exists for Metals (§3.8); start bloop in the background so the first
+compile does not pay the cold start.
 
 ### 3.4 What gets committed
 
@@ -156,10 +164,11 @@ pay the cold start.
   bubblewrap sandbox and its private-bloop workaround stay host-only, in
   `settings.local.json` or user settings.
 - `CLAUDE.md`: promote the repo-rule memories of §2.2 (memory itself stays
-  host-local), and add a short **Cloud sessions** section: no Metals, compile
-  check is `bun run sketch:dev`, scala-cli is not sandboxed there (no private
-  bloop dir), the dev server is unreachable, how to verify (§3.6), git policy
-  (§3.7).
+  host-local), and add a short **Cloud sessions** section: Metals comes from
+  `metals-mcp` and may still be importing at session start (§3.8), scala-cli is
+  not sandboxed there (no private bloop dir), the dev server is unreachable, how
+  to verify (§3.6), git policy (§3.7).
+- `.mcp.json`: tracked, with the cloud Metals entry (§3.8).
 
 ### 3.5 Dev lane in the cloud
 
@@ -177,7 +186,8 @@ Inputs for phase 1 of [sketch-dev-build-plan.md](sketch-dev-build-plan.md):
   compile (41 s → ~4 s).
 - **One warm bloop per session.** In the VM scala-cli runs unsandboxed, so the
   "23 s per sandboxed command" of dev-build plan §6 does not apply: after a few
-  builds, `bun run sketch:dev <path>` is the compile check, in place of Metals.
+  builds, `bun run sketch:dev <path>` is about as fast as Metals `compile-file`,
+  and the fallback while Metals is still importing.
 - `sketch:watch` is usable as a background command whose output Claude reads;
   worth it for long tuning runs.
 - `smallestmodules` and the Vite plugin have no consumer in the cloud unless
@@ -216,6 +226,69 @@ pushes, but only to `claude/<topic>` branches, never `main`.
   both repos.
 - The user merges, on GitHub or after `claude --teleport` locally.
 
+### 3.8 Metals in the cloud
+
+Headless `metals-mcp` (standalone since Metals 1.6.6, stdio transport since
+1.6.7) gives cloud sessions the same `mcp__metals__*` tools as the host, so the
+"Metals first" rule of `CLAUDE.md` holds in both places. The gain is navigation:
+`inspect`, `get-docs`, `get-usages`, `get-source`, `glob-search` over trivalibs'
+inline / named-tuple API, where grep guesses at what a call site binds to. Not
+compile speed: on the session's warm bloop `sketch:dev` is about as fast as
+`compile-file`.
+
+- **Install** in `setup.sh` (§3.2): coursier from GitHub releases, then
+  `cs install metals-mcp` (Maven Central). Pin the version once phase 0 works.
+- **Build import:** `.bsp/scala-cli.json` from `scala-cli setup-ide`
+  (`session-start.sh`, §3.3); Metals imports through scala-cli's BSP into bloop,
+  the same daemon the sketch builds use (**unverified**: the standalone docs do
+  not mention scala-cli).
+- **Config:** committed `.mcp.json`, the server named `metals` so tool names
+  match the host:
+
+  ```json
+  {
+    "mcpServers": {
+      "metals": { "command": "bash", "args": ["scripts/cloud/metals-mcp.sh"] }
+    }
+  }
+  ```
+
+  `metals-mcp.sh` execs
+  `metals-mcp --workspace "$CLAUDE_PROJECT_DIR" --transport stdio` in the cloud
+  and exits on the host. The host's HTTP entry for VS Code's Metals moves to
+  local scope (`claude mcp add --scope local --transport http metals …`), which
+  shadows the project entry of the same name, so the host never starts a second
+  Metals that would fight VS Code's over `.metals/` and `.bsp/`.
+
+- **Cost:** the first import compiles the single build target — trivalibs,
+  `src/`, every sketch. Estimate 1–3 min cold; until then the tools return
+  nothing and `sketch:dev` is the compile check. Whether `.metals/`, `.bsp/` and
+  `.scala-build/` carry over via the snapshot is **unverified**; if not, every
+  session pays the import in the background. Metals + bloop take a few GB of
+  the 16.
+- **Fragility:** one broken file anywhere empties the target, same as on the
+  host (`CLAUDE.md`, "Navigating Scala code").
+
+### 3.9 Resources (watch, don't pre-empt)
+
+Concern: Metals + bloop + scala-cli + node-webgpu on llvmpipe in one VM. The
+docs give approximate ceilings of 4 vCPU / 16 GB / 30 GB and no CPU quota or
+throttling; the one enforcement named is memory: "The VM may stop tasks that
+need significantly more memory".
+
+- **Memory** (estimate): Metals ~2 GB, bloop 1–3 GB, the rest a few hundred MB
+  each — 5–7 GB peak, at risk only when Metals' first import, a cold sketch
+  build and the GPU tests run at once.
+- **CPU:** close to the host's 4 cores; load costs time, not the task. llvmpipe
+  and scalac compete for cores.
+- **Time limits** bite first: 2 min foreground (10 on request), then 30 min in
+  the background. `bun run sketches` after a trivalibs change (~15 min cold)
+  only fits in the background.
+
+Nothing is tuned up front. If limits are hit: run the heavy steps one after
+another, cap JVM heaps (`--bloop-java-opt`, Metals' JVM options), set
+`LP_NUM_THREADS` for llvmpipe.
+
 ---
 
 ## 4. Phases
@@ -230,6 +303,9 @@ One throwaway session in the default environment. Record here:
   and warm;
 - `bun install` vs. `npm install` behind the proxy;
 - WebGPU adapter in headless Chrome; node-webgpu on lavapipe;
+- `cs install metals-mcp`, then a stdio `metals-mcp` on the repo: does it import
+  the scala-cli build, how long cold, does `.metals/` survive into the next
+  session;
 - push of a `claude/probe` branch to both repos.
 
 ### Phase 1 — repo
@@ -243,17 +319,23 @@ One throwaway session in the default environment. Record here:
 Create it (§3.1), attach both repos, check the setup finishes under 5 min and
 the second session starts from the snapshot.
 
-### Phase 3 — dev lane
+### Phase 3 — Metals
+
+`scripts/cloud/metals-mcp.sh`, tracked `.mcp.json`, host entry moved to local
+scope, install in `setup.sh` (§3.8). Exit: a cloud session answers
+`mcp__metals__inspect` on a trivalibs symbol; cold import time recorded here.
+
+### Phase 4 — dev lane
 
 Content key and jar lookup (§3.5) as part of dev-build plan phase 1; confirm
-`sketch:dev` as the cloud compile check; timings into a table here.
+`sketch:dev` as the fallback compile check; timings into a table here.
 
-### Phase 4 — preview
+### Phase 5 — preview
 
 Cloudflare branch previews (§3.6 A). Optionally `scripts/check-sketch.ts` (§3.6
 B).
 
-### Phase 5 — trial from the phone
+### Phase 6 — trial from the phone
 
 One real tuning task end to end from the app, branch preview included; list the
 friction.
@@ -264,6 +346,7 @@ friction.
 
 Settled 2026-11-29:
 
+- **Metals in the cloud too** (§3.8), via headless `metals-mcp`.
 - **Cloud sessions only.** Remote Control (a host session steered from the app)
   is out: everything is set up and tried in cloud environment sessions,
   deliberately.
@@ -281,3 +364,6 @@ Open:
 
 - [Cloud environments](https://code.claude.com/docs/en/cloud-environments.md)
 - [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web.md)
+- [Metals MCP](https://scalameta.org/metals/docs/features/mcp),
+  [v1.6.6](https://scalameta.org/metals/blog/2026/03/03/osmium),
+  [v1.6.7](https://scalameta.org/metals/blog/2026/04/07/osmium)

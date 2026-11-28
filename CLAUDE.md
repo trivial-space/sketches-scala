@@ -70,9 +70,16 @@ release build (`bun run sketch <path>`) is the final check before handing a
 sketch back, since it is what ships. If the server isn't up, ask to have it
 started rather than starting it.
 
-For a plain "does this compile", prefer the Metals MCP `compile-file` (the
-host's warm bloop) over sandboxed scala-cli, whose private bloop cold-starts
-every command (~20 s before any work).
+For a plain "does this compile", use Metals (next section).
+
+## Navigating Scala code: Metals first
+
+**The Metals MCP (`mcp__metals__*`) is the default tool for every question about
+Scala code** — sketches, `src/` and `trivalibs/` — not `grep` / `rg` / `find`.
+Tool table and rules: `trivalibs/CLAUDE.md`, "Navigating Scala code: Metals
+first". Here the build target is every sketch + `src/` + `trivalibs/src`, so one
+broken sketch empties trivalibs symbols too: empty results mean `compile-full`
+and fix, not grep.
 
 ## Sketches
 
