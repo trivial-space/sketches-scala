@@ -2651,30 +2651,38 @@ function $p_Lsketches_rooms_columns_Columns$package$__form$1__Ltrivalibs_graphic
     var baseOffset$proxy1 = (ref$3.off | 0);
     var nestedValues = values$proxy1.m(0);
     var value = nestedValues.m(0);
-    ref$3.dv.setFloat32(baseOffset$proxy1, Math.fround(value), true);
+    var raw = ref$3.dv;
+    raw.setFloat32(baseOffset$proxy1, value, true);
     var tailOffset = ((4 + baseOffset$proxy1) | 0);
     var value$2 = nestedValues.m(1);
-    ref$3.dv.setFloat32(tailOffset, Math.fround(value$2), true);
+    var raw$2 = ref$3.dv;
+    raw$2.setFloat32(tailOffset, value$2, true);
     var tailOffset$2 = ((4 + tailOffset) | 0);
     var value$3 = nestedValues.m(2);
-    ref$3.dv.setFloat32(tailOffset$2, Math.fround(value$3), true);
+    var raw$3 = ref$3.dv;
+    raw$3.setFloat32(tailOffset$2, value$3, true);
     var tailOffset$4 = ((12 + baseOffset$proxy1) | 0);
     var nestedValues$2 = values$proxy1.m(1);
     var value$4 = nestedValues$2.m(0);
-    ref$3.dv.setFloat32(tailOffset$4, Math.fround(value$4), true);
+    var raw$4 = ref$3.dv;
+    raw$4.setFloat32(tailOffset$4, value$4, true);
     var tailOffset$5 = ((4 + tailOffset$4) | 0);
     var value$5 = nestedValues$2.m(1);
-    ref$3.dv.setFloat32(tailOffset$5, Math.fround(value$5), true);
+    var raw$5 = ref$3.dv;
+    raw$5.setFloat32(tailOffset$5, value$5, true);
     var tailOffset$7 = ((8 + tailOffset$4) | 0);
     var nestedValues$3 = values$proxy1.m(2);
     var value$6 = nestedValues$3.m(0);
-    ref$3.dv.setFloat32(tailOffset$7, Math.fround(value$6), true);
+    var raw$6 = ref$3.dv;
+    raw$6.setFloat32(tailOffset$7, value$6, true);
     var tailOffset$8 = ((4 + tailOffset$7) | 0);
     var value$7 = nestedValues$3.m(1);
-    ref$3.dv.setFloat32(tailOffset$8, Math.fround(value$7), true);
+    var raw$7 = ref$3.dv;
+    raw$7.setFloat32(tailOffset$8, value$7, true);
     var tailOffset$9 = ((4 + tailOffset$8) | 0);
     var value$8 = nestedValues$3.m(2);
-    ref$3.dv.setFloat32(tailOffset$9, Math.fround(value$8), true);
+    var raw$8 = ref$3.dv;
+    raw$8.setFloat32(tailOffset$9, value$8, true);
   });
   var \u03b4proxy2 = $m_Ltrivalibs_graphics_geometry_buffers$package$();
   mesh$proxy1.qw();
@@ -2751,53 +2759,68 @@ function $p_Lsketches_rooms_columns_Columns$package$__wallForm$1__Ltrivalibs_gra
     var baseOffset$proxy5 = (ref$3.off | 0);
     var nestedValues = values$proxy2.m(0);
     var value = nestedValues.m(0);
-    ref$3.dv.setFloat32(baseOffset$proxy5, Math.fround(value), true);
+    var raw = ref$3.dv;
+    raw.setFloat32(baseOffset$proxy5, value, true);
     var tailOffset = ((4 + baseOffset$proxy5) | 0);
     var value$2 = nestedValues.m(1);
-    ref$3.dv.setFloat32(tailOffset, Math.fround(value$2), true);
+    var raw$2 = ref$3.dv;
+    raw$2.setFloat32(tailOffset, value$2, true);
     var tailOffset$2 = ((4 + tailOffset) | 0);
     var value$3 = nestedValues.m(2);
-    ref$3.dv.setFloat32(tailOffset$2, Math.fround(value$3), true);
+    var raw$3 = ref$3.dv;
+    raw$3.setFloat32(tailOffset$2, value$3, true);
     var tailOffset$4 = ((12 + baseOffset$proxy5) | 0);
     var nestedValues$2 = values$proxy2.m(1);
     var value$4 = nestedValues$2.m(0);
-    ref$3.dv.setFloat32(tailOffset$4, Math.fround(value$4), true);
+    var raw$4 = ref$3.dv;
+    raw$4.setFloat32(tailOffset$4, value$4, true);
     var tailOffset$5 = ((4 + tailOffset$4) | 0);
     var value$5 = nestedValues$2.m(1);
-    ref$3.dv.setFloat32(tailOffset$5, Math.fround(value$5), true);
+    var raw$5 = ref$3.dv;
+    raw$5.setFloat32(tailOffset$5, value$5, true);
     var tailOffset$7 = ((8 + tailOffset$4) | 0);
     var nestedValues$3 = values$proxy2.m(2);
     var value$6 = nestedValues$3.m(0);
-    ref$3.dv.setFloat32(tailOffset$7, Math.fround(value$6), true);
+    var raw$6 = ref$3.dv;
+    raw$6.setFloat32(tailOffset$7, value$6, true);
     var tailOffset$8 = ((4 + tailOffset$7) | 0);
     var value$7 = nestedValues$3.m(1);
-    ref$3.dv.setFloat32(tailOffset$8, Math.fround(value$7), true);
+    var raw$7 = ref$3.dv;
+    raw$7.setFloat32(tailOffset$8, value$7, true);
     var tailOffset$9 = ((4 + tailOffset$8) | 0);
     var value$8 = nestedValues$3.m(2);
-    ref$3.dv.setFloat32(tailOffset$9, Math.fround(value$8), true);
+    var raw$8 = ref$3.dv;
+    raw$8.setFloat32(tailOffset$9, value$8, true);
     var tailOffset$10 = ((4 + tailOffset$9) | 0);
     var value$9 = nestedValues$3.m(3);
-    ref$3.dv.setFloat32(tailOffset$10, Math.fround(value$9), true);
+    var raw$9 = ref$3.dv;
+    raw$9.setFloat32(tailOffset$10, value$9, true);
     var tailOffset$12 = ((16 + tailOffset$7) | 0);
     var nestedValues$4 = values$proxy2.m(3);
     var value$10 = nestedValues$4.m(0);
-    ref$3.dv.setFloat32(tailOffset$12, Math.fround(value$10), true);
+    var raw$10 = ref$3.dv;
+    raw$10.setFloat32(tailOffset$12, value$10, true);
     var tailOffset$13 = ((4 + tailOffset$12) | 0);
     var value$11 = nestedValues$4.m(1);
-    ref$3.dv.setFloat32(tailOffset$13, Math.fround(value$11), true);
+    var raw$11 = ref$3.dv;
+    raw$11.setFloat32(tailOffset$13, value$11, true);
     var tailOffset$14 = ((4 + tailOffset$13) | 0);
     var value$12 = nestedValues$4.m(2);
-    ref$3.dv.setFloat32(tailOffset$14, Math.fround(value$12), true);
+    var raw$12 = ref$3.dv;
+    raw$12.setFloat32(tailOffset$14, value$12, true);
     var tailOffset$16 = ((12 + tailOffset$12) | 0);
     var nestedValues$5 = values$proxy2.m(4);
     var value$13 = nestedValues$5.m(0);
-    ref$3.dv.setFloat32(tailOffset$16, Math.fround(value$13), true);
+    var raw$13 = ref$3.dv;
+    raw$13.setFloat32(tailOffset$16, value$13, true);
     var tailOffset$17 = ((4 + tailOffset$16) | 0);
     var value$14 = nestedValues$5.m(1);
-    ref$3.dv.setFloat32(tailOffset$17, Math.fround(value$14), true);
+    var raw$14 = ref$3.dv;
+    raw$14.setFloat32(tailOffset$17, value$14, true);
     var tailOffset$18 = ((4 + tailOffset$17) | 0);
     var value$15 = nestedValues$5.m(2);
-    ref$3.dv.setFloat32(tailOffset$18, Math.fround(value$15), true);
+    var raw$15 = ref$3.dv;
+    raw$15.setFloat32(tailOffset$18, value$15, true);
   });
   var \u03b4proxy6 = $m_Ltrivalibs_graphics_geometry_buffers$package$();
   mesh$proxy2.qw();
@@ -2900,30 +2923,38 @@ function $p_Lsketches_rooms_columns_Columns$package$__paintBay$1__Lsketches_room
     var baseOffset$proxy11 = (ref$3.off | 0);
     var nestedValues = values$proxy3.m(0);
     var value = nestedValues.m(0);
-    ref$3.dv.setFloat32(baseOffset$proxy11, Math.fround(value), true);
+    var raw = ref$3.dv;
+    raw.setFloat32(baseOffset$proxy11, value, true);
     var tailOffset = ((4 + baseOffset$proxy11) | 0);
     var value$2 = nestedValues.m(1);
-    ref$3.dv.setFloat32(tailOffset, Math.fround(value$2), true);
+    var raw$2 = ref$3.dv;
+    raw$2.setFloat32(tailOffset, value$2, true);
     var tailOffset$2 = ((4 + tailOffset) | 0);
     var value$3 = nestedValues.m(2);
-    ref$3.dv.setFloat32(tailOffset$2, Math.fround(value$3), true);
+    var raw$3 = ref$3.dv;
+    raw$3.setFloat32(tailOffset$2, value$3, true);
     var tailOffset$4 = ((12 + baseOffset$proxy11) | 0);
     var nestedValues$2 = values$proxy3.m(1);
     var value$4 = nestedValues$2.m(0);
-    ref$3.dv.setFloat32(tailOffset$4, Math.fround(value$4), true);
+    var raw$4 = ref$3.dv;
+    raw$4.setFloat32(tailOffset$4, value$4, true);
     var tailOffset$5 = ((4 + tailOffset$4) | 0);
     var value$5 = nestedValues$2.m(1);
-    ref$3.dv.setFloat32(tailOffset$5, Math.fround(value$5), true);
+    var raw$5 = ref$3.dv;
+    raw$5.setFloat32(tailOffset$5, value$5, true);
     var tailOffset$6 = ((4 + tailOffset$5) | 0);
     var value$6 = nestedValues$2.m(2);
-    ref$3.dv.setFloat32(tailOffset$6, Math.fround(value$6), true);
+    var raw$6 = ref$3.dv;
+    raw$6.setFloat32(tailOffset$6, value$6, true);
     var tailOffset$8 = ((12 + tailOffset$4) | 0);
     var nestedValues$3 = values$proxy3.m(2);
     var value$7 = nestedValues$3.m(0);
-    ref$3.dv.setFloat32(tailOffset$8, Math.fround(value$7), true);
+    var raw$7 = ref$3.dv;
+    raw$7.setFloat32(tailOffset$8, value$7, true);
     var tailOffset$9 = ((4 + tailOffset$8) | 0);
     var value$8 = nestedValues$3.m(1);
-    ref$3.dv.setFloat32(tailOffset$9, Math.fround(value$8), true);
+    var raw$8 = ref$3.dv;
+    raw$8.setFloat32(tailOffset$9, value$8, true);
   });
   var \u03b4proxy10 = $m_Ltrivalibs_graphics_geometry_buffers$package$();
   var faces$proxy1 = mesh$proxy3.ad;
@@ -9344,15 +9375,15 @@ $p.lW = (function(panel) {
     i = ((1 + i) | 0);
   }
 });
-Object.defineProperty($p, "gpu", ({
-  "get": (function() {
-    return this.oO;
-  }),
-  "configurable": true
-}));
 Object.defineProperty($p, "adapter", ({
   "get": (function() {
     return this.ox;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "gpu", ({
+  "get": (function() {
+    return this.oO;
   }),
   "configurable": true
 }));
@@ -12779,7 +12810,8 @@ $h_Ltrivalibs_graphics_buffers_UniformValue$given\uff3fUniformValue\uff3fDouble\
 $p.vs = (function(ref, value) {
   var value$proxy1 = Math.fround(value);
   var offset$proxy3 = (ref.off | 0);
-  ref.dv.setFloat32(offset$proxy3, value$proxy1, true);
+  var raw = ref.dv;
+  raw.setFloat32(offset$proxy3, value$proxy1, true);
 });
 $p.F = (function(ref, value) {
   this.vs(ref, (+value));
@@ -12854,15 +12886,18 @@ $p.vt = (function(ref, value) {
   var value$proxy2 = value.w;
   var value$proxy3 = Math.fround(value$proxy2);
   var offset$proxy5 = (ref.off | 0);
-  ref.dv.setFloat32(offset$proxy5, value$proxy3, true);
+  var raw = ref.dv;
+  raw.setFloat32(offset$proxy5, value$proxy3, true);
   var value$proxy4 = value.A;
   var value$proxy5 = Math.fround(value$proxy4);
   var offset$proxy6 = ((4 + (ref.off | 0)) | 0);
-  ref.dv.setFloat32(offset$proxy6, value$proxy5, true);
+  var raw$2 = ref.dv;
+  raw$2.setFloat32(offset$proxy6, value$proxy5, true);
   var value$proxy6 = value.u;
   var value$proxy7 = Math.fround(value$proxy6);
   var offset$proxy7 = ((8 + (ref.off | 0)) | 0);
-  ref.dv.setFloat32(offset$proxy7, value$proxy7, true);
+  var raw$3 = ref.dv;
+  raw$3.setFloat32(offset$proxy7, value$proxy7, true);
 });
 $p.F = (function(ref, value) {
   this.vt(ref, value);
@@ -16972,82 +17007,98 @@ $p.tX = (function(m) {
 $p.tu = (function(m, v) {
   var value$proxy1 = Math.fround(v);
   var offset$proxy17 = (m.off | 0);
-  m.dv.setFloat32(offset$proxy17, value$proxy1, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy17, value$proxy1, true);
 });
 $p.tw = (function(m, v) {
   var value$proxy2 = Math.fround(v);
   var offset$proxy18 = ((4 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy18, value$proxy2, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy18, value$proxy2, true);
 });
 $p.ty = (function(m, v) {
   var value$proxy3 = Math.fround(v);
   var offset$proxy19 = ((8 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy19, value$proxy3, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy19, value$proxy3, true);
 });
 $p.tA = (function(m, v) {
   var value$proxy4 = Math.fround(v);
   var offset$proxy20 = ((12 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy20, value$proxy4, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy20, value$proxy4, true);
 });
 $p.tC = (function(m, v) {
   var value$proxy5 = Math.fround(v);
   var offset$proxy21 = ((16 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy21, value$proxy5, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy21, value$proxy5, true);
 });
 $p.tE = (function(m, v) {
   var value$proxy6 = Math.fround(v);
   var offset$proxy22 = ((20 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy22, value$proxy6, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy22, value$proxy6, true);
 });
 $p.tG = (function(m, v) {
   var value$proxy7 = Math.fround(v);
   var offset$proxy23 = ((24 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy23, value$proxy7, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy23, value$proxy7, true);
 });
 $p.tI = (function(m, v) {
   var value$proxy8 = Math.fround(v);
   var offset$proxy24 = ((28 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy24, value$proxy8, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy24, value$proxy8, true);
 });
 $p.tK = (function(m, v) {
   var value$proxy9 = Math.fround(v);
   var offset$proxy25 = ((32 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy25, value$proxy9, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy25, value$proxy9, true);
 });
 $p.tM = (function(m, v) {
   var value$proxy10 = Math.fround(v);
   var offset$proxy26 = ((36 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy26, value$proxy10, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy26, value$proxy10, true);
 });
 $p.tO = (function(m, v) {
   var value$proxy11 = Math.fround(v);
   var offset$proxy27 = ((40 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy27, value$proxy11, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy27, value$proxy11, true);
 });
 $p.tQ = (function(m, v) {
   var value$proxy12 = Math.fround(v);
   var offset$proxy28 = ((44 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy28, value$proxy12, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy28, value$proxy12, true);
 });
 $p.tS = (function(m, v) {
   var value$proxy13 = Math.fround(v);
   var offset$proxy29 = ((48 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy29, value$proxy13, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy29, value$proxy13, true);
 });
 $p.tU = (function(m, v) {
   var value$proxy14 = Math.fround(v);
   var offset$proxy30 = ((52 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy30, value$proxy14, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy30, value$proxy14, true);
 });
 $p.tW = (function(m, v) {
   var value$proxy15 = Math.fround(v);
   var offset$proxy31 = ((56 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy31, value$proxy15, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy31, value$proxy15, true);
 });
 $p.tY = (function(m, v) {
   var value$proxy16 = Math.fround(v);
   var offset$proxy32 = ((60 + (m.off | 0)) | 0);
-  m.dv.setFloat32(offset$proxy32, value$proxy16, true);
+  var raw = m.dv;
+  raw.setFloat32(offset$proxy32, value$proxy16, true);
 });
 $p.iw = (function(m) {
   return this.tt(m);
@@ -17178,12 +17229,14 @@ $p.mo = (function(v) {
 $p.mn = (function(v, value) {
   var value$proxy1 = Math.fround(value);
   var offset$proxy3 = (v.off | 0);
-  v.dv.setFloat32(offset$proxy3, value$proxy1, true);
+  var raw = v.dv;
+  raw.setFloat32(offset$proxy3, value$proxy1, true);
 });
 $p.mp = (function(v, value) {
   var value$proxy2 = Math.fround(value);
   var offset$proxy4 = ((4 + (v.off | 0)) | 0);
-  v.dv.setFloat32(offset$proxy4, value$proxy2, true);
+  var raw = v.dv;
+  raw.setFloat32(offset$proxy4, value$proxy2, true);
 });
 $p.ab = (function(v) {
   return this.mm(v);
@@ -17238,22 +17291,26 @@ $p.vm = (function(v) {
 $p.mn = (function(v, value) {
   var value$proxy1 = Math.fround(value);
   var offset$proxy5 = (v.off | 0);
-  v.dv.setFloat32(offset$proxy5, value$proxy1, true);
+  var raw = v.dv;
+  raw.setFloat32(offset$proxy5, value$proxy1, true);
 });
 $p.mp = (function(v, value) {
   var value$proxy2 = Math.fround(value);
   var offset$proxy6 = ((4 + (v.off | 0)) | 0);
-  v.dv.setFloat32(offset$proxy6, value$proxy2, true);
+  var raw = v.dv;
+  raw.setFloat32(offset$proxy6, value$proxy2, true);
 });
 $p.vw = (function(v, value) {
   var value$proxy3 = Math.fround(value);
   var offset$proxy7 = ((8 + (v.off | 0)) | 0);
-  v.dv.setFloat32(offset$proxy7, value$proxy3, true);
+  var raw = v.dv;
+  raw.setFloat32(offset$proxy7, value$proxy3, true);
 });
 $p.vn = (function(v, value) {
   var value$proxy4 = Math.fround(value);
   var offset$proxy8 = ((12 + (v.off | 0)) | 0);
-  v.dv.setFloat32(offset$proxy8, value$proxy4, true);
+  var raw = v.dv;
+  raw.setFloat32(offset$proxy8, value$proxy4, true);
 });
 $p.ab = (function(v) {
   return this.mm(v);

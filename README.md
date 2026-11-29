@@ -179,6 +179,7 @@ bun run sketches [path] [-k]   # release-build all sketches (optionally a subtre
 bun run sketches --stale       # only those whose sources are newer than their main.js
 bun run sketch:watch <path>    # dev lane, rebuild on change → dev-out/<path>/
 bun run sketch:dev <path>      # dev lane, once
+bun run sketches:dev [path]    # dev lane, once, all sketches (or a subtree)
 bun run dev                    # vite dev server, http://localhost:3000
 bun run build                  # static build → dist/
 bun run test                   # munit tests for shared utils

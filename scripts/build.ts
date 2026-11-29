@@ -22,12 +22,13 @@ import {
 	mkdirSync,
 	readdirSync,
 	readFileSync,
+	renameSync,
 	rmSync,
 	statSync,
 	writeFileSync,
 } from 'node:fs'
 import { homedir } from 'node:os'
-import { dirname, join, relative } from 'node:path'
+import { join, relative } from 'node:path'
 
 /**
  * Module split of the dev lane — the one place to change it.
@@ -44,7 +45,7 @@ import { dirname, join, relative } from 'node:path'
 export const devSplitArgs = ['--js-module-split-style', 'smallestmodules']
 
 export const devOutRoot = 'dev-out'
-export const libJar = join(devOutRoot, '.lib', 'trivalibs.jar')
+const libJarDir = join(devOutRoot, '.lib')
 const libSources = ['trivalibs/src', 'project.scala']
 
 const isNodeOnly = (file: string) => file.endsWith('.node.scala')
@@ -57,17 +58,25 @@ const sketchInputs = (sketchDir: string): string[] => {
 		.map((f) => join(sketchDir, f))
 }
 
+type PackageOpts = {
+	watch?: boolean
+	/** trivalibs as this jar instead of `trivalibs/src` (`ensureLibJar().jar`). */
+	jar?: string
+	extra?: string[]
+}
+
 const packageArgs = (
 	inputs: string[],
 	out: string,
-	opts: { watch?: boolean; extra?: string[] } = {},
+	opts: PackageOpts = {},
 ) => [
 	'--power',
 	'package',
 	...inputs,
 	'src',
-	'trivalibs/src',
+	...(opts.jar ? [] : ['trivalibs/src']),
 	'project.scala',
+	...(opts.jar ? ['--jar', opts.jar] : []),
 	'--js',
 	'-o',
 	out,
@@ -79,7 +88,7 @@ const packageArgs = (
 /** Release lane: `sketches/<path>/main.js`, as committed and deployed. */
 export const sketchPackageArgs = (
 	sketchDir: string,
-	opts: { watch?: boolean; extra?: string[] } = {},
+	opts: PackageOpts = {},
 ): string[] =>
 	packageArgs(sketchInputs(sketchDir), join(sketchDir, 'main.js'), opts)
 
@@ -93,6 +102,8 @@ export type DevOpts = {
 	full?: boolean
 	/** trivalibs as source input instead of the jar. */
 	libSrc?: boolean
+	/** The trivalibs jar (`ensureLibJar().jar`); required unless `libSrc`. */
+	jar?: string
 	/** Passed through to scala-cli, e.g. `--bloop-daemon-dir …`. */
 	extra?: string[]
 }
@@ -152,7 +163,7 @@ export const devPackageArgs = (
 	'src',
 	...(opts.libSrc ? ['trivalibs/src'] : []),
 	'project.scala',
-	...(opts.libSrc ? [] : ['--jar', libJar]),
+	...(opts.libSrc ? [] : ['--jar', opts.jar ?? libJarFor(libKey())]),
 	'--js',
 	...(opts.full ? [] : ['--js-mode', 'dev']),
 	...devSplitArgs,
@@ -198,7 +209,15 @@ export const releaseStale = (sketchDir: string): boolean =>
 
 // ---- trivalibs library jar ----
 
-const libKeyFile = join(devOutRoot, '.lib', 'trivalibs.key')
+/**
+ * The jar for a key. Named by key, not overwritten in place: zinc does not
+ * recompile a sketch when a jar's content changes under the same path if the
+ * change sits in a `private inline` helper (private members are not in the API
+ * it compares), so the sketch would keep the old inlined code. A new path is a
+ * new classpath entry, which zinc does recompile against.
+ */
+export const libJarFor = (key: string) =>
+	join(libJarDir, `trivalibs-${key}.jar`)
 
 /** Prebuilt jars by key, e.g. filled by a cloud setup script. Lookup only. */
 export const libJarCache = (key: string) =>
@@ -228,21 +247,15 @@ export const libKey = (): string => {
 	return hash.digest('hex').slice(0, 16)
 }
 
-const readLibKey = () => {
-	try {
-		return readFileSync(libKeyFile, 'utf8').trim()
-	} catch {
-		return ''
-	}
-}
+const libJarBuilding = join(libJarDir, 'trivalibs-building.jar')
 
-export const libJarArgs = (extra: string[] = []): string[] => [
+export const libJarArgs = (out: string, extra: string[] = []): string[] => [
 	'--power',
 	'package',
 	'--library',
 	...libSources,
 	'-o',
-	libJar,
+	out,
 	'-f',
 	...extra,
 ]
@@ -250,11 +263,14 @@ export const libJarArgs = (extra: string[] = []): string[] => [
 export const formatMs = (ms: number) =>
 	ms < 1000 ? `${ms.toFixed(0)}ms` : `${(ms / 1000).toFixed(2)}s`
 
-/** Rebuild the jar; scala-cli only replaces it on success. */
-export const buildLibJar = async (extra: string[] = []): Promise<boolean> => {
+/** Build the jar to `out`; scala-cli only writes it on success. */
+const buildLibJar = async (
+	out: string,
+	extra: string[] = [],
+): Promise<boolean> => {
 	console.log('Building trivalibs jar…')
 	const start = performance.now()
-	const proc = Bun.spawn(['scala-cli', ...libJarArgs(extra)], {
+	const proc = Bun.spawn(['scala-cli', ...libJarArgs(out, extra)], {
 		stdout: 'inherit',
 		stderr: 'inherit',
 		stdin: 'ignore',
@@ -266,26 +282,43 @@ export const buildLibJar = async (extra: string[] = []): Promise<boolean> => {
 	return ok
 }
 
+/** Delete every key-named jar except `keep`. */
+const pruneLibJars = (keep: string) => {
+	for (const file of readdirSync(libJarDir)) {
+		const path = join(libJarDir, file)
+		if (/^trivalibs-[0-9a-f]+\.jar$/.test(file) && path !== keep) rmSync(path)
+	}
+}
+
 /**
- * Make `libJar` match the current sources: keep it if its key matches, else
- * copy a cached jar with that key, else build. `changed` says whether the jar
- * was replaced.
+ * The jar for the current sources (`jar`): kept if it exists, else copied
+ * from the cache, else built. `changed` says whether it is a new one. A build
+ * goes to a temporary path and only gets the key's name if the sources did
+ * not change meanwhile; otherwise it builds again.
  */
 export const ensureLibJar = async (
 	extra: string[] = [],
-): Promise<{ ok: boolean; changed: boolean }> => {
-	const key = libKey()
-	if (readLibKey() === key && existsSync(libJar)) {
-		return { ok: true, changed: false }
-	}
+): Promise<{ ok: boolean; changed: boolean; jar: string }> => {
+	mkdirSync(libJarDir, { recursive: true })
+	let key = libKey()
+	let jar = libJarFor(key)
+	if (existsSync(jar)) return { ok: true, changed: false, jar }
 	const cached = libJarCache(key)
-	mkdirSync(dirname(libJar), { recursive: true })
 	if (existsSync(cached)) {
-		copyFileSync(cached, libJar)
+		copyFileSync(cached, jar)
 		console.log(`trivalibs jar from ${cached}`)
-	} else if (!(await buildLibJar(extra))) {
-		return { ok: false, changed: false }
+	} else {
+		while (true) {
+			if (!(await buildLibJar(libJarBuilding, extra))) {
+				return { ok: false, changed: false, jar }
+			}
+			const after = libKey()
+			if (after === key) break
+			key = after
+			jar = libJarFor(key)
+		}
+		renameSync(libJarBuilding, jar)
 	}
-	writeFileSync(libKeyFile, `${key}\n`)
-	return { ok: true, changed: true }
+	pruneLibJars(jar)
+	return { ok: true, changed: true, jar }
 }

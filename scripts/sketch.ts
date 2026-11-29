@@ -7,7 +7,7 @@
 //
 // Dev-lane flags:
 //   --full      `full` link instead of `dev` (one module per class still)
-//   --lib-src   trivalibs as source input instead of dev-out/.lib/trivalibs.jar
+//   --lib-src   trivalibs as source input instead of dev-out/.lib/trivalibs-<key>.jar
 // Anything after `--` goes to scala-cli unchanged (e.g. --bloop-daemon-dir).
 //
 // The dev lane never writes main.js. See documents/sketch-dev-build-plan.md.
@@ -34,6 +34,7 @@ const watch = flag('--watch', '-w')
 const dev = watch || flag('--dev')
 const full = flag('--full')
 const libSrc = flag('--lib-src')
+const libJar = flag('--lib-jar')
 
 const rawName = argv.find((a) => !a.startsWith('-'))
 if (!rawName) {
@@ -57,28 +58,36 @@ if (!existsSync(sketchDir)) {
 	process.exit(1)
 }
 
-if (dev && !libSrc && !(await ensureLibJar(extra)).ok) process.exit(1)
-
-const args = dev
-	? devPackageArgs(sketchDir, { watch, full, libSrc, extra })
-	: sketchPackageArgs(sketchDir, { extra })
-
-// stdin is piped in watch mode so the script can press Enter for the user
-// (scala-cli re-runs on it) after rebuilding the trivalibs jar.
-const proc = Bun.spawn(['scala-cli', ...args], {
-	stdout: 'pipe',
-	stderr: 'pipe',
-	stdin: watch ? 'pipe' : 'inherit',
-})
-
-const toChild = (data: string | Uint8Array) => {
-	const stdin = proc.stdin as FileSink
-	stdin.write(data)
-	stdin.flush()
+let jar: string | undefined
+if (dev ? !libSrc : libJar) {
+	const lib = await ensureLibJar(extra)
+	if (!lib.ok) process.exit(1)
+	jar = lib.jar
 }
-const rerun = () => toChild('\n')
 
-if (watch) process.stdin.on('data', toChild)
+const args = () =>
+	dev
+		? devPackageArgs(sketchDir, { watch, full, libSrc, jar, extra })
+		: sketchPackageArgs(sketchDir, { jar, extra })
+
+// stdin is piped in watch mode: scala-cli's watch stops reacting once its
+// stdin hits EOF (background runs), and the user's Enter is forwarded.
+const spawn = () =>
+	Bun.spawn(['scala-cli', ...args()], {
+		stdout: 'pipe',
+		stderr: 'pipe',
+		stdin: watch ? 'pipe' : 'inherit',
+	})
+
+let proc = spawn()
+
+if (watch) {
+	process.stdin.on('data', (data) => {
+		const stdin = proc.stdin as FileSink
+		stdin.write(data)
+		stdin.flush()
+	})
+}
 
 const ansi = /\x1b\[[0-9;]*m/g
 
@@ -143,8 +152,19 @@ const pipe = async (
 }
 
 // ---- trivalibs edits during a watch ----
-// scala-cli does not watch a `--jar`, so the script rebuilds the jar and
-// presses Enter in the watch, which re-runs against the new jar.
+// scala-cli does not watch a `--jar`. The script builds the jar for the new
+// key and restarts scala-cli on its path (a re-run on the same path keeps
+// stale inlined library code, see `libJarFor`). bloop stays warm.
+
+let restarting = false
+let stopping = false
+
+const restart = (newJar: string) => {
+	jar = newJar
+	restarting = true
+	console.log('trivalibs jar changed, restarting the watch')
+	proc.kill('SIGINT')
+}
 
 if (watch && !libSrc) {
 	let building = false
@@ -157,13 +177,16 @@ if (watch && !libSrc) {
 			return
 		}
 		building = true
-		const { ok, changed } = await ensureLibJar(extra)
+		const lib = await ensureLibJar(extra)
 		building = false
 		if (pending) {
 			pending = false
 			return rebuild()
 		}
-		if (ok && changed) rerun()
+		if (lib.ok && lib.jar === jar) {
+			console.log('trivalibs/src saved, content unchanged: jar up to date')
+		}
+		if (lib.ok && lib.jar !== jar && !stopping) restart(lib.jar)
 	}
 
 	watchFs('trivalibs/src', { recursive: true }, (_event, file) => {
@@ -183,13 +206,24 @@ const exitNote = () => {
 }
 
 // Ctrl+C reaches scala-cli too; stay alive until it is gone, then report.
-process.on('SIGINT', () => proc.kill('SIGINT'))
-process.on('SIGTERM', () => proc.kill('SIGTERM'))
+const stop = (signal: NodeJS.Signals) => {
+	stopping = true
+	proc.kill(signal)
+}
+process.on('SIGINT', () => stop('SIGINT'))
+process.on('SIGTERM', () => stop('SIGTERM'))
 
-await Promise.all([
-	pipe(proc.stdout, process.stdout),
-	pipe(proc.stderr, process.stderr),
-])
-const code = await proc.exited
+let code: number
+while (true) {
+	await Promise.all([
+		pipe(proc.stdout, process.stdout),
+		pipe(proc.stderr, process.stderr),
+	])
+	code = await proc.exited
+	if (!restarting || stopping) break
+	restarting = false
+	startTime = performance.now()
+	proc = spawn()
+}
 exitNote()
 process.exit(watch ? 0 : code)

@@ -19,6 +19,7 @@ bun run sketch <path>        # Release build of one sketch → sketches/<path>/m
 bun run sketches [path] --stale  # Release-build every sketch whose sources are newer than its main.js
 bun run sketch:watch <path>  # Dev lane, rebuild on change → dev-out/<path>/ (never main.js)
 bun run sketch:dev <path>    # Dev lane, once → dev-out/<path>/
+bun run sketches:dev [path] [-k]  # Dev lane, once, every sketch (or a subtree); prints the URLs
 bun run dev                  # Vite dev server (root: sketches/, port 3000)
 bun run build                # Vite static build → dist/
 bun run ide:reset [-n] [-f]  # Compile-check, then stop Metals/BSP/bloop, wipe .metals/.bsp/.scala-build here + trivalibs/, re-run setup-ide (-n dry run, -f skip check)
@@ -44,12 +45,12 @@ dotted file name breaks the top-level package object.
   from `project.scala`. This is what ships; it is a deliberate call, never a
   side effect of watching.
 - **Dev** (`sketch:watch`, `sketch:dev`): `dev` link, one module per class,
-  trivalibs from a prebuilt jar (`dev-out/.lib/trivalibs.jar`, rebuilt when
-  `trivalibs/src` or `project.scala` is newer, and on trivalibs edits during a
-  watch), output in the git-ignored `dev-out/<path>/`. Flags: `--full` (full
-  link, still split), `--lib-src` (trivalibs as source, for library-heavy
-  sessions). The split style is one constant, `devSplitArgs` in
-  `scripts/build.ts`.
+  trivalibs from a prebuilt jar (`dev-out/.lib/trivalibs-<key>.jar`, named by a
+  content hash of `trivalibs/src` + `project.scala`; on a trivalibs edit during
+  a watch the script builds the new jar and restarts the watch on it), output in
+  the git-ignored `dev-out/<path>/`. Flags: `--full` (full link, still split),
+  `--lib-src` (trivalibs as source, for library-heavy sessions). The split style
+  is one constant, `devSplitArgs` in `scripts/build.ts`.
 
 The Vite dev server serves `dev-out/<path>/main.js` in place of the committed
 one while its `.built` stamp is newer, and reloads the page once per finished

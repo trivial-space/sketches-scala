@@ -6,6 +6,7 @@
 		"sketch:watch": "bun scripts/sketch.ts --watch",
 		"sketch:dev": "bun scripts/sketch.ts --dev",
 		"sketches": "bun scripts/sketches.ts",
+		"sketches:dev": "bun scripts/sketches.ts --dev",
 		"test": "scala-cli test src trivalibs/src test project.scala",
 		"ide:reset": "bun scripts/ide-reset.ts",
 		"dev": "vite",
