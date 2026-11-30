@@ -10,10 +10,10 @@ pre-render, navigated with WASD + mouse-drag look.
 
 The painter already has everything for the _rendering_
 (render-to-texture-as-input, depth test, multisample, mips, Box geometry,
-simplex noise lib, `PerspectiveCamera.move` FPS primitive — see
-Feature Parity below). **The only real gaps are an input system and a camera
-controller.** This plan builds those as reusable library code, wires them to
-`PerspectiveCamera`, then ports the sketch.
+simplex noise lib, `PerspectiveCamera.move` FPS primitive — see Feature Parity
+below). **The only real gaps are an input system and a camera controller.** This
+plan builds those as reusable library code, wires them to `PerspectiveCamera`,
+then ports the sketch.
 
 ## Stage 1 — Input abstractions (library)
 

@@ -83,12 +83,12 @@ the tile and appear a dozen times across the plate.
 
 So **the tile carries fields and the runtime shade does the anchoring**:
 
-|     | channel                                    |
-| --- | ------------------------------------------ |
-| r   | ambience WITH the orientation term         |
-| g   | ambience WITHOUT it                        |
-| b   | the grime creep field                      |
-| a   | the grime patchiness field                 |
+|     | channel                            |
+| --- | ---------------------------------- |
+| r   | ambience WITH the orientation term |
+| g   | ambience WITHOUT it                |
+| b   | the grime creep field              |
+| a   | the grime patchiness field         |
 
 Two ambience channels because `edgeFade` cannot be baked either — and because it
 does not have to be: `ambience` is **affine in its edge factor**, so
@@ -98,9 +98,10 @@ quietly stops holding.
 
 The split is free at runtime. What is expensive is the noise — thirteen
 psrdnoise evaluations per texel, which is why it is baked at all — and what is
-left for the shade is four segment distances and a handful of interpolations. The tint is
-applied in the shade too, for the same reason: it is cheap, and keeping it out
-of the tile means re-tinting the ground does not mean re-baking it.
+left for the shade is four segment distances and a handful of interpolations.
+The tint is applied in the shade too, for the same reason: it is cheap, and
+keeping it out of the tile means re-tinting the ground does not mean re-baking
+it.
 
 #### The grime fields are 2D on purpose
 

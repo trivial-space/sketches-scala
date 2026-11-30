@@ -32,14 +32,14 @@ it. Each step's check is `bun run sketch <path>` followed by a look at
 **Template A is done and visually verified. X, B and C are built and compile;
 all three await a visual check.**
 
-| Step                        | State                                                  |
-| --------------------------- | ------------------------------------------------------ |
-| A0–A7                       | ✅ verified                                            |
-| A8 hanging affordance       | ✅ verified                                            |
-| A9 template pass            | ✅ verified                                            |
-| **X** extraction to `src/`  | ✅ built + 36 unit tests — **awaiting visual check**   |
-| **B** `l-room`              | ✅ built — **awaiting visual check**                   |
-| **C** `hex-partitions`      | ✅ built — **awaiting visual check**                   |
+| Step                       | State                                                |
+| -------------------------- | ---------------------------------------------------- |
+| A0–A7                      | ✅ verified                                          |
+| A8 hanging affordance      | ✅ verified                                          |
+| A9 template pass           | ✅ verified                                          |
+| **X** extraction to `src/` | ✅ built + 36 unit tests — **awaiting visual check** |
+| **B** `l-room`             | ✅ built — **awaiting visual check**                 |
+| **C** `hex-partitions`     | ✅ built — **awaiting visual check**                 |
 
 ### The order was changed, deliberately
 
@@ -55,14 +55,14 @@ The plan said "extract exactly the roadmap's list and stop there". That list was
 written when B was the only consumer. With three templates and a `canvases`
 rewrite coming as the acceptance test, the following were pulled as well:
 
-| Also extracted                                    | Why                                                                                                                                                   |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Beam` / `BeamFamily` / `familyBeams`             | pure geometry, no look decision; would otherwise be three copies                                                                                       |
-| `perimeterBeams`                                  | C needs it, and it is the same shape of function                                                                                                       |
-| `BeamAtlas` — the faces + the band layout         | **the layout and the expressions that read it are one fact**, and they drifted once already (the beams rendered inside out). Now they cannot disagree |
-| `planeQuad`                                       | the bounding-box floor / ceiling / light plane, identical in all three                                                                                 |
-| `PaintingSpec` / `Painting` / `Hanging`           | see below — this is the one with a design change in it                                                                                                 |
-| `Ring.rect`                                       | a thin closed rectangle: partition, plinth, O-shape inner box                                                                                          |
+| Also extracted                            | Why                                                                                                                                                   |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Beam` / `BeamFamily` / `familyBeams`     | pure geometry, no look decision; would otherwise be three copies                                                                                      |
+| `perimeterBeams`                          | C needs it, and it is the same shape of function                                                                                                      |
+| `BeamAtlas` — the faces + the band layout | **the layout and the expressions that read it are one fact**, and they drifted once already (the beams rendered inside out). Now they cannot disagree |
+| `planeQuad`                               | the bounding-box floor / ceiling / light plane, identical in all three                                                                                |
+| `PaintingSpec` / `Painting` / `Hanging`   | see below — this is the one with a design change in it                                                                                                |
+| `Ring.rect`                               | a thin closed rectangle: partition, plinth, O-shape inner box                                                                                         |
 
 Still **not** extracted, and still duplicated per template: `roomNoise`'s
 tuning, every tint, the raster's shading, the beam profile, the grime line, the
@@ -78,8 +78,9 @@ small uniform buffer for there being one type, one `hang`, and a composite that
 never asks which kind it holds.
 
 This also closes the wart the plan recorded under _What this sequence
-deliberately leaves out_: **`hang` no longer takes a `PaintingShade`**. `Hanging`
-is the per-painter cache the plan said would let it obtain the shade itself.
+deliberately leaves out_: **`hang` no longer takes a `PaintingShade`**.
+`Hanging` is the per-painter cache the plan said would let it obtain the shade
+itself.
 
 `canvases`' sway then becomes, in the sketch:
 
@@ -92,11 +93,12 @@ The rhythm stays in the sketch, where it belongs.
 
 ### Tests exist now — `bun run test`
 
-munit is wired up for `src/` (`scala-cli test src trivalibs/src test
-project.scala`). 36 tests in `test/room/` cover winding independence on a
-concave plan, the `Boundary` parity invariant on nested rings, `confine`
-convergence and its slide, `clipLine` split intervals, `perimeterBeams`' inset,
-the atlas band order at five beam angles, and the atlas size ceiling.
+munit is wired up for `src/`
+(`scala-cli test src trivalibs/src test project.scala`). 36 tests in
+`test/room/` cover winding independence on a concave plan, the `Boundary` parity
+invariant on nested rings, `confine` convergence and its slide, `clipLine` split
+intervals, `perimeterBeams`' inset, the atlas band order at five beam angles,
+and the atlas size ceiling.
 
 ### Things found while building, that the plan got wrong
 
@@ -130,8 +132,8 @@ of a broken edge, an order of magnitude tighter.
 view-dependent term could not live in it at all without moving the whole
 normal-varied noise into the runtime shade — which is what the bake exists to
 avoid. It does not need to: whether the two faces can be seen meeting is a
-property of the vertex, and one dot product decides it in
-`Boundary.ringEdges`, where the ring is still a ring:
+property of the vertex, and one dot product decides it in `Boundary.ringEdges`,
+where the ring is still a ring:
 
 ```
 dot(nᵢ, dᵢ₋₁) < 0   the faces wrap toward the room — a room corner
@@ -209,9 +211,9 @@ Two findings came out of building it, both of which changed the result:
 - **The right bound is "not as dark as the soffit", and it can be structural.**
   A side face that reached the soffit tint reads as the beam turned inside out;
   the raster depends on downward faces being the dark ones. So the constant is a
-  dimensionless **fraction of the gap** to the soffit's brightness rather than an
-  absolute multiplier — `1` would exactly reach it. The gap is only about 10 %
-  (`1 - CeilTint/WallTintLow`), so the shipped `0.5` costs a junction ~5 %. As
+  dimensionless **fraction of the gap** to the soffit's brightness rather than
+  an absolute multiplier — `1` would exactly reach it. The gap is only about 10
+  % (`1 - CeilTint/WallTintLow`), so the shipped `0.5` costs a junction ~5 %. As
   an absolute number that bound is a discipline you have to remember; this way
   it is arithmetic, and it tracks if the tints are re-tuned.
 
@@ -971,6 +973,7 @@ per-surface `topY` since A1.
   its own top instead, a short partition gets a private ceiling-settling at its
   rim that reads as a shadow nothing casts. The two heights in the wall bake
   genuinely differ; only the fade follows the surface.
+
 - One pipeline still bakes every wall in the room — partitions at a third height
   did not add a shade. If they did, A3's uniforms are not wired through.
 - No top caps, and none needed: with `y` locked to `EyeHeight` the tops are

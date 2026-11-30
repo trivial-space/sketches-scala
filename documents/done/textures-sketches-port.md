@@ -127,8 +127,8 @@ is exactly the bug this port hit.
 
 So the port exponent is the Rust one **divided by 2.2**:
 
-- `powf(2.2)` was pure pre-compensation (net 1.0) → **drop it entirely**. Done in
-  pool-tiles and lines.
+- `powf(2.2)` was pure pre-compensation (net 1.0) → **drop it entirely**. Done
+  in pool-tiles and lines.
 - `powf(1.2)` in moving_plates was an artistic tweak on top (net ≈ 0.545) → keep
   a fractional power. The sketch ships `pow(0.5)`, chosen by eye and preferred
   over the arithmetically exact 0.545.

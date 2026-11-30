@@ -1,23 +1,23 @@
 {
-	"name": "sketches-scala",
-	"type": "module",
-	"scripts": {
-		"sketch": "bun scripts/sketch.ts",
-		"sketch:watch": "bun scripts/sketch.ts --watch",
-		"sketch:dev": "bun scripts/sketch.ts --dev",
-		"sketches": "bun scripts/sketches.ts",
-		"sketches:dev": "bun scripts/sketches.ts --dev",
-		"test": "scala-cli test src trivalibs/src test project.scala",
-		"ide:reset": "bun scripts/ide-reset.ts",
-		"dev": "vite",
-		"build": "vite build",
-		"preview": "vite preview"
-	},
-	"devDependencies": {
-		"@types/bun": "^1.4.4",
-		"@types/node": "^26.6.6",
-		"@webgpu/types": "^0.1.74",
-		"vite": "^8.3.8",
-		"webgpu": "0.6.2"
-	}
+  "name": "sketches-scala",
+  "type": "module",
+  "scripts": {
+    "sketch": "bun scripts/sketch.ts",
+    "sketch:watch": "bun scripts/sketch.ts --watch",
+    "sketch:dev": "bun scripts/sketch.ts --dev",
+    "sketches": "bun scripts/sketches.ts",
+    "sketches:dev": "bun scripts/sketches.ts --dev",
+    "test": "scala-cli test src trivalibs/src test project.scala",
+    "ide:reset": "bun scripts/ide-reset.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "@types/node": "^26.6.6",
+    "@webgpu/types": "^0.1.74",
+    "vite": "^8.3.8",
+    "webgpu": "0.6.2"
+  }
 }

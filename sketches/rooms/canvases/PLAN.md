@@ -21,10 +21,10 @@ vertically in a sine rhythm (distinct phase + slightly varying speed each) and
 their **shadows track them live**. Everything reflects in the floor.
 
 Shadows are drawn with **instanced multiplicative blending** (one shadow
-instance per painting, `BlendState.Multiply`) over a **once-baked noise texture**
-— one unified path for both static and animated walls (see architecture below).
-The earlier ping-pong-layer approach and the deferred `UniformArray` plan were
-both superseded by this.
+instance per painting, `BlendState.Multiply`) over a **once-baked noise
+texture** — one unified path for both static and animated walls (see
+architecture below). The earlier ping-pong-layer approach and the deferred
+`UniformArray` plan were both superseded by this.
 
 **Next goals:** per-wall static/realtime is already effectively in place (the
 wide walls animate + re-composite each frame; the narrow ones bake once). What
@@ -50,10 +50,10 @@ helpful. The entire sketch now lives in a single flat file,
 
 - **`Wall`, `Painting`, `Sway` are plain data `case class`es** — no behaviour.
   `Wall` holds `(center, width, height, rotY, inwardNormal, form, paintings)`;
-  `Painting` holds `(model binding, shape, shadowRect binding, shadowFade,
-  basePos, baseRect, rotY, wallHeight)` — the bindings are mutable so a swaying
-  painting drives both its transform and its shadow; `Sway` holds
-  `(painting, phase, speed, amp)`.
+  `Painting` holds
+  `(model binding, shape, shadowRect binding, shadowFade, basePos, baseRect, rotY, wallHeight)`
+  — the bindings are mutable so a swaying painting drives both its transform and
+  its shadow; `Sway` holds `(painting, phase, speed, amp)`.
 - **Behaviour lives in local `def`s** inside `roomsCanvases`, closing over the
   `Painter`: `mkWall`, `hang`, `paintingForm`, `compositeWallTex`,
   `patternPanel`, plus the noise/contact helpers. No methods on the data types.
@@ -89,8 +89,8 @@ canvas, aspect-correct penumbra (`ShadowFadeWorld` metres → per-axis UV), nudg
 down so light reads as coming from slightly above (tight edge on top, broad pool
 below), uniform strength inside the box. `ShadowStrength = 0.38`.
 
-**Why instanced blending (chosen over ping-pong layers).** We evaluated two
-ways to draw N shadows per wall:
+**Why instanced blending (chosen over ping-pong layers).** We evaluated two ways
+to draw N shadows per wall:
 
 - _Ping-pong_ — one shadow `layerShade` per painting, each `.load()`ing the
   previous pass. That's N+1 sequential full-panel passes, each a full-texture
@@ -130,26 +130,26 @@ frames yet.**
 `paintingShade`: vert `vp · model · vec4(pos,1)`, frag `img.sample(uv, samp)`.
 `vp` is bound **panel-level** (scene panel supplies scene `vp`; the mirror
 supplies the reflected `vp`) — same shape renders in both. `model` is a
-per-painting `BufferBinding[Mat4]` (mutable, driven by the sway). `hang` computes
-the resting world model matrix from wall-local `(u, v)` in metres and the wall’s
-`inwardNormal`/`rotY`, and records `basePos`, `baseRect`, `rotY`, `wallHeight`
-plus a mutable `shadowRect` binding so the sway can move painting + shadow
-together.
+per-painting `BufferBinding[Mat4]` (mutable, driven by the sway). `hang`
+computes the resting world model matrix from wall-local `(u, v)` in metres and
+the wall’s `inwardNormal`/`rotY`, and records `basePos`, `baseRect`, `rotY`,
+`wallHeight` plus a mutable `shadowRect` binding so the sway can move painting +
+shadow together.
 
 ### Animation (wide walls) & live shadows
 
 `isAnimated(wallIndex) = wallIndex >= 2` marks the wide walls; each painting on
 them gets a `Sway(painting, phase, speed, amp)` with `phase = rand[0, τ)`,
-`speed = rand[0.6, 1.0]`, `amp = rand[0.14, 0.22]` m. The render loop accumulates
-`time` from `tpf`; per painting `s = amp·sin(t·speed + phase)`:
+`speed = rand[0.6, 1.0]`, `amp = rand[0.14, 0.22]` m. The render loop
+accumulates `time` from `tpf`; per painting `s = amp·sin(t·speed + phase)`:
 
 - `model.set(fromTRS(basePos + Up·s, rotY, 1))` — vertical bob;
 - `shadowRect.set(baseRect with centerY − s/wallHeight)` — the shadow moves up
   with it (UV `v` is downward, hence minus).
 
-Then the animated walls' composite panels are re-painted (`animatedPanels.foreach
-(p.paint)`) **before** the scene samples them, so the live shadow tracks the
-canvas. The narrow walls are composited once at setup.
+Then the animated walls' composite panels are re-painted
+(`animatedPanels.foreach (p.paint)`) **before** the scene samples them, so the
+live shadow tracks the canvas. The narrow walls are composited once at setup.
 
 ### Painting image content (sketch-owned)
 
@@ -175,11 +175,11 @@ one thing we keep for eventual reuse.)
 
 ## Key library facts (still current)
 
-- **Layer instances + blend** (`Layer.instances.add(...)`, `p.layer(shade,
-  blendState = …)`): each instance is a **full-panel** draw with per-instance
-  uniform overrides, drawn in order into one target. `BlendState.Multiply =
-  BlendFn(Dst, Zero)` gives `result = dst·src` — the shadow accumulation path.
-  No sub-rect scissoring of an instanced draw exists.
+- **Layer instances + blend** (`Layer.instances.add(...)`,
+  `p.layer(shade, blendState = …)`): each instance is a **full-panel** draw with
+  per-instance uniform overrides, drawn in order into one target.
+  `BlendState.Multiply = BlendFn(Dst, Zero)` gives `result = dst·src` — the
+  shadow accumulation path. No sub-rect scissoring of an instanced draw exists.
 - **Panel layer pipeline** (`paintPanel`): shapes render first, then layers in
   order; a non-pong blend layer `load`-composes onto the live target in a shared
   pass (so `copyShade` writes noise, then the `Multiply` shadow layer blends on
@@ -253,11 +253,12 @@ consumer’s concern**, never baked into the room/painting scaffolding.
   wall. Implemented via **instanced multiplicative-blended shadows** (one
   instance per painting) over a once-baked noise texture — _not_ the stacked-
   layer or `UniformArray` routes originally sketched.
-- **M3 — Animation + live shadows ✅ DONE (wide walls).** The wide walls' paintings
-  sway vertically (distinct phase, slightly varying speed) with their shadows
-  tracking live; animated walls re-composite each frame, narrow walls composite
-  once. Unified `compositeWallTex` path for both. **Remaining:** optional frames;
-  optional explicit per-wall static/realtime flag (currently by index).
+- **M3 — Animation + live shadows ✅ DONE (wide walls).** The wide walls'
+  paintings sway vertically (distinct phase, slightly varying speed) with their
+  shadows tracking live; animated walls re-composite each frame, narrow walls
+  composite once. Unified `compositeWallTex` path for both. **Remaining:**
+  optional frames; optional explicit per-wall static/realtime flag (currently by
+  index).
 
 ### Locked decisions
 
