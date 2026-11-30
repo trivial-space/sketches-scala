@@ -9,7 +9,13 @@
 //
 // Linux only (reads /proc). Afterwards reload the VS Code window(s).
 
-import { existsSync, readdirSync, readFileSync, readlinkSync, rmSync } from 'node:fs'
+import {
+	existsSync,
+	readdirSync,
+	readFileSync,
+	readlinkSync,
+	rmSync,
+} from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const dryRun = process.argv.includes('--dry-run') || process.argv.includes('-n')
@@ -28,11 +34,14 @@ if (force) {
 } else {
 	const failed = workspaces.filter(({ dir, ideInputs }) => {
 		console.log(`compiling ${dir} …`)
-		const result = Bun.spawnSync(['scala-cli', 'compile', '--test', ...ideInputs], {
-			cwd: dir,
-			stdout: 'inherit',
-			stderr: 'inherit',
-		})
+		const result = Bun.spawnSync(
+			['scala-cli', 'compile', '--test', ...ideInputs],
+			{
+				cwd: dir,
+				stdout: 'inherit',
+				stderr: 'inherit',
+			},
+		)
 		return result.exitCode !== 0
 	})
 	if (failed.length > 0) {
@@ -88,7 +97,9 @@ const alive = (pid: number) => {
 async function stop(label: string, match: (p: Proc) => boolean) {
 	const procs = listProcesses().filter(match)
 	for (const p of procs) {
-		console.log(`${dryRun ? 'would stop' : 'stopping'} ${label} (pid ${p.pid}, cwd ${p.cwd})`)
+		console.log(
+			`${dryRun ? 'would stop' : 'stopping'} ${label} (pid ${p.pid}, cwd ${p.cwd})`,
+		)
 		if (!dryRun) process.kill(p.pid, 'SIGTERM')
 	}
 	if (dryRun) return
@@ -105,9 +116,15 @@ async function stop(label: string, match: (p: Proc) => boolean) {
 }
 
 function run(cmd: string[], cwd: string) {
-	console.log(`${dryRun ? 'would run' : 'running'}: ${cmd.join(' ')}  (in ${cwd})`)
+	console.log(
+		`${dryRun ? 'would run' : 'running'}: ${cmd.join(' ')}  (in ${cwd})`,
+	)
 	if (dryRun) return
-	const result = Bun.spawnSync(cmd, { cwd, stdout: 'inherit', stderr: 'inherit' })
+	const result = Bun.spawnSync(cmd, {
+		cwd,
+		stdout: 'inherit',
+		stderr: 'inherit',
+	})
 	if (result.exitCode !== 0) {
 		console.error(`failed: ${cmd.join(' ')}`)
 		process.exit(result.exitCode ?? 1)

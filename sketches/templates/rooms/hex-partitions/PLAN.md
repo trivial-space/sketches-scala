@@ -28,8 +28,8 @@ the perimeter is generated:
 perimeterBeams(ceilBnd, StripWidth, StripHeight, soffitY)
 ```
 
-**The inset is the whole trick.** Each beam is offset inward by `width/2`, so its
-soffit spans `0 … StripWidth` from the wall — exactly what a snapped plan's
+**The inset is the whole trick.** Each beam is offset inward by `width/2`, so
+its soffit spans `0 … StripWidth` from the wall — exactly what a snapped plan's
 perimeter beam does. Every downstream term therefore transfers with no change:
 the `atWall` blend keyed on distance-to-boundary, the cull of faces pointing out
 of the plan, the inset openings. Put the centerline _on_ the boundary instead
@@ -80,14 +80,14 @@ a new concept** — an O-shape's inner box is the same object at full height —
 that collapse is the point: one code path covers both, and every consumer gets
 the behavior it should by filtering the same ring list two ways.
 
-| Consumer                 | Boundary          | Result                            |
-| ------------------------ | ----------------- | --------------------------------- |
-| Floor grime + noise fade | `floorBoundary`   | wraps all four faces              |
-| Camera confinement       | `floorBoundary`   | 0.5 m clearance, walk around it   |
-| Walls + hanging          | its own ring      | both faces hangable               |
-| Raster clipping, light   | `ceilingBoundary` | the grid runs straight over it    |
-| Noise edge fade          | its own `topY`    | rounds off against its open rim   |
-| Wall tint gradient       | the room's ceiling| stays low — it never reaches it   |
+| Consumer                 | Boundary           | Result                          |
+| ------------------------ | ------------------ | ------------------------------- |
+| Floor grime + noise fade | `floorBoundary`    | wraps all four faces            |
+| Camera confinement       | `floorBoundary`    | 0.5 m clearance, walk around it |
+| Walls + hanging          | its own ring       | both faces hangable             |
+| Raster clipping, light   | `ceilingBoundary`  | the grid runs straight over it  |
+| Noise edge fade          | its own `topY`     | rounds off against its open rim |
+| Wall tint gradient       | the room's ceiling | stays low — it never reaches it |
 
 ### The one thing a partition got wrong at first
 

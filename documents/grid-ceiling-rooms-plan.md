@@ -200,12 +200,13 @@ reads as **artificial, not more realistic**.
 
 **The rule is about 90° wedges, and that turned out to matter.** The argument
 above is geometric, not aesthetic: a right-angled wedge still admits most of the
-hemisphere, so the light really does reach into it. `templates/rooms/hex-partitions`
-has a triangular raster whose wedges close at 60° and whose every junction is a
-triple point, and there the argument does not hold — the wedges read implausibly
-flat, decided by looking. That template darkens its junctions, with its own
-constants, gated to side faces only, and bounded as a fraction of the gap to the
-soffit's brightness so it can never reach it.
+hemisphere, so the light really does reach into it.
+`templates/rooms/hex-partitions` has a triangular raster whose wedges close at
+60° and whose every junction is a triple point, and there the argument does not
+hold — the wedges read implausibly flat, decided by looking. That template
+darkens its junctions, with its own constants, gated to side faces only, and
+bounded as a fraction of the gap to the soffit's brightness so it can never
+reach it.
 
 That is not a loosening of the rule; it is the rule working as intended.
 Occlusion is **a module asked for by name**, in the one room whose geometry
@@ -737,8 +738,8 @@ case class Footprint(
 >   only on edge direction, so reversing a ring's points flips every normal and
 >   `Facing.Inward` silently means "the room is on the `perp` side" instead. A
 >   ring's signed area (shoelace, once, at build time) folded into the sign
->   cancels that — reversing the points flips `perp(dir)` _and_ the area sign, so
->   the product is invariant.
+>   cancels that — reversing the points flips `perp(dir)` _and_ the area sign,
+>   so the product is invariant.
 >
 >   This is worth the ~10 lines because **point order is not free to spend on
 >   normals**: it fixes EDGE order, and therefore wall index. An O-shaped room
@@ -751,9 +752,9 @@ case class Footprint(
 >   parity count, so an open chain answers arbitrarily and a duplicated edge
 >   inverts it, and `cornerDist` reads only each edge's `a` and finds every
 >   vertex only because the edges are loops. A wrapper class with a private
->   constructor (`Boundary`) makes rings the only source of edges. An `opaque
->   type` does not work here: it is transparent inside its own file, and the
->   room is one file.
+>   constructor (`Boundary`) makes rings the only source of edges. An
+>   `opaque type` does not work here: it is transparent inside its own file, and
+>   the room is one file.
 
 **The floor and ceiling are the bounding-box quad, not the plan polygon.** There
 is no triangulation and no hand-authored face decomposition anywhere in this
@@ -1211,7 +1212,7 @@ Suggested tunables (room-scale, much finer than `grid-ceiling`'s 1.5 m):
 an integer count across the family's offset range so the raster is symmetric.
 
 Beams **interpenetrate at crossings** — two families already share volume where
-they cross, and a third makes triple points. The shared *volume* is accepted and
+they cross, and a third makes triple points. The shared _volume_ is accepted and
 the depth buffer does resolve it.
 
 **The soffits are a different matter, and staggering is required rather than
@@ -1291,14 +1292,14 @@ Two things do vary per face, and neither is an edge effect:
 >   already fades this term to zero exactly at `WallTopY`, which _is_ the soffit
 >   plane — so holding it at zero across every soffit continues that fade into
 >   one unvaried band from the top of the wall through the raster. That is the
->   softest available landing for the densest region of the room, and looking up,
->   bloom off the light plane supplies the variation instead.
+>   softest available landing for the densest region of the room, and looking
+>   up, bloom off the light plane supplies the variation instead.
 > - **Two junctions are not arrises at all**, and treating them as such is what
 >   put bright lines across every beam crossing and a light slot along every
->   wall. Where beams cross, the perpendicular beam's material occupies the space
->   the soffit's edge would open into; at a perimeter beam's outer edge the side
->   face is culled, so there is nothing to blend toward. Both suppress the edge
->   treatment, keyed on the plan rather than on beam identity.
+>   wall. Where beams cross, the perpendicular beam's material occupies the
+>   space the soffit's edge would open into; at a perimeter beam's outer edge
+>   the side face is culled, so there is nothing to blend toward. Both suppress
+>   the edge treatment, keyed on the plan rather than on beam identity.
 >
 > None of this reintroduces junction darkening — the section above still holds
 > in full. These are tint and material-variation terms, and the crossings end up
@@ -1370,6 +1371,7 @@ aesthetic:
    The corollary matters for tuning: **the emitter's value is capped by the
    mirror; bloom `intensity` is not.** Move `intensity` to make the glare
    stronger or weaker — not the light color.
+
 3. **Cover the overhang.** The plane is wider than the plan so shallow rays
    through gaps near a wall still land on it; a shader that fades to black
    before its own edge reintroduces exactly the failure the overhang exists to
@@ -1587,7 +1589,7 @@ single-nearest-point clamp lets the camera creep into the wedge.
 contingency for odd shapes — but **a rectangle's four inner corners are already
 concave**, so a plain box needs it as much as an L does. Measured on the 6.5 ×
 10 m box with a 0.5 m margin, one pass leaves the camera 0.01 m from a wall in
-the worst corner case, and puts a recovery from outside the plan exactly *on* an
+the worst corner case, and puts a recovery from outside the plan exactly _on_ an
 edge; two passes hold 0.5 m everywhere and a third changes nothing. It converges
 for any convex-angle pair. Do not reach for full multi-constraint resolution
 here.
@@ -1653,15 +1655,15 @@ height. That collapse is the point — one code path covers both.
 
 What then falls out with no further work:
 
-| Consumer                   | Edge set               | Result                                                       |
-| -------------------------- | ---------------------- | ------------------------------------------------------------ |
-| Floor contact + noise fade | `floorEdges`           | darkened contact line around the partition, same as any wall |
-| Camera confinement         | `floorEdges`           | 0.5 m clearance, walk around it                              |
-| Wall geometry + canvases   | all rings              | both faces hangable via `facing`                             |
-| Ceiling / light plane      | `ceilingEdges`         | unaffected, no contact line                                  |
-| Raster clipping            | `ceilingEdges`         | grid runs over it uninterrupted                              |
-| Wall tint gradient         | the ROOM's `WallTopY`  | stays at the low tint — a short wall never reaches the zone  |
-| Wall noise edge fade       | per-surface `topY`     | fades against its own open top rim                           |
+| Consumer                   | Edge set              | Result                                                       |
+| -------------------------- | --------------------- | ------------------------------------------------------------ |
+| Floor contact + noise fade | `floorEdges`          | darkened contact line around the partition, same as any wall |
+| Camera confinement         | `floorEdges`          | 0.5 m clearance, walk around it                              |
+| Wall geometry + canvases   | all rings             | both faces hangable via `facing`                             |
+| Ceiling / light plane      | `ceilingEdges`        | unaffected, no contact line                                  |
+| Raster clipping            | `ceilingEdges`        | grid runs over it uninterrupted                              |
+| Wall tint gradient         | the ROOM's `WallTopY` | stays at the low tint — a short wall never reaches the zone  |
+| Wall noise edge fade       | per-surface `topY`    | fades against its own open top rim                           |
 
 What genuinely remains to add, and it is small:
 

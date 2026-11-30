@@ -50,8 +50,8 @@ rectangle that neither leg fills and no visitor can perceive. The count is
 anchored to a frame that is not there, so the spacing comes out different in the
 two legs and drifts against the raster overhead.
 
-So this template's light is **discrete pools on the beam lattice** — a pool every
-_k_ cells, landing on cell centers. The plan is already snapped to
+So this template's light is **discrete pools on the beam lattice** — a pool
+every _k_ cells, landing on cell centers. The plan is already snapped to
 `GridSpacing`, so the light lattice and the raster above it agree, and that
 agreement is only expressible in world meters. It reads as deliberate
 architectural alignment rather than as a texture, and it carries continuously
@@ -101,10 +101,10 @@ recording so nobody goes looking for a bug:
 > line can leave and re-enter — a U, a T, an O — or a beam family running
 > diagonally across the notch.
 
-The split path is real and is exercised, just not here: `test/room/Plan.test.scala`
-and `test/room/Raster.test.scala` both cover it with a U. If you copy this
-template to a U-shaped or O-shaped plan, that path switches on with no code
-change.
+The split path is real and is exercised, just not here:
+`test/room/Plan.test.scala` and `test/room/Raster.test.scala` both cover it with
+a U. If you copy this template to a U-shaped or O-shaped plan, that path
+switches on with no code change.
 
 ## The phantom floor
 

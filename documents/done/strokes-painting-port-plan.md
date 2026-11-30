@@ -180,8 +180,8 @@ deliverable:
 - **New** `trivalibs/test/geometry/Line2d.test.scala` — parity with the Rust
   tests plus `splitAtAngle` and buffer-shape cases.
 - `Lerp[Unit]` added to `trivalibs/src/graphics/geometry/package.scala` — since
-  moved with the rest of `Lerp` to `trivalibs/src/graphics/math/interpolation.scala`
-  (phase 3).
+  moved with the rest of `Lerp` to
+  `trivalibs/src/graphics/math/interpolation.scala` (phase 3).
 
 `toBufferedGeometries` is the API the multi-buffer form consumes: it threads
 `totalLength`, `prevDirection` / `nextDirection` and alternates
@@ -286,9 +286,9 @@ trivalibs examples rebuild, all 10 sketches rebuild.
   WGSL (verified by diffing the built `main.js`). This mirrors how `NumExt` and
   `Vec*ImmutableOpsG` already unify CPU and GPU math.
 - **Full parity, not just the two conversions the plan listed.** CPU side has
-  `hsv2rgb` + `Smooth` / `Smoother`, `hsl2rgb`, `rgb2hsv`,
-  `rgb2hsl` — every WGSL variant. Coords got the same treatment in the same
-  touch (**new** `math/cpu/coords.scala`: `polarToCart` / `cartToPolar`).
+  `hsv2rgb` + `Smooth` / `Smoother`, `hsl2rgb`, `rgb2hsv`, `rgb2hsl` — every
+  WGSL variant. Coords got the same treatment in the same touch (**new**
+  `math/cpu/coords.scala`: `polarToCart` / `cartToPolar`).
 - Existing call sites converted to the extension form as idiomatic examples:
   `sketches/textures/pool-tiles/PoolTiles.scala` (4 `Polar.*`, 2 `Color.*`) and
   `sketches/textures/moving-plates/MovingPlates.scala` (1 `Color.*`).
@@ -297,26 +297,26 @@ trivalibs examples rebuild, all 10 sketches rebuild.
   `*Tuple` variants alike (tuples need `import …math.cpu.given`, having no
   companion implicit scope).
 - Random helpers landed in `utils/random.scala` as planned, plus
-  `randIntInRange`. `shuffle()` mutates in place and `shuffled()` returns a
-  copy — a single method that did both would have been a footgun. `pick()`
-  throws `jsError` on an empty array.
+  `randIntInRange`. `shuffle()` mutates in place and `shuffled()` returns a copy
+  — a single method that did both would have been a footgun. `pick()` throws
+  `jsError` on an empty array.
 - Bezier landed as statics on the immutable-ops traits, matching Rust's argument
   order: `Vec2.cubicBezier(t, a, c1, c2, b)`. Control points are named `c1`/`c2`
   rather than Rust's `u`/`v` — they are control points, not tangents.
-- CPU noise is **not** part of this phase (nothing needs it), but the API surface
-  is recorded in
-  [independent-todos.md](../trivalibs/documents/independent-todos.md) so it lands
-  under the same mirroring rule when it does.
-- **`Lerp` moved to `trivalibs/src/graphics/math/interpolation.scala`** (**new**)
-  out of `graphics/geometry/package.scala`. It is a math primitive that geometry
-  happens to be the main consumer of; with `mix`/`lerp` on the vec ops traits and
-  the Bézier statics beside them, interpolation now has one home. Only
-  `geometry/grid.scala` needed a new import — every other consumer already
+- CPU noise is **not** part of this phase (nothing needs it), but the API
+  surface is recorded in
+  [independent-todos.md](../trivalibs/documents/independent-todos.md) so it
+  lands under the same mirroring rule when it does.
+- **`Lerp` moved to `trivalibs/src/graphics/math/interpolation.scala`**
+  (**new**) out of `graphics/geometry/package.scala`. It is a math primitive
+  that geometry happens to be the main consumer of; with `mix`/`lerp` on the vec
+  ops traits and the Bézier statics beside them, interpolation now has one home.
+  Only `geometry/grid.scala` needed a new import — every other consumer already
   imports `graphics.math.*` — so no re-export shim was left behind.
-- **Bézier deliberately *not* folded into a `Lerp`/`Interpolate` type class.**
+- **Bézier deliberately _not_ folded into a `Lerp`/`Interpolate` type class.**
   `Lerp` exists because it is abstracted over (`Line[T]`, `Quad.subdivide`,
-  `Grid.subdivide`, `splitByPlane` are generic in the vertex type). Bézier has no
-  polymorphic consumer — every call site knows it holds a `Vec2` — and the
+  `Grid.subdivide`, `splitByPlane` are generic in the vertex type). Bézier has
+  no polymorphic consumer — every call site knows it holds a `Vec2` — and the
   statics compile to plain arithmetic where a derived given would cost a summon
   plus a virtual call per point. `interpolation.scala` carries a note on when to
   revisit: the day a generic curve/spline builder appears, add
@@ -389,9 +389,9 @@ Deviations from the sketch above:
   hues, which is plainly what the code intends (`hues.pop()` at the end only
   makes sense against that reading).
 - **No `pow(2.2)` on the output color.** The Rust frag gamma-corrects; this repo
-  removed that everywhere (commits `2d3062c`, `1a616d9` — `vec4(col.pow(2.2),
-  1.0)` → `vec4(col, 1.0)`), so it is dropped here too, as the plan asked to
-  check.
+  removed that everywhere (commits `2d3062c`, `1a616d9` —
+  `vec4(col.pow(2.2), 1.0)` → `vec4(col, 1.0)`), so it is dropped here too, as
+  the plan asked to check.
 - **`form.set(geometries = …)`**, not `setAll` — phase 1 landed the plural
   parameter on `set` instead of a separate method.
 - **`randOffset` is bound and updated but unread** by the 4a shader; it exists
@@ -422,9 +422,9 @@ Port `line_vert` / `line_frag` (L3886–3934) to the shader DSL:
 **As implemented.** The frag body started as the Rust one line for line, with
 two deviations: **no `pow(2.2)`** (checked as the plan asked — this repo strips
 gamma correction, see 4a), and the octave count written `4.i`, the library's own
-literal-to-`IntExpr` idiom (`examples/noise_tests` uses `5.i`) rather than a type
-ascription. The along-stroke falloffs were then reworked for the animation — see
-"absolute end fades" in 4c.
+literal-to-`IntExpr` idiom (`examples/noise_tests` uses `5.i`) rather than a
+type ascription. The along-stroke falloffs were then reworked for the animation
+— see "absolute end fades" in 4c.
 
 ### 4c — Animation: the travelling brush
 
@@ -443,7 +443,7 @@ for i in 1..points.len() {
 }
 ```
 
-each frame emitted with `total_length: Some(total_length)` — the *finished*
+each frame emitted with `total_length: Some(total_length)` — the _finished_
 stroke's length, not the partial one's.
 
 Ported as a brush that travels along its path, drawn on a panel of its own and
@@ -455,9 +455,8 @@ only committed to the painting once the tile is finished:
   compositing `mix(canvas.rgb, stroke.rgb, stroke.a)`. That is what lets a
   half-drawn stroke be visible without entering the permanent canvas.
 - **Per frame:** advance the brush by `tpf · BrushPointsPerSecond / 1000`
-  points, redraw `strokePanel` from
-  `stroke.linesUpTo(segIdx, ptIdx, frac)`, and `p.paintAndShow(displayPanel)`.
-  `canvasPanel` is untouched.
+  points, redraw `strokePanel` from `stroke.linesUpTo(segIdx, ptIdx, frac)`, and
+  `p.paintAndShow(displayPanel)`. `canvasPanel` is untouched.
 - **The tip is interpolated between curve points** (`frac`, the sub-point
   remainder of the advance). Rust stepped a whole point at a time, which at a
   slow brush speed reads as hopping — points are up to 35 px apart, so at 25
@@ -478,7 +477,7 @@ only committed to the painting once the tile is finished:
   time.
 - **Composition drift** (not in Rust, which fixes each tile's hue at creation):
   every `TilesPerRecolor = 15` finished tiles, `Painting.recolorRandomTile()`
-  moves one random tile onto a *different* entry of the painting's own palette.
+  moves one random tile onto a _different_ entry of the painting's own palette.
   `Tile.color` became a `var` and `Painting` now carries the `palette` the tiles
   were coloured from. A fixed count rather than a fraction of the tiling is
   deliberate: a coarse painting holds its base colours for many passes, while a
@@ -488,7 +487,7 @@ only committed to the painting once the tile is finished:
 
 **The growing fragment's `localUv.x`.** Rust's along-stroke falloff is
 `localUv.x.fit0111.abs.pow(10)`, and `localUv.x` is normalised over the
-fragment's *own* length (`line2d.scala` — `(topLen - lenOffset) / …`). A
+fragment's _own_ length (`line2d.scala` — `(topLen - lenOffset) / …`). A
 fragment is one zig-zag traverse, so that fade sits at the tile's left and right
 edges — a defining part of the look. On the **growing** fragment, though, the
 denominator changes every frame, so the fade is a fixed fraction of a moving
@@ -496,7 +495,7 @@ target: nearly absent when the stroke starts, then stretching and sliding as the
 fragment lengthens. Rust never saw this because its fragments were always
 complete.
 
-Note this only ever affected the *last* fragment; every completed one has a
+Note this only ever affected the _last_ fragment; every completed one has a
 fixed length and was stable all along. So the fix is to tell the growing
 fragment what it will finish at, not to change the fade:
 
@@ -510,15 +509,15 @@ fragment what it will finish at, not to change the fade:
   `plannedLength` on every fragment (a no-op for the complete ones).
 
 The frag shader keeps Rust's falloffs unchanged — both `pow(10)` terms plus the
-`uv.x.smoothstep(1.0, 0.90)` end fade — with one addition the static original had
-no need for:
+`uv.x.smoothstep(1.0, 0.90)` end fade — with one addition the static original
+had no need for:
 
 **A tip taper.** With `localUv.x` pinned to the planned length, no end fade
 reaches the travelling tip, and the geometry's own end cap is a sharp point over
 half a brush width — so the moving end reads as a hard straight cut. One extra
-uniform fixes it: **`brushTip: Vec2`** = `(how far the brush has got, how long
-its taper is)`, both as fractions of the finished stroke, i.e. directly
-comparable to `uv.x`. The shader multiplies in
+uniform fixes it: **`brushTip: Vec2`** =
+`(how far the brush has got, how long its taper is)`, both as fractions of the
+finished stroke, i.e. directly comparable to `uv.x`. The shader multiplies in
 `(brushTip.x - uv.x).smoothstep(0, brushTip.y)`, which lands on 1 everywhere
 further back — every completed fragment included — and tapers only over the last
 `brushSize · TipFadeBrushWidths` before the tip. No new varying: `uv.x` already
@@ -528,17 +527,16 @@ fragment's `lenOffset + totalLength`.
 **A wrong turn worth recording.** The first attempt replaced the per-fragment
 falloff with an absolute one — a `len` varying carrying the `length` attrib plus
 `tipLength` / `fadeLength` uniforms, fading `smoothstep(0, fadeLength)` in from
-each end of the *stroke*. That removed the stretching but was the wrong
-scope: a tile's stroke runs top-to-bottom, so "both ends of the stroke" renders
-as a gradient across the tile's top and bottom edges, and the horizontal
-per-traverse fade disappears entirely. Fades here belong per fragment, not per
-stroke.
+each end of the _stroke_. That removed the stretching but was the wrong scope: a
+tile's stroke runs top-to-bottom, so "both ends of the stroke" renders as a
+gradient across the tile's top and bottom edges, and the horizontal per-traverse
+fade disappears entirely. Fades here belong per fragment, not per stroke.
 
 Two supporting changes:
 
 - **Library:** `Arr[Line[T]].toBufferedGeometries` gained
   **`totalLength: Opt[Double] = null`**. It otherwise derives the length `uv.x`
-  is normalised against by summing the lines it is given — which for a *partial*
+  is normalised against by summing the lines it is given — which for a _partial_
   stroke renormalises over the growing prefix every frame, so the bristle
   texture visibly crawls backwards as the brush advances. Passing the finished
   stroke's length pins it, exactly as the Rust props struct did.
@@ -579,23 +577,23 @@ Keeping the painting's output a plain panel texture is what keeps that door open
 
 ## 7. Critical files
 
-| File                                              | Action                                                              |
-| ------------------------------------------------- | ------------------------------------------------------------------- |
-| `trivalibs/src/graphics/painter/form.scala`       | multi-buffer + grow-only reuse                                      |
-| `trivalibs/src/graphics/painter/painter.scala`    | `form(geometries = …)`; draw loop at L1601–1611                     |
-| `trivalibs/examples/random_lines/`                | **new** — port of the Rust multi-buffer form example                |
-| `trivalibs/src/graphics/geometry/line2d.scala`    | **new** — `Line`, `LineVertex`, `toBufferedGeometry`                |
-| `trivalibs/test/geometry/Line2d.test.scala`       | **new** — Rust test parity                                          |
-| `trivalibs/src/graphics/geometry/package.scala`   | add `Lerp[Unit]` (later moved out, see below)                       |
-| `trivalibs/examples/bevel_lines_2d/`              | **new** — bevel-lines port (line geometry verification)             |
-| `trivalibs/src/utils/random.scala`                | `randInt`, `randBool`, `randNormal*`, `pick`, `shuffle`, `randVec*` |
-| `trivalibs/src/graphics/math/cpu/color.scala`     | **new** — CPU color conversions (receiver extensions)               |
-| `trivalibs/src/graphics/math/cpu/coords.scala`    | **new** — CPU `polarToCart` / `cartToPolar`                         |
-| `trivalibs/src/graphics/shader/lib/color.scala`   | `Vec3Expr` extensions mirroring the CPU names                       |
-| `trivalibs/src/graphics/shader/lib/coords.scala`  | `Vec2Expr` extensions mirroring the CPU names                       |
-| `trivalibs/src/graphics/math/vec2.scala` (+ vec3) | `cubicBezier` / `quadraticBezier`                                   |
-| `trivalibs/src/graphics/math/interpolation.scala` | **new** — `Lerp` moved out of the geometry package                  |
-| `sketches/strokes/tile-strokes/`                  | **new** — painting sketch + `Painting.scala`                        |
+| File                                              | Action                                                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `trivalibs/src/graphics/painter/form.scala`       | multi-buffer + grow-only reuse                                                              |
+| `trivalibs/src/graphics/painter/painter.scala`    | `form(geometries = …)`; draw loop at L1601–1611                                             |
+| `trivalibs/examples/random_lines/`                | **new** — port of the Rust multi-buffer form example                                        |
+| `trivalibs/src/graphics/geometry/line2d.scala`    | **new** — `Line`, `LineVertex`, `toBufferedGeometry`                                        |
+| `trivalibs/test/geometry/Line2d.test.scala`       | **new** — Rust test parity                                                                  |
+| `trivalibs/src/graphics/geometry/package.scala`   | add `Lerp[Unit]` (later moved out, see below)                                               |
+| `trivalibs/examples/bevel_lines_2d/`              | **new** — bevel-lines port (line geometry verification)                                     |
+| `trivalibs/src/utils/random.scala`                | `randInt`, `randBool`, `randNormal*`, `pick`, `shuffle`, `randVec*`                         |
+| `trivalibs/src/graphics/math/cpu/color.scala`     | **new** — CPU color conversions (receiver extensions)                                       |
+| `trivalibs/src/graphics/math/cpu/coords.scala`    | **new** — CPU `polarToCart` / `cartToPolar`                                                 |
+| `trivalibs/src/graphics/shader/lib/color.scala`   | `Vec3Expr` extensions mirroring the CPU names                                               |
+| `trivalibs/src/graphics/shader/lib/coords.scala`  | `Vec2Expr` extensions mirroring the CPU names                                               |
+| `trivalibs/src/graphics/math/vec2.scala` (+ vec3) | `cubicBezier` / `quadraticBezier`                                                           |
+| `trivalibs/src/graphics/math/interpolation.scala` | **new** — `Lerp` moved out of the geometry package                                          |
+| `sketches/strokes/tile-strokes/`                  | **new** — painting sketch + `Painting.scala`                                                |
 | `trivalibs/src/graphics/geometry/line2d.scala`    | partial-stroke support (4c): `toBufferedGeometries(totalLength = …)` + `Line.plannedLength` |
 
 ## 8. Verification

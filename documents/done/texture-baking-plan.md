@@ -10,18 +10,19 @@ actually shipped:
   **`sketchlib.utils.bake`** — _not_ the planned `src/playground/bake/` /
   `playground.bake`. The shared-sketch-utility tree was restructured to `src/`
   under the **`sketchlib.*`** namespace (`sketchlib.utils.*` for painter-level
-  helpers, `sketchlib.shaders.*` for shader-DSL blocks); `bloom` / `mirror` moved
-  alongside as `sketchlib.utils.bloom` / `sketchlib.utils.mirror`.
+  helpers, `sketchlib.shaders.*` for shader-DSL blocks); `bloom` / `mirror`
+  moved alongside as `sketchlib.utils.bloom` / `sketchlib.utils.mirror`.
 - **Two fragment forms split by name, not overload:** as the plan's fallback
   anticipated (both erase to `(Painter)(Function)`), the factory is
-  `TextureBaker.apply` (expression form) + **`TextureBaker.block`** (block form).
-  The block form's `color` handle is typed **`AssignTarget`** (assigned via
-  `:=`).
+  `TextureBaker.apply` (expression form) + **`TextureBaker.block`** (block
+  form). The block form's `color` handle is typed **`AssignTarget`** (assigned
+  via `:=`).
 - **One-shot convenience split likewise:** `TextureBaker.bake` (expression) +
   **`TextureBaker.bakeBlock`** (block) — two helpers, not the single `.bake` the
   plan sketched.
 - **Schemas, vertex stage, transform/normal handling, `apply` signature** match
-  the design (incl. the uniform-scaling-only constraint, documented in scaladoc).
+  the design (incl. the uniform-scaling-only constraint, documented in
+  scaladoc).
 - **Verification lives in the `sketches/tests/` folder** as planned:
   [sketches/tests/texture-bake/TextureBake.scala](../sketches/tests/texture-bake/TextureBake.scala)
   (rotating box, one baker reused across all six faces, FBM noise + normal tint)

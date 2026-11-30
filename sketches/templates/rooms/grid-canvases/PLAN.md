@@ -20,15 +20,15 @@ reader of _this sketch_ needs.
 (`sketchlib.utils.room`), shared by every room template. The sorting rule is
 "extract what contains no look decision", and it is what the seam runs on:
 
-| In `sketchlib.utils.room`                        | Still here in the sketch                    |
-| ------------------------------------------------ | ------------------------------------------- |
-| `Ring` / `Footprint` / `Boundary`, `clipLine`    | `roomNoise`, `grime`, every tint            |
-| `confine` / `nearest` / `contains`               | the raster's shading and beam profile       |
-| `Wall`, `wallsFrom`, `wall.quad` / `rotY`        | the atlas bake and its clear color          |
-| `planeQuad` — the bounding-box floor / ceiling   | the light shader, entirely                  |
+| In `sketchlib.utils.room`                         | Still here in the sketch                   |
+| ------------------------------------------------- | ------------------------------------------ |
+| `Ring` / `Footprint` / `Boundary`, `clipLine`     | `roomNoise`, `grime`, every tint           |
+| `confine` / `nearest` / `contains`                | the raster's shading and beam profile      |
+| `Wall`, `wallsFrom`, `wall.quad` / `rotY`         | the atlas bake and its clear color         |
+| `planeQuad` — the bounding-box floor / ceiling    | the light shader, entirely                 |
 | `Beam` / `BeamFamily`, `familyBeams`, `BeamAtlas` | `ArrisSoften`, `crossing`, `atWall` widths |
-| `edgeSetDist` / `cornerDist` / `edgeFade`        | the shadow falloff's four numbers           |
-| `PaintingSpec` / `Painting` / `Hanging`          | what hangs, where, and how dim its shadow   |
+| `edgeSetDist` / `cornerDist` / `edgeFade`         | the shadow falloff's four numbers          |
+| `PaintingSpec` / `Painting` / `Hanging`           | what hangs, where, and how dim its shadow  |
 
 Geometry and behavior are shared because they are either right or wrong. Taste
 is not, so it stays duplicated between templates — a room re-tunes it, and a
@@ -42,8 +42,8 @@ shading all still work. If a variation ever seems to need a new flag on a shared
 type, the seam is in the wrong place.
 
 Because none of it touches a `Painter`, it is also finally testable — see
-`test/room/`, run with `bun run test`. The invariants there used to be carried by
-argument in comments.
+`test/room/`, run with `bun run test`. The invariants there used to be carried
+by argument in comments.
 
 ## Where to touch
 
@@ -164,13 +164,13 @@ face at a time against a silhouette, and that same blend reads instead as a
 broad soft band running down the wall near its edge. An arris wants a rounding,
 on the scale of a broken edge, not a blend.
 
-A box room has only the first kind, so this template cannot show the
-distinction — it is `l-room` and `hex-partitions` that need it. Nothing in
-either names the vertices, though: `edgeFade` reads the classification off the
-boundary, where `Boundary.ringEdges` computed it with one dot product per vertex
-against the previous edge's direction. The winding normalization is what makes
-that free — `facing` is already folded into the normal, so the test needs
-neither the shoelace nor a convention.
+A box room has only the first kind, so this template cannot show the distinction
+— it is `l-room` and `hex-partitions` that need it. Nothing in either names the
+vertices, though: `edgeFade` reads the classification off the boundary, where
+`Boundary.ringEdges` computed it with one dot product per vertex against the
+previous edge's direction. The winding normalization is what makes that free —
+`facing` is already folded into the normal, so the test needs neither the
+shoelace nor a convention.
 
 Two things about it are worth carrying to a copy:
 

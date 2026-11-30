@@ -15,8 +15,11 @@ For library development, optimization, and the full architecture reference, see
 ## Build & Dev Commands
 
 ```bash
-bun run sketch <path>        # Build one sketch → sketches/<path>/main.js
-bun run sketch:watch <path>  # Incremental build of one sketch with file watching
+bun run sketch <path>        # Release build of one sketch → sketches/<path>/main.js (committed)
+bun run sketches [path] --stale  # Release-build every sketch whose sources are newer than its main.js
+bun run sketch:watch <path>  # Dev lane, rebuild on change → dev-out/<path>/ (never main.js)
+bun run sketch:dev <path>    # Dev lane, once → dev-out/<path>/
+bun run sketches:dev [path] [-k]  # Dev lane, once, every sketch (or a subtree); prints the URLs
 bun run dev                  # Vite dev server (root: sketches/, port 3000)
 bun run build                # Vite static build → dist/
 bun run ide:reset [-n] [-f]  # Compile-check, then stop Metals/BSP/bloop, wipe .metals/.bsp/.scala-build here + trivalibs/, re-run setup-ide (-n dry run, -f skip check)
@@ -33,11 +36,55 @@ browser `main.js`. A sibling `*.ts` script compiles the whole dir with
 `bun sketches/rooms/columns/pillars-png.ts`. Wrap their code in an `object`: a
 dotted file name breaks the top-level package object.
 
+### Two build lanes
+
+Every build compiles against **one prebuilt trivalibs jar**,
+`dev-out/.lib/trivalibs-<key>.jar`, named by a content hash of `trivalibs/src` +
+`project.scala`. It is built once per library state instead of once per sketch,
+and dev and release use the same compiled library. A jar is never rewritten in
+place: a new path is what makes zinc recompile code inlined from the library
+(see `libJarFor` in `scripts/build.ts`). `--lib-src` on any script compiles
+trivalibs from source instead, for sessions that mostly edit the library. Metals
+and the tests always compile from source.
+
+- **Release** (`sketch`, `sketches`): `jsMode full`, `fewestmodules`, writes the
+  committed `sketches/<path>/main.js`. Settings come from `project.scala`. This
+  is what ships; it is a deliberate call, never a side effect of watching.
+- **Dev** (`sketch:watch`, `sketch:dev`, `sketches:dev`): `dev` link, one module
+  per class, output in the git-ignored `dev-out/<path>/`. On a trivalibs edit
+  during a watch the script builds the new jar and restarts the watch on it.
+  `--full`: full link, still split. The split style is one constant,
+  `devSplitArgs` in `scripts/build.ts`.
+
+The Vite dev server serves `dev-out/<path>/main.js` in place of the committed
+one while its `.built` stamp is newer, and reloads the page once per finished
+build. The dev linker checks casts at runtime where `full` erases them (see
+`trivalibs/CLAUDE.md`, "Diagnosing bundle size"); a `ClassCastException` in the
+dev lane is a real narrowing cast to fix, not a dev-lane bug.
+
+A dev session leaves `main.js` stale — `sketch:watch` says so on exit. Release
+build before committing: `bun run sketch <path>` or `bun run sketches --stale`.
+
+Everything after `--` goes to scala-cli unchanged; a sandboxed agent passes its
+private bloop there: `bun run sketch:dev <path> -- --bloop-daemon-dir <dir>`.
+
 Assume the Vite dev server (`bun run dev`, port 3000) is **already running** —
-don't launch it yourself as part of a checkpoint/verification. Rebuilding a
-sketch (`bun run sketch <path>`) is fine and produces the `main.js` the running
-server hot-reloads; if the server isn't up, ask to have it started rather than
-starting it.
+don't launch it yourself as part of a checkpoint/verification. To show a change
+in the running browser, `bun run sketch:dev <path>` is the cheap build; the
+release build (`bun run sketch <path>`) is the final check before handing a
+sketch back, since it is what ships. If the server isn't up, ask to have it
+started rather than starting it.
+
+For a plain "does this compile", use Metals (next section).
+
+## Navigating Scala code: Metals first
+
+**The Metals MCP (`mcp__metals__*`) is the default tool for every question about
+Scala code** — sketches, `src/` and `trivalibs/` — not `grep` / `rg` / `find`.
+Tool table and rules: `trivalibs/CLAUDE.md`, "Navigating Scala code: Metals
+first". Here the build target is every sketch + `src/` + `trivalibs/src`, so one
+broken sketch empties trivalibs symbols too: empty results mean `compile-full`
+and fix, not grep.
 
 ## Sketches
 
@@ -273,6 +320,26 @@ Two qualifications to that latitude:
   yet. Applying the discipline up front costs nothing and avoids a rewrite at
   extraction time. This is a per-region judgement, not a per-file one — the same
   sketch can hold a disciplined core and convenient one-off code around it.
+
+### Splitting a sketch into files speeds up its edit loop (optional)
+
+scalac recompiles only the edited file (plus dependents when a signature
+changes), and painter wiring (`p.shade`, `p.layerShade`, `.bind`) is the
+expensive code to recompile. So a large sketch file rebuilds slowly whichever
+line changed, and splitting it lets a tweak recompile only its own small file.
+
+An option for when a sketch's rebuilds get slow enough to hurt, not a default:
+single-file sketches are fine, and nothing gets split pre-emptively or "while
+you are in there".
+
+If a sketch is split:
+
+- **Tunables in their own small file**, as plain `val`s. Not `inline val` /
+  `final val`: those are folded into their users, which then recompile too.
+- **Shader bodies, painter wiring, scene/geometry code in separate files**, so
+  an edit pays only for its own kind.
+- A second file of the same sketch is still sketch-local code (see
+  [Comments in sketches](#comments-in-sketches-structure-never-explanation)).
 
 ## Shared sketch utilities (`src/`)
 

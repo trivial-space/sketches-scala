@@ -161,12 +161,26 @@ The compiled `main.js` files are checked into git on purpose: the deployment
 only runs the Vite build over them, so it needs no Scala toolchain. Rebuild a
 sketch before committing changes to its sources.
 
+There are two build lanes, both compiled against one prebuilt trivalibs jar (in
+`dev-out/.lib/`, rebuilt when the library changes), so the library compiles once
+instead of once per sketch:
+
+- **release** — `sketch`, `sketches`: optimized single-module `main.js` beside
+  the source, committed and deployed.
+- **dev** — `sketch:watch`, `sketch:dev`, `sketches:dev`: fast `dev` link, one
+  JS module per class, output in the git-ignored `dev-out/<path>/`. It never
+  writes `main.js`; the Vite dev server serves the dev build in its place while
+  it is the newer one.
+
 ### Build and serve
 
 ```bash
-bun run sketch <path>          # build one sketch
-bun run sketch:watch <path>    # rebuild on change
-bun run sketches [path] [-k]   # build all sketches (optionally a subtree; -k keeps going on failure)
+bun run sketch <path>          # release build of one sketch → main.js
+bun run sketches [path] [-k]   # release-build all sketches (optionally a subtree; -k keeps going on failure)
+bun run sketches --stale       # only those whose sources are newer than their main.js
+bun run sketch:watch <path>    # dev lane, rebuild on change → dev-out/<path>/
+bun run sketch:dev <path>      # dev lane, once
+bun run sketches:dev [path]    # dev lane, once, all sketches (or a subtree)
 bun run dev                    # vite dev server, http://localhost:3000
 bun run build                  # static build → dist/
 bun run test                   # munit tests for shared utils
@@ -179,9 +193,12 @@ completion from the project root works), e.g.
 
 Run `sketch:watch` and `dev` side by side to iterate: Vite serves `sketches/` as
 its root, so each sketch is reachable at its relative path (`/base-triangle/`,
-`/rooms/canvases/`) and reloads whenever its `main.js` is rewritten. For
-`bun run build`, [vite.config.ts](vite.config.ts) collects every nested
-`index.html` as an input.
+`/rooms/canvases/`) and reloads once after each finished build. Flags:
+`--lib-src` on any build script (trivalibs as source instead of the jar, for
+library-heavy sessions) and, for the dev lane, `--full` (optimizing link, still
+one module per class). On exit the watch tells you if `main.js` is stale;
+release-build before committing. For `bun run build`,
+[vite.config.ts](vite.config.ts) collects every nested `index.html` as an input.
 
 ### Add a sketch
 

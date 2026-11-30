@@ -1,17 +1,41 @@
 #!/usr/bin/env bun
 // Build every sketch, each in isolation (only its own dir + shared src +
-// trivalibs/src contribute to its bundle). Walks sketches/ for any directory
-// holding a .scala file and compiles them one by one.
-// Usage: bun scripts/sketches.ts [path/from/sketches] [--continue|-k]
+// trivalibs contribute to its bundle), all against one trivalibs jar. Walks
+// sketches/ for any directory holding a .scala file and compiles them one by
+// one.
+// Usage: bun scripts/sketches.ts [path/from/sketches] [--continue|-k] [--stale] [--dev [--full]] [--lib-src] [-- <scala-cli args>]
 //   optional path scopes the walk to a subtree (e.g. "rooms")
 //   --continue / -k keeps going after a failure instead of stopping
+//   --stale only rebuilds sketches whose sources (own dir, src/, trivalibs/src,
+//     project.scala) are newer than their main.js — what dev-lane sessions
+//     (sketch:watch, sketch:dev) leave behind (release lane only)
+//   --dev builds the dev lane (dev-out/<path>/) instead of main.js
+//   --full / --lib-src as in scripts/sketch.ts
 
 import { existsSync, readdirSync } from 'node:fs'
 import { join, normalize, relative } from 'node:path'
-import { sketchPackageArgs } from './build.ts'
+import {
+	devPackageArgs,
+	finishDevBuild,
+	formatMs,
+	libInput,
+	releaseStale,
+	sketchPackageArgs,
+} from './build.ts'
 
-const argv = process.argv.slice(2)
+const allArgs = process.argv.slice(2)
+const sep = allArgs.indexOf('--')
+const argv = sep >= 0 ? allArgs.slice(0, sep) : allArgs
+const extra = sep >= 0 ? allArgs.slice(sep + 1) : []
 const keepGoing = argv.includes('--continue') || argv.includes('-k')
+const dev = argv.includes('--dev')
+const full = argv.includes('--full')
+const libSrc = argv.includes('--lib-src')
+const staleOnly = argv.includes('--stale')
+if (dev && staleOnly) {
+	console.error('--stale is for the release lane; drop it or --dev')
+	process.exit(1)
+}
 const rawRoot = argv.find((a) => !a.startsWith('-'))
 
 const root = rawRoot
@@ -44,23 +68,31 @@ const findSketchDirs = (dir: string, acc: string[] = []): string[] => {
 	return acc
 }
 
-const sketchDirs = findSketchDirs(root).sort()
-if (sketchDirs.length === 0) {
+const allDirs = findSketchDirs(root).sort()
+if (allDirs.length === 0) {
 	console.error(`no sketches found under ${root}`)
 	process.exit(1)
 }
+const sketchDirs = staleOnly ? allDirs.filter(releaseStale) : allDirs
+if (sketchDirs.length === 0) {
+	console.log(`All ${allDirs.length} sketches up to date.`)
+	process.exit(0)
+}
 
-const formatMs = (ms: number) =>
-	ms < 1000 ? `${ms.toFixed(0)}ms` : `${(ms / 1000).toFixed(2)}s`
+const jar = await libInput(libSrc, extra)
 
 const build = async (sketchDir: string): Promise<boolean> => {
 	const start = performance.now()
-	const proc = Bun.spawn(['scala-cli', ...sketchPackageArgs(sketchDir)], {
+	const args = dev
+		? devPackageArgs(sketchDir, { full, jar, extra })
+		: sketchPackageArgs(sketchDir, { jar, extra })
+	const proc = Bun.spawn(['scala-cli', ...args], {
 		stdout: 'inherit',
 		stderr: 'inherit',
 		stdin: 'inherit',
 	})
 	const code = await proc.exited
+	if (code === 0 && dev) finishDevBuild(sketchDir)
 	const ms = formatMs(performance.now() - start)
 	const name = relative('sketches', sketchDir)
 	if (code === 0) console.log(`✓ ${name} [${ms}]`)
@@ -68,18 +100,27 @@ const build = async (sketchDir: string): Promise<boolean> => {
 	return code === 0
 }
 
-console.log(`Building ${sketchDirs.length} sketches…\n`)
+const lane = dev ? 'dev lane → dev-out/' : 'release lane → main.js'
+console.log(`Building ${sketchDirs.length} sketches (${lane})…\n`)
 
+const built: string[] = []
 const failed: string[] = []
 for (const dir of sketchDirs) {
-	const ok = await build(dir)
-	if (!ok) {
-		failed.push(relative('sketches', dir))
+	const name = relative('sketches', dir)
+	if (await build(dir)) {
+		built.push(name)
+	} else {
+		failed.push(name)
 		if (!keepGoing) break
 	}
 }
 
 console.log('')
+if (dev && built.length > 0) {
+	console.log('Open in the dev server:')
+	for (const name of built) console.log(`  http://localhost:3000/${name}/`)
+	console.log('')
+}
 if (failed.length === 0) {
 	console.log(`All ${sketchDirs.length} sketches built.`)
 	process.exit(0)

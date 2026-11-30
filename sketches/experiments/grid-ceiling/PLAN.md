@@ -37,8 +37,9 @@ Confirmed design decisions:
    block of cells (e.g. `4×4`, a constant). All geometries bake their **own**
    tiling texture but through **one shared world-space sampling distribution**
    (a single domain transform `noiseDomain(worldPos)` + a single tiling
-   `period`) using trivalibs' tiling `Extended.noiseValue3d` (psrdnoise) — so every tile is mutually
-   seamless across geometries _and_ seamless when repeat-sampled.
+   `period`) using trivalibs' tiling `Extended.noiseValue3d` (psrdnoise) — so
+   every tile is mutually seamless across geometries _and_ seamless when
+   repeat-sampled.
 4. **Endless extent** = **static** geometry, built once, sized so its edges sit
    beyond the fog far distance (`extent ≈ 2·fogEnd + margin`). No per-frame
    geometry work. (Camera-following recenter is a future enhancement.)

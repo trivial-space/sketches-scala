@@ -1,200 +1,214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Scala WebGPU Sketches</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scala WebGPU Sketches</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+			body {
+				background: #1a1a2e;
+				min-height: 100vh;
+				font-family: system-ui, sans-serif;
+				padding: 2rem;
+			}
 
-    body {
-      background: #1a1a2e;
-      min-height: 100vh;
-      font-family: system-ui, sans-serif;
-      padding: 2rem;
-    }
+			h1 {
+				color: #eeeeff;
+				margin-bottom: 2rem;
+				text-align: center;
+				font-size: 1.5rem;
+			}
 
-    h1 {
-      color: #eeeeff;
-      margin-bottom: 2rem;
-      text-align: center;
-      font-size: 1.5rem;
-    }
+			.sketches {
+				max-width: 600px;
+				margin: 0 auto;
+			}
 
-    .sketches {
-      max-width: 600px;
-      margin: 0 auto;
-    }
+			.category {
+				color: #7a7a9a;
+				font-size: 0.75rem;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				margin: 1.5rem 0 0.5rem;
+			}
 
-    .category {
-      color: #7a7a9a;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin: 1.5rem 0 0.5rem;
-    }
+			.category:first-child {
+				margin-top: 0;
+			}
 
-    .category:first-child {
-      margin-top: 0;
-    }
+			.sketch-link {
+				display: flex;
+				align-items: baseline;
+				gap: 0.75rem;
+				padding: 0.4rem 0.5rem;
+				color: #aaaacc;
+				text-decoration: none;
+				border-radius: 4px;
+				transition:
+					background 0.15s,
+					color 0.15s;
+			}
 
-    .sketch-link {
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-      padding: 0.4rem 0.5rem;
-      color: #aaaacc;
-      text-decoration: none;
-      border-radius: 4px;
-      transition: background 0.15s, color 0.15s;
-    }
+			.sketch-link:hover {
+				background: #2a2a4e;
+				color: #ccccee;
+			}
 
-    .sketch-link:hover {
-      background: #2a2a4e;
-      color: #ccccee;
-    }
+			.sketch-link h2 {
+				color: #eeeeff;
+				font-size: 0.95rem;
+				font-weight: 500;
+				flex: none;
+			}
 
-    .sketch-link h2 {
-      color: #eeeeff;
-      font-size: 0.95rem;
-      font-weight: 500;
-      flex: none;
-    }
+			.sketch-link p {
+				font-size: 0.8rem;
+				color: #7a7a9a;
+			}
+		</style>
+	</head>
 
-    .sketch-link p {
-      font-size: 0.8rem;
-      color: #7a7a9a;
-    }
-  </style>
-</head>
+	<body>
+		<h1>Scala WebGPU Sketches</h1>
+		<div class="sketches">
+			<a href="/base-triangle/" class="sketch-link">
+				<h2>base-triangle</h2>
+			</a>
 
-<body>
-  <h1>Scala WebGPU Sketches</h1>
-  <div class="sketches">
-    <a href="/base-triangle/" class="sketch-link">
-      <h2>base-triangle</h2>
-    </a>
+			<div class="category">textures</div>
+			<a href="/textures/pool-tiles/" class="sketch-link">
+				<h2>pool-tiles</h2>
+				<p>Animated rippled tile grid · two HSV palettes</p>
+			</a>
+			<a href="/textures/lines/" class="sketch-link">
+				<h2>lines</h2>
+				<p>Noise-bent colored line bands · 3 depth-sorted passes</p>
+			</a>
+			<a href="/textures/moving-plates/" class="sketch-link">
+				<h2>moving-plates</h2>
+				<p>Animated raised plate grid · height-sorted with shadows</p>
+			</a>
+			<a href="/textures/stepped-gradient/" class="sketch-link">
+				<h2>stepped-gradient</h2>
+				<p>
+					Full-canvas multi-stop gradient · random stops and easing per reload
+				</p>
+			</a>
 
-    <div class="category">textures</div>
-    <a href="/textures/pool-tiles/" class="sketch-link">
-      <h2>pool-tiles</h2>
-      <p>Animated rippled tile grid · two HSV palettes</p>
-    </a>
-    <a href="/textures/lines/" class="sketch-link">
-      <h2>lines</h2>
-      <p>Noise-bent colored line bands · 3 depth-sorted passes</p>
-    </a>
-    <a href="/textures/moving-plates/" class="sketch-link">
-      <h2>moving-plates</h2>
-      <p>Animated raised plate grid · height-sorted with shadows</p>
-    </a>
-    <a href="/textures/stepped-gradient/" class="sketch-link">
-      <h2>stepped-gradient</h2>
-      <p>Full-canvas multi-stop gradient · random stops and easing per reload</p>
-    </a>
+			<div class="category">paintings</div>
+			<a href="/paintings/tile-strokes/" class="sketch-link">
+				<h2>tile-strokes</h2>
+				<p>Generative brush painting · a brush repaints one tile at a time</p>
+			</a>
+			<a href="/paintings/one-line/" class="sketch-link">
+				<h2>one-line</h2>
+				<p>
+					Two brush strokes over a painted ground · static, reload to re-roll
+				</p>
+			</a>
+			<a href="/paintings/pillar/" class="sketch-link">
+				<h2>pillar</h2>
+				<p>Portrait 640×1000 canvas · work in progress</p>
+			</a>
 
-    <div class="category">paintings</div>
-    <a href="/paintings/tile-strokes/" class="sketch-link">
-      <h2>tile-strokes</h2>
-      <p>Generative brush painting · a brush repaints one tile at a time</p>
-    </a>
-    <a href="/paintings/one-line/" class="sketch-link">
-      <h2>one-line</h2>
-      <p>Two brush strokes over a painted ground · static, reload to re-roll</p>
-    </a>
-    <a href="/paintings/pillar/" class="sketch-link">
-      <h2>pillar</h2>
-      <p>Portrait 640×1000 canvas · work in progress</p>
-    </a>
+			<div class="category">rooms</div>
+			<a href="/rooms/base/" class="sketch-link">
+				<h2>base</h2>
+				<p>WASD / arrows to move · Space / Shift up·down · drag to look</p>
+			</a>
+			<a href="/rooms/canvases/" class="sketch-link">
+				<h2>canvases</h2>
+				<p>WASD / arrows to move · Space / Shift up·down · drag to look</p>
+			</a>
+			<a href="/rooms/columns/" class="sketch-link">
+				<h2>columns</h2>
+				<p>
+					Colonnade courtyard under a beam grid · a generated pillar painting in
+					every wall bay, new on each reload · WASD / arrows to move · drag to
+					look
+				</p>
+			</a>
 
-    <div class="category">rooms</div>
-    <a href="/rooms/base/" class="sketch-link">
-      <h2>base</h2>
-      <p>WASD / arrows to move · Space / Shift up·down · drag to look</p>
-    </a>
-    <a href="/rooms/canvases/" class="sketch-link">
-      <h2>canvases</h2>
-      <p>WASD / arrows to move · Space / Shift up·down · drag to look</p>
-    </a>
-    <a href="/rooms/columns/" class="sketch-link">
-      <h2>columns</h2>
-      <p>
-        Colonnade courtyard under a beam grid · a generated pillar painting in
-        every wall bay, new on each reload · WASD / arrows to move · drag to look
-      </p>
-    </a>
+			<div class="category">templates</div>
+			<a href="/templates/rooms/grid-canvases/" class="sketch-link">
+				<h2>rooms/grid-canvases</h2>
+				<p>
+					Walkable room on any floor plan · grid ceiling over a coffer light ·
+					hung pieces · WASD / arrows to move · drag to look
+				</p>
+			</a>
+			<a href="/templates/rooms/l-room/" class="sketch-link">
+				<h2>rooms/l-room</h2>
+				<p>
+					Concave plan · light pools on the beam lattice · WASD / arrows to move
+					· drag to look
+				</p>
+			</a>
+			<a href="/templates/rooms/hex-partitions/" class="sketch-link">
+				<h2>rooms/hex-partitions</h2>
+				<p>
+					Hexagon · triangular raster with generated perimeter beams · two
+					free-standing partitions · WASD / arrows to move · drag to look
+				</p>
+			</a>
+			<a href="/templates/open-space/" class="sketch-link">
+				<h2>open-space</h2>
+				<p>
+					Free-standing wall on an endless mirror ground · tiled noise volume ·
+					blooming environment · WASD / arrows to move · drag to look
+				</p>
+			</a>
 
-    <div class="category">templates</div>
-    <a href="/templates/rooms/grid-canvases/" class="sketch-link">
-      <h2>rooms/grid-canvases</h2>
-      <p>
-        Walkable room on any floor plan · grid ceiling over a coffer light ·
-        hung pieces · WASD / arrows to move · drag to look
-      </p>
-    </a>
-    <a href="/templates/rooms/l-room/" class="sketch-link">
-      <h2>rooms/l-room</h2>
-      <p>
-        Concave plan · light pools on the beam lattice ·
-        WASD / arrows to move · drag to look
-      </p>
-    </a>
-    <a href="/templates/rooms/hex-partitions/" class="sketch-link">
-      <h2>rooms/hex-partitions</h2>
-      <p>
-        Hexagon · triangular raster with generated perimeter beams ·
-        two free-standing partitions · WASD / arrows to move · drag to look
-      </p>
-    </a>
-    <a href="/templates/open-space/" class="sketch-link">
-      <h2>open-space</h2>
-      <p>
-        Free-standing wall on an endless mirror ground · tiled noise volume ·
-        blooming environment · WASD / arrows to move · drag to look
-      </p>
-    </a>
+			<div class="category">experiments</div>
+			<a href="/experiments/grid-ceiling/" class="sketch-link">
+				<h2>grid-ceiling</h2>
+				<p>Tiled grid ceiling with fog · not continued</p>
+			</a>
+			<a href="/experiments/strokes/study1/" class="sketch-link">
+				<h2>strokes/study1</h2>
+				<p>One stroke on a gray weave · extreme line widths and bevels</p>
+			</a>
+			<a href="/experiments/gradients/" class="sketch-link">
+				<h2>gradients</h2>
+				<p>
+					Gradient canvases on a free-standing wall · one interpolation function
+					each · WASD / arrows to move · drag to look
+				</p>
+			</a>
 
-    <div class="category">experiments</div>
-    <a href="/experiments/grid-ceiling/" class="sketch-link">
-      <h2>grid-ceiling</h2>
-      <p>Tiled grid ceiling with fog · not continued</p>
-    </a>
-    <a href="/experiments/strokes/study1/" class="sketch-link">
-      <h2>strokes/study1</h2>
-      <p>One stroke on a gray weave · extreme line widths and bevels</p>
-    </a>
-    <a href="/experiments/gradients/" class="sketch-link">
-      <h2>gradients</h2>
-      <p>
-        Gradient canvases on a free-standing wall · one interpolation
-        function each · WASD / arrows to move · drag to look
-      </p>
-    </a>
-
-    <div class="category">tests</div>
-    <a href="/tests/bloom/" class="sketch-link">
-      <h2>bloom</h2>
-      <p>Space to cycle bloom mode</p>
-    </a>
-    <a href="/tests/line2d-debug/" class="sketch-link">
-      <h2>line2d-debug</h2>
-      <p>Line geometry under a high-contrast uv checker · set Mode in the source</p>
-    </a>
-    <a href="/tests/line2d-debug2/" class="sketch-link">
-      <h2>line2d-debug2</h2>
-      <p>One corner in isolation · narrow apex, wide arms · the proximity limit's test render</p>
-    </a>
-    <a href="/tests/texture-bake/" class="sketch-link">
-      <h2>texture-bake</h2>
-      <p>Rotating box · baked per-face noise, normal tint + per-bake uniform discs</p>
-    </a>
-  </div>
-</body>
-
+			<div class="category">tests</div>
+			<a href="/tests/bloom/" class="sketch-link">
+				<h2>bloom</h2>
+				<p>Space to cycle bloom mode</p>
+			</a>
+			<a href="/tests/line2d-debug/" class="sketch-link">
+				<h2>line2d-debug</h2>
+				<p>
+					Line geometry under a high-contrast uv checker · set Mode in the
+					source
+				</p>
+			</a>
+			<a href="/tests/line2d-debug2/" class="sketch-link">
+				<h2>line2d-debug2</h2>
+				<p>
+					One corner in isolation · narrow apex, wide arms · the proximity
+					limit's test render
+				</p>
+			</a>
+			<a href="/tests/texture-bake/" class="sketch-link">
+				<h2>texture-bake</h2>
+				<p>
+					Rotating box · baked per-face noise, normal tint + per-bake uniform
+					discs
+				</p>
+			</a>
+		</div>
+	</body>
 </html>

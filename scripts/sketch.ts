@@ -1,17 +1,46 @@
 #!/usr/bin/env bun
 // Build a single sketch with isolated inputs.
-// Usage: bun scripts/sketch.ts <relative/path/from/sketches> [--watch|-w]
+//
+//   bun scripts/sketch.ts <path>                 release lane → sketches/<path>/main.js
+//   bun scripts/sketch.ts <path> --dev           dev lane, once → dev-out/<path>/
+//   bun scripts/sketch.ts <path> --watch | -w    dev lane, rebuild on change
+//
+// Flags:
+//   --lib-src   trivalibs as source input instead of dev-out/.lib/trivalibs-<key>.jar
+//               (both lanes; for sessions that mostly edit the library)
+//   --full      dev lane: `full` link instead of `dev` (one module per class still)
+// Anything after `--` goes to scala-cli unchanged (e.g. --bloop-daemon-dir).
+//
+// The dev lane never writes main.js
 
-import { existsSync } from 'node:fs'
+import type { FileSink } from 'bun'
+import { existsSync, watch as watchFs } from 'node:fs'
 import { join, normalize } from 'node:path'
-import { sketchPackageArgs } from './build.ts'
+import {
+	devPackageArgs,
+	ensureLibJar,
+	finishDevBuild,
+	formatMs,
+	libInput,
+	releaseStale,
+	sketchPackageArgs,
+} from './build.ts'
 
-const argv = process.argv.slice(2)
-const watch = argv.includes('--watch') || argv.includes('-w')
+const allArgs = process.argv.slice(2)
+const sep = allArgs.indexOf('--')
+const argv = sep >= 0 ? allArgs.slice(0, sep) : allArgs
+const extra = sep >= 0 ? allArgs.slice(sep + 1) : []
+
+const flag = (...names: string[]) => names.some((n) => argv.includes(n))
+const watch = flag('--watch', '-w')
+const dev = watch || flag('--dev')
+const full = flag('--full')
+const libSrc = flag('--lib-src')
+
 const rawName = argv.find((a) => !a.startsWith('-'))
 if (!rawName) {
 	console.error(
-		'usage: bun scripts/sketch.ts <sketches/path | path/from/sketches> [--watch|-w]',
+		'usage: bun scripts/sketch.ts <sketches/path | path/from/sketches> [--dev | --watch|-w] [--full] [--lib-src] [-- <scala-cli args>]',
 	)
 	process.exit(1)
 }
@@ -29,17 +58,34 @@ if (!existsSync(sketchDir)) {
 	console.error(`sketch not found: ${sketchDir}`)
 	process.exit(1)
 }
-const args = sketchPackageArgs(sketchDir, { watch })
 
-const proc = Bun.spawn(['scala-cli', ...args], {
-	stdout: 'pipe',
-	stderr: 'pipe',
-	stdin: 'inherit',
-})
+let jar = await libInput(libSrc, extra)
+
+const args = () =>
+	dev
+		? devPackageArgs(sketchDir, { watch, full, jar, extra })
+		: sketchPackageArgs(sketchDir, { jar, extra })
+
+// stdin is piped in watch mode: scala-cli's watch stops reacting once its
+// stdin hits EOF (background runs), and the user's Enter is forwarded.
+const spawn = () =>
+	Bun.spawn(['scala-cli', ...args()], {
+		stdout: 'pipe',
+		stderr: 'pipe',
+		stdin: watch ? 'pipe' : 'inherit',
+	})
+
+let proc = spawn()
+
+if (watch) {
+	process.stdin.on('data', (data) => {
+		const stdin = proc.stdin as FileSink
+		stdin.write(data)
+		stdin.flush()
+	})
+}
 
 const ansi = /\x1b\[[0-9;]*m/g
-const formatMs = (ms: number) =>
-	ms < 1000 ? `${ms.toFixed(0)}ms` : `${(ms / 1000).toFixed(2)}s`
 
 // Initial fallback: covers the cached one-off case where scala-cli
 // skips the "Compiling project" line and jumps straight to "Wrote …".
@@ -48,17 +94,26 @@ const formatMs = (ms: number) =>
 // not counted.
 let startTime: number | undefined = performance.now()
 
+const onWrote = () => {
+	if (dev) finishDevBuild(sketchDir)
+}
+
 const annotate = (line: string): string => {
 	const plain = line.replace(ansi, '')
 	if (plain.startsWith('Compiling project')) {
 		startTime = performance.now()
 		return line
 	}
-	if (plain.startsWith('Wrote ') && startTime !== undefined) {
+	if (plain.startsWith('Wrote ')) {
+		onWrote()
+		// The dev lane's "Wrote" names an arbitrary class module; say where it went.
+		const shown = dev ? `Wrote ${join('dev-out', name)}/` : line
+		if (startTime === undefined) return shown
 		const ms = performance.now() - startTime
 		startTime = undefined
-		return `${line} [${formatMs(ms)}]`
+		return `${shown} [${formatMs(ms)}]`
 	}
+	if (dev && plain.startsWith('  node ./')) return ''
 	if (
 		(plain.startsWith('Error compiling') ||
 			plain.startsWith('Compilation failed')) &&
@@ -84,16 +139,87 @@ const pipe = async (
 		buffer += decoder.decode(value, { stream: true })
 		let idx: number
 		while ((idx = buffer.indexOf('\n')) !== -1) {
-			const line = buffer.slice(0, idx)
+			const line = annotate(buffer.slice(0, idx))
 			buffer = buffer.slice(idx + 1)
-			out.write(annotate(line) + '\n')
+			if (line !== '') out.write(line + '\n')
 		}
 	}
 	if (buffer.length > 0) out.write(annotate(buffer))
 }
 
-await Promise.all([
-	pipe(proc.stdout, process.stdout),
-	pipe(proc.stderr, process.stderr),
-])
-process.exit(await proc.exited)
+// ---- trivalibs edits during a watch ----
+// scala-cli does not watch a `--jar`. The script builds the jar for the new
+// key and restarts scala-cli on its path (a re-run on the same path keeps
+// stale inlined library code, see `libJarFor`). bloop stays warm.
+
+let restarting = false
+let stopping = false
+
+const restart = (newJar: string) => {
+	jar = newJar
+	restarting = true
+	console.log('trivalibs jar changed, restarting the watch')
+	proc.kill('SIGINT')
+}
+
+if (watch && !libSrc) {
+	let building = false
+	let pending = false
+	let debounce: ReturnType<typeof setTimeout> | undefined
+
+	const rebuild = async () => {
+		if (building) {
+			pending = true
+			return
+		}
+		building = true
+		const lib = await ensureLibJar(extra)
+		building = false
+		if (pending) {
+			pending = false
+			return rebuild()
+		}
+		if (lib.ok && lib.jar === jar) {
+			console.log('trivalibs/src saved, content unchanged: jar up to date')
+		}
+		if (lib.ok && lib.jar !== jar && !stopping) restart(lib.jar)
+	}
+
+	watchFs('trivalibs/src', { recursive: true }, (_event, file) => {
+		if (!file?.endsWith('.scala')) return
+		clearTimeout(debounce)
+		debounce = setTimeout(rebuild, 300)
+	})
+}
+
+// ---- exit ----
+
+const exitNote = () => {
+	if (!dev || !releaseStale(sketchDir)) return
+	console.log(
+		`\n${join(sketchDir, 'main.js')} was not rebuilt (dev lane). Release build: bun run sketch ${name}`,
+	)
+}
+
+// Ctrl+C reaches scala-cli too; stay alive until it is gone, then report.
+const stop = (signal: NodeJS.Signals) => {
+	stopping = true
+	proc.kill(signal)
+}
+process.on('SIGINT', () => stop('SIGINT'))
+process.on('SIGTERM', () => stop('SIGTERM'))
+
+let code: number
+while (true) {
+	await Promise.all([
+		pipe(proc.stdout, process.stdout),
+		pipe(proc.stderr, process.stderr),
+	])
+	code = await proc.exited
+	if (!restarting || stopping) break
+	restarting = false
+	startTime = performance.now()
+	proc = spawn()
+}
+exitNote()
+process.exit(watch ? 0 : code)
