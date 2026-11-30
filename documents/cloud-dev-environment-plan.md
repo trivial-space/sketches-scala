@@ -1,11 +1,13 @@
 # Cloud dev environment — sessions from the mobile app
 
-**Status: plan, researched 2026-11-28, nothing set up yet.** Goal: start and
-continue Claude Code sessions on this repo, `trivalibs/` included, in an
-Anthropic cloud VM (Claude Code on the web), so that work can be driven from the
-Claude mobile app. The dev lane of
-[sketch-dev-build-plan.md](sketch-dev-build-plan.md), which is being implemented
-now, has to work there too.
+**Status: plan, researched 2026-11-28, nothing set up yet; postponed
+(2026-11-30) behind the library performance work.** Goal: start and continue
+Claude Code sessions on this repo, `trivalibs/` included, in an Anthropic cloud
+VM (Claude Code on the web), so that work can be driven from the Claude mobile
+app. The build lanes of
+[done/sketch-dev-build-plan.md](done/sketch-dev-build-plan.md) (done on the
+host) have to work there too; the cloud-specific part of that work lives here
+(§3.10).
 
 Facts below come from the cloud docs (sources at the end). Anything marked
 **unverified** the docs do not cover; phase 0 tests it.
@@ -49,7 +51,7 @@ later (needs a clean git state and the branch pushed).
    none of it.
 3. **No Metals.** `.mcp.json` is ignored and points at `localhost:33559`, so
    nothing breaks, but neither the compile check of
-   [sketch-dev-build-plan.md §6](sketch-dev-build-plan.md#6-the-agent-loop)
+   [done/sketch-dev-build-plan.md §6](done/sketch-dev-build-plan.md#6-the-agent-loop)
    (Metals `compile-file`) nor symbol navigation is available (§3.8).
 4. **Submodule.** Fetch URL is https (fine), push URL is `git@github.com:` (no
    ssh in the VM). Pushing a trivalibs change needs `trivalibs-scala` attached
@@ -58,9 +60,10 @@ later (needs a clean git state and the branch pushed).
    leaves it. The rule needs a cloud exception (§3.7).
 6. **No picture.** No GPU, no display, no port forwarding: the user on the phone
    cannot open the dev server.
-7. **mtime staleness.** The planned `ensureLibJar()` compares mtimes. In a fresh
-   clone every file has the checkout time, so mtimes say nothing about whether a
-   cached jar matches the sources.
+7. **mtime staleness.** In a fresh clone every file has the checkout time, so
+   mtimes say nothing. Solved for the trivalibs jar: it is named by a content
+   key (§3.5). Still open for release staleness (`sketches --stale`, the watch
+   exit note): §3.10.1.
 
 ---
 
@@ -172,18 +175,22 @@ compile does not pay the cold start.
 
 ### 3.5 Dev lane in the cloud
 
-Inputs for phase 1 of [sketch-dev-build-plan.md](sketch-dev-build-plan.md):
+What [done/sketch-dev-build-plan.md](done/sketch-dev-build-plan.md) already
+delivers (its §5.1 and phase 4, done 2026-11-28 to 11-30):
 
-- **Content-keyed jar instead of mtime.** `scripts/lib-key.ts` hashes the git
-  tree of `trivalibs/src` (`git rev-parse HEAD:trivalibs/src` inside the
-  submodule, or the tree hash of `src`) plus `project.scala`, plus a hash of
-  `git diff` when the submodule is dirty. `ensureLibJar()` keeps the key next to
-  the jar and rebuilds when it differs. Locally this also fixes branch switches
-  and `git checkout`, which bump mtimes without changing content.
-- **Prebuilt jar lookup.** Before building, `ensureLibJar()` checks
-  `~/.cache/sketches/trivalibs-<key>.jar`. In a cloud session whose trivalibs
-  matches the snapshot, the first sketch build skips the 30,000-line library
+- **Content-keyed jar, done.** The key is a sha256 over paths + contents of
+  every `.scala` under `trivalibs/src` plus `project.scala` — the files
+  directly, not git trees, so dirty and untracked files count and no git call is
+  needed. It names the jar: `dev-out/.lib/trivalibs-<key>.jar`.
+  `bun scripts/lib-key.ts` prints it (used by §3.2's setup script). Fixes branch
+  switches and checkouts locally too.
+- **Prebuilt jar lookup, done.** Before building, `ensureLibJar()` copies
+  `~/.cache/sketches/trivalibs-<key>.jar` if present. In a cloud session whose
+  trivalibs matches the snapshot, the first build skips the 30,000-line library
   compile (41 s → ~4 s).
+- **Every build on the jar, done.** Release lane, dev lane and offline renderers
+  all compile against it, so `bun run sketches` after a library change is one
+  jar build plus ~5–10 s per sketch (about 2 min for 22) instead of ~15 min.
 - **One warm bloop per session.** In the VM scala-cli runs unsandboxed, so the
   "23 s per sandboxed command" of dev-build plan §6 does not apply: after a few
   builds, `bun run sketch:dev <path>` is about as fast as Metals `compile-file`,
@@ -193,6 +200,8 @@ Inputs for phase 1 of [sketch-dev-build-plan.md](sketch-dev-build-plan.md):
 - `smallestmodules` and the Vite plugin have no consumer in the cloud unless
   §3.6 B runs. The release build stays the last step before a push (§3.6 A
   deploys committed `main.js`).
+
+What is left for the build lanes is §3.10.
 
 ### 3.6 Seeing the picture from the phone
 
@@ -207,9 +216,10 @@ preview on the phone, which has the GPU.
 **B — headless Chrome in the VM (for Claude).** Chrome for Testing with WebGPU
 on SwiftShader (`--enable-unsafe-webgpu --enable-unsafe-swiftshader`) loads the
 sketch from a `vite` server inside the VM, records console errors and a
-screenshot (**unverified** that an adapter comes up). A
-`scripts/check-sketch.ts` doing this is also the dev-linker sweep of dev-build
-plan §4.4 ("needs a GPU"), runnable on the host as well.
+screenshot (**unverified** that an adapter comes up). Designed as
+`bun run sketch:check` in §3.10.2; runnable on the host as well, as a repeatable
+version of the dev-linker sweep that was done by hand in the browser on
+2026-11-29.
 
 **C — offline renders.** `*.node.scala` renderers via node-webgpu on lavapipe
 (**unverified**). Covers sketches that have one; not a general path.
@@ -282,12 +292,111 @@ need significantly more memory".
 - **CPU:** close to the host's 4 cores; load costs time, not the task. llvmpipe
   and scalac compete for cores.
 - **Time limits** bite first: 2 min foreground (10 on request), then 30 min in
-  the background. `bun run sketches` after a trivalibs change (~15 min cold)
-  only fits in the background.
+  the background. `bun run sketches` after a trivalibs change is ~2 min since
+  every build compiles against the shared jar (§3.5; ~15 min from source): run
+  it with the 10 min timeout or in the background.
 
 Nothing is tuned up front. If limits are hit: run the heavy steps one after
 another, cap JVM heaps (`--bloop-java-opt`, Metals' JVM options), set
 `LP_NUM_THREADS` for llvmpipe.
+
+### 3.10 Build-lane work for the cloud
+
+Moved here from [done/sketch-dev-build-plan.md](done/sketch-dev-build-plan.md)
+phase 4 on 2026-11-30 and postponed with the cloud setup. 3.10.1 and 3.10.2 can
+be built and tested on the host; the cloud checks wait for phases 0–2 here.
+
+What the cloud changes for the lanes:
+
+- **Fresh clones:** mtime checks say nothing. The jar key handles this (§3.5);
+  release staleness does not yet (3.10.1).
+- **2-minute command limit:** `bun run sketches` after a library change is about
+  2 min on the jar (§3.5, §3.9).
+- **No browser for the user, no sandbox, Metals only after its import** (§3.8).
+  Seeing the picture needs headless Chrome (3.10.2).
+
+#### 3.10.1 Release staleness by content key
+
+- The release lane writes `sketches/<path>/main.js.key` next to `main.js`, only
+  on success, committed with it. Key: sha256 over the sketch's non-`.node.scala`
+  sources, `src/**/*.scala` and `libKey()` (trivalibs + `project.scala`), the
+  same hashing as `libKey`.
+- `releaseStale` (`scripts/build.ts`) compares keys instead of mtimes; a missing
+  key file means stale. `--stale` and the watch exit note use it unchanged.
+- New `bun run sketches --check`: builds nothing; lists stale sketches and exits
+  1 if there are any. The gate before a commit on the host and before a push in
+  the cloud (§3.6 A deploys the committed `main.js`).
+- The first release build of every sketch writes the 22 key files: one
+  `bun run sketches` after this lands.
+- Alternative (§5): no key files, ask git whether sources changed since the last
+  commit that touched `main.js`. That misses the case the check exists for:
+  sources and a stale `main.js` committed together.
+
+#### 3.10.2 `bun run sketch:check` — headless run and screenshot
+
+How Claude sees the picture in the cloud (§3.6 B), and a repeatable dev-linker
+sweep on the host.
+
+- `bun run sketch:check <path…> | --all [--release] [--wait <ms>]`, in
+  `scripts/check-sketch.ts`.
+- Starts its own Vite through `createServer` with the repo's config on a free
+  port, and closes it when done. Not the user's dev server; `CLAUDE.md` gets
+  that exception spelled out.
+- **Lane chosen explicitly, not by newest-wins.** The Vite plugin
+  (`vite.config.ts`) gets an option
+  (`devSketchBuild({ lane: 'newest' | 'dev' | 'release' })`); the dev server
+  keeps `newest`, the check passes `dev` (default: checked casts) or `release`.
+  Otherwise a fresh release build would win over the dev build the check is
+  meant to test.
+- Drives Chrome through a driver (§5) with `CHROME_PATH`, which the cloud sets;
+  on the host from the env or a known install path. Flags:
+  `--enable-unsafe-webgpu`, plus `--enable-unsafe-swiftshader` where there is no
+  GPU.
+- For each sketch: load the page, wait (default 3 s), collect `pageerror`,
+  console errors and WebGPU `uncapturederror`s through an init script (the same
+  hooks as `index.html`'s `?debug`, without loading eruda from the CDN). Save a
+  screenshot to `dev-out/<path>/.check.png`, print a table, exit 1 on any error.
+- Claude can read the PNG, so a session can check a change visually without the
+  user. Only the first frames: interaction-driven states are not reached.
+- **Unverified:** a WebGPU adapter on SwiftShader in headless Chrome (cloud),
+  and Chrome inside the host's bwrap sandbox (may have to run unsandboxed: a
+  local browser on a private port).
+
+#### 3.10.3 Jar cache contract with the setup script
+
+- Interface (done): `bun scripts/lib-key.ts` prints the key; a jar at
+  `~/.cache/sketches/trivalibs-<key>.jar` is copied instead of building. §3.2's
+  setup script builds exactly that file.
+- `.sjsir` / `.tasty` carry absolute source paths. A snapshot jar built at the
+  clone path matches as long as sessions clone to the same path
+  (**unverified**); otherwise only positions in stack traces and source maps are
+  affected, not the output.
+- The key does not cover the scala-cli version; a snapshot rebuilt after a
+  scala-cli bump starts with an empty cache anyway.
+
+#### 3.10.4 Agent loop and docs
+
+The cloud column of the dev-build plan's §6:
+
+| Task                     | Host                                         | Cloud                                                                           |
+| ------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------- |
+| does this compile        | Metals `compile-file`                        | Metals `compile-file` (§3.8); `bun run sketch:dev <path>` until it has imported |
+| see the picture          | user's browser; `sketch:check` for a sweep   | `bun run sketch:check <path>`, read the PNG                                     |
+| before handing back      | `bun run sketch <path>`, `sketches --check`  | same, before the push                                                           |
+| long tuning run          | user's `sketch:watch`                        | `sketch:watch` as a background command                                          |
+| check a trivalibs change | `bun run check` + `bun run test` (unchanged) | same                                                                            |
+
+- `sketch:watch` in the background: scala-cli's watch stops reacting when its
+  stdin hits EOF (seen in the sandbox). `scripts/sketch.ts` pipes stdin and
+  keeps the pipe open, so this should work as is; verify in the cloud.
+- The `-- --bloop-daemon-dir` passthrough is for the host sandbox only; cloud
+  commands pass nothing.
+- `CLAUDE.md` "Two build lanes": split the agent notes into host (sandbox
+  passthrough) and cloud (above), so §3.4's "Cloud sessions" section can point
+  at them. `README.md`: `sketch:check` and `sketches --check`.
+
+Exit: `sketches --check` clean after one release sweep; `sketch:check --all` run
+on the host and in the cloud, with timings for both here.
 
 ---
 
@@ -310,9 +419,9 @@ One throwaway session in the default environment. Record here:
 
 ### Phase 1 — repo
 
-`scripts/cloud/setup.sh`, `scripts/cloud/session-start.sh`,
-`scripts/lib-key.ts`; `.gitignore` and the tracked `.claude/` parts (§3.4);
-`CLAUDE.md` cloud section and promoted rules; GitHub rulesets.
+`scripts/cloud/setup.sh`, `scripts/cloud/session-start.sh` (`scripts/lib-key.ts`
+exists); `.gitignore` and the tracked `.claude/` parts (§3.4); `CLAUDE.md` cloud
+section and promoted rules; GitHub rulesets.
 
 ### Phase 2 — environment
 
@@ -327,13 +436,15 @@ scope, install in `setup.sh` (§3.8). Exit: a cloud session answers
 
 ### Phase 4 — dev lane
 
-Content key and jar lookup (§3.5) as part of dev-build plan phase 1; confirm
-`sketch:dev` as the fallback compile check; timings into a table here.
+Content key, jar lookup and every build on the jar are done (§3.5). Here: the
+release staleness key and `sketches --check` (§3.10.1), the cloud agent-loop
+docs (§3.10.4); confirm `sketch:dev` as the fallback compile check and the
+background `sketch:watch`; timings into a table here.
 
 ### Phase 5 — preview
 
-Cloudflare branch previews (§3.6 A). Optionally `scripts/check-sketch.ts` (§3.6
-B).
+Cloudflare branch previews (§3.6 A). Optionally `bun run sketch:check` (§3.6 B,
+§3.10.2).
 
 ### Phase 6 — trial from the phone
 
@@ -357,6 +468,13 @@ Open:
 2. Which `.claude/` parts get committed (§3.4).
 3. Which memories move into `CLAUDE.md` (§2.2).
 4. Cloudflare branch previews on (§3.6 A).
+5. **Release staleness** (§3.10.1): a committed `main.js.key` per sketch, or a
+   git-history check. Recommended: the key files; the git check misses sources
+   committed together with a stale `main.js`.
+6. **Browser driver for `sketch:check`** (§3.10.2): `puppeteer-core` (one dev
+   dependency), raw CDP over Bun's WebSocket (no dependency, more code), or
+   Playwright (heavier, ships its own browsers). Recommended: `puppeteer-core`
+   with the Chrome already present.
 
 ---
 

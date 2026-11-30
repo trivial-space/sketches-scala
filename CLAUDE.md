@@ -38,8 +38,6 @@ dotted file name breaks the top-level package object.
 
 ### Two build lanes
 
-(`documents/sketch-dev-build-plan.md`)
-
 Every build compiles against **one prebuilt trivalibs jar**,
 `dev-out/.lib/trivalibs-<key>.jar`, named by a content hash of `trivalibs/src` +
 `project.scala`. It is built once per library state instead of once per sketch,
@@ -323,14 +321,18 @@ Two qualifications to that latitude:
   extraction time. This is a per-region judgement, not a per-file one — the same
   sketch can hold a disciplined core and convenient one-off code around it.
 
-### Cut sketches into files for the edit loop
+### Splitting a sketch into files speeds up its edit loop (optional)
 
-In `sketch:watch`, scalac is the wait, and it recompiles only the edited file
-(plus dependents when a signature changes). A constant in a 195-line file
-rebuilds in ~0.7 s; the same constant in a 1000-line shader-heavy file in ~3.6 s
-(plan §2.2). Two thirds of that is `inline` expansion of painter wiring —
-`p.shade`, `p.layerShade`, `.bind` — so a file holding several shades is slow
-whichever line changed.
+scalac recompiles only the edited file (plus dependents when a signature
+changes), and painter wiring (`p.shade`, `p.layerShade`, `.bind`) is the
+expensive code to recompile. So a large sketch file rebuilds slowly whichever
+line changed, and splitting it lets a tweak recompile only its own small file.
+
+An option for when a sketch's rebuilds get slow enough to hurt, not a default:
+single-file sketches are fine, and nothing gets split pre-emptively or "while
+you are in there".
+
+If a sketch is split:
 
 - **Tunables in their own small file**, as plain `val`s. Not `inline val` /
   `final val`: those are folded into their users, which then recompile too.
@@ -338,7 +340,6 @@ whichever line changed.
   an edit pays only for its own kind.
 - A second file of the same sketch is still sketch-local code (see
   [Comments in sketches](#comments-in-sketches-structure-never-explanation)).
-- Existing sketches are split only when someone works on them.
 
 ## Shared sketch utilities (`src/`)
 

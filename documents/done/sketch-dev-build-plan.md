@@ -1,9 +1,9 @@
 # Sketch dev build — a fast lane for live coding
 
-**Status: phases 1–3 done 2026-11-29 (§5.1, dev log §9); only a settled warm
-host timing for phase 3 is left. Phase 4 (cloud sessions) is a proposal under
-review.** Follow-up to the compile-time section of the ClojureScript port
-research (§2 "Where the 10 seconds go" in that repo's
+**Status: done and archived 2026-11-30.** Phases 1–4 were built (§5.1, dev log
+§9); phases 5 and 6 were dropped (§5). The cloud-session work moved to the cloud
+plan (§3.10 there). Follow-up to the compile-time section of the ClojureScript
+port research (§2 "Where the 10 seconds go" in that repo's
 `documents/research/clojurescript-port-research.md`), which left two experiments
 open: a prebuilt library artifact and `smallestmodules` with the dev linker.
 Both were run for this plan (§2).
@@ -20,12 +20,13 @@ session (§6).
 - `trivalibs/documents/runtime-performance-plan.md` — the second block of work
   taken over from the same research (inline math ops, F32 buffers, lean output).
   It uses the per-class dev build from this plan as its inspection tool, which
-  is why this plan goes first.
-- [done/repo-reorg-plan.md](done/repo-reorg-plan.md) — how `scripts/sketch.ts`
-  and the isolated per-sketch inputs came about.
-- [cloud-dev-environment-plan.md](cloud-dev-environment-plan.md) — the dev lane
-  in Claude Code cloud sessions. Its content-keyed jar (its §3.5) is done
-  (§5.1); everything else it needs from the build lanes is phase 4.
+  is why this plan went first. What it inherits from here is in its §2.0.
+- [repo-reorg-plan.md](repo-reorg-plan.md) — how `scripts/sketch.ts` and the
+  isolated per-sketch inputs came about.
+- [../cloud-dev-environment-plan.md](../cloud-dev-environment-plan.md) — the
+  lanes in Claude Code cloud sessions, postponed. Its content-keyed jar (its
+  §3.5) is done here (§5.1); the remaining build-lane work for the cloud lives
+  there (§3.10).
 
 ---
 
@@ -204,7 +205,7 @@ inlining.
 | output        | `sketches/<path>/main.js`, committed        | `dev-out/<path>/` (`main.js` + one module per class), git-ignored |
 | consumer      | `vite build` → `dist/` → Cloudflare         | `vite` dev server                                                 |
 
-Since 2026-11-29 the release lane uses the same jar too (phase 4.2, dev log §9);
+Since 2026-11-29 the release lane uses the same jar too (phase 4, dev log §9);
 `--lib-src` is the source path for both.
 
 `project.scala` stays the single configuration and keeps the release settings,
@@ -344,9 +345,13 @@ Findings 2 and 3 are a convention, not a build feature:
 - This fits the existing rules: a second file of the same sketch is still
   sketch-local code (`CLAUDE.md`, "Comments in sketches").
 
-It becomes a `CLAUDE.md` guideline and a `write-sketch` skill note once phase 3
-has confirmed the numbers on the host. Existing sketches are split only when
-someone works on them.
+The findings went into `CLAUDE.md` ("Splitting a sketch into files speeds up its
+edit loop") and the trivalibs `write-sketch` skill, and phase 3 confirmed the
+numbers on the host. Decided 2026-11-30: documented as an **optional technique,
+applied when a sketch's rebuilds actually hurt** — not a default, and no
+pre-emptive splitting of existing sketches. The library work of
+`trivalibs/documents/runtime-performance-plan.md` (phase 9 there: cheaper
+`shade` / `layerShade` / `bind`) may shrink the need further.
 
 ---
 
@@ -410,13 +415,13 @@ What was built, and where it differs from §4:
   Verified in the scratch copy: edit, restart, 0 `$uF`, later sketch edits and
   Enter reach the new child.
 - **Content-keyed jar** instead of the mtime check, as
-  [cloud-dev-environment-plan.md](cloud-dev-environment-plan.md) §3.5 asks: the
-  key is a sha256 of paths + contents of every `.scala` under `trivalibs/src`
-  plus `project.scala`, and it names the jar. Hashing the files directly rather
-  than git trees covers dirty and untracked files without a git call; 9 ms.
-  `bun scripts/lib-key.ts` prints it. `ensureLibJar` copies
+  [../cloud-dev-environment-plan.md](../cloud-dev-environment-plan.md) §3.5
+  asks: the key is a sha256 of paths + contents of every `.scala` under
+  `trivalibs/src` plus `project.scala`, and it names the jar. Hashing the files
+  directly rather than git trees covers dirty and untracked files without a git
+  call; 9 ms. `bun scripts/lib-key.ts` prints it. `ensureLibJar` copies
   `~/.cache/sketches/trivalibs-<key>.jar` when present (lookup only, nothing is
-  written there), otherwise builds to `trivalibs-building.jar` and renames it to
+  written there), otherwise builds to `.building-<pid>.jar` and renames it to
   the key only if the sources did not change during the build. Older key jars
   are deleted. A save without a content change rebuilds nothing. `--stale` still
   compares mtimes.
@@ -439,14 +444,14 @@ What was built, and where it differs from §4:
   both linkers, and the `full` output is the same call. The doc comment that
   accepted the throw ("fast is diagnostics only") is gone.
 - **Dev-lane build sweep:** all 22 sketches compile and link in the dev lane
-  (sandbox, private bloop). Runtime under checked casts is **not tested** — the
-  GPU half of phase 2 is open.
+  (sandbox, private bloop); their runtime under checked casts was checked in the
+  browser (below).
 
-Sandbox timings (private bloop, `rooms/columns`; host timings are phase 3's open
-half): `Pillars.scala` edit 4.0 s to "Wrote" on a barely warm bloop; jar rebuild
-after a `painter.scala` edit 3–14 s, then the re-run 15–17 s (zinc recompiles
-the sketch and `src/` against the changed API); one-shot `sketch:dev` of a
-cached project 0.8–1.7 s.
+Sandbox timings (private bloop, `rooms/columns`; host timings below):
+`Pillars.scala` edit 4.0 s to "Wrote" on a barely warm bloop; jar rebuild after
+a `painter.scala` edit 3–14 s, then the re-run 15–17 s (zinc recompiles the
+sketch and `src/` against the changed API); one-shot `sketch:dev` of a cached
+project 0.8–1.7 s.
 
 First host timings (2026-11-29, `sketch:watch rooms/columns`, warm host bloop,
 script clock from "Compiling project" to "Wrote", so without the file watcher or
@@ -454,15 +459,16 @@ the reload):
 
 | Edit                                      | Runs | "Compiling" → "Wrote" |
 | ----------------------------------------- | ---: | --------------------: |
-| `Columns.scala`                           |    3 |           4.69–4.96 s |
+| `Columns.scala`, bloop still warming      |    3 |           4.69–4.96 s |
 | `Pillars.scala`                           |    2 |           1.07–1.29 s |
 | first build on a new jar (full recompile) |    3 |           7.92–8.16 s |
 | trivalibs edit: jar rebuild               |    3 |           3.16–3.84 s |
 
-The sketch edits are slower than the sandbox numbers of §2.1–2.2 (3.63 / 0.74 s
-end to end), with `Columns.scala` unchanged at 1031 lines. Not settled yet
-whether that is a JIT still warming up after the restart or the host's real
-cost. Repeat after ~10 edits, plus save → first frame.
+Warm run (2026-11-30, fresh watch, `Columns.scala` edited 7 times): 6.48, 5.68,
+5.78 s while bloop's JIT warms up, then **2.80–3.45 s** (3.43, 2.80, 3.42,
+3.45). That matches the sandbox's 3.63 s of §2.1: the host is not slower, the
+first numbers above were warm-up. Settled. Browser reload → finished picture is
+fast enough not to need its own number (below).
 
 A trivalibs edit costs ~11–12 s to "Wrote" (jar + restart + full recompile). A
 second trivalibs save during the restarted compile is handled: one more jar, one
@@ -478,52 +484,18 @@ Results from the browser (2026-11-29, host):
   browser reload → finished picture is fast even for `rooms/columns`, the most
   elaborate sketch. The default of §8.3 stands; `smallmodulesfor` is not needed.
 
-Open: the warm-bloop sketch-edit timing (above), to settle whether the host is
-slower than §2's sandbox numbers.
+Nothing open from phases 1–3.
 
-### Phase 4 — the lanes in cloud sessions
+### Phase 4 — release lane on the jar (done 2026-11-29)
 
-**Status: proposal, for review.** What
-[cloud-dev-environment-plan.md](cloud-dev-environment-plan.md) needs from the
-build lanes. Environment, setup script, hooks, `.claude/` and git policy stay in
-that plan; this phase covers only scripts, Vite and the agent loop. 4.1–4.3 can
-be built and tested on the host now; the cloud checks wait for that plan's
-phases 0–2.
-
-What the cloud changes for the lanes:
-
-- **Fresh clones.** Every file has the checkout time, so mtime checks say
-  nothing. The jar key already handles this (§5.1); release staleness
-  (`--stale`, the watch exit note) does not yet.
-- **2-minute command limit** (10 on request, then background). One sketch is
-  fine (41 s cold from source); `bun run sketches` after a trivalibs change is
-  22 × ~40 s ≈ 15 min.
-- **No browser for the user, no Metals, no sandbox.** scala-cli runs unsandboxed
-  with one warm bloop, so `sketch:dev` is the compile check. Seeing the picture
-  needs headless Chrome inside the VM.
-
-#### 4.1 Release staleness by content key
-
-- The release lane writes `sketches/<path>/main.js.key` next to `main.js`, only
-  on success, and it is committed with it. Key: sha256 over the sketch's
-  non-`.node.scala` sources, `src/**/*.scala` and `libKey()` (trivalibs +
-  `project.scala`), the same hashing as `libKey`.
-- `releaseStale` compares keys instead of mtimes; a missing key file means
-  stale. `--stale` and the watch exit note use it unchanged.
-- New `bun run sketches --check`: builds nothing; lists stale sketches and exits
-  1 if there are any. This is the gate before a commit on the host and before a
-  push in the cloud (§3.6 A there deploys the committed `main.js`).
-- The first release build of every sketch writes the 22 key files: one
-  `bun run sketches` after this lands.
-- Alternative (§8.4): no key files, ask git whether sources changed since the
-  last commit that touched `main.js`. That misses the case the check exists for:
-  sources and a stale `main.js` committed together.
-
-#### 4.2 Release lane on the jar — done 2026-11-29
-
-Moved up from the old optional phase (now phase 6) because of the command limit,
-then done ahead of the rest of phase 4 because waiting ~25 s per sketch after a
-library change hurt on the host as well.
+Planned first as one item of a larger "lanes in cloud sessions" phase (the
+cloud's 2-minute command limit against ~15 min for `bun run sketches` after a
+library change), then done on its own because waiting ~25 s per sketch after a
+library change hurt on the host as well. The rest of that phase — release
+staleness by content key with `sketches --check`, a headless `sketch:check`, the
+jar cache contract and the cloud agent loop — moved to
+[../cloud-dev-environment-plan.md](../cloud-dev-environment-plan.md) §3.10 on
+2026-11-30, where it is postponed with the cloud setup.
 
 - Every lane (release, dev, the `*.node.scala` renderers) compiles against
   `ensureLibJar()`'s key-named jar; `--lib-src` on `sketch` / `sketches` is the
@@ -558,91 +530,17 @@ library change hurt on the host as well.
   findings and phase 0's link check come from links where trivalibs was compiled
   together with the consumer. Part of the given dispatch seen there can be this
   compile-order artifact rather than library design; measure on jar-compiled
-  output, which is now what ships.
+  output, which is now what ships. Recorded there in §2.0.
 
-#### 4.3 `scripts/check-sketch.ts` — headless run and screenshot
+### Phases 5 and 6 — dropped (2026-11-30)
 
-This is how Claude sees the picture in the cloud (§3.6 B there), and a
-repeatable version of phase 2's dev-linker sweep (§4.4), which was done by hand
-in the browser on 2026-11-29. It runs on the host too.
-
-- `bun run sketch:check <path…> | --all [--release] [--wait <ms>]`.
-- Starts its own Vite through `createServer` with this repo's config on a free
-  port, and closes it when done. This is not the user's dev server; `CLAUDE.md`
-  gets that exception spelled out.
-- **Lane chosen explicitly, not by newest-wins.** The plugin gets an option
-  (`devSketchBuild({ lane: 'newest' | 'dev' | 'release' })`); the dev server
-  keeps `newest`, the check passes `dev` (the default: checked casts) or
-  `release`. Without it, a fresh release build in the cloud would win over the
-  dev build that the check is meant to test.
-- Drives Chrome through `puppeteer-core` (one dev dependency, §8.6) with
-  `CHROME_PATH`, which the cloud sets; on the host from the env or a known
-  install path. Flags: `--enable-unsafe-webgpu`, plus
-  `--enable-unsafe-swiftshader` where there is no GPU.
-- For each sketch: load the page, wait (default 3 s), collect `pageerror`,
-  console errors and WebGPU `uncapturederror`s through an init script (the same
-  hooks as `index.html`'s `?debug`, without loading eruda from the CDN). Save a
-  screenshot to `dev-out/<path>/.check.png`, print a table, exit 1 on any error.
-- Claude can read the PNG, so a session can check a change visually without the
-  user. It only covers the first frames: interaction-driven states are not
-  reached.
-- **Unverified:** a WebGPU adapter on SwiftShader in headless Chrome (cloud),
-  and Chrome inside the host's bwrap sandbox (may have to run unsandboxed: a
-  local browser on a private port).
-
-#### 4.4 Jar cache contract with the cloud setup
-
-- Interface: `bun scripts/lib-key.ts` prints the key; a jar at
-  `~/.cache/sketches/trivalibs-<key>.jar` is copied instead of building (done,
-  §5.1). The cloud plan's §3.5 still describes a git-tree key; align its text to
-  the content key.
-- `.sjsir` / `.tasty` carry absolute source paths. A snapshot jar built at the
-  clone path matches as long as sessions clone to the same path
-  (**unverified**); otherwise only positions in stack traces and source maps are
-  affected, not the output.
-
-#### 4.5 Agent loop and docs
-
-§6 gets a cloud column:
-
-| Task                     | Host                                         | Cloud                                                 |
-| ------------------------ | -------------------------------------------- | ----------------------------------------------------- |
-| does this compile        | Metals `compile-file`                        | `bun run sketch:dev <path>` (warm, unsandboxed bloop) |
-| see the picture          | user's browser; `sketch:check` for a sweep   | `bun run sketch:check <path>`, read the PNG           |
-| before handing back      | `bun run sketch <path>`, `sketches --check`  | same, before the push                                 |
-| long tuning run          | user's `sketch:watch`                        | `sketch:watch` as a background command                |
-| check a trivalibs change | `bun run check` + `bun run test` (unchanged) | same                                                  |
-
-- `sketch:watch` in the background: scala-cli's watch stops reacting when its
-  stdin hits EOF (seen while testing phase 1). The script pipes stdin and keeps
-  the pipe open, so this should work as is; verify in the cloud.
-- The `-- --bloop-daemon-dir` passthrough is for the host sandbox only; cloud
-  commands pass nothing.
-- `CLAUDE.md` "Two build lanes": split the agent notes into host (sandbox
-  passthrough, Metals) and cloud (above), so the cloud plan's "Cloud sessions"
-  section can point at them. `README.md`: `sketch:check` and `sketches --check`.
-
-**Exit:** `sketches --check` is clean after one release sweep; the release lane
-decision (4.2) is made with its comparison noted here; `sketch:check --all` has
-run on the host and, once the cloud environment exists, in the cloud, with
-timings for both in a table here.
-
-### Phase 5 — split one sketch, hand the rest to trivalibs
-
-- Split `rooms/columns` or one room template along §4.6 and time the three edit
-  kinds (tunable, shader body, wiring) in the dev lane.
-- Repeat the §2.6 profile on the host with a warm bloop, to replace its cold-JIT
-  milliseconds with real ones.
-- The cost itself is library-side: cheaper expansion of `shade` / `layerShade` /
-  `bind` is planned in `trivalibs/documents/runtime-performance-plan.md`
-  (compile-time section). Nothing in this repo can shorten it except calling
-  those less often per file.
-- Exit: split-sketch timings here; the guideline's wording settled by them.
-
-### Phase 6 — optional, after use
-
-- (Release lane on the jar: moved to phase 4.2.)
-- Source maps in the dev lane (`--js-emit-source-maps`) behind a flag.
+- **Phase 5, split one sketch and time it**, is not a planned step. Splitting a
+  sketch into files is documented in `CLAUDE.md` as an option applied when a
+  sketch's rebuilds hurt; whoever does it then needs no plan for it. The cost of
+  the painter calls themselves is library work, in
+  `trivalibs/documents/runtime-performance-plan.md` (phase 9 there).
+- **Phase 6, source maps in the dev lane** (`--js-emit-source-maps` behind a
+  flag): skipped. The per-class output is readable as it is.
 
 ---
 
@@ -658,6 +556,10 @@ What an agent repeats in a session, and the cheapest correct tool for each:
 
 - `sketch:dev` is the dev lane without `-w`. It writes `dev-out/<path>/` and the
   stamp, so a running browser reloads.
+- Since phase 4 the release build compiles against the same jar: no library
+  compile per sketch either (~5–10 s for a sketch after a library change).
+- The cloud variant of this table (no sandbox, headless check) is in
+  [../cloud-dev-environment-plan.md](../cloud-dev-environment-plan.md) §3.10.4.
 - **A sandboxed scala-cli command costs about 23 s before it does anything**
   (§2.4): its private bloop starts cold every time, and neither the jar nor the
   dev linker changes that. So the compile check goes through Metals, and
@@ -675,8 +577,9 @@ What an agent repeats in a session, and the cheapest correct tool for each:
   edits keep the cost above. Research §6.6.
 - **Keeping GPU resources across reloads** (a content-addressed resource
   registry). Same section; it is what would make module-level HMR meaningful.
-- Sketch setup time after a reload (bakes). Phase 3 measures it; shortening it
-  is sketch and library work.
+- Sketch setup time after a reload (bakes). Phase 3 found reload → finished
+  picture fast even for `rooms/columns`; shortening it further is sketch and
+  library work.
 
 ---
 
@@ -696,17 +599,16 @@ Settled 2026-11-28, all following the recommendations above.
    `smallmodulesfor` alternative, so it can be switched there if 290 requests
    per reload turn out to hurt.
 
-Open, phase 4 (recommendation first):
+4. **Every build compiles against the shared trivalibs jar** (2026-11-29, phase
+   4): release, dev and the offline renderers; `--lib-src` is the one switch
+   back to source. The 22-sketch comparison passed.
 
-4. **Release staleness** (4.1): a committed `main.js.key` per sketch, or a
-   git-history check. Recommended: the key files. The git check misses sources
-   committed together with a stale `main.js`.
-5. ~~**Release lane on the jar** (4.2)~~ — decided 2026-11-29: switched, every
-   lane compiles against the shared jar; the comparison passed (4.2).
-6. **Browser driver for `sketch:check`** (4.3): `puppeteer-core` (one dev
-   dependency), raw CDP over Bun's WebSocket (no dependency, more code), or
-   Playwright (heavier, ships its own browsers). Recommended: `puppeteer-core`
-   with the Chrome already present.
+The two decisions that came with the cloud work (release staleness by key files
+vs. git history; the browser driver for `sketch:check`) moved with it to
+[../cloud-dev-environment-plan.md](../cloud-dev-environment-plan.md) §5.
+
+5. **Phases 5 and 6 dropped** (2026-11-30, §5): splitting sketches is an option
+   used when needed, not a plan step; dev-lane source maps skipped.
 
 ---
 
@@ -753,9 +655,25 @@ stays in the sections they point to.
 - **2026-11-29 — one trivalibs jar for every build.** Release lane, dev lane and
   the offline renderers (`pillars-png.ts`) all compile against the key-named
   jar; `--lib-src` is the single switch back to source, for both lanes. Gate
-  (4.2): 22 sketches built both ways, 16 identical, 4 naming-only, 2 smaller on
-  the jar because a combined compile emits spurious trait `$init$` calls. All 22
-  in 155 s instead of 400 s (sandbox); per sketch after a library change ~5–10 s
-  instead of ~25. Per-process temp jar for concurrent builds. Metals,
+  (phase 4): 22 sketches built both ways, 16 identical, 4 naming-only, 2 smaller
+  on the jar because a combined compile emits spurious trait `$init$` calls. All
+  22 in 155 s instead of 400 s (sandbox); per sketch after a library change
+  ~5–10 s instead of ~25. Per-process temp jar for concurrent builds. Metals,
   `bun run test` and trivalibs' `check`/`test` stay on source. First release
   sweep afterwards rewrites the 22 committed `main.js` once.
+- **2026-11-30 — phase 3 closed.** Warm host timing for a `Columns.scala` edit:
+  2.80–3.45 s after three warm-up edits (6.5 → 5.7 s), matching the sandbox's
+  3.63 s. The earlier 4.7–5.0 s were bloop's JIT warming up.
+- **2026-11-30 — plan wound down for the library work.** The cloud-session part
+  of phase 4 (content-key staleness with `sketches --check`, the headless
+  `sketch:check`, the jar cache contract, the cloud agent loop, decisions §8.4 /
+  §8.6) moved to `cloud-dev-environment-plan.md` §3.10, postponed with the cloud
+  setup; phase 4 here is the release lane on the jar. Phase 5 (measuring a split
+  sketch) waits until the runtime-performance plan is done. Splitting sketches
+  into files stays documented in `CLAUDE.md` and the `write-sketch` skill as an
+  optional technique for when a sketch's rebuilds hurt, never a default. What
+  the runtime plan inherits from here is in its §2.0.
+- **2026-11-30 — closed and archived** to `documents/done/`. Phase 5 dropped
+  (splitting stays an on-demand option, independent of this plan), phase 6
+  (dev-lane source maps) skipped. The lanes are documented for daily use in
+  `CLAUDE.md` and `README.md`; the scripts carry their own comments.

@@ -11,7 +11,7 @@
 //   --full      dev lane: `full` link instead of `dev` (one module per class still)
 // Anything after `--` goes to scala-cli unchanged (e.g. --bloop-daemon-dir).
 //
-// The dev lane never writes main.js. See documents/sketch-dev-build-plan.md.
+// The dev lane never writes main.js
 
 import type { FileSink } from 'bun'
 import { existsSync, watch as watchFs } from 'node:fs'

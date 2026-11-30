@@ -12,7 +12,7 @@
 // dev and release. `--lib-src` in the scripts compiles it from source instead.
 // The one rule to keep: **never rewrite a jar in place**, see `libJarFor`.
 //
-// Two lanes (documents/sketch-dev-build-plan.md):
+// Two lanes:
 // - release: `full` link, `fewestmodules` (both from project.scala), writes the
 //   committed `sketches/<path>/main.js`.
 // - dev: `dev` link, one module per class, writes the git-ignored

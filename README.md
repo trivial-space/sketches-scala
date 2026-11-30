@@ -161,10 +161,9 @@ The compiled `main.js` files are checked into git on purpose: the deployment
 only runs the Vite build over them, so it needs no Scala toolchain. Rebuild a
 sketch before committing changes to its sources.
 
-There are two build lanes
-([documents/sketch-dev-build-plan.md](documents/sketch-dev-build-plan.md)), both
-compiled against one prebuilt trivalibs jar (in `dev-out/.lib/`, rebuilt when
-the library changes), so the library compiles once instead of once per sketch:
+There are two build lanes, both compiled against one prebuilt trivalibs jar (in
+`dev-out/.lib/`, rebuilt when the library changes), so the library compiles once
+instead of once per sketch:
 
 - **release** — `sketch`, `sketches`: optimized single-module `main.js` beside
   the source, committed and deployed.
