@@ -162,14 +162,16 @@ only runs the Vite build over them, so it needs no Scala toolchain. Rebuild a
 sketch before committing changes to its sources.
 
 There are two build lanes
-([documents/sketch-dev-build-plan.md](documents/sketch-dev-build-plan.md)):
+([documents/sketch-dev-build-plan.md](documents/sketch-dev-build-plan.md)), both
+compiled against one prebuilt trivalibs jar (in `dev-out/.lib/`, rebuilt when
+the library changes), so the library compiles once instead of once per sketch:
 
 - **release** — `sketch`, `sketches`: optimized single-module `main.js` beside
   the source, committed and deployed.
-- **dev** — `sketch:watch`, `sketch:dev`: fast `dev` link, one JS module per
-  class, trivalibs from a prebuilt jar, output in the git-ignored
-  `dev-out/<path>/`. It never writes `main.js`; the Vite dev server serves the
-  dev build in its place while it is the newer one.
+- **dev** — `sketch:watch`, `sketch:dev`, `sketches:dev`: fast `dev` link, one
+  JS module per class, output in the git-ignored `dev-out/<path>/`. It never
+  writes `main.js`; the Vite dev server serves the dev build in its place while
+  it is the newer one.
 
 ### Build and serve
 
@@ -192,12 +194,12 @@ completion from the project root works), e.g.
 
 Run `sketch:watch` and `dev` side by side to iterate: Vite serves `sketches/` as
 its root, so each sketch is reachable at its relative path (`/base-triangle/`,
-`/rooms/canvases/`) and reloads once after each finished build. Dev-lane flags:
-`--full` (optimizing link, still one module per class) and `--lib-src`
-(trivalibs as source instead of the jar, for library-heavy sessions). On exit
-the watch tells you if `main.js` is stale; release-build before committing. For
-`bun run build`, [vite.config.ts](vite.config.ts) collects every nested
-`index.html` as an input.
+`/rooms/canvases/`) and reloads once after each finished build. Flags:
+`--lib-src` on any build script (trivalibs as source instead of the jar, for
+library-heavy sessions) and, for the dev lane, `--full` (optimizing link, still
+one module per class). On exit the watch tells you if `main.js` is stale;
+release-build before committing. For `bun run build`,
+[vite.config.ts](vite.config.ts) collects every nested `index.html` as an input.
 
 ### Add a sketch
 

@@ -5,9 +5,10 @@
 //   bun scripts/sketch.ts <path> --dev           dev lane, once → dev-out/<path>/
 //   bun scripts/sketch.ts <path> --watch | -w    dev lane, rebuild on change
 //
-// Dev-lane flags:
-//   --full      `full` link instead of `dev` (one module per class still)
+// Flags:
 //   --lib-src   trivalibs as source input instead of dev-out/.lib/trivalibs-<key>.jar
+//               (both lanes; for sessions that mostly edit the library)
+//   --full      dev lane: `full` link instead of `dev` (one module per class still)
 // Anything after `--` goes to scala-cli unchanged (e.g. --bloop-daemon-dir).
 //
 // The dev lane never writes main.js. See documents/sketch-dev-build-plan.md.
@@ -20,6 +21,7 @@ import {
 	ensureLibJar,
 	finishDevBuild,
 	formatMs,
+	libInput,
 	releaseStale,
 	sketchPackageArgs,
 } from './build.ts'
@@ -34,7 +36,6 @@ const watch = flag('--watch', '-w')
 const dev = watch || flag('--dev')
 const full = flag('--full')
 const libSrc = flag('--lib-src')
-const libJar = flag('--lib-jar')
 
 const rawName = argv.find((a) => !a.startsWith('-'))
 if (!rawName) {
@@ -58,16 +59,11 @@ if (!existsSync(sketchDir)) {
 	process.exit(1)
 }
 
-let jar: string | undefined
-if (dev ? !libSrc : libJar) {
-	const lib = await ensureLibJar(extra)
-	if (!lib.ok) process.exit(1)
-	jar = lib.jar
-}
+let jar = await libInput(libSrc, extra)
 
 const args = () =>
 	dev
-		? devPackageArgs(sketchDir, { watch, full, libSrc, jar, extra })
+		? devPackageArgs(sketchDir, { watch, full, jar, extra })
 		: sketchPackageArgs(sketchDir, { jar, extra })
 
 // stdin is piped in watch mode: scala-cli's watch stops reacting once its

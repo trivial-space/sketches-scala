@@ -204,6 +204,9 @@ inlining.
 | output        | `sketches/<path>/main.js`, committed        | `dev-out/<path>/` (`main.js` + one module per class), git-ignored |
 | consumer      | `vite build` → `dist/` → Cloudflare         | `vite` dev server                                                 |
 
+Since 2026-11-29 the release lane uses the same jar too (phase 4.2, dev log §9);
+`--lib-src` is the source path for both.
+
 `project.scala` stays the single configuration and keeps the release settings,
 so the IDE, tests and release builds are untouched. The dev lane overrides on
 the command line: `--js-mode dev --js-module-split-style smallestmodules`.
@@ -516,20 +519,46 @@ What the cloud changes for the lanes:
   last commit that touched `main.js`. That misses the case the check exists for:
   sources and a stale `main.js` committed together.
 
-#### 4.2 Release lane on the jar
+#### 4.2 Release lane on the jar — done 2026-11-29
 
-Moved up from the old optional phase (now phase 6) because of the command limit.
+Moved up from the old optional phase (now phase 6) because of the command limit,
+then done ahead of the rest of phase 4 because waiting ~25 s per sketch after a
+library change hurt on the host as well.
 
-- `sketchPackageArgs` takes `--jar dev-out/.lib/trivalibs.jar` (via
-  `ensureLibJar`) instead of `trivalibs/src`. `bun run sketches` then pays for
-  the library once (~42 s, or nothing with a cached jar from the snapshot) plus
-  ~4 s per sketch: about 2 min for all 22 instead of 15.
-- **Gate:** build all 22 both ways and compare. Already known: same size, not
-  byte-identical. Find out where they differ (likely only position info or
-  ordering), and compare the screenshots from 4.3. Switch only if they match.
-- `--lib-src` keeps the source path for the release lane too.
-- If the gate fails (§8.5), the release lane stays on source and the cloud runs
-  `bun run sketches` as a background command.
+- Every lane (release, dev, the `*.node.scala` renderers) compiles against
+  `ensureLibJar()`'s key-named jar; `--lib-src` on `sketch` / `sketches` is the
+  source path for both lanes. One `packageArgs` in `scripts/build.ts` builds all
+  argument lists; `libInput(libSrc)` picks the library input.
+- **Gate, run in the sandbox on one trivalibs state:** all 22 sketches
+  release-built from source and against the jar.
+
+  |                     | Source (`trivalibs/src`) |                    Jar |
+  | ------------------- | -----------------------: | ---------------------: |
+  | all 22              |                    400 s |                  155 s |
+  | per sketch, typical |                  14–25 s | 5–10 s (fresh project) |
+
+  The jar was already built for that state (one build: ~4 s on the warm host
+  bloop, ~40 s cold). Output: 16 of 22 `main.js` byte-identical; 4 differ only
+  in minified property names and the order of two `defineProperty` calls; 2
+  (`base-triangle`, `tests/texture-bake`) are ~430 bytes **smaller** on the jar.
+  A clean source build reproduces the source variant, so it is not zinc state.
+  Cause: the IR of library classes differs with the compile set. In the combined
+  compile (library + `src/` + sketch) scalac emits a trait-initializer call
+  (`$init$`) in `Quat$given_Vec4Mutable_Quat$`; compiled alone it does not.
+  Without it the optimizer inlines the `Vec4Base` accessors in `quatMul`
+  (`q.w * p.x` instead of `x$2.P(q) * x$2.Q(p)`) and the `Quat` fields keep
+  their names. No semantic difference; the jar build is the leaner one.
+
+- Release lane on the jar reproduces the comparison build byte for byte;
+  `--lib-src` reproduces the clean source build.
+- Concurrent jar builds (a watch plus `sketches --stale`): each process builds
+  to its own `.building-<pid>.jar` and renames it to the key; verified with two
+  parallel builds, one valid jar left.
+- Consequence for `trivalibs/documents/runtime-performance-plan.md`: its §2.1
+  findings and phase 0's link check come from links where trivalibs was compiled
+  together with the consumer. Part of the given dispatch seen there can be this
+  compile-order artifact rather than library design; measure on jar-compiled
+  output, which is now what ships.
 
 #### 4.3 `scripts/check-sketch.ts` — headless run and screenshot
 
@@ -672,9 +701,8 @@ Open, phase 4 (recommendation first):
 4. **Release staleness** (4.1): a committed `main.js.key` per sketch, or a
    git-history check. Recommended: the key files. The git check misses sources
    committed together with a stale `main.js`.
-5. **Release lane on the jar** (4.2): switch once the 22-sketch comparison
-   matches, or keep source inputs and run `sketches` in the background in the
-   cloud. Recommended: switch, gated by the comparison.
+5. ~~**Release lane on the jar** (4.2)~~ — decided 2026-11-29: switched, every
+   lane compiles against the shared jar; the comparison passed (4.2).
 6. **Browser driver for `sketch:check`** (4.3): `puppeteer-core` (one dev
    dependency), raw CDP over Bun's WebSocket (no dependency, more code), or
    Playwright (heavier, ships its own browsers). Recommended: `puppeteer-core`
@@ -722,3 +750,12 @@ stays in the sections they point to.
   edit in `trivalibs/CLAUDE.md`, "Diagnosing bundle size". No jar or dev-lane
   machinery: examples compile `src` + `examples` as one project, where the
   stale-inline problem does not occur.
+- **2026-11-29 — one trivalibs jar for every build.** Release lane, dev lane and
+  the offline renderers (`pillars-png.ts`) all compile against the key-named
+  jar; `--lib-src` is the single switch back to source, for both lanes. Gate
+  (4.2): 22 sketches built both ways, 16 identical, 4 naming-only, 2 smaller on
+  the jar because a combined compile emits spurious trait `$init$` calls. All 22
+  in 155 s instead of 400 s (sandbox); per sketch after a library change ~5–10 s
+  instead of ~25. Per-process temp jar for concurrent builds. Metals,
+  `bun run test` and trivalibs' `check`/`test` stay on source. First release
+  sweep afterwards rewrites the 22 committed `main.js` once.

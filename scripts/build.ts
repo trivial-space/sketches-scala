@@ -1,17 +1,23 @@
-// Shared sketch-compiling configuration. scripts/sketch.ts (single sketch) and
-// scripts/sketches.ts (all sketches) build through this so the scala-cli
-// inputs/flags stay identical.
+// Shared sketch-compiling configuration. scripts/sketch.ts (single sketch),
+// scripts/sketches.ts (all sketches) and the offline renderers build through
+// this so the scala-cli inputs/flags stay identical.
 //
-// Each sketch builds in isolation: only its own dir + the shared src + the
-// trivalibs submodule src + project.scala contribute to its bundle — never a
-// bare ".", which would pull in unrelated sources.
+// Each sketch builds in isolation: only its own dir + the shared src +
+// trivalibs + project.scala contribute to its bundle — never a bare ".", which
+// would pull in unrelated sources.
+//
+// trivalibs comes from one prebuilt library jar for every lane, named by a
+// content key of its sources (`ensureLibJar`). Compiled once per library
+// state instead of once per sketch project, and the same compiled library in
+// dev and release. `--lib-src` in the scripts compiles it from source instead.
+// The one rule to keep: **never rewrite a jar in place**, see `libJarFor`.
 //
 // Two lanes (documents/sketch-dev-build-plan.md):
-// - release: `full` link, `fewestmodules`, trivalibs from source, writes the
-//   committed `sketches/<path>/main.js`. Settings come from project.scala.
-// - dev: `dev` link, one module per class, trivalibs from a prebuilt library
-//   jar, writes the git-ignored `dev-out/<path>/`. Served by the Vite plugin in
-//   vite.config.ts in place of the committed main.js.
+// - release: `full` link, `fewestmodules` (both from project.scala), writes the
+//   committed `sketches/<path>/main.js`.
+// - dev: `dev` link, one module per class, writes the git-ignored
+//   `dev-out/<path>/`. Served by the Vite plugin in vite.config.ts in place of
+//   the committed main.js.
 //
 // `*.node.scala` files are offline renderers (driven by a sibling `*.ts` script
 // via node-webgpu) and stay out of the browser bundle; see `nodePackageArgs`.
@@ -58,17 +64,18 @@ const sketchInputs = (sketchDir: string): string[] => {
 		.map((f) => join(sketchDir, f))
 }
 
-type PackageOpts = {
-	watch?: boolean
-	/** trivalibs as this jar instead of `trivalibs/src` (`ensureLibJar().jar`). */
+export type PackageOpts = {
+	/** The trivalibs jar (`ensureLibJar().jar`); `undefined` = `trivalibs/src`. */
 	jar?: string
+	watch?: boolean
+	/** Passed through to scala-cli, e.g. `--bloop-daemon-dir …`. */
 	extra?: string[]
 }
 
 const packageArgs = (
 	inputs: string[],
 	out: string,
-	opts: PackageOpts = {},
+	opts: PackageOpts & { link?: string[] },
 ) => [
 	'--power',
 	'package',
@@ -78,6 +85,7 @@ const packageArgs = (
 	'project.scala',
 	...(opts.jar ? ['--jar', opts.jar] : []),
 	'--js',
+	...(opts.link ?? []),
 	'-o',
 	out,
 	'-f',
@@ -92,21 +100,25 @@ export const sketchPackageArgs = (
 ): string[] =>
 	packageArgs(sketchInputs(sketchDir), join(sketchDir, 'main.js'), opts)
 
-/** The whole sketch dir, `*.node.scala` included, bundled to `out`. */
-export const nodePackageArgs = (sketchDir: string, out: string): string[] =>
-	packageArgs([sketchDir], out)
+/** Dev lane: `dev-out/<path>/main.js` + one module per class. */
+export const devPackageArgs = (
+	sketchDir: string,
+	/** `full`: `full` link instead of `dev` (still one module per class). */
+	opts: PackageOpts & { full?: boolean } = {},
+): string[] =>
+	packageArgs(sketchInputs(sketchDir), devOutDir(sketchDir), {
+		...opts,
+		link: [...(opts.full ? [] : ['--js-mode', 'dev']), ...devSplitArgs],
+	})
 
-export type DevOpts = {
-	watch?: boolean
-	/** `full` link instead of `dev` (still one module per class). */
-	full?: boolean
-	/** trivalibs as source input instead of the jar. */
-	libSrc?: boolean
-	/** The trivalibs jar (`ensureLibJar().jar`); required unless `libSrc`. */
-	jar?: string
-	/** Passed through to scala-cli, e.g. `--bloop-daemon-dir …`. */
-	extra?: string[]
-}
+/** The whole sketch dir, `*.node.scala` included, bundled to `out`. */
+export const nodePackageArgs = (
+	sketchDir: string,
+	out: string,
+	opts: PackageOpts = {},
+): string[] => packageArgs([sketchDir], out, opts)
+
+// ---- dev output ----
 
 export const devOutDir = (sketchDir: string) =>
 	join(devOutRoot, relative('sketches', sketchDir))
@@ -152,28 +164,6 @@ export const finishDevBuild = (sketchDir: string) => {
 	touchDevStamp(sketchDir)
 }
 
-/** Dev lane: `dev-out/<path>/main.js` + one module per class. */
-export const devPackageArgs = (
-	sketchDir: string,
-	opts: DevOpts = {},
-): string[] => [
-	'--power',
-	'package',
-	...sketchInputs(sketchDir),
-	'src',
-	...(opts.libSrc ? ['trivalibs/src'] : []),
-	'project.scala',
-	...(opts.libSrc ? [] : ['--jar', opts.jar ?? libJarFor(libKey())]),
-	'--js',
-	...(opts.full ? [] : ['--js-mode', 'dev']),
-	...devSplitArgs,
-	'-o',
-	devOutDir(sketchDir),
-	'-f',
-	...(opts.watch ? ['-w'] : []),
-	...(opts.extra ?? []),
-]
-
 // ---- staleness ----
 
 /** Newest mtime (ms) of the given files / dirs (recursive); 0 if none. */
@@ -210,7 +200,7 @@ export const releaseStale = (sketchDir: string): boolean =>
 // ---- trivalibs library jar ----
 
 /**
- * The jar for a key. Named by key, not overwritten in place: zinc does not
+ * The jar for a key. Named by key, never rewritten in place: zinc does not
  * recompile a sketch when a jar's content changes under the same path if the
  * change sits in a `private inline` helper (private members are not in the API
  * it compares), so the sketch would keep the old inlined code. A new path is a
@@ -227,7 +217,8 @@ export const libJarCache = (key: string) =>
  * Content key of the jar's sources: paths + contents of every `.scala` file
  * under `trivalibs/src`, plus `project.scala`. Unlike mtimes it survives
  * checkouts, branch switches and fresh clones. `bun scripts/lib-key.ts`
- * prints it.
+ * prints it. Not covered: the scala-cli version; delete `dev-out/.lib` after
+ * upgrading it.
  */
 export const libKey = (): string => {
 	const files = ['project.scala']
@@ -247,7 +238,8 @@ export const libKey = (): string => {
 	return hash.digest('hex').slice(0, 16)
 }
 
-const libJarBuilding = join(libJarDir, 'trivalibs-building.jar')
+/** Per process, so two scripts building at once do not share a file. */
+const libJarTemp = join(libJarDir, `.building-${process.pid}.jar`)
 
 export const libJarArgs = (out: string, extra: string[] = []): string[] => [
 	'--power',
@@ -282,7 +274,10 @@ const buildLibJar = async (
 	return ok
 }
 
-/** Delete every key-named jar except `keep`. */
+/**
+ * Delete every key-named jar except `keep`. Another running watch may still
+ * use one; its own trivalibs watcher moves it to the new jar.
+ */
 const pruneLibJars = (keep: string) => {
 	for (const file of readdirSync(libJarDir)) {
 		const path = join(libJarDir, file)
@@ -292,9 +287,9 @@ const pruneLibJars = (keep: string) => {
 
 /**
  * The jar for the current sources (`jar`): kept if it exists, else copied
- * from the cache, else built. `changed` says whether it is a new one. A build
- * goes to a temporary path and only gets the key's name if the sources did
- * not change meanwhile; otherwise it builds again.
+ * from the cache, else built. `changed` says whether it is a new one. Both go
+ * to a temporary path first and get the key's name by rename; a build only
+ * gets it if the sources did not change meanwhile, otherwise it builds again.
  */
 export const ensureLibJar = async (
 	extra: string[] = [],
@@ -305,11 +300,11 @@ export const ensureLibJar = async (
 	if (existsSync(jar)) return { ok: true, changed: false, jar }
 	const cached = libJarCache(key)
 	if (existsSync(cached)) {
-		copyFileSync(cached, jar)
+		copyFileSync(cached, libJarTemp)
 		console.log(`trivalibs jar from ${cached}`)
 	} else {
 		while (true) {
-			if (!(await buildLibJar(libJarBuilding, extra))) {
+			if (!(await buildLibJar(libJarTemp, extra))) {
 				return { ok: false, changed: false, jar }
 			}
 			const after = libKey()
@@ -317,8 +312,22 @@ export const ensureLibJar = async (
 			key = after
 			jar = libJarFor(key)
 		}
-		renameSync(libJarBuilding, jar)
 	}
+	renameSync(libJarTemp, jar)
 	pruneLibJars(jar)
 	return { ok: true, changed: true, jar }
+}
+
+/**
+ * The library input for a script run: the jar, or `undefined` for
+ * `trivalibs/src` when `libSrc`. Exits on a failed jar build.
+ */
+export const libInput = async (
+	libSrc: boolean,
+	extra: string[] = [],
+): Promise<string | undefined> => {
+	if (libSrc) return undefined
+	const lib = await ensureLibJar(extra)
+	if (!lib.ok) process.exit(1)
+	return lib.jar
 }

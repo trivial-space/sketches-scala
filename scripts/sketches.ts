@@ -1,23 +1,24 @@
 #!/usr/bin/env bun
 // Build every sketch, each in isolation (only its own dir + shared src +
-// trivalibs/src contribute to its bundle). Walks sketches/ for any directory
-// holding a .scala file and compiles them one by one.
-// Usage: bun scripts/sketches.ts [path/from/sketches] [--continue|-k] [--stale] [--dev [--full] [--lib-src]] [-- <scala-cli args>]
+// trivalibs contribute to its bundle), all against one trivalibs jar. Walks
+// sketches/ for any directory holding a .scala file and compiles them one by
+// one.
+// Usage: bun scripts/sketches.ts [path/from/sketches] [--continue|-k] [--stale] [--dev [--full]] [--lib-src] [-- <scala-cli args>]
 //   optional path scopes the walk to a subtree (e.g. "rooms")
 //   --continue / -k keeps going after a failure instead of stopping
 //   --stale only rebuilds sketches whose sources (own dir, src/, trivalibs/src,
 //     project.scala) are newer than their main.js — what dev-lane sessions
 //     (sketch:watch, sketch:dev) leave behind (release lane only)
-//   --dev builds the dev lane (dev-out/<path>/) instead of main.js, against
-//     one trivalibs jar; --full / --lib-src as in scripts/sketch.ts
+//   --dev builds the dev lane (dev-out/<path>/) instead of main.js
+//   --full / --lib-src as in scripts/sketch.ts
 
 import { existsSync, readdirSync } from 'node:fs'
 import { join, normalize, relative } from 'node:path'
 import {
 	devPackageArgs,
-	ensureLibJar,
 	finishDevBuild,
 	formatMs,
+	libInput,
 	releaseStale,
 	sketchPackageArgs,
 } from './build.ts'
@@ -30,7 +31,6 @@ const keepGoing = argv.includes('--continue') || argv.includes('-k')
 const dev = argv.includes('--dev')
 const full = argv.includes('--full')
 const libSrc = argv.includes('--lib-src')
-const libJar = argv.includes('--lib-jar')
 const staleOnly = argv.includes('--stale')
 if (dev && staleOnly) {
 	console.error('--stale is for the release lane; drop it or --dev')
@@ -79,17 +79,12 @@ if (sketchDirs.length === 0) {
 	process.exit(0)
 }
 
-let jar: string | undefined
-if (dev ? !libSrc : libJar) {
-	const lib = await ensureLibJar(extra)
-	if (!lib.ok) process.exit(1)
-	jar = lib.jar
-}
+const jar = await libInput(libSrc, extra)
 
 const build = async (sketchDir: string): Promise<boolean> => {
 	const start = performance.now()
 	const args = dev
-		? devPackageArgs(sketchDir, { full, libSrc, jar, extra })
+		? devPackageArgs(sketchDir, { full, jar, extra })
 		: sketchPackageArgs(sketchDir, { jar, extra })
 	const proc = Bun.spawn(['scala-cli', ...args], {
 		stdout: 'inherit',

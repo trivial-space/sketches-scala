@@ -9,7 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { create } from 'webgpu'
-import { nodePackageArgs } from '../../../scripts/build.ts'
+import { libInput, nodePackageArgs } from '../../../scripts/build.ts'
 import { encodePng } from '../../../trivalibs/examples/example_helpers/png.ts'
 import type { PixelImage } from '../../../trivalibs/examples/example_helpers/pixels.d.ts'
 
@@ -30,8 +30,10 @@ const outDir = join(import.meta.dir, 'renders')
 mkdirSync(bundleDir, { recursive: true })
 mkdirSync(outDir, { recursive: true })
 
+process.chdir(root)
+const jar = await libInput(false)
 const build = Bun.spawnSync(
-	['scala-cli', ...nodePackageArgs(sketchDir, bundle)],
+	['scala-cli', ...nodePackageArgs(sketchDir, bundle, { jar })],
 	{
 		cwd: root,
 		stdout: 'inherit',

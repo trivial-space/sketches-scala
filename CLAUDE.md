@@ -40,17 +40,23 @@ dotted file name breaks the top-level package object.
 
 (`documents/sketch-dev-build-plan.md`)
 
-- **Release** (`sketch`, `sketches`): `jsMode full`, `fewestmodules`, trivalibs
-  from source, writes the committed `sketches/<path>/main.js`. Settings come
-  from `project.scala`. This is what ships; it is a deliberate call, never a
-  side effect of watching.
-- **Dev** (`sketch:watch`, `sketch:dev`): `dev` link, one module per class,
-  trivalibs from a prebuilt jar (`dev-out/.lib/trivalibs-<key>.jar`, named by a
-  content hash of `trivalibs/src` + `project.scala`; on a trivalibs edit during
-  a watch the script builds the new jar and restarts the watch on it), output in
-  the git-ignored `dev-out/<path>/`. Flags: `--full` (full link, still split),
-  `--lib-src` (trivalibs as source, for library-heavy sessions). The split style
-  is one constant, `devSplitArgs` in `scripts/build.ts`.
+Every build compiles against **one prebuilt trivalibs jar**,
+`dev-out/.lib/trivalibs-<key>.jar`, named by a content hash of `trivalibs/src` +
+`project.scala`. It is built once per library state instead of once per sketch,
+and dev and release use the same compiled library. A jar is never rewritten in
+place: a new path is what makes zinc recompile code inlined from the library
+(see `libJarFor` in `scripts/build.ts`). `--lib-src` on any script compiles
+trivalibs from source instead, for sessions that mostly edit the library. Metals
+and the tests always compile from source.
+
+- **Release** (`sketch`, `sketches`): `jsMode full`, `fewestmodules`, writes the
+  committed `sketches/<path>/main.js`. Settings come from `project.scala`. This
+  is what ships; it is a deliberate call, never a side effect of watching.
+- **Dev** (`sketch:watch`, `sketch:dev`, `sketches:dev`): `dev` link, one module
+  per class, output in the git-ignored `dev-out/<path>/`. On a trivalibs edit
+  during a watch the script builds the new jar and restarts the watch on it.
+  `--full`: full link, still split. The split style is one constant,
+  `devSplitArgs` in `scripts/build.ts`.
 
 The Vite dev server serves `dev-out/<path>/main.js` in place of the committed
 one while its `.built` stamp is newer, and reloads the page once per finished
