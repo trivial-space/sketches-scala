@@ -109,7 +109,7 @@ bun install --frozen-lockfile || npm install --no-save || true
 
 # fill the coursier cache: compiler, Scala.js, linker binary, bloop, deps
 mkdir -p ~/.cache/sketches
-key=$(bun scripts/lib-key.ts)
+key=$(bun -e "import { libKey } from './scripts/build.ts'; console.log(libKey())")
 scala-cli --power package --library trivalibs/src project.scala \
   -o ~/.cache/sketches/trivalibs-$key.jar -f
 scala-cli --power bloop exit || true
@@ -181,9 +181,9 @@ delivers (its §5.1 and phase 4, done 2026-11-28 to 11-30):
 - **Content-keyed jar, done.** The key is a sha256 over paths + contents of
   every `.scala` under `trivalibs/src` plus `project.scala` — the files
   directly, not git trees, so dirty and untracked files count and no git call is
-  needed. It names the jar: `dev-out/.lib/trivalibs-<key>.jar`.
-  `bun scripts/lib-key.ts` prints it (used by §3.2's setup script). Fixes branch
-  switches and checkouts locally too.
+  needed. It names the jar: `dev-out/.lib/trivalibs-<key>.jar`. `libKey()` in
+  `scripts/build.ts` computes it; §3.2's setup script calls it inline through
+  `bun -e`. Fixes branch switches and checkouts locally too.
 - **Prebuilt jar lookup, done.** Before building, `ensureLibJar()` copies
   `~/.cache/sketches/trivalibs-<key>.jar` if present. In a cloud session whose
   trivalibs matches the snapshot, the first build skips the 30,000-line library
@@ -364,7 +364,8 @@ sweep on the host.
 
 #### 3.10.3 Jar cache contract with the setup script
 
-- Interface (done): `bun scripts/lib-key.ts` prints the key; a jar at
+- Interface (done): `libKey()` in `scripts/build.ts` gives the key (from the
+  shell: `bun -e "import { libKey } from './scripts/build.ts'; …"`); a jar at
   `~/.cache/sketches/trivalibs-<key>.jar` is copied instead of building. §3.2's
   setup script builds exactly that file.
 - `.sjsir` / `.tasty` carry absolute source paths. A snapshot jar built at the
@@ -419,9 +420,9 @@ One throwaway session in the default environment. Record here:
 
 ### Phase 1 — repo
 
-`scripts/cloud/setup.sh`, `scripts/cloud/session-start.sh` (`scripts/lib-key.ts`
-exists); `.gitignore` and the tracked `.claude/` parts (§3.4); `CLAUDE.md` cloud
-section and promoted rules; GitHub rulesets.
+`scripts/cloud/setup.sh`, `scripts/cloud/session-start.sh`; `.gitignore` and the
+tracked `.claude/` parts (§3.4); `CLAUDE.md` cloud section and promoted rules;
+GitHub rulesets.
 
 ### Phase 2 — environment
 

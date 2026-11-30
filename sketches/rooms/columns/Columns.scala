@@ -116,7 +116,7 @@ val PaintTexScale = 56.0
 // meters
 val GrainSize = 0.03
 // ± alpha modulation, as a fraction of PaintAlpha
-val GrainStrength = 0.21
+val GrainStrength = 0.2
 
 // ---- mirror, bloom ----
 val ReflStrength = 0.25

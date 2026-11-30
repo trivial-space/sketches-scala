@@ -216,8 +216,8 @@ export const libJarCache = (key: string) =>
 /**
  * Content key of the jar's sources: paths + contents of every `.scala` file
  * under `trivalibs/src`, plus `project.scala`. Unlike mtimes it survives
- * checkouts, branch switches and fresh clones. `bun scripts/lib-key.ts`
- * prints it. Not covered: the scala-cli version; delete `dev-out/.lib` after
+ * checkouts, branch switches and fresh clones. Not covered: the scala-cli
+ * version; delete `dev-out/.lib` after
  * upgrading it.
  */
 export const libKey = (): string => {
