@@ -77,8 +77,8 @@ def familyBeams(
     if o > maxO then maxO = o
     i += 1
   val out = Arr[Beam]()
-  var k = Math.ceil((minO - f.phase) / f.spacing).toDouble
-  val kMax = Math.floor((maxO - f.phase) / f.spacing).toDouble
+  var k = ((minO - f.phase) / f.spacing).ceil
+  val kMax = ((maxO - f.phase) / f.spacing).floor
   while k <= kMax do
     val off = f.phase + k * f.spacing
     val origin = Vec2(nx * off, nz * off)
@@ -358,8 +358,7 @@ class BeamAtlas(val beams: Arr[Beam], clip: Boundary):
       alongScale: Double,
       crossScale: Double,
   ): (width: Int, height: Int) =
-    val rowTexels =
-      Math.max(1.0, Math.round(bandWorld * crossScale).toDouble).toInt
+    val rowTexels = (bandWorld * crossScale).round.max(1.0).toInt
     (width = (maxLen * alongScale).toInt, height = rows * rowTexels)
 
   /** Position across the unrolled cross-section, in METERS, from a fragment's

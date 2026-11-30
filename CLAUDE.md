@@ -428,9 +428,12 @@ with `x == null` / `x != null` (see `trivalibs/CLAUDE.md`, "No `Option`").
   line — no collapsing pairs of statements onto a single line.
 - when working with typeclasses, use [T: Typeclass] notation instead of
   [T](using Typeclass[T]) where possible
-- When doing floating point math, prefer trivalibs NumExt extensions instead of
-  math library methods if possible. I.e. `x.sin` instead of `math.sin(x)`,
-  `x.sqrt` instead of `math.sqrt(x)`, etc.
+- Floating point math goes through trivalibs' NumExt extensions, never `Math.*`
+  / `math.*` / `js.Math.*`: `x.sin` instead of `math.sin(x)`, `x.round` instead
+  of `Math.round(x)`, `a.max(b)` instead of `Math.max(a, b)`. NumExt picks the
+  JS-native form; `java.lang.Math.round(Double)`, for one, returns a `Long` and
+  runs through emulated 64-bit integers. If an op is missing, add it to NumExt
+  (see `trivalibs/CLAUDE.md`).
 - **`u` / `v` / `uv` mean normalized `[0,1]` texture coordinates — nothing
   else.** A parameter carrying world units (meters) gets an explicit name saying
   what it measures and from where: `centerHeight`, `centerFromLeft`,

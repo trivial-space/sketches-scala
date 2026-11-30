@@ -125,7 +125,7 @@ val ArrisSoften = 0.02
   * beam.
   */
 def snapHalfExtent(wanted: Double): Double =
-  val k = Math.round((wanted - StripWidth / 2.0) / GridSpacing).toDouble
+  val k = ((wanted - StripWidth / 2.0) / GridSpacing).round
   k * GridSpacing + StripWidth / 2.0
 
 // Room extents are DERIVED, not authored — tune the wanted values, read the

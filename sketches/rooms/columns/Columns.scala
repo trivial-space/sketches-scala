@@ -309,8 +309,8 @@ def renderVertex(pos: Vec3, uv: Vec2, f: Face, fromLeft: Double) =
 
 def texSize(widthM: Double, heightM: Double, scale: Double) =
   (
-    w = Math.ceil(widthM * scale).toInt.max(1),
-    h = Math.ceil(heightM * scale).toInt.max(1),
+    w = (widthM * scale).ceil.toInt.max(1),
+    h = (heightM * scale).ceil.toInt.max(1),
   )
 
 def checkTexSize(label: String, w: Int, h: Int): Unit =
@@ -563,7 +563,7 @@ def roomsColumns(canvas: HTMLCanvasElement): Unit =
     val slabBounds =
       (minX = 0.0, minZ = 0.0, maxX = slabAreaSize, maxZ = slabAreaSize)
     val slabForm = form(Arr(planeQuad(slabBounds, 0.0, faceUp = false)))
-    val slabPx = Math.ceil(slabAreaSize * SlabTexScale).toInt
+    val slabPx = (slabAreaSize * SlabTexScale).ceil.toInt
     checkTexSize("slab area", slabPx, slabPx)
     val slabTex = TextureBaker.bakeBlock(p, slabForm, slabPx, slabPx):
       (_, _, uv, out) =>
@@ -948,8 +948,8 @@ def roomsColumns(canvas: HTMLCanvasElement): Unit =
 
     val floorW = bounds.maxX - bounds.minX
     val floorD = bounds.maxZ - bounds.minZ
-    val piecesX = Math.ceil(floorW * AmbienceTexScale / MaxTexSize).toInt
-    val piecesZ = Math.ceil(floorD * AmbienceTexScale / MaxTexSize).toInt
+    val piecesX = (floorW * AmbienceTexScale / MaxTexSize).ceil.toInt
+    val piecesZ = (floorD * AmbienceTexScale / MaxTexSize).ceil.toInt
     for
       ix <- 0 until piecesX
       iz <- 0 until piecesZ

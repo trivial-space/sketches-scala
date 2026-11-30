@@ -43,7 +43,7 @@ extension (w: Wall)
     * orientation, and a second copy of the same fact is a thing that can drift
     * out of step with it. Costs one `atan2` per hung piece, at build time.
     */
-  def rotY: Double = Math.atan2(w.inwardNormal.x, w.inwardNormal.z)
+  def rotY: Double = w.inwardNormal.x.atan2(w.inwardNormal.z)
 
   /** The wall's quad in world space, UV [0,1] (tl = (0,0), `v` down). */
   def quad: Quad[RoomVertex] =
