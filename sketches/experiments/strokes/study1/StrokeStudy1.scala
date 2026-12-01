@@ -127,7 +127,7 @@ def canvasWeave(canvasPos: Vec2Expr): FloatExpr =
   (currGrain + threads * 0.6) / 1.6
 
 /* The stroke line, in canvas units with y down. */
-def strokeGeometry(aspect: Double): Arr[BufferedGeometry[LineAttribsBuffer]] =
+def strokeGeometry(aspect: Double): Arr[BufferedGeometry[LineAttribs]] =
   def randWidth(): Double = randInRange(WidthMin, WidthMax)
 
   val line = Line(WidthMin)

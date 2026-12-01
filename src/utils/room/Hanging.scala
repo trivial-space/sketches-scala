@@ -66,8 +66,8 @@ case class PaintingSpec(
 case class Painting(
     wall: Wall,
     shape: AnyShape,
-    model: BufferBinding[Mat4, ?],
-    shadowRect: BufferBinding[Vec4, ?], // UV (centerU, centerV, halfU, halfV)
+    model: BufferBinding[Mat4],
+    shadowRect: BufferBinding[Vec4], // UV (centerU, centerV, halfU, halfV)
     shadowFade: Vec2, // per-axis penumbra width, in UV
     shadowStrength: Double, // center darkening, already dimmed for this piece
     basePos: Vec3, // resting world position

@@ -101,7 +101,7 @@ def stripePattern(v: FloatExpr, d: FloatExpr, u: FloatExpr): FloatExpr =
     else if Mode.id == DebugMode.Grid.id then across * along
     else across
 
-def strokeGeometry(aspect: Double): Arr[BufferedGeometry[LineAttribsBuffer]] =
+def strokeGeometry(aspect: Double): Arr[BufferedGeometry[LineAttribs]] =
   def randWidth(): Double = randInRange(WidthMin, WidthMax)
 
   val line = Line(WidthMin)

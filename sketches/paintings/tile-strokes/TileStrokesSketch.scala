@@ -274,7 +274,7 @@ def tileStrokes(canvas: HTMLCanvasElement): Unit =
 
     // ---- painting operations ---------------------------------------------
 
-    val NoGeometry = Arr[BufferedGeometry[LineAttribsBuffer]]()
+    val NoGeometry = Arr[BufferedGeometry[LineAttribs]]()
 
     /** Draw `stroke` into strokePanel, up to point `ptIdx` of segment `segIdx`
       * plus `frac` of the way to the next point. The panel clears first, so

@@ -96,9 +96,9 @@ case class PaintingSpec(
   * `baseRect` are the resting values the sway offsets from.
   */
 case class Painting(
-    model: BufferBinding[Mat4, ?],
+    model: BufferBinding[Mat4],
     shape: AnyShape,
-    shadowRect: BufferBinding[Vec4, ?], // UV (centerX, centerY, halfW, halfH)
+    shadowRect: BufferBinding[Vec4], // UV (centerX, centerY, halfW, halfH)
     shadowFade: Vec2, // per-axis penumbra width in UV
     basePos: Vec3, // resting world position (sway offsets Y from here)
     baseRect: Vec4, // resting shadow rect (sway moves centerY)

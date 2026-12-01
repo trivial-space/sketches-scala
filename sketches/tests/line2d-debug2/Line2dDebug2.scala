@@ -82,7 +82,7 @@ val InkColor = Vec3(0.1, 0.25, 0.85)
 val Ground = 0.97
 
 /** A symmetric V centred in the canvas, apex pointing left, opening right. */
-def cornerGeometry(aspect: Double): Arr[BufferedGeometry[LineAttribsBuffer]] =
+def cornerGeometry(aspect: Double): Arr[BufferedGeometry[LineAttribs]] =
   val apex = Vec2(aspect * 0.5 - ArmLength * 0.45, 0.5)
   // `TurnAngle` is a deviation, as `splitAtAngle` takes it: the arms sit at
   // half the interior angle either side of the axis
