@@ -409,6 +409,7 @@ Metals only loads one config:
 //> using exclude trivalibs/project.scala
 //> using exclude trivalibs/test/**
 //> using exclude trivalibs/examples/**
+//> using exclude trivalibs/bench/**
 ```
 
 It also sets `//> using option -Yexplicit-nulls`, which must stay: trivalibs'

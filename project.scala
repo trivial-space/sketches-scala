@@ -14,6 +14,7 @@
 //> using exclude trivalibs/project.scala
 //> using exclude trivalibs/test/**
 //> using exclude trivalibs/examples/**
+//> using exclude trivalibs/bench/**
 
 //> using dep org.scala-js::scalajs-dom::2.8.1
 

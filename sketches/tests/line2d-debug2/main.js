@@ -1418,8 +1418,13 @@ $p.ei = (function(aspect) {
       var x0 = i;
       var t = (x0 / $m_Lsketches_tests_line2d\uff3fdebug2_Line2dDebug2$package$().at);
       var d = ($m_Lsketches_tests_line2d\uff3fdebug2_Line2dDebug2$package$().b0 * t);
-      var other = new $c_Ltrivalibs_graphics_math_cpu_Vec2((d * (+Math.cos(half))), ((-d) * (+Math.sin(half))));
-      line.ck(new $c_Ltrivalibs_graphics_math_cpu_Vec2((apex.a + other.a), (apex.b + other.b)), $p_Lsketches_tests_line2d\uff3fdebug2_Line2dDebug2$package$__widthAt$1__D__D(this, t));
+      var x$2 = (d * (+Math.cos(half)));
+      var y = ((-d) * (+Math.sin(half)));
+      var x$3 = 0.0;
+      var y$1 = 0.0;
+      x$3 = x$2;
+      y$1 = y;
+      line.ck(new $c_Ltrivalibs_graphics_math_cpu_Vec2((apex.a + x$3), (apex.b + y$1)), $p_Lsketches_tests_line2d\uff3fdebug2_Line2dDebug2$package$__widthAt$1__D__D(this, t));
       if ((i === 1)) {
         break;
       }
@@ -1434,8 +1439,13 @@ $p.ei = (function(aspect) {
       var x0$1 = i$1;
       var t$1 = (x0$1 / $m_Lsketches_tests_line2d\uff3fdebug2_Line2dDebug2$package$().at);
       var d$1 = ($m_Lsketches_tests_line2d\uff3fdebug2_Line2dDebug2$package$().b0 * t$1);
-      var other$1 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((d$1 * (+Math.cos(half))), (d$1 * (+Math.sin(half))));
-      line.ck(new $c_Ltrivalibs_graphics_math_cpu_Vec2((apex.a + other$1.a), (apex.b + other$1.b)), $p_Lsketches_tests_line2d\uff3fdebug2_Line2dDebug2$package$__widthAt$1__D__D(this, t$1));
+      var x$6 = (d$1 * (+Math.cos(half)));
+      var y$3 = (d$1 * (+Math.sin(half)));
+      var x$7 = 0.0;
+      var y$4 = 0.0;
+      x$7 = x$6;
+      y$4 = y$3;
+      line.ck(new $c_Ltrivalibs_graphics_math_cpu_Vec2((apex.a + x$7), (apex.b + y$4)), $p_Lsketches_tests_line2d\uff3fdebug2_Line2dDebug2$package$__widthAt$1__D__D(this, t$1));
       if ((i$1 === end)) {
         break;
       }
@@ -1795,12 +1805,17 @@ $p.fr = (function(line, smoothDepth, smoothAngleThreshold, smoothMinLength, tota
       var prevDir = src[((i - 1) | 0)].d;
       if (((prevDir.a !== v.d.a) || (prevDir.b !== v.d.b))) {
         var prevNormal = $m_Ltrivalibs_graphics_geometry_line2d$package$().dU(prevDir);
-        var v$1 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((nextNormal.a + prevNormal.a), (nextNormal.b + prevNormal.b));
-        var p$proxy1 = ((v$1.a * v$1.a) + (v$1.b * v$1.b));
+        var x = (nextNormal.a + prevNormal.a);
+        var y = (nextNormal.b + prevNormal.b);
+        var x$1 = 0.0;
+        var y$1 = 0.0;
+        x$1 = x;
+        y$1 = y;
+        var p$proxy1 = ((x$1 * x$1) + (y$1 * y$1));
         var scalar = (+Math.sqrt(p$proxy1));
-        normal = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$1.a / scalar), (v$1.b / scalar));
-        var v$2 = normal;
-        var p$proxy5 = (halfWidth / ((v$2.a * prevNormal.a) + (v$2.b * prevNormal.b)));
+        normal = new $c_Ltrivalibs_graphics_math_cpu_Vec2((x$1 / scalar), (y$1 / scalar));
+        var v$1 = normal;
+        var p$proxy5 = (halfWidth / ((v$1.a * prevNormal.a) + (v$1.b * prevNormal.b)));
         var other$proxy1 = (5.0 * halfWidth);
         offset = (+Math.min(p$proxy5, other$proxy1));
       }
@@ -1821,86 +1836,166 @@ $p.fr = (function(line, smoothDepth, smoothAngleThreshold, smoothMinLength, tota
         }
       }
     }
-    var v$3 = normal;
+    var v$2 = normal;
     var scalar$1 = topOffset;
-    var v$4 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$3.a * scalar$1), (v$3.b * scalar$1));
+    var x$5 = (v$2.a * scalar$1);
+    var y$3 = (v$2.b * scalar$1);
+    var x$6 = 0.0;
+    var y$4 = 0.0;
+    x$6 = x$5;
+    y$4 = y$3;
     var other = v.f;
-    var top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$4.a + other.a), (v$4.b + other.b));
-    var v$5 = normal;
+    var top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((x$6 + other.a), (y$4 + other.b));
+    var v$3 = normal;
     var scalar$2 = (-bottomOffset);
-    var v$6 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$5.a * scalar$2), (v$5.b * scalar$2));
+    var x$8 = (v$3.a * scalar$2);
+    var y$6 = (v$3.b * scalar$2);
+    var x$9 = 0.0;
+    var y$7 = 0.0;
+    x$9 = x$8;
+    y$7 = y$6;
     var other$1 = v.f;
-    var bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$6.a + other$1.a), (v$6.b + other$1.b));
+    var bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((x$9 + other$1.a), (y$7 + other$1.b));
     if ((!hasPrev)) {
       elem$1.an(v.f, v.k, new $c_Ltrivalibs_graphics_math_cpu_Vec2(elem$5, 0.5));
       elem$3.an(v.f, v.k, new $c_Ltrivalibs_graphics_math_cpu_Vec2(elem$5, 0.5));
       if ((prevDirection !== null)) {
-        var v$7 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((-prevDirection.a), (-prevDirection.b));
+        var x$13 = (-prevDirection.a);
+        var y$9 = (-prevDirection.b);
+        var x$14 = 0.0;
+        var y$10 = 0.0;
+        x$14 = x$13;
+        y$10 = y$9;
         var other$2 = v.d;
-        var v$8 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$7.a + other$2.a), (v$7.b + other$2.b));
-        var p$proxy1$1 = ((v$8.a * v$8.a) + (v$8.b * v$8.b));
+        var x$15 = (x$14 + other$2.a);
+        var y$11 = (y$10 + other$2.b);
+        var x$16 = 0.0;
+        var y$12 = 0.0;
+        x$16 = x$15;
+        y$12 = y$11;
+        var p$proxy1$1 = ((x$16 * x$16) + (y$12 * y$12));
         var scalar$3 = (+Math.sqrt(p$proxy1$1));
-        var v$9 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$8.a / scalar$3), (v$8.b / scalar$3));
+        var x$17 = (x$16 / scalar$3);
+        var y$13 = (y$12 / scalar$3);
+        var x$18 = 0.0;
+        var y$14 = 0.0;
+        x$18 = x$17;
+        y$14 = y$13;
         var other$3 = v.d;
-        var c = (halfWidth / ((v$9.a * other$3.a) + (v$9.b * other$3.b)));
+        var c = (halfWidth / ((x$18 * other$3.a) + (y$14 * other$3.b)));
         var p$proxy6 = ((c * c) - (halfWidth * halfWidth));
         var a = (+Math.sqrt(p$proxy6));
         if ((a > 0.001)) {
           if (($m_Ltrivalibs_graphics_geometry_line2d$package$().bs(v.d, prevDirection) > 0.0)) {
-            var v$11 = top;
-            var v$10 = v.d;
+            var v$5 = top;
+            var v$4 = v.d;
             var scalar$4 = (-a);
-            var other$4 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$10.a * scalar$4), (v$10.b * scalar$4));
-            top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$11.a + other$4.a), (v$11.b + other$4.b));
-            var v$13 = bottom;
-            var v$12 = v.d;
-            var other$5 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$12.a * a), (v$12.b * a));
-            bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$13.a + other$5.a), (v$13.b + other$5.b));
+            var x$19 = (v$4.a * scalar$4);
+            var y$15 = (v$4.b * scalar$4);
+            var x$20 = 0.0;
+            var y$16 = 0.0;
+            x$20 = x$19;
+            y$16 = y$15;
+            top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$5.a + x$20), (v$5.b + y$16));
+            var v$7 = bottom;
+            var v$6 = v.d;
+            var x$22 = (v$6.a * a);
+            var y$18 = (v$6.b * a);
+            var x$23 = 0.0;
+            var y$19 = 0.0;
+            x$23 = x$22;
+            y$19 = y$18;
+            bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$7.a + x$23), (v$7.b + y$19));
           } else {
-            var v$15 = top;
-            var v$14 = v.d;
-            var other$6 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$14.a * a), (v$14.b * a));
-            top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$15.a + other$6.a), (v$15.b + other$6.b));
-            var v$17 = bottom;
-            var v$16 = v.d;
+            var v$9 = top;
+            var v$8 = v.d;
+            var x$25 = (v$8.a * a);
+            var y$21 = (v$8.b * a);
+            var x$26 = 0.0;
+            var y$22 = 0.0;
+            x$26 = x$25;
+            y$22 = y$21;
+            top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$9.a + x$26), (v$9.b + y$22));
+            var v$11 = bottom;
+            var v$10 = v.d;
             var scalar$5 = (-a);
-            var other$7 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$16.a * scalar$5), (v$16.b * scalar$5));
-            bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$17.a + other$7.a), (v$17.b + other$7.b));
+            var x$28 = (v$10.a * scalar$5);
+            var y$24 = (v$10.b * scalar$5);
+            var x$29 = 0.0;
+            var y$25 = 0.0;
+            x$29 = x$28;
+            y$25 = y$24;
+            bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$11.a + x$29), (v$11.b + y$25));
           }
         }
       }
     }
     if (((!hasNext) && (nextDirection !== null))) {
-      var v$18 = v.d;
-      var v$19 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((-v$18.a), (-v$18.b));
-      var v$20 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$19.a + nextDirection.a), (v$19.b + nextDirection.b));
-      var p$proxy1$2 = ((v$20.a * v$20.a) + (v$20.b * v$20.b));
+      var v$12 = v.d;
+      var x$31 = (-v$12.a);
+      var y$27 = (-v$12.b);
+      var x$32 = 0.0;
+      var y$28 = 0.0;
+      x$32 = x$31;
+      y$28 = y$27;
+      var x$33 = (x$32 + nextDirection.a);
+      var y$29 = (y$28 + nextDirection.b);
+      var x$34 = 0.0;
+      var y$30 = 0.0;
+      x$34 = x$33;
+      y$30 = y$29;
+      var p$proxy1$2 = ((x$34 * x$34) + (y$30 * y$30));
       var scalar$6 = (+Math.sqrt(p$proxy1$2));
-      var v$21 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$20.a / scalar$6), (v$20.b / scalar$6));
-      var c$2 = (halfWidth / ((v$21.a * nextDirection.a) + (v$21.b * nextDirection.b)));
+      var x$35 = (x$34 / scalar$6);
+      var y$31 = (y$30 / scalar$6);
+      var x$36 = 0.0;
+      var y$32 = 0.0;
+      x$36 = x$35;
+      y$32 = y$31;
+      var c$2 = (halfWidth / ((x$36 * nextDirection.a) + (y$32 * nextDirection.b)));
       var p$proxy7 = ((c$2 * c$2) - (halfWidth * halfWidth));
       var a$2 = (+Math.sqrt(p$proxy7));
       if ((a$2 > 0.001)) {
         if (($m_Ltrivalibs_graphics_geometry_line2d$package$().bs(nextDirection, v.d) > 0.0)) {
-          var v$23 = top;
-          var v$22 = v.d;
-          var other$8 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$22.a * a$2), (v$22.b * a$2));
-          top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$23.a + other$8.a), (v$23.b + other$8.b));
-          var v$25 = bottom;
-          var v$24 = v.d;
+          var v$14 = top;
+          var v$13 = v.d;
+          var x$37 = (v$13.a * a$2);
+          var y$33 = (v$13.b * a$2);
+          var x$38 = 0.0;
+          var y$34 = 0.0;
+          x$38 = x$37;
+          y$34 = y$33;
+          top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$14.a + x$38), (v$14.b + y$34));
+          var v$16 = bottom;
+          var v$15 = v.d;
           var scalar$7 = (-a$2);
-          var other$9 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$24.a * scalar$7), (v$24.b * scalar$7));
-          bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$25.a + other$9.a), (v$25.b + other$9.b));
+          var x$40 = (v$15.a * scalar$7);
+          var y$36 = (v$15.b * scalar$7);
+          var x$41 = 0.0;
+          var y$37 = 0.0;
+          x$41 = x$40;
+          y$37 = y$36;
+          bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$16.a + x$41), (v$16.b + y$37));
         } else {
-          var v$27 = top;
-          var v$26 = v.d;
+          var v$18 = top;
+          var v$17 = v.d;
           var scalar$8 = (-a$2);
-          var other$10 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$26.a * scalar$8), (v$26.b * scalar$8));
-          top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$27.a + other$10.a), (v$27.b + other$10.b));
-          var v$29 = bottom;
-          var v$28 = v.d;
-          var other$11 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$28.a * a$2), (v$28.b * a$2));
-          bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$29.a + other$11.a), (v$29.b + other$11.b));
+          var x$43 = (v$17.a * scalar$8);
+          var y$39 = (v$17.b * scalar$8);
+          var x$44 = 0.0;
+          var y$40 = 0.0;
+          x$44 = x$43;
+          y$40 = y$39;
+          top = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$18.a + x$44), (v$18.b + y$40));
+          var v$20 = bottom;
+          var v$19 = v.d;
+          var x$46 = (v$19.a * a$2);
+          var y$42 = (v$19.b * a$2);
+          var x$47 = 0.0;
+          var y$43 = 0.0;
+          x$47 = x$46;
+          y$43 = y$42;
+          bottom = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$20.a + x$47), (v$20.b + y$43));
         }
       }
     }
@@ -1933,11 +2028,11 @@ $p.fr = (function(line, smoothDepth, smoothAngleThreshold, smoothMinLength, tota
     var bv = elem$3.o(r);
     var r$1 = r;
     if ((r$1 === 0)) {
-      var x$35 = ((ribCount - 1) | 0);
-      var i$1 = ((x$35 < 1) ? x$35 : 1);
+      var x$53 = ((ribCount - 1) | 0);
+      var i$1 = ((x$53 < 1) ? x$53 : 1);
     } else if ((r$1 === ((ribCount - 1) | 0))) {
-      var x$36 = ((ribCount - 2) | 0);
-      var i$1 = ((x$36 > 0) ? x$36 : 0);
+      var x$54 = ((ribCount - 2) | 0);
+      var i$1 = ((x$54 > 0) ? x$54 : 0);
     } else {
       var i$1 = r$1;
     }
@@ -1947,10 +2042,15 @@ $p.fr = (function(line, smoothDepth, smoothAngleThreshold, smoothMinLength, tota
     if ((span < 1.0E-9)) {
       var width = 0.0;
     } else {
-      var v$30 = tv$1.f;
-      var other$12 = bv$1.f;
-      var v$31 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$30.a - other$12.a), (v$30.b - other$12.b));
-      var p$proxy1$3 = ((v$31.a * v$31.a) + (v$31.b * v$31.b));
+      var v$21 = tv$1.f;
+      var other$4 = bv$1.f;
+      var x$55 = (v$21.a - other$4.a);
+      var y$47 = (v$21.b - other$4.b);
+      var x$56 = 0.0;
+      var y$48 = 0.0;
+      x$56 = x$55;
+      y$48 = y$47;
+      var p$proxy1$3 = ((x$56 * x$56) + (y$48 * y$48));
       var width = ((+Math.sqrt(p$proxy1$3)) / span);
     }
     var topUvY = (swapTextureOrientation ? (1.0 - tv.j.b) : tv.j.b);
@@ -2121,8 +2221,13 @@ $p.f6 = (function(verts, i) {
   while (((j >= 0) && (arc <= maxArc))) {
     arc = (arc + verts[j].g);
     var v = verts[j].f;
-    var v$1 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v.a - p.a), (v.b - p.b));
-    var p$proxy1 = ((v$1.a * v$1.a) + (v$1.b * v$1.b));
+    var x = (v.a - p.a);
+    var y = (v.b - p.b);
+    var x$1 = 0.0;
+    var y$1 = 0.0;
+    x$1 = x;
+    y$1 = y;
+    var p$proxy1 = ((x$1 * x$1) + (y$1 * y$1));
     var gap = (+Math.sqrt(p$proxy1));
     if (((arc > (1.5 * gap)) && ((0.5 * gap) < limit))) {
       limit = (0.5 * gap);
@@ -2133,9 +2238,14 @@ $p.f6 = (function(verts, i) {
   j = i;
   while (((j < ((n - 1) | 0)) && (arc <= maxArc))) {
     arc = (arc + verts[j].g);
-    var v$2 = verts[((1 + j) | 0)].f;
-    var v$3 = new $c_Ltrivalibs_graphics_math_cpu_Vec2((v$2.a - p.a), (v$2.b - p.b));
-    var p$proxy1$1 = ((v$3.a * v$3.a) + (v$3.b * v$3.b));
+    var v$1 = verts[((1 + j) | 0)].f;
+    var x$3 = (v$1.a - p.a);
+    var y$2 = (v$1.b - p.b);
+    var x$5 = 0.0;
+    var y$3 = 0.0;
+    x$5 = x$3;
+    y$3 = y$2;
+    var p$proxy1$1 = ((x$5 * x$5) + (y$3 * y$3));
     var gap$2 = (+Math.sqrt(p$proxy1$1));
     if (((arc > (1.5 * gap$2)) && ((0.5 * gap$2) < limit))) {
       limit = (0.5 * gap$2);

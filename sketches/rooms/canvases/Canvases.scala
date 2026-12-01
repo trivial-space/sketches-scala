@@ -395,9 +395,6 @@ def roomsCanvases(canvas: HTMLCanvasElement): Unit =
         toBufferedGeometry(Mesh(faces), MeshBufferType.FaceVertices),
       )
 
-    /** A wall quad in world space, UV [0,1] (tl=(0,0), v down). Its `form` goes
-      * to the wall baker; paintings are hung on it afterwards.
-      */
     def mkWall(
         center: Vec3,
         width: Double,
@@ -405,20 +402,10 @@ def roomsCanvases(canvas: HTMLCanvasElement): Unit =
         rotY: Double,
         inwardNormal: Vec3,
     ): Wall =
-      // Wall-local horizontal axis (UV.x runs along it); UV.y runs down.
-      val right = Up.cross(inwardNormal)
-      def corner(su: Double, sv: Double, u: Double, w: Double): RoomVertex =
-        val pos =
-          center + right * (su * width / 2.0) + Up * (sv * height / 2.0)
-        (position = pos, uv = Vec2(u, w))
       val wallForm = form(
         Arr(
-          Quad(
-            corner(-1.0, 1.0, 0.0, 0.0),
-            corner(-1.0, -1.0, 0.0, 1.0),
-            corner(1.0, -1.0, 1.0, 1.0),
-            corner(1.0, 1.0, 1.0, 0.0),
-          ),
+          Quad.fromDimensionsCenter(width, height, inwardNormal, center):
+            (pos, uv) => (position = pos, uv = uv),
         ),
       )
       Wall(center, width, height, rotY, inwardNormal, wallForm)
