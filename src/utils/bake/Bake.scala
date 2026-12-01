@@ -101,8 +101,8 @@ class TextureBaker[
     * ```
     *
     * The shape, not the panel, is what carries the bindings: `Shape.bind` is
-    * the typechecked one (a wrong name or value type is a COMPILE error via
-    * `derive.containsName` / `checkUniformFieldType`), whereas `Panel.bind`
+    * the typechecked one (a wrong name or value type is a COMPILE error),
+    * whereas `Panel.bind`
     * writes into a string-keyed dict with no checks at all. Routing a typed
     * uniform schema through the unchecked path would throw away most of what
     * the `U` parameter buys.
