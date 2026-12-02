@@ -338,9 +338,9 @@ object MirrorReflection:
       shapes = shapes,
       multisample = true,
     )
-    // Panel-level VP under the runtime field name. `panel.bind` needs a literal
-    // name, so write the public runtime-bindings dict directly.
-    mirrorPanel.runtimeBindings.set(vpName, uVp)
+    // Panel-level VP under the runtime field name; `panel.bind` needs a literal
+    // name.
+    mirrorPanel.setRuntimeBinding(vpName, uVp)
 
     // ----- bake distance into alpha, then blur color + distance together --
     // The reflection is blurred, but the plane-distance falloff that gates it

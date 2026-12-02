@@ -23,7 +23,7 @@ function $objectClone(arg0) {
   return Object.create(Object.getPrototypeOf(arg0), Object.getOwnPropertyDescriptors(arg0));
 }
 function $objectOrArrayClone(arg0) {
-  return (arg0.$classData.Z ? arg0.bk() : $objectClone(arg0));
+  return (arg0.$classData.Z ? arg0.bl() : $objectClone(arg0));
 }
 function $objectClassName(arg0) {
   switch ((typeof arg0)) {
@@ -59,7 +59,7 @@ function $objectClassName(arg0) {
       } else if ((!(!(arg0 && arg0.$classData)))) {
         return arg0.$classData.N;
       } else {
-        return null.nw();
+        return null.nI();
       }
     }
   }
@@ -122,7 +122,7 @@ function $dp_indexOf__I__I(instance, x0) {
   if (((typeof instance) === "string")) {
     return $f_T__indexOf__I__I(instance, x0);
   } else {
-    return instance.nx(x0);
+    return instance.nJ(x0);
   }
 }
 function $dp_toString__T(instance) {
@@ -307,10 +307,10 @@ function $ac_O(arg) {
 }
 $p = $ac_O.prototype = new $h_O();
 $p.constructor = $ac_O;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   $arraycopyGeneric(this.l, srcPos, dest.l, destPos, length);
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_O(this.l.slice());
 });
 function $ah_O() {
@@ -328,10 +328,10 @@ function $ac_Z(arg) {
 }
 $p = $ac_Z.prototype = new $h_O();
 $p.constructor = $ac_Z;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   $arraycopyGeneric(this.l, srcPos, dest.l, destPos, length);
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_Z(this.l.slice());
 });
 function $ac_C(arg) {
@@ -343,10 +343,10 @@ function $ac_C(arg) {
 }
 $p = $ac_C.prototype = new $h_O();
 $p.constructor = $ac_C;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   dest.l.set(this.l.subarray(srcPos, ((srcPos + length) | 0)), destPos);
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_C(this.l.slice());
 });
 function $ac_B(arg) {
@@ -358,10 +358,10 @@ function $ac_B(arg) {
 }
 $p = $ac_B.prototype = new $h_O();
 $p.constructor = $ac_B;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   dest.l.set(this.l.subarray(srcPos, ((srcPos + length) | 0)), destPos);
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_B(this.l.slice());
 });
 function $ac_S(arg) {
@@ -373,10 +373,10 @@ function $ac_S(arg) {
 }
 $p = $ac_S.prototype = new $h_O();
 $p.constructor = $ac_S;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   dest.l.set(this.l.subarray(srcPos, ((srcPos + length) | 0)), destPos);
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_S(this.l.slice());
 });
 function $ac_I(arg) {
@@ -388,10 +388,10 @@ function $ac_I(arg) {
 }
 $p = $ac_I.prototype = new $h_O();
 $p.constructor = $ac_I;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   dest.l.set(this.l.subarray(srcPos, ((srcPos + length) | 0)), destPos);
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_I(this.l.slice());
 });
 function $ac_J(arg) {
@@ -404,10 +404,10 @@ function $ac_J(arg) {
 }
 $p = $ac_J.prototype = new $h_O();
 $p.constructor = $ac_J;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   dest.l.set(this.l.subarray((srcPos << 1), (((srcPos + length) | 0) << 1)), (destPos << 1));
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_J(this.l.slice());
 });
 function $ac_F(arg) {
@@ -419,10 +419,10 @@ function $ac_F(arg) {
 }
 $p = $ac_F.prototype = new $h_O();
 $p.constructor = $ac_F;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   dest.l.set(this.l.subarray(srcPos, ((srcPos + length) | 0)), destPos);
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_F(this.l.slice());
 });
 function $ac_D(arg) {
@@ -434,10 +434,10 @@ function $ac_D(arg) {
 }
 $p = $ac_D.prototype = new $h_O();
 $p.constructor = $ac_D;
-$p.bI = (function(srcPos, dest, destPos, length) {
+$p.bJ = (function(srcPos, dest, destPos, length) {
   dest.l.set(this.l.subarray(srcPos, ((srcPos + length) | 0)), destPos);
 });
-$p.bk = (function() {
+$p.bl = (function() {
   return new $ac_D(this.l.slice());
 });
 function $TypeData() {
@@ -531,10 +531,10 @@ $p.a = (function(componentData) {
   }
   var $p = ArrayClass.prototype = new $ah_O();
   $p.constructor = ArrayClass;
-  $p.bI = (function(srcPos, dest, destPos, length) {
+  $p.bJ = (function(srcPos, dest, destPos, length) {
     $arraycopyGeneric(this.l, srcPos, dest.l, destPos, length);
   });
-  $p.bk = (function() {
+  $p.bl = (function() {
     return new ArrayClass(this.l.slice());
   });
   $p.$classData = this;
@@ -792,11 +792,11 @@ function $p_jl_System$SystemProperties$__loadSystemProperties__O($thiz) {
 }
 /** @constructor */
 function $c_jl_System$SystemProperties$() {
-  this.fq = null;
-  this.h2 = null;
+  this.fs = null;
+  this.h8 = null;
   $n_jl_System$SystemProperties$ = this;
-  this.fq = $p_jl_System$SystemProperties$__loadSystemProperties__O(this);
-  this.h2 = null;
+  this.fs = $p_jl_System$SystemProperties$__loadSystemProperties__O(this);
+  this.h8 = null;
 }
 $p = $c_jl_System$SystemProperties$.prototype = new $h_O();
 $p.constructor = $c_jl_System$SystemProperties$;
@@ -804,12 +804,12 @@ $p.constructor = $c_jl_System$SystemProperties$;
 function $h_jl_System$SystemProperties$() {
 }
 $h_jl_System$SystemProperties$.prototype = $p;
-$p.kb = (function(key, default$1) {
-  if ((this.fq !== null)) {
-    var dict = this.fq;
-    return ((!(!$m_jl_Utils$Cache$().h4.call(dict, key))) ? dict[key] : default$1);
+$p.km = (function(key, default$1) {
+  if ((this.fs !== null)) {
+    var dict = this.fs;
+    return ((!(!$m_jl_Utils$Cache$().ha.call(dict, key))) ? dict[key] : default$1);
   } else {
-    return this.h2.kb(key, default$1);
+    return this.h8.km(key, default$1);
   }
 });
 var $d_jl_System$SystemProperties$ = new $TypeData().i($c_jl_System$SystemProperties$, "java.lang.System$SystemProperties$", ({
@@ -824,9 +824,9 @@ function $m_jl_System$SystemProperties$() {
 }
 /** @constructor */
 function $c_jl_Utils$Cache$() {
-  this.h4 = null;
+  this.ha = null;
   $n_jl_Utils$Cache$ = this;
-  this.h4 = Object.prototype.hasOwnProperty;
+  this.ha = Object.prototype.hasOwnProperty;
 }
 $p = $c_jl_Utils$Cache$.prototype = new $h_O();
 $p.constructor = $c_jl_Utils$Cache$;
@@ -865,7 +865,7 @@ $p.constructor = $c_ju_Arrays$;
 function $h_ju_Arrays$() {
 }
 $h_ju_Arrays$.prototype = $p;
-$p.l9 = (function(a, key) {
+$p.ll = (function(a, key) {
   var startIndex = 0;
   var endIndex = a.l.length;
   while (true) {
@@ -898,16 +898,16 @@ function $m_ju_Arrays$() {
   return $n_ju_Arrays$;
 }
 function $s_RTLong__remainderUnsigned__I__I__I__I__J(alo, ahi, blo, bhi) {
-  return $m_RTLong$().mR(alo, ahi, blo, bhi);
+  return $m_RTLong$().n3(alo, ahi, blo, bhi);
 }
 function $s_RTLong__remainder__I__I__I__I__J(alo, ahi, blo, bhi) {
-  return $m_RTLong$().mQ(alo, ahi, blo, bhi);
+  return $m_RTLong$().n2(alo, ahi, blo, bhi);
 }
 function $s_RTLong__divideUnsigned__I__I__I__I__J(alo, ahi, blo, bhi) {
-  return $m_RTLong$().lD(alo, ahi, blo, bhi);
+  return $m_RTLong$().lP(alo, ahi, blo, bhi);
 }
 function $s_RTLong__divide__I__I__I__I__J(alo, ahi, blo, bhi) {
-  return $m_RTLong$().lC(alo, ahi, blo, bhi);
+  return $m_RTLong$().lO(alo, ahi, blo, bhi);
 }
 function $s_RTLong__fromDoubleBits__D__O__J(value, fpBitsDataView) {
   fpBitsDataView.setFloat64(0, value, true);
@@ -916,7 +916,7 @@ function $s_RTLong__fromDoubleBits__D__O__J(value, fpBitsDataView) {
   return $bL(lo, hi);
 }
 function $s_RTLong__fromDouble__D__J(value) {
-  return $m_RTLong$().k8(value);
+  return $m_RTLong$().kj(value);
 }
 function $s_RTLong__fromUnsignedInt__I__J(value) {
   return $bL(value, 0);
@@ -938,7 +938,7 @@ function $s_RTLong__toInt__I__I__I(lo, hi) {
   return lo;
 }
 function $s_RTLong__toString__I__I__T(lo, hi) {
-  return $m_RTLong$().kA(lo, hi);
+  return $m_RTLong$().kL(lo, hi);
 }
 function $s_RTLong__bitsToDouble__I__I__O__D(lo, hi, fpBitsDataView) {
   fpBitsDataView.setInt32(0, lo, true);
@@ -1037,7 +1037,7 @@ $p.constructor = $c_RTLong$;
 function $h_RTLong$() {
 }
 $h_RTLong$.prototype = $p;
-$p.kA = (function(lo, hi) {
+$p.kL = (function(lo, hi) {
   if ((hi === (lo >> 31))) {
     return ("" + lo);
   } else if ((((-2097152) & (hi ^ (hi >> 10))) === 0)) {
@@ -1062,7 +1062,7 @@ $p.kA = (function(lo, hi) {
     return ((hi < 0) ? ("-" + s) : s);
   }
 });
-$p.k8 = (function(value) {
+$p.kj = (function(value) {
   if ((value < (-9.223372036854776E18))) {
     return $bL(0, (-2147483648));
   } else if ((value >= 9.223372036854776E18)) {
@@ -1074,7 +1074,7 @@ $p.k8 = (function(value) {
     return $bL(rawLo, hi);
   }
 });
-$p.lC = (function(alo, ahi, blo, bhi) {
+$p.lO = (function(alo, ahi, blo, bhi) {
   var sign = (ahi >> 31);
   var xlo = (alo ^ sign);
   var rlo = ((xlo - sign) | 0);
@@ -1122,7 +1122,7 @@ $p.lC = (function(alo, ahi, blo, bhi) {
     return $bL(lo$4, hi$4);
   }
 });
-$p.lD = (function(alo, ahi, blo, bhi) {
+$p.lP = (function(alo, ahi, blo, bhi) {
   if (((bhi | ((-2097152) & blo)) === 0)) {
     var quotHi = (((ahi >>> 0) / ($checkIntDivisor(blo) >>> 0)) | 0);
     var k = ((ahi - Math.imul(blo, quotHi)) | 0);
@@ -1156,7 +1156,7 @@ $p.lD = (function(alo, ahi, blo, bhi) {
     return $bL(1, 0);
   }
 });
-$p.mQ = (function(alo, ahi, blo, bhi) {
+$p.n2 = (function(alo, ahi, blo, bhi) {
   var sign = (ahi >> 31);
   var xlo = (alo ^ sign);
   var rlo = ((xlo - sign) | 0);
@@ -1207,7 +1207,7 @@ $p.mQ = (function(alo, ahi, blo, bhi) {
     return $bL(absR_$_lo, absR_$_hi);
   }
 });
-$p.mR = (function(alo, ahi, blo, bhi) {
+$p.n3 = (function(alo, ahi, blo, bhi) {
   if (((bhi | ((-2097152) & blo)) === 0)) {
     var k$2 = (((ahi >>> 0) % ($checkIntDivisor(blo) >>> 0)) | 0);
     var quotLo$2 = ((((4.294967296E9 * k$2) + (alo >>> 0.0)) / blo) | 0.0);
@@ -1263,7 +1263,7 @@ function $f_sc_IterableOnceOps__foreach__F1__V($thiz, f) {
   }
 }
 function $f_sc_IterableOnceOps__mkString__T__T__T__T($thiz, start, sep, end) {
-  return (($thiz.aQ() === 0) ? (("" + start) + end) : $thiz.gA($ct_scm_StringBuilder__(new $c_scm_StringBuilder()), start, sep, end).aT.Z);
+  return (($thiz.aQ() === 0) ? (("" + start) + end) : $thiz.gG($ct_scm_StringBuilder__(new $c_scm_StringBuilder()), start, sep, end).aT.Z);
 }
 function $f_sc_IterableOnceOps__addString__scm_StringBuilder__T__T__T__scm_StringBuilder($thiz, b, start, sep, end) {
   var jsb = b.aT;
@@ -1289,10 +1289,10 @@ function $f_sc_IterableOnceOps__addString__scm_StringBuilder__T__T__T__scm_Strin
 }
 /** @constructor */
 function $c_sc_Iterator$ConcatIteratorCell(head, tail) {
-  this.ha = null;
-  this.de = null;
-  this.ha = head;
-  this.de = tail;
+  this.hg = null;
+  this.dg = null;
+  this.hg = head;
+  this.dg = tail;
 }
 $p = $c_sc_Iterator$ConcatIteratorCell.prototype = new $h_O();
 $p.constructor = $c_sc_Iterator$ConcatIteratorCell;
@@ -1300,17 +1300,17 @@ $p.constructor = $c_sc_Iterator$ConcatIteratorCell;
 function $h_sc_Iterator$ConcatIteratorCell() {
 }
 $h_sc_Iterator$ConcatIteratorCell.prototype = $p;
-$p.m3 = (function() {
-  return this.ha.e9().ap();
+$p.mf = (function() {
+  return this.hg.e8().ap();
 });
 var $d_sc_Iterator$ConcatIteratorCell = new $TypeData().i($c_sc_Iterator$ConcatIteratorCell, "scala.collection.Iterator$ConcatIteratorCell", ({
   aS: 1
 }));
 /** @constructor */
 function $c_sc_StringOps$() {
-  this.hb = null;
+  this.hh = null;
   $n_sc_StringOps$ = this;
-  this.hb = new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$1$2) => this.hb));
+  this.hh = new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((_$1$2) => this.hh));
 }
 $p = $c_sc_StringOps$.prototype = new $h_O();
 $p.constructor = $c_sc_StringOps$;
@@ -1330,11 +1330,11 @@ function $m_sc_StringOps$() {
 }
 /** @constructor */
 function $c_sci_IndexedSeqDefaults$() {
-  this.hc = 0;
+  this.hi = 0;
   $n_sci_IndexedSeqDefaults$ = this;
   try {
     $m_sc_StringOps$();
-    var $x_1 = $m_jl_Integer$().mc($m_jl_System$SystemProperties$().kb("scala.collection.immutable.IndexedSeq.defaultApplyPreferredMaxLength", "64"), 10, 214748364);
+    var $x_1 = $m_jl_Integer$().mo($m_jl_System$SystemProperties$().km("scala.collection.immutable.IndexedSeq.defaultApplyPreferredMaxLength", "64"), 10, 214748364);
   } catch (e) {
     if (false) {
       var $x_1 = 64;
@@ -1343,7 +1343,7 @@ function $c_sci_IndexedSeqDefaults$() {
       throw e;
     }
   }
-  this.hc = $x_1;
+  this.hi = $x_1;
 }
 $p = $c_sci_IndexedSeqDefaults$.prototype = new $h_O();
 $p.constructor = $c_sci_IndexedSeqDefaults$;
@@ -1371,9 +1371,9 @@ function $h_sr_BoxesRunTime$() {
 }
 $h_sr_BoxesRunTime$.prototype = $p;
 $p.N = (function(x, y) {
-  return ((x === y) || ($is_jl_Number(x) ? this.lJ(x, y) : ((x instanceof $Char) ? this.lI(x, y) : ((x === null) ? (y === null) : $dp_equals__O__Z(x, y)))));
+  return ((x === y) || ($is_jl_Number(x) ? this.lV(x, y) : ((x instanceof $Char) ? this.lU(x, y) : ((x === null) ? (y === null) : $dp_equals__O__Z(x, y)))));
 });
-$p.lJ = (function(xn, y) {
+$p.lV = (function(xn, y) {
   if ($is_jl_Number(y)) {
     return this.fc(xn, y);
   } else if ((y instanceof $Char)) {
@@ -1425,7 +1425,7 @@ $p.fc = (function(xn, yn) {
     return ((xn === null) ? (yn === null) : $dp_equals__O__Z(xn, yn));
   }
 });
-$p.lI = (function(xc, y) {
+$p.lU = (function(xc, y) {
   if ((y instanceof $Char)) {
     return (xc.c === y.c);
   } else if ($is_jl_Number(y)) {
@@ -1523,9 +1523,9 @@ $p.fh = (function(hash, data) {
   return (hash ^ k);
 });
 $p.X = (function(hash, length) {
-  return this.l7((hash ^ length));
+  return this.lj((hash ^ length));
 });
-$p.l7 = (function(h0) {
+$p.lj = (function(h0) {
   var h = h0;
   h = (h ^ ((h >>> 16) | 0));
   h = Math.imul((-2048144789), h);
@@ -1534,7 +1534,7 @@ $p.l7 = (function(h0) {
   h = (h ^ ((h >>> 16) | 0));
   return h;
 });
-$p.mg = (function(lv_$_lo, lv_$_hi) {
+$p.ms = (function(lv_$_lo, lv_$_hi) {
   return ((lv_$_hi === (lv_$_lo >> 31)) ? lv_$_lo : (lv_$_lo ^ lv_$_hi));
 });
 $p.ac = (function(dv) {
@@ -1542,7 +1542,7 @@ $p.ac = (function(dv) {
   if ((iv === dv)) {
     return iv;
   } else {
-    var $x_1 = $m_RTLong$().k8(dv);
+    var $x_1 = $m_RTLong$().kj(dv);
     var lv_$_lo = $x_1.l;
     var lv_$_hi = $x_1.h;
     if ((((4.294967296E9 * lv_$_hi) + (lv_$_lo >>> 0.0)) === dv)) {
@@ -1568,12 +1568,12 @@ $p.t = (function(x) {
     return this.ac((+x));
   } else if ((x instanceof $Long)) {
     var $x_1 = $uJ(x);
-    return this.mg($x_1.l, $x_1.h);
+    return this.ms($x_1.l, $x_1.h);
   } else {
     return $dp_hashCode__I(x);
   }
 });
-$p.ma = (function(n) {
+$p.mm = (function(n) {
   throw $ct_jl_IndexOutOfBoundsException__T__(new $c_jl_IndexOutOfBoundsException(), ("" + n));
 });
 var $d_sr_Statics$ = new $TypeData().i($c_sr_Statics$, "scala.runtime.Statics$", ({
@@ -1595,7 +1595,7 @@ $p.constructor = $c_sjs_js_ArrayOps$;
 function $h_sjs_js_ArrayOps$() {
 }
 $h_sjs_js_ArrayOps$.prototype = $p;
-$p.kf = (function(this$, elem, from) {
+$p.kp = (function(this$, elem, from) {
   var len = (this$.length | 0);
   var i = from;
   while ((i < len)) {
@@ -1640,9 +1640,9 @@ $p.fh = (function(hash, data) {
   return (hash ^ k);
 });
 $p.X = (function(hash, length) {
-  return this.fj((hash ^ length));
+  return this.fl((hash ^ length));
 });
-$p.fj = (function(hash) {
+$p.fl = (function(hash) {
   var h = hash;
   h = (h ^ ((h >>> 16) | 0));
   h = Math.imul((-2048144789), h);
@@ -1651,7 +1651,7 @@ $p.fj = (function(hash) {
   h = (h ^ ((h >>> 16) | 0));
   return h;
 });
-$p.ee = (function(x, seed, ignorePrefix) {
+$p.ed = (function(x, seed, ignorePrefix) {
   var arr = x.ad();
   if ((arr === 0)) {
     return ((!ignorePrefix) ? $f_T__hashCode__I(x.ae()) : seed);
@@ -1668,7 +1668,7 @@ $p.ee = (function(x, seed, ignorePrefix) {
     return this.X(h, arr);
   }
 });
-$p.np = (function(xs, seed) {
+$p.nB = (function(xs, seed) {
   var a = 0;
   var b = 0;
   var n = 0;
@@ -1688,7 +1688,7 @@ $p.np = (function(xs, seed) {
   h$2 = this.fh(h$2, c);
   return this.X(h$2, n);
 });
-$p.mz = (function(xs, seed) {
+$p.mL = (function(xs, seed) {
   var it = xs.ap();
   var h = seed;
   if ((!it.G())) {
@@ -1720,12 +1720,12 @@ $p.mz = (function(xs, seed) {
     prev = hash;
     i = ((1 + i) | 0);
   }
-  return this.fj(this.i(this.i(h0, rangeDiff), prev));
+  return this.fl(this.i(this.i(h0, rangeDiff), prev));
 });
-$p.mM = (function(start, step, last, seed) {
-  return this.fj(this.i(this.i(this.i(seed, start), step), last));
+$p.mY = (function(start, step, last, seed) {
+  return this.fl(this.i(this.i(this.i(seed, start), step), last));
 });
-$p.m5 = (function(a, seed) {
+$p.mh = (function(a, seed) {
   var h = seed;
   var l = a.H();
   switch (l) {
@@ -1759,11 +1759,11 @@ $p.m5 = (function(a, seed) {
         prev = hash;
         i = ((1 + i) | 0);
       }
-      return this.fj(this.i(this.i(h0, rangeDiff), prev));
+      return this.fl(this.i(this.i(h0, rangeDiff), prev));
     }
   }
 });
-$p.mf = (function(xs, seed) {
+$p.mr = (function(xs, seed) {
   var n = 0;
   var h = seed;
   var rangeState = 0;
@@ -1774,19 +1774,19 @@ $p.mf = (function(xs, seed) {
   while ((!elems.Y())) {
     elems.fe();
   }
-  return ((rangeState === 2) ? this.mM(initial, rangeDiff, prev, seed) : this.X(h, n));
+  return ((rangeState === 2) ? this.mY(initial, rangeDiff, prev, seed) : this.X(h, n));
 });
 function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form($thiz, p$3, faces) {
-  var mesh$proxy1 = $m_Ltrivalibs_graphics_geometry_Mesh$().jQ(faces, null, 0, new $c_Ltrivalibs_graphics_geometry_package$package$$anon$1(0));
-  mesh$proxy1.lG();
-  var faces$1 = mesh$proxy1.bz;
-  var vertexCount = $m_Ltrivalibs_graphics_geometry_buffers$package$().jX(faces$1);
+  var mesh$proxy1 = $m_Ltrivalibs_graphics_geometry_Mesh$().k1(faces, null, 0, new $c_Ltrivalibs_graphics_geometry_package$package$$anon$1(0));
+  mesh$proxy1.lS();
+  var faces$1 = mesh$proxy1.bA;
+  var vertexCount = $m_Ltrivalibs_graphics_geometry_buffers$package$().k8(faces$1);
   var data = new Float32Array((vertexCount << 3));
   var vi = 0;
   var fi = 0;
   while ((fi < (faces$1.length | 0))) {
     var arr = faces$1[fi];
-    var x$proxy1 = mesh$proxy1.dv[fi].eA;
+    var x$proxy1 = mesh$proxy1.dx[fi].ez;
     var si = 0;
     while ((si < (arr.length | 0))) {
       var arg1$2 = arr[si];
@@ -1807,21 +1807,21 @@ function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1
     }
     fi = ((1 + fi) | 0);
   }
-  return p$3.k6(new $c_Ltrivalibs_graphics_geometry_BufferedGeometry(new $c_Ltrivalibs_graphics_buffers_VertexArray(data, vertexCount), $m_Ltrivalibs_graphics_geometry_buffers$package$().k3(faces$1, vertexCount)), (void 0), (void 0), (void 0), (void 0), (void 0));
+  return p$3.kh(new $c_Ltrivalibs_graphics_geometry_BufferedGeometry(new $c_Ltrivalibs_graphics_buffers_VertexArray(data, vertexCount), $m_Ltrivalibs_graphics_geometry_buffers$package$().ke(faces$1, vertexCount)), (void 0), (void 0), (void 0), (void 0), (void 0));
 }
 function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__texSize$1__D__D__T2($thiz, w, h) {
-  return $ct_T2__O__O__(new $c_T2(), $doubleToInt((w * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().em)), $doubleToInt((h * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().em)));
+  return $ct_T2__O__O__(new $c_T2(), $doubleToInt((w * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().el)), $doubleToInt((h * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().el)));
 }
 function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__insideFamily$1__Ltrivalibs_graphics_math_gpu_Expr__Lsketchlib_utils_room_BeamFamily__Ltrivalibs_graphics_math_gpu_Expr($thiz, wp$1, f) {
-  var o = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().as(wp$1), (-f.ag.c)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().dc(wp$1), f.ag.e));
-  var d = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d4($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().k7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().kP($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE(o, f.bv), f.aX), 0.5)), 0.5)), f.aX);
-  var e$proxy6 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bn(d, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f((0.5 * f.bQ)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(((0.5 * f.bQ) + $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dh)));
+  var o = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().as(wp$1), (-f.ag.c)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().de(wp$1), f.ag.e));
+  var d = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d6($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ki($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().l1($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(o, f.bw), f.aX), 0.5)), 0.5)), f.aX);
+  var e$proxy6 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bo(d, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f((0.5 * f.bR)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(((0.5 * f.bR) + $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dj)));
   var L$proxy9 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return L$proxy9.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + e$proxy6.a) + ")"));
 }
 function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__wallAmbience$1__Lsketchlib_utils_bake_TextureBaker__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_painter_Form__Lsketchlib_utils_room_Wall__I__I__Ltrivalibs_graphics_painter_Panel($thiz, wallBaker$1, p$4, wallForm, wall, w, h) {
-  var Painter_this = wallBaker$1.bO;
+  var Painter_this = wallBaker$1.bP;
   var value$proxy15 = new $c_Ltrivalibs_graphics_math_cpu_Mat4(1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0);
   var b = $m_Ltrivalibs_graphics_buffers_BufferBinding$().y(Painter_this.d, 16);
   var a = b.p;
@@ -1842,13 +1842,13 @@ function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__wallAm
   a[14] = value$proxy15.be;
   a[15] = value$proxy15.bf;
   b.q();
-  var Bindable_this = wallBaker$1.bO.cw(wallForm, wallBaker$1.fA, "none", (void 0));
+  var Bindable_this = wallBaker$1.bP.cy(wallForm, wallBaker$1.fC, "none", (void 0));
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 0, new $c_Ltrivalibs_graphics_painter_BindPair("model", b).o);
-  var panel = wallBaker$1.bO.bm(w, h, (void 0), (void 0), (void 0), (void 0), true, "rgba8unorm", (void 0), Bindable_this, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+  var panel = wallBaker$1.bP.bn(w, h, (void 0), (void 0), (void 0), (void 0), true, "rgba8unorm", (void 0), Bindable_this, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
   var e1$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("topY", wall.a6);
   var \u03b4scrutinee163 = (+e1$proxy2.o);
   var existing = (((Bindable_this.eZ.length | 0) > 1) ? Bindable_this.eZ[1] : null);
-  var device$proxy1 = Bindable_this.iV.d;
+  var device$proxy1 = Bindable_this.j5.d;
   if ((existing !== null)) {
     var a$1 = existing.p;
     a$1[0] = \u03b4scrutinee163;
@@ -1872,14 +1872,14 @@ function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__wallTe
   var \u03b48$ = x10;
   var w$2 = (\u03b48$.T() | 0);
   var h$2 = (\u03b48$.W() | 0);
-  return hanging$1.lm($p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__wallAmbience$1__Lsketchlib_utils_bake_TextureBaker__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_painter_Form__Lsketchlib_utils_room_Wall__I__I__Ltrivalibs_graphics_painter_Panel($thiz, wallBaker$2, p$5, wallForm, wall, w$2, h$2), w$2, h$2, pieces);
+  return hanging$1.ly($p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__wallAmbience$1__Lsketchlib_utils_bake_TextureBaker__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_painter_Form__Lsketchlib_utils_room_Wall__I__I__Ltrivalibs_graphics_painter_Panel($thiz, wallBaker$2, p$5, wallForm, wall, w$2, h$2), w$2, h$2, pieces);
 }
 function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__flatPanel$1__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_painter_Shade__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_painter_Panel($thiz, p$6, flatShade$1, c) {
-  var Bindable_this = p$6.bl(flatShade$1, (void 0), (void 0), (void 0));
+  var Bindable_this = p$6.bm(flatShade$1, (void 0), (void 0), (void 0));
   var e1$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("color", c);
   var \u03b4scrutinee178 = e1$proxy3.o;
   var existing = (((Bindable_this.a1.length | 0) > 0) ? Bindable_this.a1[0] : null);
-  var device$proxy2 = Bindable_this.bY.d;
+  var device$proxy2 = Bindable_this.bZ.d;
   if ((existing !== null)) {
     var a = existing.p;
     a[0] = \u03b4scrutinee178.j;
@@ -1897,23 +1897,23 @@ function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__flatPa
     var $x_1 = b;
   }
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 0, $x_1);
-  var panel = p$6.bm(8, 8, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), Bindable_this, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+  var panel = p$6.bn(8, 8, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), Bindable_this, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
   $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(p$6, panel);
   return panel;
 }
 function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__curate$1__sjs_js_Array__Lsketchlib_utils_room_Hanging__Lsketchlib_utils_room_Wall__I__sjs_js_Array($thiz, pieceImages$2, hanging$3, wall, wallIndex) {
   var out = [];
-  var end = ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().er.length | 0);
+  var end = ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eq.length | 0);
   var isEmpty = (end <= 0);
   var scala$collection$immutable$Range$$lastElement = ((end - 1) | 0);
   if ((!isEmpty)) {
     var i = 0;
     while (true) {
       var x0 = i;
-      var at = (wall.a0 * (+$m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().er[x0]));
-      if (((at + (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fv)) <= wall.a0)) {
-        var pick = ((((Math.imul(wallIndex, ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().er.length | 0)) + x0) | 0) % $checkIntDivisor((pieceImages$2.length | 0))) | 0);
-        out.push(hanging$3.m1(wall, new $c_Lsketchlib_utils_room_PaintingSpec($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fv, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hA, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hz, pieceImages$2[pick], 3.0), at, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hx, (+$m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hB[pick])));
+      var at = (wall.a0 * (+$m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eq[x0]));
+      if (((at + (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fx)) <= wall.a0)) {
+        var pick = ((((Math.imul(wallIndex, ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eq.length | 0)) + x0) | 0) % $checkIntDivisor((pieceImages$2.length | 0))) | 0);
+        out.push(hanging$3.md(wall, new $c_Lsketchlib_utils_room_PaintingSpec($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fx, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hG, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hF, pieceImages$2[pick], 3.0), at, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hD, (+$m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hH[pick])));
       }
       if ((i === scala$collection$immutable$Range$$lastElement)) {
         break;
@@ -1925,93 +1925,93 @@ function $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__curate
 }
 /** @constructor */
 function $c_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$() {
-  this.dj = 0.0;
+  this.dl = 0.0;
   this.aU = 0.0;
-  this.et = 0.0;
-  this.hr = 0.0;
-  this.dh = 0.0;
-  this.fx = 0.0;
-  this.fw = 0.0;
   this.es = 0.0;
+  this.hx = 0.0;
+  this.dj = 0.0;
+  this.fz = 0.0;
   this.fy = 0.0;
-  this.eo = 0.0;
+  this.er = 0.0;
+  this.fA = 0.0;
   this.en = 0.0;
-  this.ch = 0.0;
-  this.hG = 0.0;
-  this.hq = 0.0;
-  this.eq = 0.0;
-  this.ep = 0.0;
   this.em = 0.0;
-  this.fu = null;
-  this.hn = 0.0;
-  this.hs = null;
-  this.di = null;
-  this.fz = null;
-  this.hH = null;
-  this.ho = null;
-  this.hp = 0.0;
-  this.hm = 0.0;
-  this.hE = 0.0;
+  this.cf = 0.0;
+  this.hM = 0.0;
+  this.hw = 0.0;
+  this.ep = 0.0;
+  this.eo = 0.0;
+  this.el = 0.0;
+  this.fw = null;
+  this.ht = 0.0;
+  this.hy = null;
+  this.dk = null;
+  this.fB = null;
+  this.hN = null;
+  this.hu = null;
+  this.hv = 0.0;
+  this.hs = 0.0;
+  this.hK = 0.0;
+  this.hL = 0.0;
+  this.hJ = 0.0;
+  this.hI = 0.0;
+  this.hz = null;
+  this.hB = 0.0;
+  this.hC = 0.0;
+  this.hA = 0.0;
+  this.fx = 0.0;
+  this.hG = 0.0;
   this.hF = 0.0;
   this.hD = 0.0;
-  this.hC = 0.0;
-  this.ht = null;
-  this.hv = 0.0;
-  this.hw = 0.0;
-  this.hu = 0.0;
-  this.fv = 0.0;
-  this.hA = 0.0;
-  this.hz = 0.0;
-  this.hx = 0.0;
-  this.er = null;
-  this.hy = null;
-  this.hB = null;
+  this.eq = null;
+  this.hE = null;
+  this.hH = null;
   $n_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$ = this;
-  this.dj = 0.5;
+  this.dl = 0.5;
   this.aU = 0.1;
-  this.et = 0.32;
-  this.hr = 6.0E-4;
-  this.dh = 0.02;
-  this.fx = (2.0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().kv(3.25));
-  this.fw = (2.0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().kv(5.0));
-  this.es = 5.5;
-  this.fy = 0.5;
-  this.eo = 1.7;
-  this.en = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().es;
-  this.ch = ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().en - $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().et);
-  this.hG = 0.6;
-  this.hq = 1.0;
-  this.eq = ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().en + $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hq);
-  var $x_2 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eq;
-  var $x_1 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ch;
-  var a = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fx;
-  var b = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fw;
-  this.ep = (1.05 * ((($x_2 - $x_1) * ((+Math.max(a, b)) - $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fy)) / ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ch - $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eo)));
-  this.em = 64.0;
-  this.fu = new $c_T4(0.08, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.08), 0.08, 0.03);
-  this.hn = 0.08;
-  this.hs = new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.8, 0.78, 0.75);
-  this.di = new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.87, 0.87, 0.86);
-  this.fz = new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.97, 0.97, 0.96);
-  this.hH = new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.88, 0.88, 0.87);
-  this.ho = new $c_Ltrivalibs_graphics_math_cpu_Vec3(1.0, 0.99, 0.97);
-  this.hp = 0.7;
-  this.hm = 128.0;
-  this.hE = 0.1;
-  this.hF = 0.44;
-  this.hD = 0.25;
-  this.hC = 2.7;
-  this.ht = new $c_Ltrivalibs_graphics_math_cpu_Vec3(2.0, 1.9, 1.7);
-  this.hv = 5.0;
-  this.hw = 3.7;
-  this.hu = 0.52;
-  this.fv = 1.0;
-  this.hA = 1.3;
-  this.hz = 0.08;
-  this.hx = 1.55;
-  this.er = [0.3333333333333333, 0.6666666666666666];
-  this.hy = [new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.4, 0.0, 0.0), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.95, 0.45, 0.95), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.0, 0.0, 0.4), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.45, 0.95, 0.95), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.0, 0.4, 0.0), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.95, 0.95, 0.45), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.03, 0.03, 0.03), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.97, 0.97, 0.97)];
-  this.hB = [0.85, 0.5, 0.85, 0.55, 0.85, 0.5, 1.0, 0.4];
+  this.es = 0.32;
+  this.hx = 6.0E-4;
+  this.dj = 0.02;
+  this.fz = (2.0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().kG(3.25));
+  this.fy = (2.0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().kG(5.0));
+  this.er = 5.5;
+  this.fA = 0.5;
+  this.en = 1.7;
+  this.em = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().er;
+  this.cf = ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().em - $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().es);
+  this.hM = 0.6;
+  this.hw = 1.0;
+  this.ep = ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().em + $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hw);
+  var $x_2 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ep;
+  var $x_1 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().cf;
+  var a = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fz;
+  var b = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fy;
+  this.eo = (1.05 * ((($x_2 - $x_1) * ((+Math.max(a, b)) - $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fA)) / ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().cf - $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().en)));
+  this.el = 64.0;
+  this.fw = new $c_T4(0.08, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.08), 0.08, 0.03);
+  this.ht = 0.08;
+  this.hy = new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.8, 0.78, 0.75);
+  this.dk = new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.87, 0.87, 0.86);
+  this.fB = new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.97, 0.97, 0.96);
+  this.hN = new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.88, 0.88, 0.87);
+  this.hu = new $c_Ltrivalibs_graphics_math_cpu_Vec3(1.0, 0.99, 0.97);
+  this.hv = 0.7;
+  this.hs = 128.0;
+  this.hK = 0.1;
+  this.hL = 0.44;
+  this.hJ = 0.25;
+  this.hI = 2.7;
+  this.hz = new $c_Ltrivalibs_graphics_math_cpu_Vec3(2.0, 1.9, 1.7);
+  this.hB = 5.0;
+  this.hC = 3.7;
+  this.hA = 0.52;
+  this.fx = 1.0;
+  this.hG = 1.3;
+  this.hF = 0.08;
+  this.hD = 1.55;
+  this.eq = [0.3333333333333333, 0.6666666666666666];
+  this.hE = [new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.4, 0.0, 0.0), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.95, 0.45, 0.95), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.0, 0.0, 0.4), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.45, 0.95, 0.95), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.0, 0.4, 0.0), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.95, 0.95, 0.45), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.03, 0.03, 0.03), new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.97, 0.97, 0.97)];
+  this.hH = [0.85, 0.5, 0.85, 0.55, 0.85, 0.5, 1.0, 0.4];
 }
 $p = $c_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$.prototype = new $h_O();
 $p.constructor = $c_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$;
@@ -2019,34 +2019,34 @@ $p.constructor = $c_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$
 function $h_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$() {
 }
 $h_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$.prototype = $p;
-$p.kv = (function(wanted) {
-  var p$proxy3 = ((wanted - (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU)) / $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dj);
-  return (((+Math.round(p$proxy3)) * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dj) + (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU));
+$p.kG = (function(wanted) {
+  var p$proxy3 = ((wanted - (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU)) / $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dl);
+  return (((+Math.round(p$proxy3)) * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dl) + (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU));
 });
-$p.kd = (function(dist, wp) {
-  return $m_Lsketchlib_shaders_room_Grime$package$().m0(dist, $m_Ltrivalibs_graphics_shader_lib_noise_Simplex$().fd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().f6(wp, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), 0.9), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "3")), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(2.0), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(0.5), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(41.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().k4($m_Ltrivalibs_graphics_shader_lib_noise_Simplex$().fd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().f6(wp, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), 2.07), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "3")), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(2.0), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(0.5), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(9.0))), 0.06, 0.91, 0.03, 0.3);
+$p.kn = (function(dist, wp) {
+  return $m_Lsketchlib_shaders_room_Grime$package$().mc(dist, $m_Ltrivalibs_graphics_shader_lib_noise_Simplex$().fd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().f6(wp, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), 0.9), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "3")), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(2.0), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(0.5), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(41.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().kf($m_Ltrivalibs_graphics_shader_lib_noise_Simplex$().fd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().f6(wp, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), 2.07), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "3")), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(2.0), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(0.5), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(9.0))), 0.06, 0.91, 0.03, 0.3);
 });
-$p.gO = (function(wp, normal, edge) {
-  var scaledWp = $m_Ltrivalibs_graphics_math_gpu_vec3$().aO($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().as(wp), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), 0.2)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), 0.3), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().dc(wp), 0.8), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), 0.2)));
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().gM($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.74), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().k4($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_shader_lib_noise_Simplex$().fd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().f6(scaledWp, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), 0.1), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "3")), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(3.6), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(0.12), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(120.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_shader_lib_noise_Simplex$().fd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().f6($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().lt(scaledWp, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), normal), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), 0.15), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "3")), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(2.1), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(0.25), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(70.0)), 0.3), edge)), 1.3)));
+$p.gU = (function(wp, normal, edge) {
+  var scaledWp = $m_Ltrivalibs_graphics_math_gpu_vec3$().aO($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().as(wp), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), 0.2)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), 0.3), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().de(wp), 0.8), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), 0.2)));
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().gS($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.74), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().kf($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_shader_lib_noise_Simplex$().fd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().f6(scaledWp, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), 0.1), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "3")), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(3.6), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(0.12), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(120.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_shader_lib_noise_Simplex$().fd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().f6($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().lF(scaledWp, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), normal), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), 0.15), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "3")), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(2.1), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(0.25), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ar(70.0)), 0.3), edge)), 1.3)));
 });
-$p.mX = (function(canvas) {
-  $m_Ltrivalibs_graphics_painter_Painter$().m6(canvas, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((p$7) => {
+$p.n9 = (function(canvas) {
+  $m_Ltrivalibs_graphics_painter_Painter$().mi(canvas, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((p$7) => {
     var sampler = $p_Ltrivalibs_graphics_painter_Painter__sharedLinearSampler__Ltrivalibs_graphics_painter_GPUSampler(p$7);
-    var cam = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().kX(0.9, 1.0, 0.1, 100.0, 0.0, 0.0, new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.0, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eo, 0.0));
-    $m_Ltrivalibs_dev_devPreserve$().l6(cam, "camera");
-    var hw = (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fx);
-    var hd = (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fw);
-    var footprint = new $c_Lsketchlib_utils_room_Footprint([new $c_Lsketchlib_utils_room_Ring([new $c_Ltrivalibs_graphics_math_cpu_Vec2((-hw), (-hd)), new $c_Ltrivalibs_graphics_math_cpu_Vec2(hw, (-hd)), new $c_Ltrivalibs_graphics_math_cpu_Vec2(hw, hd), new $c_Ltrivalibs_graphics_math_cpu_Vec2((-hw), hd)], 1.0, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().es)]);
-    var floorBnd = $m_Lsketchlib_utils_room_Boundary$().jR(footprint.bx);
-    var ceilBnd = $m_Lsketchlib_utils_room_Plan$package$().ll(footprint, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().es);
-    var bb = $m_Lsketchlib_utils_room_Plan$package$().le(footprint);
-    var bbW = ((+bb.bq) - (+bb.aS));
-    var bbD = ((+bb.br) - (+bb.bp));
-    var floorForm = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form(this, p$7, [$m_Lsketchlib_utils_room_Surfaces$package$().ko(bb, 0.0, false, 0.0)]);
-    var lightForm = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form(this, p$7, [$m_Lsketchlib_utils_room_Surfaces$package$().ko(bb, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eq, true, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ep)]);
-    var walls = $m_Lsketchlib_utils_room_Walls$package$().ns(floorBnd, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ch);
-    var families = [new $c_Lsketchlib_utils_room_BeamFamily(new $c_Ltrivalibs_graphics_math_cpu_Vec2(1.0, 0.0), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dj, 0.0, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU), new $c_Lsketchlib_utils_room_BeamFamily(new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.0, 1.0), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dj, 0.0, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU)];
+    var cam = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().l9(0.9, 1.0, 0.1, 100.0, 0.0, 0.0, new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.0, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().en, 0.0));
+    $m_Ltrivalibs_dev_devPreserve$().li(cam, "camera");
+    var hw = (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fz);
+    var hd = (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fy);
+    var footprint = new $c_Lsketchlib_utils_room_Footprint([new $c_Lsketchlib_utils_room_Ring([new $c_Ltrivalibs_graphics_math_cpu_Vec2((-hw), (-hd)), new $c_Ltrivalibs_graphics_math_cpu_Vec2(hw, (-hd)), new $c_Ltrivalibs_graphics_math_cpu_Vec2(hw, hd), new $c_Ltrivalibs_graphics_math_cpu_Vec2((-hw), hd)], 1.0, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().er)]);
+    var floorBnd = $m_Lsketchlib_utils_room_Boundary$().k2(footprint.by);
+    var ceilBnd = $m_Lsketchlib_utils_room_Plan$package$().lx(footprint, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().er);
+    var bb = $m_Lsketchlib_utils_room_Plan$package$().lq(footprint);
+    var bbW = ((+bb.br) - (+bb.aS));
+    var bbD = ((+bb.bs) - (+bb.bq));
+    var floorForm = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form(this, p$7, [$m_Lsketchlib_utils_room_Surfaces$package$().ky(bb, 0.0, false, 0.0)]);
+    var lightForm = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form(this, p$7, [$m_Lsketchlib_utils_room_Surfaces$package$().ky(bb, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ep, true, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eo)]);
+    var walls = $m_Lsketchlib_utils_room_Walls$package$().nE(floorBnd, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().cf);
+    var families = [new $c_Lsketchlib_utils_room_BeamFamily(new $c_Ltrivalibs_graphics_math_cpu_Vec2(1.0, 0.0), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dl, 0.0, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU), new $c_Lsketchlib_utils_room_BeamFamily(new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.0, 1.0), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dl, 0.0, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU)];
     var beams = [];
     var end = (families.length | 0);
     var isEmpty = (end <= 0);
@@ -2055,7 +2055,7 @@ $p.mX = (function(canvas) {
       var i = 0;
       while (true) {
         var x0 = i;
-        var bs = $m_Lsketchlib_utils_room_Raster$package$().lM(families[x0], ceilBnd, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().et, ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ch - (x0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hr)));
+        var bs = $m_Lsketchlib_utils_room_Raster$package$().lY(families[x0], ceilBnd, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().es, ($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().cf - (x0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hx)));
         var j = 0;
         while ((j < (bs.length | 0))) {
           beams.push(bs[j]);
@@ -2068,7 +2068,7 @@ $p.mX = (function(canvas) {
       }
     }
     var atlas = new $c_Lsketchlib_utils_room_BeamAtlas(beams, ceilBnd);
-    var beamForm = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form(this, p$7, atlas.i0);
+    var beamForm = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form(this, p$7, atlas.i6);
     var x1 = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__texSize$1__D__D__T2(this, bbW, bbD);
     (x1.T() | 0);
     (x1.W() | 0);
@@ -2095,7 +2095,7 @@ $p.mX = (function(canvas) {
       var x0$1 = ctx.E.g("worldPos");
       var x1$1 = ctx.E.g("normal");
       ctx.E.g("uv");
-      var value$proxy1 = $m_Ltrivalibs_graphics_math_gpu_vec4$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eh($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hs), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().gO(x0$1, x1$1, $m_Lsketchlib_utils_room_Fields$package$().k2(x0$1, x1$1, floorBnd, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().en), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fu))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().kd($m_Lsketchlib_utils_room_Fields$package$().gG($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().fm(x0$1), floorBnd), x0$1)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
+      var value$proxy1 = $m_Ltrivalibs_graphics_math_gpu_vec4$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eg($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hy), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().gU(x0$1, x1$1, $m_Lsketchlib_utils_room_Fields$package$().kd(x0$1, x1$1, floorBnd, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().em), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fw))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().kn($m_Lsketchlib_utils_room_Fields$package$().gM($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().fo(x0$1), floorBnd), x0$1)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x0$2 = (((("  " + AssignTarget_this.w) + " = ") + value$proxy1.a) + ";");
       var array = [x0$2];
@@ -2136,8 +2136,8 @@ $p.mX = (function(canvas) {
     var fragOut = $m_Ltrivalibs_graphics_shader_SchemaFields$().Q;
     var f$proxy10 = new $c_Ltrivalibs_graphics_shader_SchemaFields();
     f$proxy10.b("model", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fMat4$(), 1);
-    var floorTex = $x_2.gB(new $c_Lsketchlib_utils_bake_TextureBaker(p$7, $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, f$proxy5, vertBuiltinIn, f$proxy9, fragOut, f$proxy10, new $c_Ltrivalibs_graphics_shader_SchemaFields(), b, b$1, helperFns$proxy1, false)), floorForm, rfw$2, rfh$2, transform$proxy1, format$proxy1, mips$proxy1, clearColor$proxy1);
-    var x4 = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__texSize$1__D__D__T2(this, (bbW + (2.0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ep)), (bbD + (2.0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ep)));
+    var floorTex = $x_2.gH(new $c_Lsketchlib_utils_bake_TextureBaker(p$7, $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, f$proxy5, vertBuiltinIn, f$proxy9, fragOut, f$proxy10, new $c_Ltrivalibs_graphics_shader_SchemaFields(), b, b$1, helperFns$proxy1, false)), floorForm, rfw$2, rfh$2, transform$proxy1, format$proxy1, mips$proxy1, clearColor$proxy1);
+    var x4 = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__texSize$1__D__D__T2(this, (bbW + (2.0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eo)), (bbD + (2.0 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eo)));
     (x4.T() | 0);
     (x4.W() | 0);
     var \u03b44$ = x4;
@@ -2163,15 +2163,15 @@ $p.mX = (function(canvas) {
       var x3 = ctx$1.R.B("color");
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var wave = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("wave");
-      var d$proxy3 = (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hu);
-      var e$proxy2 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ku($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().as(x0$4), 6.283185307179586), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hv)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ku($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().dc(x0$4), 6.283185307179586), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hw)));
+      var d$proxy3 = (0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hA);
+      var e$proxy2 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().kF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().as(x0$4), 6.283185307179586), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hB)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().kF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().de(x0$4), 6.283185307179586), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hC)));
       var L$proxy1 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var e$proxy3 = L$proxy1.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(d$proxy3)) + " * ") + e$proxy2.a) + ")"));
       var L$proxy3 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x0$5 = wave.S(L$proxy3.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " + ") + e$proxy3.a) + ")")));
-      var value$proxy3 = $m_Ltrivalibs_graphics_math_gpu_vec4$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eh($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ht), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), wave), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
+      var value$proxy3 = $m_Ltrivalibs_graphics_math_gpu_vec4$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eg($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hz), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), wave), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x1$3 = (((("  " + x3.w) + " = ") + value$proxy3.a) + ";");
       var array$2 = [x0$5, x1$3];
@@ -2212,14 +2212,14 @@ $p.mX = (function(canvas) {
     var fragOut$1 = $m_Ltrivalibs_graphics_shader_SchemaFields$().Q;
     var f$proxy19 = new $c_Ltrivalibs_graphics_shader_SchemaFields();
     f$proxy19.b("model", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fMat4$(), 1);
-    var lightTex = $x_4.gB(new $c_Lsketchlib_utils_bake_TextureBaker(p$7, $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, f$proxy14, vertBuiltinIn$1, f$proxy18, fragOut$1, f$proxy19, new $c_Ltrivalibs_graphics_shader_SchemaFields(), b$2, b$3, helperFns$proxy2, false)), lightForm, lw$2, lh$2, transform$proxy2, "rgba16float", mips$proxy2, clearColor$proxy2);
-    var x7 = atlas.nj($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().em, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hm);
+    var lightTex = $x_4.gH(new $c_Lsketchlib_utils_bake_TextureBaker(p$7, $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, f$proxy14, vertBuiltinIn$1, f$proxy18, fragOut$1, f$proxy19, new $c_Ltrivalibs_graphics_shader_SchemaFields(), b$2, b$3, helperFns$proxy2, false)), lightForm, lw$2, lh$2, transform$proxy2, "rgba16float", mips$proxy2, clearColor$proxy2);
+    var x7 = atlas.nv($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().el, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hs);
     (x7.T() | 0);
     (x7.W() | 0);
     var \u03b46$ = x7;
     var baw$2 = (\u03b46$.T() | 0);
     var bah$2 = (\u03b46$.W() | 0);
-    var clearColor$1 = $m_Ltrivalibs_graphics_math_cpu_Vec4$().kc().f(new $c_T4($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().di.j, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().di.n, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().di.k, 1.0));
+    var clearColor$1 = $m_Ltrivalibs_graphics_math_cpu_Vec4$().kN().f(new $c_T4($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dk.j, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dk.n, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dk.k, 1.0));
     $m_Lsketchlib_utils_bake_TextureBaker$();
     var transform$1 = (void 0);
     $m_Lsketchlib_utils_bake_TextureBaker$();
@@ -2238,13 +2238,13 @@ $p.mX = (function(canvas) {
       var x0$7 = ctx$2.E.g("worldPos");
       var x1$4 = ctx$2.E.g("normal");
       var x2$2 = ctx$2.E.g("uv");
-      var dEdge = atlas.lu(x2$2);
-      var dFromSoffitCenter = atlas.nb(x2$2);
-      var e$proxy4 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bn(dFromSoffitCenter, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(((0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU) - $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dh)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(((0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU) + $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dh)));
+      var dEdge = atlas.lG(x2$2);
+      var dFromSoffitCenter = atlas.nn(x2$2);
+      var e$proxy4 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bo(dFromSoffitCenter, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(((0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU) - $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dj)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(((0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU) + $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dj)));
       var L$proxy5 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var soffitness = L$proxy5.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + e$proxy4.a) + ")"));
-      var e$proxy5 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bn(dFromSoffitCenter, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f((0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(((0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU) + $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dh)));
+      var e$proxy5 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bo(dFromSoffitCenter, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f((0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(((0.5 * $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU) + $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dj)));
       var L$proxy7 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var nearSoffit = L$proxy7.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + e$proxy5.a) + ")"));
@@ -2254,21 +2254,21 @@ $p.mX = (function(canvas) {
         overlap = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(overlap, $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__insideFamily$1__Ltrivalibs_graphics_math_gpu_Expr__Lsketchlib_utils_room_BeamFamily__Ltrivalibs_graphics_math_gpu_Expr(this, x0$7, families[fi]));
         fi = ((1 + fi) | 0);
       }
-      var crossing = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().fa($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE(overlap, 1.0));
-      var e$proxy7 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bn($m_Lsketchlib_utils_room_Fields$package$().gG($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().fm(x0$7), ceilBnd), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU));
+      var crossing = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().fa($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(overlap, 1.0));
+      var e$proxy7 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bo($m_Lsketchlib_utils_room_Fields$package$().gM($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().fo(x0$7), ceilBnd), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().aU));
       var L$proxy11 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var atWall = L$proxy11.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + e$proxy7.a) + ")"));
-      var s = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(soffitness, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(nearSoffit, soffitness), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().kj(crossing, atWall)));
-      var sideLift = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().fa($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(x0$7), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ch), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().et));
-      var sideTint = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().gL($m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eh($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fz), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ho, sideLift);
-      var tint = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().gL(sideTint, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().di, s);
+      var s = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(soffitness, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bG(nearSoffit, soffitness), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().kt(crossing, atWall)));
+      var sideLift = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().fa($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(x0$7), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().cf), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().es));
+      var sideTint = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().gR($m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eg($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fB), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hu, sideLift);
+      var tint = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().gR(sideTint, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().dk, s);
       var $x_8 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$();
       var $x_7 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$();
       var $x_6 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$();
       var L$proxy13 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
-      var ambience = $x_8.gO(x0$7, x1$4, $x_7.bn($x_6.ax(dEdge, L$proxy13.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + s.a) + ")"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hn)));
+      var ambience = $x_8.gU(x0$7, x1$4, $x_7.bo($x_6.ax(dEdge, L$proxy13.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + s.a) + ")"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ht)));
       var $x_13 = $m_Ltrivalibs_graphics_math_gpu_vec4$();
       var $x_12 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$();
       var $x_11 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$();
@@ -2276,7 +2276,7 @@ $p.mX = (function(canvas) {
       var $x_9 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$();
       var L$proxy15 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
-      var value$proxy5 = $x_13.M($x_12.aR(tint, $x_11, $x_10.L(ambience, $x_9.ax(L$proxy15.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + ambience.a) + ")")), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(sideLift, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hp)))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
+      var value$proxy5 = $x_13.M($x_12.aR(tint, $x_11, $x_10.L(ambience, $x_9.ax(L$proxy15.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + ambience.a) + ")")), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(sideLift, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hv)))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x0$8 = (((("  " + AssignTarget_this$1.w) + " = ") + value$proxy5.a) + ";");
       var array$4 = [x0$8];
@@ -2317,7 +2317,7 @@ $p.mX = (function(canvas) {
     var fragOut$2 = $m_Ltrivalibs_graphics_shader_SchemaFields$().Q;
     var f$proxy28 = new $c_Ltrivalibs_graphics_shader_SchemaFields();
     f$proxy28.b("model", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fMat4$(), 1);
-    var beamTex = $x_14.gB(new $c_Lsketchlib_utils_bake_TextureBaker(p$7, $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, f$proxy23, vertBuiltinIn$2, f$proxy27, fragOut$2, f$proxy28, new $c_Ltrivalibs_graphics_shader_SchemaFields(), b$4, b$5, helperFns$proxy3, false)), beamForm, baw$2, bah$2, transform$1, format$1, mips$1, clearColor$1);
+    var beamTex = $x_14.gH(new $c_Lsketchlib_utils_bake_TextureBaker(p$7, $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, f$proxy23, vertBuiltinIn$2, f$proxy27, fragOut$2, f$proxy28, new $c_Ltrivalibs_graphics_shader_SchemaFields(), b$4, b$5, helperFns$proxy3, false)), beamForm, baw$2, bah$2, transform$1, format$1, mips$1, clearColor$1);
     var program$4 = new $c_Ltrivalibs_graphics_shader_dsl_Program();
     $p_Lsketchlib_utils_bake_TextureBaker$__buildVert__Ltrivalibs_graphics_shader_dsl_Program__V($m_Lsketchlib_utils_bake_TextureBaker$(), program$4);
     var ctx$3 = new $c_Ltrivalibs_graphics_shader_dsl_FragmentCtx(new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor("in"), new $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor("out"), new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(""), new $c_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor());
@@ -2333,14 +2333,14 @@ $p.mX = (function(canvas) {
       var $x_22 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$();
       var $x_21 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$();
       var $x_20 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$();
-      var $x_19 = $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eh($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fz);
+      var $x_19 = $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eg($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fB);
       var $x_18 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$();
-      var $x_17 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hH;
+      var $x_17 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hN;
       var $x_16 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$();
       var e$proxy8 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp);
       var L$proxy17 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
-      var value$proxy7 = $x_23.M($x_22.aR($x_21.aR($x_20.gL($x_19, $x_18, $x_17, $x_16.bn(L$proxy17.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ch)) + " - ") + e$proxy8.a) + ")")), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hG), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().gO(wp, normal, $m_Lsketchlib_utils_room_Fields$package$().k2(wp, normal, floorBnd, topY, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fu))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().kd($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), wp)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
+      var value$proxy7 = $x_23.M($x_22.aR($x_21.aR($x_20.gR($x_19, $x_18, $x_17, $x_16.bo(L$proxy17.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().cf)) + " - ") + e$proxy8.a) + ")")), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f($m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hM), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().gU(wp, normal, $m_Lsketchlib_utils_room_Fields$package$().kd(wp, normal, floorBnd, topY, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fw))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().kn($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), wp)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x0$10 = (((("  " + AssignTarget_this$2.w) + " = ") + value$proxy7.a) + ";");
       var array$6 = [x0$10];
@@ -2390,11 +2390,11 @@ $p.mX = (function(canvas) {
     $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h = reg$4;
     try {
       var AssignTarget_this$3 = ctx$4.aL.B("uv");
-      var value$proxy9 = ctx$4.bh.g("uv");
+      var value$proxy9 = ctx$4.bi.g("uv");
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x0$12 = (((("  " + AssignTarget_this$3.w) + " = ") + value$proxy9.a) + ";");
-      var AssignTarget_this$2$1 = ctx$4.aL.dZ;
-      var value$proxy11 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().da(ctx$4.dY.g("vp"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cv(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx$4.bh.g("position"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$());
+      var AssignTarget_this$2$1 = ctx$4.aL.dY;
+      var value$proxy11 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().dc(ctx$4.dX.g("vp"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cw(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx$4.bi.g("position"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$());
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x1$5 = (((("  " + AssignTarget_this$2$1.w) + " = ") + value$proxy11.a) + ";");
       var array$8 = [x0$12, x1$5];
@@ -2460,7 +2460,7 @@ $p.mX = (function(canvas) {
     var f$proxy45 = new $c_Ltrivalibs_graphics_shader_SchemaFields();
     f$proxy45.b("tex", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
     var texturedShade = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, f$proxy41, vertBuiltinIn$4, f$proxy43, fragOut$4, f$proxy44, f$proxy45, b$8, b$9, helperFns$proxy5, false);
-    var hanging = new $c_Lsketchlib_utils_room_Hanging(p$7, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hE, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hF, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hD, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hC);
+    var hanging = new $c_Lsketchlib_utils_room_Hanging(p$7, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hK, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hL, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hJ, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hI);
     var program$6 = new $c_Ltrivalibs_graphics_shader_dsl_LayerProgram();
     var ctx$5 = new $c_Ltrivalibs_graphics_shader_dsl_FragmentCtx(new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor("in"), new $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor("out"), new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(""), new $c_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor());
     var reg$5 = new $c_Ltrivalibs_graphics_shader_dsl_FnRegistry();
@@ -2491,7 +2491,7 @@ $p.mX = (function(canvas) {
     var f$proxy46 = new $c_Ltrivalibs_graphics_shader_SchemaFields();
     f$proxy46.b("color", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec3$(), 2);
     var flatShade = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, attribs, vertBuiltinIn$5, varyings, fragOut$5, f$proxy46, new $c_Ltrivalibs_graphics_shader_SchemaFields(), "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$10, helperFns$proxy6, true);
-    var array$12 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hy;
+    var array$12 = $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().hE;
     var len$7 = (array$12.length | 0);
     var res = new Array(len$7);
     var i$13 = 0;
@@ -2499,12 +2499,12 @@ $p.mX = (function(canvas) {
       res[i$13] = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__flatPanel$1__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_painter_Shade__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_painter_Panel(this, p$7, flatShade, array$12[i$13]);
       i$13 = ((1 + i$13) | 0);
     }
-    var Bindable_this = p$7.cw(lightForm, texturedShade, "none", (void 0));
+    var Bindable_this = p$7.cy(lightForm, texturedShade, "none", (void 0));
     var e1$proxy4 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", sampler);
     var e2$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("tex", lightTex);
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 1, e1$proxy4.o);
     $f_Ltrivalibs_graphics_painter_Bindable__setPanelSlot__I__Ltrivalibs_graphics_painter_PanelBinding__V(Bindable_this, 0, new $c_Ltrivalibs_graphics_painter_PanelBinding(e2$proxy1.o, 0, (-1), false));
-    var Bindable_this$12 = p$7.cw(beamForm, texturedShade, "none", (void 0));
+    var Bindable_this$12 = p$7.cy(beamForm, texturedShade, "none", (void 0));
     var e1$proxy5 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", sampler);
     var e2$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("tex", beamTex);
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$12, 1, e1$proxy5.o);
@@ -2518,9 +2518,9 @@ $p.mX = (function(canvas) {
       while (true) {
         var x0$17 = i$14;
         var wall = walls[x0$17];
-        var wallForm = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form(this, p$7, [$m_Lsketchlib_utils_room_Walls$package$().mL(wall)]);
+        var wallForm = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__form$1__Ltrivalibs_graphics_painter_Painter__sjs_js_Array__Ltrivalibs_graphics_painter_Form(this, p$7, [$m_Lsketchlib_utils_room_Walls$package$().mX(wall)]);
         var pieces = $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__curate$1__sjs_js_Array__Lsketchlib_utils_room_Hanging__Lsketchlib_utils_room_Wall__I__sjs_js_Array(this, res, hanging, wall, x0$17);
-        var Bindable_this$1 = p$7.cw(wallForm, texturedShade, "none", (void 0));
+        var Bindable_this$1 = p$7.cy(wallForm, texturedShade, "none", (void 0));
         var e1$proxy6 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", sampler);
         var e2$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("tex", $p_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$__wallTex$1__Lsketchlib_utils_room_Hanging__Lsketchlib_utils_bake_TextureBaker__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_painter_Form__Lsketchlib_utils_room_Wall__sjs_js_Array__Ltrivalibs_graphics_painter_Panel(this, hanging, wallBaker, p$7, wallForm, wall, pieces));
         $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$1, 1, e1$proxy6.o);
@@ -2530,7 +2530,7 @@ $p.mX = (function(canvas) {
         var i$15 = 0;
         while ((i$15 < len$8)) {
           var x0$18 = pieces[i$15];
-          (aboveGround.push(x0$18.cG) | 0);
+          (aboveGround.push(x0$18.cI) | 0);
           i$15 = ((1 + i$15) | 0);
         }
         if ((i$14 === scala$collection$immutable$Range$$lastElement$1)) {
@@ -2540,7 +2540,7 @@ $p.mX = (function(canvas) {
       }
     }
     var wallColor = new $c_Ltrivalibs_graphics_math_cpu_Vec4(0.9, 0.9, 0.9, 0.0);
-    var mirror = $m_Lsketchlib_utils_mirror_GaussianMirrorReflection$().l5(p$7, cam, aboveGround, "vp", $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eq, $m_Ltrivalibs_graphics_geometry_Plane$().i7, 5.0, 3.0, 0.0, 0.6, 0.5, 3.0, wallColor);
+    var mirror = $m_Lsketchlib_utils_mirror_GaussianMirrorReflection$().lh(p$7, cam, aboveGround, "vp", $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().ep, $m_Ltrivalibs_graphics_geometry_Plane$().id, 5.0, 3.0, 0.0, 0.6, 0.5, 3.0, wallColor);
     var canvasRes = $m_Ltrivalibs_graphics_buffers_BufferBinding$().y(p$7.d, 2);
     var program$7 = new $c_Ltrivalibs_graphics_shader_dsl_Program();
     var ctx$6 = new $c_Ltrivalibs_graphics_shader_dsl_VertexCtx(new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor("in"), new $c_Ltrivalibs_graphics_shader_dsl_VertexOut("out"), new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(""), new $c_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor());
@@ -2549,11 +2549,11 @@ $p.mX = (function(canvas) {
     $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h = reg$6;
     try {
       var AssignTarget_this$6 = ctx$6.aL.B("uv");
-      var value$proxy19 = ctx$6.bh.g("uv");
+      var value$proxy19 = ctx$6.bi.g("uv");
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x0$19 = (((("  " + AssignTarget_this$6.w) + " = ") + value$proxy19.a) + ";");
-      var AssignTarget_this$2$2 = ctx$6.aL.dZ;
-      var value$proxy21 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().da(ctx$6.dY.g("vp"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cv(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx$6.bh.g("position"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$());
+      var AssignTarget_this$2$2 = ctx$6.aL.dY;
+      var value$proxy21 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().dc(ctx$6.dX.g("vp"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cw(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx$6.bi.g("position"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$());
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x1$6 = (((("  " + AssignTarget_this$2$2.w) + " = ") + value$proxy21.a) + ";");
       var array$13 = [x0$19, x1$6];
@@ -2596,12 +2596,12 @@ $p.mX = (function(canvas) {
       var tex$1 = $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex");
       var uv$1 = ctx$2$2.E.g("uv");
       var sampler$2 = ctx$2$2.s.g("samp");
-      var x0$21 = base.S($x_29.cy($m_Ltrivalibs_graphics_math_gpu_expr$package$().aO(tex$1, uv$1, sampler$2)));
+      var x0$21 = base.S($x_29.cA($m_Ltrivalibs_graphics_math_gpu_expr$package$().aO(tex$1, uv$1, sampler$2)));
       var tex$2 = $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "reflTex");
-      var uv$2 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().lB($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().d9(ctx$2$2.cY), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), ctx$2$2.s.g("res"));
+      var uv$2 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().lN($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().db(ctx$2$2.d0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), ctx$2$2.s.g("res"));
       var sampler$3 = ctx$2$2.s.g("samp");
       var x1$7 = refl.S($m_Ltrivalibs_graphics_math_gpu_expr$package$().aO(tex$2, uv$2, sampler$3));
-      var e$proxy9 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().fo(refl), 0.4);
+      var e$proxy9 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().fq(refl), 0.4);
       var L$proxy19 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x2$3 = falloff.S(L$proxy19.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + e$proxy9.a) + ")")));
@@ -2613,7 +2613,7 @@ $p.mX = (function(canvas) {
       var $x_30 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$();
       var L$proxy21 = $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3();
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
-      var value$proxy23 = $x_33.M($x_32.jP($x_31.aR(base, $x_30, L$proxy21.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + mix.a) + ")"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cy(refl), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), mix)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
+      var value$proxy23 = $x_33.M($x_32.k0($x_31.aR(base, $x_30, L$proxy21.a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + mix.a) + ")"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cA(refl), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), mix)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
       $m_Ltrivalibs_graphics_math_gpu_expr$package$();
       var x4$1 = (((("  " + AssignTarget_this$7.w) + " = ") + value$proxy23.a) + ";");
       var array$15 = [x0$21, x1$7, x2$3, x3$1, x4$1];
@@ -2658,37 +2658,36 @@ $p.mX = (function(canvas) {
     f$proxy54.b("tex", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
     f$proxy54.b("reflTex", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
     var floorShade = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$7, f$proxy50, vertBuiltinIn$6, f$proxy52, fragOut$6, f$proxy53, f$proxy54, b$11, b$12, helperFns$proxy7, false);
-    var Bindable_this$23 = p$7.cw(floorForm, floorShade, "front", (void 0));
+    var Bindable_this$23 = p$7.cy(floorForm, floorShade, "front", (void 0));
     var e1$proxy7 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", sampler);
     var e2$proxy4 = new $c_Ltrivalibs_graphics_painter_BindPair("tex", floorTex);
-    var e3$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("reflTex", mirror.hR);
+    var e3$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("reflTex", mirror.hX);
     var e4$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("res", canvasRes);
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$23, 1, e1$proxy7.o);
     $f_Ltrivalibs_graphics_painter_Bindable__setPanelSlot__I__Ltrivalibs_graphics_painter_PanelBinding__V(Bindable_this$23, 0, new $c_Ltrivalibs_graphics_painter_PanelBinding(e2$proxy4.o, 0, (-1), false));
     $f_Ltrivalibs_graphics_painter_Bindable__setPanelSlot__I__Ltrivalibs_graphics_painter_PanelBinding__V(Bindable_this$23, 1, new $c_Ltrivalibs_graphics_painter_PanelBinding(e3$proxy1.o, 0, (-1), false));
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$23, 2, e4$proxy1.o);
     var sceneVp = $m_Ltrivalibs_graphics_buffers_BufferBinding$().y(p$7.d, 16);
-    var clearColor$3 = $m_Ltrivalibs_graphics_math_cpu_Vec4$().kc().f(new $c_T4(0.5, 0.6, 0.7, 1.0));
+    var clearColor$3 = $m_Ltrivalibs_graphics_math_cpu_Vec4$().kN().f(new $c_T4(0.5, 0.6, 0.7, 1.0));
     var shapes$2 = aboveGround.concat([Bindable_this$23]);
-    var Panel_this = p$7.bm((void 0), (void 0), clearColor$3, true, true, (void 0), (void 0), "rgba16float", (void 0), (void 0), shapes$2, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+    var Panel_this = p$7.bn((void 0), (void 0), clearColor$3, true, true, (void 0), (void 0), "rgba16float", (void 0), (void 0), shapes$2, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
     var e1$proxy8 = new $c_Ltrivalibs_graphics_painter_BindPair("vp", sceneVp);
     var \u03b4scrutinee305 = e1$proxy8.o;
-    var dict$proxy1 = Panel_this.dQ;
-    dict$proxy1.vp = \u03b4scrutinee305;
-    var bloom = $m_Lsketchlib_utils_bloom_Bloom$().l4(p$7, Panel_this, 0.0035, 1.0, 3.0, 5, 0.9, 1.5);
-    var input = $m_Ltrivalibs_utils_events_interactive\uff3fcanvas$package$().m9(p$7.lk(), true, 400.0, 5.0, true, (void 0), 90.0, 50.0);
+    Panel_this.kE("vp", \u03b4scrutinee305);
+    var bloom = $m_Lsketchlib_utils_bloom_Bloom$().lg(p$7, Panel_this, 0.0035, 1.0, 3.0, 5, 0.9, 1.5);
+    var input = $m_Ltrivalibs_utils_events_interactive\uff3fcanvas$package$().ml(p$7.lw(), true, 400.0, 5.0, true, (void 0), 90.0, 50.0);
     var controller = new $c_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController(cam, input, 2.5, 1.0);
-    p$7.mx(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((v1$2, v2$2) => {
+    p$7.mJ(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((v1$2, v2$2) => {
       var w = (+v1$2);
       var h = (+v2$2);
       var aspect$2 = (w / h);
-      var fov$1 = cam.bC;
-      var near$1 = cam.cW;
-      var far$1 = cam.cV;
+      var fov$1 = cam.bD;
+      var near$1 = cam.cY;
+      var far$1 = cam.cX;
       var rotH$2 = cam.an;
-      var rotV$2 = cam.bD;
+      var rotV$2 = cam.bE;
       var pos$2 = cam.K;
-      cam.gQ(fov$1, aspect$2, near$1, far$1, rotH$2, rotV$2, pos$2);
+      cam.gW(fov$1, aspect$2, near$1, far$1, rotH$2, rotV$2, pos$2);
       var x$2 = 0.0;
       var y$3 = 0.0;
       x$2 = w;
@@ -2697,14 +2696,14 @@ $p.mX = (function(canvas) {
       a[0] = x$2;
       a[1] = y$3;
       canvasRes.q();
-      mirror.mV(w, h);
+      mirror.n7(w, h);
     })));
-    $m_Ltrivalibs_utils_animation_animate$package$().kW(((p$11) => ((arg1$2) => {
+    $m_Ltrivalibs_utils_animation_animate$package$().l8(((p$11) => ((arg1$2) => {
       var tpf = (+arg1$2);
-      input.cx(tpf);
-      controller.cx(tpf);
-      cam.K = $m_Lsketchlib_utils_room_Confine$package$().lp(floorBnd, cam.K, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fy, ($m_Ltrivalibs_dev_dev$package$().k0() ? cam.K.n : $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().eo));
-      var vp = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), cam.f0, $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$(), cam.kE());
+      input.cz(tpf);
+      controller.cz(tpf);
+      cam.K = $m_Lsketchlib_utils_room_Confine$package$().lB(floorBnd, cam.K, $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().fA, ($m_Ltrivalibs_dev_dev$package$().kb() ? cam.K.n : $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().en));
+      var vp = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), cam.f0, $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$(), cam.kQ());
       var a$1 = sceneVp.p;
       a$1[0] = vp.b0;
       a$1[1] = vp.b1;
@@ -2723,10 +2722,10 @@ $p.mX = (function(canvas) {
       a$1[14] = vp.be;
       a$1[15] = vp.bf;
       sceneVp.q();
-      mirror.mA(vp);
+      mirror.mM(vp);
       $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(p$11, Panel_this);
-      bloom.mB();
-      p$11.n7(bloom.hL);
+      bloom.mN();
+      p$11.nj(bloom.hR);
     }))(p$7));
   })));
 });
@@ -2749,12 +2748,12 @@ $p.constructor = $c_Lsketchlib_shaders_room_Grime$package$;
 function $h_Lsketchlib_shaders_room_Grime$package$() {
 }
 $h_Lsketchlib_shaders_room_Grime$package$.prototype = $p;
-$p.lZ = (function(patch, darken, patchiness) {
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().gM($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(darken), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(patch, patchiness));
+$p.mb = (function(patch, darken, patchiness) {
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().gS($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(darken), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(patch, patchiness));
 });
-$p.m0 = (function(dist, creep, patch, width, darken, creepAmount, patchiness) {
-  var buildup = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().lL($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().h1($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().kj($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(dist, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(creep, creepAmount)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0))), (width / 3.0)));
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().gM($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0), $m_Lsketchlib_shaders_room_Grime$package$().lZ(patch, darken, patchiness), buildup);
+$p.mc = (function(dist, creep, patch, width, darken, creepAmount, patchiness) {
+  var buildup = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().lX($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().h7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().kt($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(dist, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(creep, creepAmount)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0))), (width / 3.0)));
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().gS($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0), $m_Lsketchlib_shaders_room_Grime$package$().mb(patch, darken, patchiness), buildup);
 });
 var $d_Lsketchlib_shaders_room_Grime$package$ = new $TypeData().i($c_Lsketchlib_shaders_room_Grime$package$, "sketchlib.shaders.room.Grime$package$", ({
   bK: 1
@@ -2775,8 +2774,8 @@ $p.constructor = $c_Lsketchlib_utils_bake_Bake$package$;
 function $h_Lsketchlib_utils_bake_Bake$package$() {
 }
 $h_Lsketchlib_utils_bake_Bake$package$.prototype = $p;
-$p.gB = (function(baker, form, width, height, transform, format, mips, clearColor) {
-  var Painter_this = baker.bO;
+$p.gH = (function(baker, form, width, height, transform, format, mips, clearColor) {
+  var Painter_this = baker.bP;
   var value$proxy8 = ((transform === (void 0)) ? new $c_Ltrivalibs_graphics_math_cpu_Mat4(1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0) : transform);
   var b = $m_Ltrivalibs_graphics_buffers_BufferBinding$().y(Painter_this.d, 16);
   var a = b.p;
@@ -2797,11 +2796,11 @@ $p.gB = (function(baker, form, width, height, transform, format, mips, clearColo
   a[14] = value$proxy8.be;
   a[15] = value$proxy8.bf;
   b.q();
-  var Bindable_this = baker.bO.cw(form, baker.fA, "none", (void 0));
+  var Bindable_this = baker.bP.cy(form, baker.fC, "none", (void 0));
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 0, new $c_Ltrivalibs_graphics_painter_BindPair("model", b).o);
   var format$1 = ((format === (void 0)) ? "rgba8unorm" : format);
-  var panel = baker.bO.bm(width, height, clearColor, (void 0), (void 0), (void 0), mips, format$1, (void 0), Bindable_this, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
-  $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(baker.bO, panel);
+  var panel = baker.bP.bn(width, height, clearColor, (void 0), (void 0), (void 0), mips, format$1, (void 0), Bindable_this, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+  $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(baker.bP, panel);
   return panel;
 });
 var $d_Lsketchlib_utils_bake_Bake$package$ = new $TypeData().i($c_Lsketchlib_utils_bake_Bake$package$, "sketchlib.utils.bake.Bake$package$", ({
@@ -2816,10 +2815,10 @@ function $m_Lsketchlib_utils_bake_Bake$package$() {
 }
 /** @constructor */
 function $c_Lsketchlib_utils_bake_TextureBaker(painter, shade) {
-  this.bO = null;
-  this.fA = null;
-  this.bO = painter;
-  this.fA = shade;
+  this.bP = null;
+  this.fC = null;
+  this.bP = painter;
+  this.fC = shade;
 }
 $p = $c_Lsketchlib_utils_bake_TextureBaker.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_bake_TextureBaker;
@@ -2836,26 +2835,26 @@ function $p_Lsketchlib_utils_bake_TextureBaker$__buildVert__Ltrivalibs_graphics_
   var prev = $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h;
   $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h = reg;
   try {
-    var uv = ctx.bh.g("uv");
+    var uv = ctx.bi.g("uv");
     var AssignTarget_this = ctx.aL.B("worldPos");
-    var value$proxy1 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cy($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().da($thiz.fB, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cv(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx.bh.g("position"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$()));
+    var value$proxy1 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cA($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().dc($thiz.fD, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cw(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx.bi.g("position"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$()));
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x0 = (((("  " + AssignTarget_this.w) + " = ") + value$proxy1.a) + ";");
     var AssignTarget_this$2 = ctx.aL.B("normal");
-    var value$proxy3 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().mw($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cy($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().da($thiz.fB, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cv(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx.bh.g("normal"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$())), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$());
+    var value$proxy3 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().mI($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cA($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().dc($thiz.fD, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cw(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx.bi.g("normal"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$())), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$());
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x1 = (((("  " + AssignTarget_this$2.w) + " = ") + value$proxy3.a) + ";");
     var AssignTarget_this$3 = ctx.aL.B("uv");
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x2 = (((("  " + AssignTarget_this$3.w) + " = ") + uv.a) + ";");
-    var AssignTarget_this$4 = ctx.aL.dZ;
+    var AssignTarget_this$4 = ctx.aL.dY;
     var $x_5 = $m_Ltrivalibs_graphics_math_gpu_vec4$();
     var $x_4 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$();
     var $x_3 = $m_Ltrivalibs_graphics_math_gpu_vec2$();
     var $x_2 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(uv);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var e$proxy1 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(uv);
-    var value$proxy6 = $x_5.aO($x_4.lQ($x_3.M($x_2, $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3().a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + e$proxy1.a) + ")"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$()), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
+    var value$proxy6 = $x_5.aO($x_4.m2($x_3.M($x_2, $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3().a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + e$proxy1.a) + ")"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$()), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x3 = (((("  " + AssignTarget_this$4.w) + " = ") + value$proxy6.a) + ";");
     var array = [x0, x1, x2, x3];
@@ -2884,9 +2883,9 @@ function $p_Lsketchlib_utils_bake_TextureBaker$__buildVert__Ltrivalibs_graphics_
 }
 /** @constructor */
 function $c_Lsketchlib_utils_bake_TextureBaker$() {
-  this.fB = null;
+  this.fD = null;
   $n_Lsketchlib_utils_bake_TextureBaker$ = this;
-  this.fB = ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "model"));
+  this.fD = ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "model"));
 }
 $p = $c_Lsketchlib_utils_bake_TextureBaker$.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_bake_TextureBaker$;
@@ -2913,7 +2912,7 @@ $p.constructor = $c_Lsketchlib_utils_bloom_Bloom$;
 function $h_Lsketchlib_utils_bloom_Bloom$() {
 }
 $h_Lsketchlib_utils_bloom_Bloom$.prototype = $p;
-$p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKnee, toneWhite) {
+$p.lg = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKnee, toneWhite) {
   if ((mipLevels < 2)) {
     var message$proxy1 = (("bloom mipLevels must be >= 2 (got " + mipLevels) + ")");
     throw new $c_sjs_js_JavaScriptException(Error(message$proxy1)).x;
@@ -2937,10 +2936,10 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
     var color = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("color");
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var brightness = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("brightness");
-    var x0 = color.S($m_Ltrivalibs_graphics_math_gpu_expr$package$().fg($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "scene"), $m_Ltrivalibs_graphics_math_gpu_ivec2$().c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().d9(ctx.cY))));
-    var x1 = brightness.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().as(color), 0.2126), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().P(color), 0.7152)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().dc(color), 0.0722)));
+    var x0 = color.S($m_Ltrivalibs_graphics_math_gpu_expr$package$().fg($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "scene"), $m_Ltrivalibs_graphics_math_gpu_ivec2$().c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().db(ctx.d0))));
+    var x1 = brightness.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().as(color), 0.2126), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().P(color), 0.7152)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().de(color), 0.0722)));
     var AssignTarget_this = ctx.R.B("color");
-    var value$proxy1 = $m_Ltrivalibs_graphics_math_gpu_expr$package$().n1($m_Ltrivalibs_graphics_math_gpu_vec4$().l3($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), color, $m_Ltrivalibs_graphics_math_gpu_expr$package$().lR(brightness, ctx.s.g("threshold")));
+    var value$proxy1 = $m_Ltrivalibs_graphics_math_gpu_expr$package$().nd($m_Ltrivalibs_graphics_math_gpu_vec4$().lf($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), color, $m_Ltrivalibs_graphics_math_gpu_expr$package$().m3(brightness, ctx.s.g("threshold")));
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x2 = (((("  " + AssignTarget_this.w) + " = ") + value$proxy1.a) + ";");
     var array = [x0, x1, x2];
@@ -2984,7 +2983,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h = reg$1;
   try {
     var AssignTarget_this$1 = ctx$1.R.B("color");
-    var value$proxy3 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$().lf($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex"), ctx$1.s.g("samp"), ctx$1.E.g("uv"), ctx$1.s.g("blurRadius"), null);
+    var value$proxy3 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$().lr($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex"), ctx$1.s.g("samp"), ctx$1.E.g("uv"), ctx$1.s.g("blurRadius"), null);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var $x_2 = (((("  " + AssignTarget_this$1.w) + " = ") + value$proxy3.a) + ";");
   } finally {
@@ -3017,7 +3016,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h = reg$2;
   try {
     var AssignTarget_this$2 = ctx$2.R.B("color");
-    var value$proxy5 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$().ng($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex"), ctx$2.s.g("samp"), ctx$2.E.g("uv"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(ctx$2.s.g("blurRadius"), 0.5), null);
+    var value$proxy5 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$().ns($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex"), ctx$2.s.g("samp"), ctx$2.E.g("uv"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(ctx$2.s.g("blurRadius"), 0.5), null);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var $x_3 = (((("  " + AssignTarget_this$2.w) + " = ") + value$proxy5.a) + ";");
   } finally {
@@ -3044,13 +3043,13 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   f$proxy6.b("tex", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
   var upsampleShade = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, attribs$2, vertBuiltinIn$2, varyings$2, fragOut$2, f$proxy5, f$proxy6, "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$4, helperFns$proxy3, true);
   var layers = [];
-  var Bindable_this = p.bl(thresholdShade, (void 0), (void 0), (void 0));
+  var Bindable_this = p.bm(thresholdShade, (void 0), (void 0), (void 0));
   var e1$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("scene", scene);
   var e2$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("threshold", threshold);
   $f_Ltrivalibs_graphics_painter_Bindable__setPanelSlot__I__Ltrivalibs_graphics_painter_PanelBinding__V(Bindable_this, 0, new $c_Ltrivalibs_graphics_painter_PanelBinding(e1$proxy1.o, 0, (-1), false));
   var \u03b4scrutinee48 = (+e2$proxy1.o);
   var existing = (((Bindable_this.a1.length | 0) > 0) ? Bindable_this.a1[0] : null);
-  var device$proxy1 = Bindable_this.bY.d;
+  var device$proxy1 = Bindable_this.bZ.d;
   if ((existing !== null)) {
     var a$2 = existing.p;
     a$2[0] = \u03b4scrutinee48;
@@ -3069,7 +3068,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   while ((di < ((mipLevels - 1) | 0))) {
     var mipSource$1 = di;
     var mipTarget$1 = ((1 + di) | 0);
-    var Bindable_this$11 = p.bl(downsampleShade, (void 0), mipSource$1, mipTarget$1);
+    var Bindable_this$11 = p.bm(downsampleShade, (void 0), mipSource$1, mipTarget$1);
     var e1$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("blurRadius", b);
     var e2$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", sampler);
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$11, 0, e1$proxy2.o);
@@ -3079,7 +3078,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   }
   var ui = ((mipLevels - 2) | 0);
   while ((ui >= 0)) {
-    var Bindable_this$19 = p.bl(upsampleShade, $m_Ltrivalibs_graphics_painter_BlendState$().ij, ((1 + ui) | 0), ui);
+    var Bindable_this$19 = p.bm(upsampleShade, $m_Ltrivalibs_graphics_painter_BlendState$().ir, ((1 + ui) | 0), ui);
     var e1$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("blurRadius", b);
     var e2$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", sampler);
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$19, 0, e1$proxy3.o);
@@ -3087,7 +3086,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
     layers.push(Bindable_this$19);
     ui = ((ui - 1) | 0);
   }
-  var bloomP = p.bm((void 0), (void 0), (void 0), (void 0), (void 0), mipLevels, (void 0), "rgba16float", (void 0), (void 0), (void 0), (void 0), layers, (void 0), (void 0), (void 0), (void 0), (void 0));
+  var bloomP = p.bn((void 0), (void 0), (void 0), (void 0), (void 0), mipLevels, (void 0), "rgba16float", (void 0), (void 0), (void 0), (void 0), layers, (void 0), (void 0), (void 0), (void 0), (void 0));
   var toneOn = (toneWhite > toneKnee);
   var toneLift = (toneOn ? (1.0 - toneKnee) : 0.0);
   var toneFalloff = (toneOn ? ((-1.0) / (toneWhite - toneKnee)) : (-1.0));
@@ -3097,18 +3096,18 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   var prev$3 = $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h;
   $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h = reg$3;
   try {
-    var coord = $m_Ltrivalibs_graphics_math_gpu_ivec2$().c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().d9(ctx$3.cY));
+    var coord = $m_Ltrivalibs_graphics_math_gpu_ivec2$().c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().db(ctx$3.d0));
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var c = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("c");
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var low = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("low");
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var over = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("over");
-    var x0$4 = c.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cy($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$().kV($m_Ltrivalibs_graphics_math_gpu_expr$package$().fg($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "scene"), coord), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$().mq($m_Ltrivalibs_graphics_math_gpu_expr$package$().fg($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "bloom"), coord), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), ctx$3.s.g("intensity")))));
-    var x1$1 = low.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().ml(c, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_vec3$().c7(ctx$3.s.g("knee"))));
-    var x2$1 = over.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().kw(c, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), low));
+    var x0$4 = c.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cA($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$().l7($m_Ltrivalibs_graphics_math_gpu_expr$package$().fg($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "scene"), coord), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$().mC($m_Ltrivalibs_graphics_math_gpu_expr$package$().fg($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "bloom"), coord), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), ctx$3.s.g("intensity")))));
+    var x1$1 = low.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().mx(c, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_vec3$().c7(ctx$3.s.g("knee"))));
+    var x2$1 = over.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().kH(c, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), low));
     var AssignTarget_this$3 = ctx$3.R.B("color");
-    var value$proxy7 = $m_Ltrivalibs_graphics_math_gpu_vec4$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().jP(low, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().kw($m_Ltrivalibs_graphics_math_gpu_vec3$().kY(1.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().lK($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR(over, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), ctx$3.s.g("falloff")), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$())), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), ctx$3.s.g("lift"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
+    var value$proxy7 = $m_Ltrivalibs_graphics_math_gpu_vec4$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().k0(low, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().kH($m_Ltrivalibs_graphics_math_gpu_vec3$().la(1.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().lW($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().aR(over, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), ctx$3.s.g("falloff")), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$())), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), ctx$3.s.g("lift"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x3 = (((("  " + AssignTarget_this$3.w) + " = ") + value$proxy7.a) + ";");
     var array$4 = [x0$4, x1$1, x2$1, x3];
@@ -3149,7 +3148,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   f$proxy8.b("scene", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
   f$proxy8.b("bloom", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
   var compositeShade = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, attribs$3, vertBuiltinIn$3, varyings$3, fragOut$3, f$proxy7, f$proxy8, "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$5, helperFns$proxy4, true);
-  var Bindable_this$27 = p.bl(compositeShade, (void 0), (void 0), (void 0));
+  var Bindable_this$27 = p.bm(compositeShade, (void 0), (void 0), (void 0));
   var e1$proxy4 = new $c_Ltrivalibs_graphics_painter_BindPair("scene", scene);
   var e2$proxy4 = new $c_Ltrivalibs_graphics_painter_BindPair("bloom", bloomP);
   var e3$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("intensity", b$2);
@@ -3161,7 +3160,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$27, 0, e3$proxy1.o);
   var \u03b4scrutinee149 = (+e4$proxy1.o);
   var existing$2 = (((Bindable_this$27.a1.length | 0) > 1) ? Bindable_this$27.a1[1] : null);
-  var device$proxy2 = Bindable_this$27.bY.d;
+  var device$proxy2 = Bindable_this$27.bZ.d;
   if ((existing$2 !== null)) {
     var a$4 = existing$2.p;
     a$4[0] = \u03b4scrutinee149;
@@ -3177,7 +3176,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$27, 1, $x_6);
   var \u03b4scrutinee162 = (+e5$proxy1.o);
   var existing$3 = (((Bindable_this$27.a1.length | 0) > 2) ? Bindable_this$27.a1[2] : null);
-  var device$proxy3 = Bindable_this$27.bY.d;
+  var device$proxy3 = Bindable_this$27.bZ.d;
   if ((existing$3 !== null)) {
     var a$6 = existing$3.p;
     a$6[0] = \u03b4scrutinee162;
@@ -3193,7 +3192,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$27, 2, $x_7);
   var \u03b4scrutinee177 = (+e6$proxy1.o);
   var existing$4 = (((Bindable_this$27.a1.length | 0) > 3) ? Bindable_this$27.a1[3] : null);
-  var device$proxy4 = Bindable_this$27.bY.d;
+  var device$proxy4 = Bindable_this$27.bZ.d;
   if ((existing$4 !== null)) {
     var a$8 = existing$4.p;
     a$8[0] = \u03b4scrutinee177;
@@ -3207,7 +3206,7 @@ $p.l4 = (function(p, scene, intensity, threshold, blurRadius, mipLevels, toneKne
     var $x_8 = b$6;
   }
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$27, 3, $x_8);
-  return new $c_Lsketchlib_utils_bloom_Bloom$$anon$1(bloomP, p.bm((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), Bindable_this$27, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0)), p, b, b$2);
+  return new $c_Lsketchlib_utils_bloom_Bloom$$anon$1(bloomP, p.bn((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), Bindable_this$27, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0)), p, b, b$2);
 });
 var $d_Lsketchlib_utils_bloom_Bloom$ = new $TypeData().i($c_Lsketchlib_utils_bloom_Bloom$, "sketchlib.utils.bloom.Bloom$", ({
   bP: 1
@@ -3231,7 +3230,7 @@ function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurShade$1__Ltri
     var a = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("a");
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var dist = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("dist");
-    var x0 = a.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().fo($m_Ltrivalibs_graphics_math_gpu_expr$package$().ks($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex"), uv, ctx.s.g("samp"))));
+    var x0 = a.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().fq($m_Ltrivalibs_graphics_math_gpu_expr$package$().kC($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex"), uv, ctx.s.g("samp"))));
     var x1 = dist.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax(a, ctx.s.g("blurStrength")), ctx.s.g("visHeight")), ctx.s.g("passScale")), ctx.s.g("strengthOffset")));
     var AssignTarget_this = ctx.R.B("color");
     var tex$proxy1 = $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex");
@@ -3239,7 +3238,7 @@ function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurShade$1__Ltri
     var res$proxy1 = ctx.s.g("res");
     var dir$proxy1 = (vertical ? $m_Ltrivalibs_graphics_math_gpu_vec2$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax(dist, ctx.s.g("ratioVertical"))) : $m_Ltrivalibs_graphics_math_gpu_vec2$().M(dist, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0)));
     var WgslFn$_this = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$();
-    var fn$proxy1 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().lX();
+    var fn$proxy1 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().m9();
     var s$proxy2 = WgslFn$_this.f9(fn$proxy1, tex$proxy1, s$proxy1, uv, res$proxy1, dir$proxy1);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var value$proxy5 = $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), s$proxy2);
@@ -3287,7 +3286,7 @@ function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurShade$1__Ltri
   return $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p$1, attribs, vertBuiltinIn, varyings, fragOut, f$proxy3, f$proxy4, "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b, helperFns$proxy2, true);
 }
 function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurLayer$1__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_painter_GPUSampler__Ltrivalibs_graphics_painter_Shade__D__Ltrivalibs_graphics_painter_Layer($thiz, p$2, uBlurStrength$1, uRatioVertical$1, uStrengthOffset$1, uRes$1, uVisHeight$1, sampler$1, shade, passScale) {
-  var Bindable_this = p$2.bl(shade, (void 0), (void 0), (void 0));
+  var Bindable_this = p$2.bm(shade, (void 0), (void 0), (void 0));
   var e1$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("blurStrength", uBlurStrength$1);
   var e2$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("ratioVertical", uRatioVertical$1);
   var e3$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("strengthOffset", uStrengthOffset$1);
@@ -3300,7 +3299,7 @@ function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurLayer$1__Ltri
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 2, e3$proxy2.o);
   var \u03b4scrutinee105 = (+e4$proxy1.o);
   var existing = (((Bindable_this.a1.length | 0) > 3) ? Bindable_this.a1[3] : null);
-  var device$proxy1 = Bindable_this.bY.d;
+  var device$proxy1 = Bindable_this.bZ.d;
   if ((existing !== null)) {
     var a = existing.p;
     a[0] = \u03b4scrutinee105;
@@ -3328,7 +3327,7 @@ $p.constructor = $c_Lsketchlib_utils_mirror_GaussianMirrorReflection$;
 function $h_Lsketchlib_utils_mirror_GaussianMirrorReflection$() {
 }
 $h_Lsketchlib_utils_mirror_GaussianMirrorReflection$.prototype = $p;
-$p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, blurRatioVertical, strengthOffset, scaleFactor, resolutionScale, overscan, clearColor) {
+$p.lh = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, blurRatioVertical, strengthOffset, scaleFactor, resolutionScale, overscan, clearColor) {
   if (((scaleFactor <= 0.0) || (scaleFactor >= 1.0))) {
     var message$proxy1 = (("GaussianMirrorReflection scaleFactor must be in (0, 1) " + ("(got " + scaleFactor)) + ")");
     throw new $c_sjs_js_JavaScriptException(Error(message$proxy1)).x;
@@ -3345,9 +3344,9 @@ $p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, b
   var cascadeGain = (+Math.sqrt(p$proxy1));
   var sigmaPerDir = (1.64 * cascadeGain);
   var strengthScale = (0.01 / sigmaPerDir);
-  var reflMat = mirror.mO();
-  var pn = mirror.dx;
-  var pd = mirror.dw;
+  var reflMat = mirror.n0();
+  var pn = mirror.dz;
+  var pd = mirror.dy;
   var uVp = $m_Ltrivalibs_graphics_buffers_BufferBinding$().y(p.d, 16);
   var uInvVp = $m_Ltrivalibs_graphics_buffers_BufferBinding$().y(p.d, 16);
   var value$proxy1 = (blurStrength * strengthScale);
@@ -3384,9 +3383,8 @@ $p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, b
   a$4[3] = w;
   b$5.q();
   var sampler = $p_Ltrivalibs_graphics_painter_Painter__sharedLinearSampler__Ltrivalibs_graphics_painter_GPUSampler(p);
-  var mirrorPanel = p.bm((void 0), (void 0), clearColor, true, true, (void 0), (void 0), "rgba16float", (void 0), (void 0), shapes, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
-  var dict$proxy1 = mirrorPanel.dQ;
-  dict$proxy1[vpName] = uVp;
+  var mirrorPanel = p.bn((void 0), (void 0), clearColor, true, true, (void 0), (void 0), "rgba16float", (void 0), (void 0), shapes, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+  mirrorPanel.kE(vpName, uVp);
   var program = new $c_Ltrivalibs_graphics_shader_dsl_LayerProgram();
   var ctx = new $c_Ltrivalibs_graphics_shader_dsl_FragmentCtx(new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor("in"), new $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor("out"), new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(""), new $c_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor());
   var reg = new $c_Ltrivalibs_graphics_shader_dsl_FnRegistry();
@@ -3404,17 +3402,17 @@ $p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, b
     var worldPos = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("worldPos");
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var t = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("t");
-    var x0 = d.S($m_Ltrivalibs_graphics_math_gpu_expr$package$().ly($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "depth"), $m_Ltrivalibs_graphics_math_gpu_ivec2$().c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().d9(ctx.cY))));
+    var x0 = d.S($m_Ltrivalibs_graphics_math_gpu_expr$package$().lK($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "depth"), $m_Ltrivalibs_graphics_math_gpu_ivec2$().c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().db(ctx.d0))));
     var $x_3 = $m_Ltrivalibs_graphics_math_gpu_vec3$();
-    var $x_2 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(uv), 2.0), 1.0);
+    var $x_2 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(uv), 2.0), 1.0);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var e$proxy1 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(uv), 2.0);
     var x1 = ndc.S($x_3.aO($x_2, $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3().a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + e$proxy1.a) + ")")), d));
-    var x2 = worldH.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().da(ctx.s.g("invVp"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cv(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ndc, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$()));
-    var x3 = worldPos.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().lA($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cy(worldH), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().fo(worldH)));
-    var x4 = t.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().fa($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().gE($m_Ltrivalibs_graphics_math_gpu_vec3$().aO($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(pn.j), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(pn.n), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(pn.k)), worldPos), pd), alphaScale)));
+    var x2 = worldH.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().dc(ctx.s.g("invVp"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cw(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ndc, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$()));
+    var x3 = worldPos.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$().lM($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cA(worldH), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().fq(worldH)));
+    var x4 = t.S($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().fa($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().gK($m_Ltrivalibs_graphics_math_gpu_vec3$().aO($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(pn.j), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(pn.n), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(pn.k)), worldPos), pd), alphaScale)));
     var AssignTarget_this = ctx.R.B("color");
-    var value$proxy3 = $m_Ltrivalibs_graphics_math_gpu_vec4$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cy($m_Ltrivalibs_graphics_math_gpu_expr$package$().fg($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "col"), $m_Ltrivalibs_graphics_math_gpu_ivec2$().c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().d9(ctx.cY)))), t);
+    var value$proxy3 = $m_Ltrivalibs_graphics_math_gpu_vec4$().M($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cA($m_Ltrivalibs_graphics_math_gpu_expr$package$().fg($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "col"), $m_Ltrivalibs_graphics_math_gpu_ivec2$().c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().db(ctx.d0)))), t);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x5 = (((("  " + AssignTarget_this.w) + " = ") + value$proxy3.a) + ";");
     var array = [x0, x1, x2, x3, x4, x5];
@@ -3454,7 +3452,7 @@ $p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, b
   var bakeShade = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, attribs, vertBuiltinIn, varyings, fragOut, f$proxy1, f$proxy2, "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$1, helperFns$proxy1, true);
   var blurShadeH = $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurShade$1__Ltrivalibs_graphics_painter_Painter__Z__Ltrivalibs_graphics_painter_Shade(this, p, false);
   var blurShadeV = $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurShade$1__Ltrivalibs_graphics_painter_Painter__Z__Ltrivalibs_graphics_painter_Shade(this, p, true);
-  var Bindable_this = p.bl(bakeShade, (void 0), (void 0), (void 0));
+  var Bindable_this = p.bm(bakeShade, (void 0), (void 0), (void 0));
   var e1$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("col", mirrorPanel);
   var e2$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("depth", new $c_Ltrivalibs_graphics_painter_PanelBinding(mirrorPanel, 0, (-1), true));
   var e3$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("invVp", uInvVp);
@@ -3463,7 +3461,7 @@ $p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, b
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 0, e3$proxy1.o);
   var pairCache = [];
   var cachedScale = new $c_sr_DoubleRef(1.0);
-  var blurPanel = p.bm((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), "rgba16float", (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+  var blurPanel = p.bn((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), "rgba16float", (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
   var program$2 = new $c_Ltrivalibs_graphics_shader_dsl_LayerProgram();
   var ctx$1 = new $c_Ltrivalibs_graphics_shader_dsl_FragmentCtx(new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor("in"), new $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor("out"), new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(""), new $c_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor());
   var reg$1 = new $c_Ltrivalibs_graphics_shader_dsl_FnRegistry();
@@ -3471,7 +3469,7 @@ $p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, b
   $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h = reg$1;
   try {
     var AssignTarget_this$1 = ctx$1.R.B("color");
-    var value$proxy8 = $m_Ltrivalibs_graphics_math_gpu_expr$package$().ks($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().kU($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().mr(ctx$1.E.g("uv"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().d9(ctx$1.s.g("crop"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().nv(ctx$1.s.g("crop"))), ctx$1.s.g("samp"));
+    var value$proxy8 = $m_Ltrivalibs_graphics_math_gpu_expr$package$().kC($ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "tex"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().l6($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().mD(ctx$1.E.g("uv"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().db(ctx$1.s.g("crop"))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().nH(ctx$1.s.g("crop"))), ctx$1.s.g("samp"));
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var $x_4 = (((("  " + AssignTarget_this$1.w) + " = ") + value$proxy8.a) + ";");
   } finally {
@@ -3498,7 +3496,7 @@ $p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, b
   f$proxy6.b("tex", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
   var cropShade = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, attribs$1, vertBuiltinIn$1, varyings$1, fragOut$1, f$proxy5, f$proxy6, "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$6, helperFns$proxy3, true);
   if ((overscan > 0.0)) {
-    var Bindable_this$16 = p.bl(cropShade, (void 0), (void 0), (void 0));
+    var Bindable_this$16 = p.bm(cropShade, (void 0), (void 0), (void 0));
     var e1$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("tex", blurPanel);
     var e2$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("crop", b$5);
     var e3$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", sampler);
@@ -3506,13 +3504,13 @@ $p.l5 = (function(p, camera, shapes, vpName, alphaScale, mirror, blurStrength, b
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$16, 0, e2$proxy3.o);
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$16, 1, e3$proxy3.o);
     var layers$3 = [Bindable_this$16];
-    var $x_5 = p.bm((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), "rgba16float", (void 0), (void 0), (void 0), (void 0), layers$3, (void 0), (void 0), (void 0), (void 0), (void 0));
+    var $x_5 = p.bn((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), "rgba16float", (void 0), (void 0), (void 0), (void 0), layers$3, (void 0), (void 0), (void 0), (void 0), (void 0));
   } else {
     var $x_5 = null;
   }
   return new $c_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1(mirrorPanel, $x_5, blurPanel, camera, blurStrength, blurRatioVertical, Bindable_this, pairCache, overscan, uRes, b$4, b$5, resolutionScale, b, strengthScale, b$2, b$3, reflMat, uVp, uInvVp, p, scaleFactor, blurShadeH, cachedScale, blurShadeV, sampler);
 });
-$p.na = (function(strengthScale$1, scaleFactor$1, subResHeight, strength, ratio) {
+$p.nm = (function(strengthScale$1, scaleFactor$1, subResHeight, strength, ratio) {
   var pairs = 1;
   var reach = (((strength * strengthScale$1) * subResHeight) * (+Math.max(ratio, 1.0)));
   while ((reach > 1.0)) {
@@ -3521,11 +3519,11 @@ $p.na = (function(strengthScale$1, scaleFactor$1, subResHeight, strength, ratio)
   }
   return pairs;
 });
-$p.n9 = (function(pairCache$1, blurShadeH$1, cachedScale$1, blurShadeV$1, scaleFactor$2, p$3, uBlurStrength$2, uRatioVertical$2, uStrengthOffset$2, uRes$2, uVisHeight$2, sampler$2, n) {
+$p.nl = (function(pairCache$1, blurShadeH$1, cachedScale$1, blurShadeV$1, scaleFactor$2, p$3, uBlurStrength$2, uRatioVertical$2, uStrengthOffset$2, uRes$2, uVisHeight$2, sampler$2, n) {
   while (((pairCache$1.length | 0) < (n << 1))) {
-    pairCache$1.push($p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurLayer$1__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_painter_GPUSampler__Ltrivalibs_graphics_painter_Shade__D__Ltrivalibs_graphics_painter_Layer(this, p$3, uBlurStrength$2, uRatioVertical$2, uStrengthOffset$2, uRes$2, uVisHeight$2, sampler$2, blurShadeH$1, cachedScale$1.cz));
-    pairCache$1.push($p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurLayer$1__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_painter_GPUSampler__Ltrivalibs_graphics_painter_Shade__D__Ltrivalibs_graphics_painter_Layer(this, p$3, uBlurStrength$2, uRatioVertical$2, uStrengthOffset$2, uRes$2, uVisHeight$2, sampler$2, blurShadeV$1, cachedScale$1.cz));
-    cachedScale$1.cz = (cachedScale$1.cz * scaleFactor$2);
+    pairCache$1.push($p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurLayer$1__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_painter_GPUSampler__Ltrivalibs_graphics_painter_Shade__D__Ltrivalibs_graphics_painter_Layer(this, p$3, uBlurStrength$2, uRatioVertical$2, uStrengthOffset$2, uRes$2, uVisHeight$2, sampler$2, blurShadeH$1, cachedScale$1.cB));
+    pairCache$1.push($p_Lsketchlib_utils_mirror_GaussianMirrorReflection$__blurLayer$1__Ltrivalibs_graphics_painter_Painter__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_buffers_BufferBinding__Ltrivalibs_graphics_painter_GPUSampler__Ltrivalibs_graphics_painter_Shade__D__Ltrivalibs_graphics_painter_Layer(this, p$3, uBlurStrength$2, uRatioVertical$2, uStrengthOffset$2, uRes$2, uVisHeight$2, sampler$2, blurShadeV$1, cachedScale$1.cB));
+    cachedScale$1.cB = (cachedScale$1.cB * scaleFactor$2);
   }
 });
 var $d_Lsketchlib_utils_mirror_GaussianMirrorReflection$ = new $TypeData().i($c_Lsketchlib_utils_mirror_GaussianMirrorReflection$, "sketchlib.utils.mirror.GaussianMirrorReflection$", ({
@@ -3539,23 +3537,23 @@ function $m_Lsketchlib_utils_mirror_GaussianMirrorReflection$() {
   return $n_Lsketchlib_utils_mirror_GaussianMirrorReflection$;
 }
 function $p_Lsketchlib_utils_room_BeamAtlas__band$1__D__D__D__D__T2($thiz, rowV0$1, rowH$1, fromWorld, thickWorld) {
-  return $ct_T2__O__O__(new $c_T2(), (rowV0$1 + (rowH$1 * (fromWorld / $thiz.cA))), (rowV0$1 + (rowH$1 * ((fromWorld + thickWorld) / $thiz.cA))));
+  return $ct_T2__O__O__(new $c_T2(), (rowV0$1 + (rowH$1 * (fromWorld / $thiz.cC))), (rowV0$1 + (rowH$1 * ((fromWorld + thickWorld) / $thiz.cC))));
 }
 function $p_Lsketchlib_utils_room_BeamAtlas__face$1__D__Ltrivalibs_graphics_math_cpu_Vec3__D__D__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_math_cpu_Vec3__T2__sjs_js_Array($thiz, u1$1, dir$2, w, h, n, center, vb) {
-  return $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().lU(w, h, n, dir$2, center, new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.5, 0.5), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((pos$2, uv$2) => $ct_T2__O__O__(new $c_T2(), pos$2, new $c_Ltrivalibs_graphics_math_cpu_Vec2((uv$2.e * u1$1), ((+vb.T()) + (uv$2.c * ((+vb.W()) - (+vb.T())))))))));
+  return $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().m6(w, h, n, dir$2, center, new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.5, 0.5), new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((pos$2, uv$2) => $ct_T2__O__O__(new $c_T2(), pos$2, new $c_Ltrivalibs_graphics_math_cpu_Vec2((uv$2.e * u1$1), ((+vb.T()) + (uv$2.c * ((+vb.W()) - (+vb.T())))))))));
 }
 /** @constructor */
 function $c_Lsketchlib_utils_room_BeamAtlas(beams, clip) {
-  this.dp = 0;
-  this.cB = 0.0;
-  this.bu = 0.0;
-  this.cA = 0.0;
-  this.fK = 0.0;
-  this.i0 = null;
-  this.dp = (beams.length | 0);
-  this.cB = beams[0].aA;
-  this.bu = beams[0].bt;
-  this.cA = (this.cB + (2.0 * this.bu));
+  this.dr = 0;
+  this.cD = 0.0;
+  this.bv = 0.0;
+  this.cC = 0.0;
+  this.fM = 0.0;
+  this.i6 = null;
+  this.dr = (beams.length | 0);
+  this.cD = beams[0].aA;
+  this.bv = beams[0].bu;
+  this.cC = (this.cD + (2.0 * this.bv));
   var m = 0.0;
   var i = 0;
   while ((i < (beams.length | 0))) {
@@ -3574,7 +3572,7 @@ function $c_Lsketchlib_utils_room_BeamAtlas(beams, clip) {
     }
     i = ((1 + i) | 0);
   }
-  this.fK = m;
+  this.fM = m;
   var out = [];
   var i$2 = 0;
   while ((i$2 < (beams.length | 0))) {
@@ -3587,10 +3585,10 @@ function $c_Lsketchlib_utils_room_BeamAtlas(beams, clip) {
     var perp = new $c_Ltrivalibs_graphics_math_cpu_Vec3((-dir.k), 0.0, dir.j);
     var cx = (0.5 * (b.aV.e + b.aW.e));
     var cz = (0.5 * (b.aV.c + b.aW.c));
-    var u1 = (len / this.fK);
-    var rowV0 = (i$2 / this.dp);
-    var rowH = (1.0 / this.dp);
-    var midY = (b.ci + (0.5 * b.bt));
+    var u1 = (len / this.fM);
+    var rowV0 = (i$2 / this.dr);
+    var rowH = (1.0 / this.dr);
+    var midY = (b.cg + (0.5 * b.bu));
     var x$6 = (cx + (0.5 * (perp.j * b.aA)));
     var y$2 = (cz + (0.5 * (perp.k * b.aA)));
     var x$7 = 0.0;
@@ -3618,7 +3616,7 @@ function $c_Lsketchlib_utils_room_BeamAtlas(beams, clip) {
       i$1 = ((1 + i$1) | 0);
     }
     if (inside) {
-      out.push($p_Lsketchlib_utils_room_BeamAtlas__face$1__D__Ltrivalibs_graphics_math_cpu_Vec3__D__D__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_math_cpu_Vec3__T2__sjs_js_Array(this, u1, dir, len, b.bt, perp, new $c_Ltrivalibs_graphics_math_cpu_Vec3(x$7, midY, y$3), $p_Lsketchlib_utils_room_BeamAtlas__band$1__D__D__D__D__T2(this, rowV0, rowH, 0.0, this.bu)));
+      out.push($p_Lsketchlib_utils_room_BeamAtlas__face$1__D__Ltrivalibs_graphics_math_cpu_Vec3__D__D__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_math_cpu_Vec3__T2__sjs_js_Array(this, u1, dir, len, b.bu, perp, new $c_Ltrivalibs_graphics_math_cpu_Vec3(x$7, midY, y$3), $p_Lsketchlib_utils_room_BeamAtlas__band$1__D__D__D__D__T2(this, rowV0, rowH, 0.0, this.bv)));
     }
     var $x_1 = b.aA;
     var x$11 = 0.0;
@@ -3627,7 +3625,7 @@ function $c_Lsketchlib_utils_room_BeamAtlas(beams, clip) {
     x$11 = 0.0;
     y$6 = 1.0;
     z$3 = 0.0;
-    out.push($p_Lsketchlib_utils_room_BeamAtlas__face$1__D__Ltrivalibs_graphics_math_cpu_Vec3__D__D__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_math_cpu_Vec3__T2__sjs_js_Array(this, u1, dir, len, $x_1, new $c_Ltrivalibs_graphics_math_cpu_Vec3((-x$11), (-y$6), (-z$3)), new $c_Ltrivalibs_graphics_math_cpu_Vec3(cx, b.ci, cz), $p_Lsketchlib_utils_room_BeamAtlas__band$1__D__D__D__D__T2(this, rowV0, rowH, this.bu, this.cB)));
+    out.push($p_Lsketchlib_utils_room_BeamAtlas__face$1__D__Ltrivalibs_graphics_math_cpu_Vec3__D__D__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_math_cpu_Vec3__T2__sjs_js_Array(this, u1, dir, len, $x_1, new $c_Ltrivalibs_graphics_math_cpu_Vec3((-x$11), (-y$6), (-z$3)), new $c_Ltrivalibs_graphics_math_cpu_Vec3(cx, b.cg, cz), $p_Lsketchlib_utils_room_BeamAtlas__band$1__D__D__D__D__T2(this, rowV0, rowH, this.bv, this.cD)));
     var x$13 = (cx - (0.5 * (perp.j * b.aA)));
     var y$9 = (cz - (0.5 * (perp.k * b.aA)));
     var x$14 = 0.0;
@@ -3664,11 +3662,11 @@ function $c_Lsketchlib_utils_room_BeamAtlas(beams, clip) {
       i$3 = ((1 + i$3) | 0);
     }
     if ((!(!inside$1))) {
-      out.push($p_Lsketchlib_utils_room_BeamAtlas__face$1__D__Ltrivalibs_graphics_math_cpu_Vec3__D__D__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_math_cpu_Vec3__T2__sjs_js_Array(this, u1, dir, len, b.bt, new $c_Ltrivalibs_graphics_math_cpu_Vec3((-perp.j), (-perp.n), (-perp.k)), new $c_Ltrivalibs_graphics_math_cpu_Vec3(x$14, midY, y$10), $p_Lsketchlib_utils_room_BeamAtlas__band$1__D__D__D__D__T2(this, rowV0, rowH, (this.bu + this.cB), this.bu)));
+      out.push($p_Lsketchlib_utils_room_BeamAtlas__face$1__D__Ltrivalibs_graphics_math_cpu_Vec3__D__D__Ltrivalibs_graphics_math_cpu_Vec3__Ltrivalibs_graphics_math_cpu_Vec3__T2__sjs_js_Array(this, u1, dir, len, b.bu, new $c_Ltrivalibs_graphics_math_cpu_Vec3((-perp.j), (-perp.n), (-perp.k)), new $c_Ltrivalibs_graphics_math_cpu_Vec3(x$14, midY, y$10), $p_Lsketchlib_utils_room_BeamAtlas__band$1__D__D__D__D__T2(this, rowV0, rowH, (this.bv + this.cD), this.bv)));
     }
     i$2 = ((1 + i$2) | 0);
   }
-  this.i0 = out;
+  this.i6 = out;
 }
 $p = $c_Lsketchlib_utils_room_BeamAtlas.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_BeamAtlas;
@@ -3676,21 +3674,21 @@ $p.constructor = $c_Lsketchlib_utils_room_BeamAtlas;
 function $h_Lsketchlib_utils_room_BeamAtlas() {
 }
 $h_Lsketchlib_utils_room_BeamAtlas.prototype = $p;
-$p.nj = (function(alongScale, crossScale) {
-  var p$proxy2 = (this.cA * crossScale);
+$p.nv = (function(alongScale, crossScale) {
+  var p$proxy2 = (this.cC * crossScale);
   var p$proxy3 = (+Math.round(p$proxy2));
   var rowTexels = $doubleToInt((+Math.max(p$proxy3, 1.0)));
-  return $ct_T2__O__O__(new $c_T2(), $doubleToInt((this.fK * alongScale)), Math.imul(this.dp, rowTexels));
+  return $ct_T2__O__O__(new $c_T2(), $doubleToInt((this.fM * alongScale)), Math.imul(this.dr, rowTexels));
 });
-$p.jO = (function(uv) {
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().k7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(uv), this.dp)), this.cA);
+$p.jZ = (function(uv) {
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ki($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(uv), this.dr)), this.cC);
 });
-$p.lu = (function(uv) {
-  var a = this.jO(uv);
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ca($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ca($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ca(a, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d4($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE(a, this.bu))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d4($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE(a, (this.bu + this.cB)))), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3().a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(this.cA)) + " - ") + a.a) + ")"))));
+$p.lG = (function(uv) {
+  var a = this.jZ(uv);
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().c9($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().c9($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().c9(a, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d6($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(a, this.bv))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d6($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(a, (this.bv + this.cD)))), ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3().a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(this.cC)) + " - ") + a.a) + ")"))));
 });
-$p.nb = (function(uv) {
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d4($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bE(this.jO(uv), (this.bu + (0.5 * this.cB))));
+$p.nn = (function(uv) {
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d6($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(this.jZ(uv), (this.bv + (0.5 * this.cD))));
 });
 var $d_Lsketchlib_utils_room_BeamAtlas = new $TypeData().i($c_Lsketchlib_utils_room_BeamAtlas, "sketchlib.utils.room.BeamAtlas", ({
   bU: 1
@@ -3711,7 +3709,7 @@ var $d_Lsketchlib_utils_room_Boundary = new $TypeData().i($c_Lsketchlib_utils_ro
 }));
 function $p_Lsketchlib_utils_room_Boundary$__ringEdges__Lsketchlib_utils_room_Ring__sjs_js_Array($thiz, r) {
   var n = (r.aD.length | 0);
-  var s = (r.cI * (($thiz.n8(r.aD) < 0.0) ? (-1.0) : 1.0));
+  var s = (r.cK * (($thiz.nk(r.aD) < 0.0) ? (-1.0) : 1.0));
   var out = [];
   var i = 0;
   while ((i < n)) {
@@ -3739,7 +3737,7 @@ $p.constructor = $c_Lsketchlib_utils_room_Boundary$;
 function $h_Lsketchlib_utils_room_Boundary$() {
 }
 $h_Lsketchlib_utils_room_Boundary$.prototype = $p;
-$p.jR = (function(rings) {
+$p.k2 = (function(rings) {
   var out = [];
   var i = 0;
   while ((i < (rings.length | 0))) {
@@ -3753,7 +3751,7 @@ $p.jR = (function(rings) {
   }
   return new $c_Lsketchlib_utils_room_Boundary(out);
 });
-$p.n8 = (function(ps) {
+$p.nk = (function(ps) {
   var n = (ps.length | 0);
   var acc = 0.0;
   var i = 0;
@@ -3784,7 +3782,7 @@ $p.constructor = $c_Lsketchlib_utils_room_Confine$package$;
 function $h_Lsketchlib_utils_room_Confine$package$() {
 }
 $h_Lsketchlib_utils_room_Confine$package$.prototype = $p;
-$p.ms = (function(bnd, pxz) {
+$p.mE = (function(bnd, pxz) {
   var edges = bnd.aB;
   var bestD = Infinity;
   var qx = 0.0;
@@ -3812,14 +3810,14 @@ $p.ms = (function(bnd, pxz) {
       bestD = d;
       qx = cx;
       qz = cz;
-      nx = e.bw.e;
-      nz = e.bw.c;
+      nx = e.bx.e;
+      nz = e.bx.c;
     }
     i = ((1 + i) | 0);
   }
   return new $c_T3(new $c_Ltrivalibs_graphics_math_cpu_Vec2(qx, qz), bestD, new $c_Ltrivalibs_graphics_math_cpu_Vec2(nx, nz));
 });
-$p.lq = (function(bnd, pxz) {
+$p.lC = (function(bnd, pxz) {
   var edges = bnd.aB;
   var inside = false;
   var i = 0;
@@ -3836,20 +3834,20 @@ $p.lq = (function(bnd, pxz) {
   }
   return inside;
 });
-$p.jW = (function(bnd, pxz, margin) {
-  var nb = $m_Lsketchlib_utils_room_Confine$package$().ms(bnd, pxz);
-  if (((!$m_Lsketchlib_utils_room_Confine$package$().lq(bnd, pxz)) || ((+nb.bJ) < 1.0E-9))) {
-    return new $c_Ltrivalibs_graphics_math_cpu_Vec2((nb.ay.e + (nb.cg.e * margin)), (nb.ay.c + (nb.cg.c * margin)));
-  } else if (((+nb.bJ) < margin)) {
-    var s = (margin / (+nb.bJ));
+$p.k7 = (function(bnd, pxz, margin) {
+  var nb = $m_Lsketchlib_utils_room_Confine$package$().mE(bnd, pxz);
+  if (((!$m_Lsketchlib_utils_room_Confine$package$().lC(bnd, pxz)) || ((+nb.bK) < 1.0E-9))) {
+    return new $c_Ltrivalibs_graphics_math_cpu_Vec2((nb.ay.e + (nb.ce.e * margin)), (nb.ay.c + (nb.ce.c * margin)));
+  } else if (((+nb.bK) < margin)) {
+    var s = (margin / (+nb.bK));
     return new $c_Ltrivalibs_graphics_math_cpu_Vec2((nb.ay.e + ((pxz.e - nb.ay.e) * s)), (nb.ay.c + ((pxz.c - nb.ay.c) * s)));
   } else {
     return pxz;
   }
 });
-$p.lp = (function(bnd, pos, margin, eyeY) {
-  var once = $m_Lsketchlib_utils_room_Confine$package$().jW(bnd, new $c_Ltrivalibs_graphics_math_cpu_Vec2(pos.j, pos.k), margin);
-  var twice = $m_Lsketchlib_utils_room_Confine$package$().jW(bnd, once, margin);
+$p.lB = (function(bnd, pos, margin, eyeY) {
+  var once = $m_Lsketchlib_utils_room_Confine$package$().k7(bnd, new $c_Ltrivalibs_graphics_math_cpu_Vec2(pos.j, pos.k), margin);
+  var twice = $m_Lsketchlib_utils_room_Confine$package$().k7(bnd, once, margin);
   return new $c_Ltrivalibs_graphics_math_cpu_Vec3(twice.e, eyeY, twice.c);
 });
 var $d_Lsketchlib_utils_room_Confine$package$ = new $TypeData().i($c_Lsketchlib_utils_room_Confine$package$, "sketchlib.utils.room.Confine$package$", ({
@@ -3872,11 +3870,11 @@ function $p_Lsketchlib_utils_room_Fields$package$__segDist$1__Ltrivalibs_graphic
   y = ez;
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   var ev = $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("vec2<f32>(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(x)) + ", ") + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(y)) + ")"));
-  var w = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().gV(pxz$1, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ky(e.u));
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().ki($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().gV(w, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().mp(ev, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().fa($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().gE(w, ev), eLenSq)))));
+  var w = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().h1(pxz$1, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().kJ(e.u));
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().ks($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().h1(w, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().mB(ev, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().fa($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().c5($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().gK(w, ev), eLenSq)))));
 }
 function $p_Lsketchlib_utils_room_Fields$package$__vFrac$1__Ltrivalibs_graphics_math_gpu_Expr__D__D__Lsketchlib_utils_room_Edge__Ltrivalibs_graphics_math_gpu_Expr($thiz, pxz$3, arris$1, corner$1, e) {
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().ki($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().gV(pxz$3, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().ky(e.u))), (1.0 / (e.cC ? arris$1 : corner$1)));
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().ks($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$().h1(pxz$3, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$(), $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().kJ(e.u))), (1.0 / (e.cE ? arris$1 : corner$1)));
 }
 /** @constructor */
 function $c_Lsketchlib_utils_room_Fields$package$() {
@@ -3887,32 +3885,32 @@ $p.constructor = $c_Lsketchlib_utils_room_Fields$package$;
 function $h_Lsketchlib_utils_room_Fields$package$() {
 }
 $h_Lsketchlib_utils_room_Fields$package$.prototype = $p;
-$p.gG = (function(pxz, bnd) {
+$p.gM = (function(pxz, bnd) {
   var edges = bnd.aB;
   var acc = $p_Lsketchlib_utils_room_Fields$package$__segDist$1__Ltrivalibs_graphics_math_gpu_Expr__Lsketchlib_utils_room_Edge__Ltrivalibs_graphics_math_gpu_Expr(this, pxz, edges[0]);
   var i = 1;
   while ((i < (edges.length | 0))) {
-    acc = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ca(acc, $p_Lsketchlib_utils_room_Fields$package$__segDist$1__Ltrivalibs_graphics_math_gpu_Expr__Lsketchlib_utils_room_Edge__Ltrivalibs_graphics_math_gpu_Expr(this, pxz, edges[i]));
+    acc = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().c9(acc, $p_Lsketchlib_utils_room_Fields$package$__segDist$1__Ltrivalibs_graphics_math_gpu_Expr__Lsketchlib_utils_room_Edge__Ltrivalibs_graphics_math_gpu_Expr(this, pxz, edges[i]));
     i = ((1 + i) | 0);
   }
   return acc;
 });
-$p.lr = (function(pxz, bnd, corner, arris) {
+$p.lD = (function(pxz, bnd, corner, arris) {
   var edges = bnd.aB;
   var acc = $p_Lsketchlib_utils_room_Fields$package$__vFrac$1__Ltrivalibs_graphics_math_gpu_Expr__D__D__Lsketchlib_utils_room_Edge__Ltrivalibs_graphics_math_gpu_Expr(this, pxz, arris, corner, edges[0]);
   var i = 1;
   while ((i < (edges.length | 0))) {
-    acc = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ca(acc, $p_Lsketchlib_utils_room_Fields$package$__vFrac$1__Ltrivalibs_graphics_math_gpu_Expr__D__D__Lsketchlib_utils_room_Edge__Ltrivalibs_graphics_math_gpu_Expr(this, pxz, arris, corner, edges[i]));
+    acc = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().c9(acc, $p_Lsketchlib_utils_room_Fields$package$__vFrac$1__Ltrivalibs_graphics_math_gpu_Expr__D__D__Lsketchlib_utils_room_Edge__Ltrivalibs_graphics_math_gpu_Expr(this, pxz, arris, corner, edges[i]));
     i = ((1 + i) | 0);
   }
   return acc;
 });
-$p.k2 = (function(wp, normal, bnd, topY, fades) {
-  var isHoriz = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d4($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(normal));
-  var plan = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Lsketchlib_utils_room_Fields$package$().gG($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().fm(wp), bnd), (1.0 / (+fades.aS))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3().a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + isHoriz.a) + ")"))), 1000.0));
-  var vert = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ca($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), (1.0 / (+fades.aS))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().jN($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(topY, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp)), fades.bp)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(isHoriz, 1000.0));
-  var corner = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Lsketchlib_utils_room_Fields$package$().lr($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().fm(wp), bnd, (+fades.bq), (+fades.br)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(isHoriz, 1000.0));
-  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bn($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ca($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().ca(plan, vert), corner), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
+$p.kd = (function(wp, normal, bnd, topY, fades) {
+  var isHoriz = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d6($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(normal));
+  var plan = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Lsketchlib_utils_room_Fields$package$().gM($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().fo(wp), bnd), (1.0 / (+fades.aS))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $m_Ltrivalibs_graphics_math_gpu_LeftScalar$().a3().a5((((("(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(1.0)) + " - ") + isHoriz.a) + ")"))), 1000.0));
+  var vert = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().c9($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp), (1.0 / (+fades.aS))), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().jY($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bG(topY, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3BaseG\uff3fFloatExpr\uff3fVec3Expr$().P(wp)), fades.bq)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(isHoriz, 1000.0));
+  var corner = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Lsketchlib_utils_room_Fields$package$().lD($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().fo(wp), bnd, (+fades.br), (+fades.bs)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(isHoriz, 1000.0));
+  return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bo($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().c9($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().c9(plan, vert), corner), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(0.0), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0));
 });
 var $d_Lsketchlib_utils_room_Fields$package$ = new $TypeData().i($c_Lsketchlib_utils_room_Fields$package$, "sketchlib.utils.room.Fields$package$", ({
   bY: 1
@@ -3927,14 +3925,14 @@ function $m_Lsketchlib_utils_room_Fields$package$() {
 /** @constructor */
 function $c_Lsketchlib_utils_room_Hanging(p, fadeWorld, strength, dropMul, botFadeMul) {
   this.aC = null;
-  this.fL = 0.0;
-  this.fM = 0.0;
-  this.i2 = null;
-  this.i1 = null;
-  this.i3 = null;
+  this.fN = 0.0;
+  this.fO = 0.0;
+  this.i8 = null;
+  this.i7 = null;
+  this.i9 = null;
   this.aC = p;
-  this.fL = fadeWorld;
-  this.fM = strength;
+  this.fN = fadeWorld;
+  this.fO = strength;
   var program = new $c_Ltrivalibs_graphics_shader_dsl_Program();
   var ctx = new $c_Ltrivalibs_graphics_shader_dsl_VertexCtx(new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor("in"), new $c_Ltrivalibs_graphics_shader_dsl_VertexOut("out"), new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(""), new $c_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor());
   var reg = new $c_Ltrivalibs_graphics_shader_dsl_FnRegistry();
@@ -3942,11 +3940,11 @@ function $c_Lsketchlib_utils_room_Hanging(p, fadeWorld, strength, dropMul, botFa
   $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().h = reg;
   try {
     var AssignTarget_this = ctx.aL.B("uv");
-    var value$proxy1 = ctx.bh.g("uv");
+    var value$proxy1 = ctx.bi.g("uv");
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x0 = (((("  " + AssignTarget_this.w) + " = ") + value$proxy1.a) + ";");
-    var AssignTarget_this$2 = ctx.aL.dZ;
-    var value$proxy3 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().da($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().mi(ctx.dY.g("vp"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cv(), ctx.dY.g("model")), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cv(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx.bh.g("position"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$());
+    var AssignTarget_this$2 = ctx.aL.dY;
+    var value$proxy3 = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().dc($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$().mu(ctx.dX.g("vp"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cw(), ctx.dX.g("model")), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().cw(), $m_Ltrivalibs_graphics_math_gpu_vec4$().M(ctx.bi.g("position"), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(1.0)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$());
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var x1 = (((("  " + AssignTarget_this$2.w) + " = ") + value$proxy3.a) + ";");
     var array = [x0, x1];
@@ -4008,7 +4006,7 @@ function $c_Lsketchlib_utils_room_Hanging(p, fadeWorld, strength, dropMul, botFa
   f$proxy6.b("samp", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fSampler$(), 2);
   var f$proxy7 = new $c_Ltrivalibs_graphics_shader_SchemaFields();
   f$proxy7.b("img", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
-  this.i2 = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, f$proxy3, vertBuiltinIn, f$proxy5, fragOut, f$proxy6, f$proxy7, b, b$1, helperFns$proxy1, false);
+  this.i8 = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, f$proxy3, vertBuiltinIn, f$proxy5, fragOut, f$proxy6, f$proxy7, b, b$1, helperFns$proxy1, false);
   var program$2 = new $c_Ltrivalibs_graphics_shader_dsl_LayerProgram();
   var ctx$1 = new $c_Ltrivalibs_graphics_shader_dsl_FragmentCtx(new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor("in"), new $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor("out"), new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(""), new $c_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor());
   var reg$1 = new $c_Ltrivalibs_graphics_shader_dsl_FnRegistry();
@@ -4040,7 +4038,7 @@ function $c_Lsketchlib_utils_room_Hanging(p, fadeWorld, strength, dropMul, botFa
   f$proxy8.b("samp", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fSampler$(), 2);
   var f$proxy9 = new $c_Ltrivalibs_graphics_shader_SchemaFields();
   f$proxy9.b("tex", ($m_Ltrivalibs_graphics_shader_SchemaFields$(), $m_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$()), 2);
-  this.i1 = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, attribs, vertBuiltinIn$1, varyings, fragOut$1, f$proxy8, f$proxy9, "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$2, helperFns$proxy2, true);
+  this.i7 = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, attribs, vertBuiltinIn$1, varyings, fragOut$1, f$proxy8, f$proxy9, "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$2, helperFns$proxy2, true);
   var program$3 = new $c_Ltrivalibs_graphics_shader_dsl_LayerProgram();
   var ctx$3 = new $c_Ltrivalibs_graphics_shader_dsl_FragmentCtx(new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor("in"), new $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor("out"), new $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(""), new $c_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor());
   var reg$3 = new $c_Ltrivalibs_graphics_shader_dsl_FnRegistry();
@@ -4049,7 +4047,7 @@ function $c_Lsketchlib_utils_room_Hanging(p, fadeWorld, strength, dropMul, botFa
   try {
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     var sm = new $c_Ltrivalibs_graphics_math_gpu_LetExpr("sm");
-    var x0$4 = sm.S($m_Lsketchlib_utils_room_Hanging$package$().n6(ctx$3.E.g("uv"), ctx$3.s.g("rect"), ctx$3.s.g("fade"), dropMul, botFadeMul));
+    var x0$4 = sm.S($m_Lsketchlib_utils_room_Hanging$package$().ni(ctx$3.E.g("uv"), ctx$3.s.g("rect"), ctx$3.s.g("fade"), dropMul, botFadeMul));
     var AssignTarget_this$4 = ctx$3.R.B("color");
     var $x_6 = $m_Ltrivalibs_graphics_math_gpu_vec4$();
     var $x_5 = $m_Ltrivalibs_graphics_math_gpu_vec3$();
@@ -4091,7 +4089,7 @@ function $c_Lsketchlib_utils_room_Hanging(p, fadeWorld, strength, dropMul, botFa
   f$proxy10.b("rect", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec4$(), 2);
   f$proxy10.b("fade", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec2$(), 2);
   f$proxy10.b("strength", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fFloat$(), 2);
-  this.i3 = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, attribs$1, vertBuiltinIn$2, varyings$1, fragOut$2, f$proxy10, new $c_Ltrivalibs_graphics_shader_SchemaFields(), "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$3, helperFns$proxy3, true);
+  this.i9 = $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade(p, attribs$1, vertBuiltinIn$2, varyings$1, fragOut$2, f$proxy10, new $c_Ltrivalibs_graphics_shader_SchemaFields(), "  let x = f32((in.vertex_index << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(in.vertex_index & 2u) * 2.0 - 1.0;\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  out.position = vec4f(x, y, 0.0, 1.0);", b$3, helperFns$proxy3, true);
 }
 $p = $c_Lsketchlib_utils_room_Hanging.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_Hanging;
@@ -4099,10 +4097,10 @@ $p.constructor = $c_Lsketchlib_utils_room_Hanging;
 function $h_Lsketchlib_utils_room_Hanging() {
 }
 $h_Lsketchlib_utils_room_Hanging.prototype = $p;
-$p.m1 = (function(w, spec, centerFromLeft, centerHeight, shadowDim) {
-  var v$1 = $m_Lsketchlib_utils_room_Walls$package$().mE(w, centerFromLeft, centerHeight);
+$p.md = (function(w, spec, centerFromLeft, centerHeight, shadowDim) {
+  var v$1 = $m_Lsketchlib_utils_room_Walls$package$().mQ(w, centerFromLeft, centerHeight);
   var v = w.aZ;
-  var scalar = ((0.5 * spec.by) + 0.02);
+  var scalar = ((0.5 * spec.bz) + 0.02);
   var x = (v.j * scalar);
   var y = (v.n * scalar);
   var z = (v.k * scalar);
@@ -4114,17 +4112,17 @@ $p.m1 = (function(w, spec, centerFromLeft, centerHeight, shadowDim) {
   z$1 = z;
   var pos = new $c_Ltrivalibs_graphics_math_cpu_Vec3((v$1.j + x$1), (v$1.n + y$1), (v$1.k + z$1));
   var Painter_this = this.aC;
-  var r = $m_Ltrivalibs_graphics_math_cpu_Quat$().k9($m_Lsketchlib_utils_room_Walls$package$().mY(w));
+  var r = $m_Ltrivalibs_graphics_math_cpu_Quat$().kk($m_Lsketchlib_utils_room_Walls$package$().na(w));
   var x$5 = 0.0;
   var y$3 = 0.0;
   var z$3 = 0.0;
   x$5 = 1.0;
   y$3 = 1.0;
   z$3 = 1.0;
-  var x$6 = r.eE;
-  var y$4 = r.eF;
-  var z$4 = r.eG;
-  var w$1 = r.eD;
+  var x$6 = r.eD;
+  var y$4 = r.eE;
+  var z$4 = r.eF;
+  var w$1 = r.eC;
   var x2 = (x$6 + x$6);
   var y2 = (y$4 + y$4);
   var z2 = (z$4 + z$4);
@@ -4157,38 +4155,38 @@ $p.m1 = (function(w, spec, centerFromLeft, centerHeight, shadowDim) {
   a[14] = value$proxy11.be;
   a[15] = value$proxy11.bf;
   b.q();
-  var Bindable_this = this.aC.cw($m_Lsketchlib_utils_room_Hanging$package$().lS(spec, this.aC), this.i2, "none", (void 0));
+  var Bindable_this = this.aC.cy($m_Lsketchlib_utils_room_Hanging$package$().m4(spec, this.aC), this.i8, "none", (void 0));
   var e1$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("model", b);
   var e2$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", $p_Ltrivalibs_graphics_painter_Painter__sharedLinearSampler__Ltrivalibs_graphics_painter_GPUSampler(this.aC));
-  var e3$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("img", spec.cH);
+  var e3$proxy1 = new $c_Ltrivalibs_graphics_painter_BindPair("img", spec.cJ);
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 1, e1$proxy1.o);
   $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 2, e2$proxy1.o);
   $f_Ltrivalibs_graphics_painter_Bindable__setPanelSlot__I__Ltrivalibs_graphics_painter_PanelBinding__V(Bindable_this, 0, new $c_Ltrivalibs_graphics_painter_PanelBinding(e3$proxy1.o, 0, (-1), false));
-  var baseRect = new $c_Ltrivalibs_graphics_math_cpu_Vec4((centerFromLeft / w.a0), (1.0 - (centerHeight / w.a6)), ((0.5 * spec.bS) / w.a0), ((0.5 * spec.bR) / w.a6));
+  var baseRect = new $c_Ltrivalibs_graphics_math_cpu_Vec4((centerFromLeft / w.a0), (1.0 - (centerHeight / w.a6)), ((0.5 * spec.bT) / w.a0), ((0.5 * spec.bS) / w.a6));
   var Painter_this$2 = this.aC;
   var b$2 = $m_Ltrivalibs_graphics_buffers_BufferBinding$().y(Painter_this$2.d, 4);
   var a$1 = b$2.p;
-  a$1[0] = baseRect.dz;
-  a$1[1] = baseRect.dA;
-  a$1[2] = baseRect.dB;
-  a$1[3] = baseRect.dy;
+  a$1[0] = baseRect.dB;
+  a$1[1] = baseRect.dC;
+  a$1[2] = baseRect.dD;
+  a$1[3] = baseRect.dA;
   b$2.q();
-  return new $c_Lsketchlib_utils_room_Painting(w, Bindable_this, b, b$2, new $c_Ltrivalibs_graphics_math_cpu_Vec2((this.fL / w.a0), (this.fL / w.a6)), (this.fM * ((shadowDim < 0.0) ? 0.0 : ((shadowDim > 1.0) ? 1.0 : shadowDim))), pos, baseRect);
+  return new $c_Lsketchlib_utils_room_Painting(w, Bindable_this, b, b$2, new $c_Ltrivalibs_graphics_math_cpu_Vec2((this.fN / w.a0), (this.fN / w.a6)), (this.fO * ((shadowDim < 0.0) ? 0.0 : ((shadowDim > 1.0) ? 1.0 : shadowDim))), pos, baseRect);
 });
-$p.lm = (function(base, width, height, pieces) {
+$p.ly = (function(base, width, height, pieces) {
   if (((pieces.length | 0) === 0)) {
     return base;
   } else {
-    var Bindable_this = this.aC.bl(this.i1, (void 0), (void 0), (void 0));
+    var Bindable_this = this.aC.bm(this.i7, (void 0), (void 0), (void 0));
     var e1$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("samp", $p_Ltrivalibs_graphics_painter_Painter__sharedLinearSampler__Ltrivalibs_graphics_painter_GPUSampler(this.aC));
     var e2$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("tex", base);
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 0, e1$proxy2.o);
     $f_Ltrivalibs_graphics_painter_Bindable__setPanelSlot__I__Ltrivalibs_graphics_painter_PanelBinding__V(Bindable_this, 0, new $c_Ltrivalibs_graphics_painter_PanelBinding(e2$proxy2.o, 0, (-1), false));
-    var Bindable_this$10 = this.aC.bl(this.i3, $m_Ltrivalibs_graphics_painter_BlendState$().ik, (void 0), (void 0));
-    var e1$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("strength", this.fM);
+    var Bindable_this$10 = this.aC.bm(this.i9, $m_Ltrivalibs_graphics_painter_BlendState$().is, (void 0), (void 0));
+    var e1$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("strength", this.fO);
     var \u03b4scrutinee98 = (+e1$proxy3.o);
     var existing = (((Bindable_this$10.a1.length | 0) > 2) ? Bindable_this$10.a1[2] : null);
-    var device$proxy1 = Bindable_this$10.bY.d;
+    var device$proxy1 = Bindable_this$10.bZ.d;
     if ((existing !== null)) {
       var a = existing.p;
       a[0] = \u03b4scrutinee98;
@@ -4205,16 +4203,16 @@ $p.lm = (function(base, width, height, pieces) {
     var i = 0;
     while ((i < (pieces.length | 0))) {
       var piece = pieces[i];
-      var InstanceList_this = Bindable_this$10.dG;
-      var e1$proxy4 = new $c_Ltrivalibs_graphics_painter_BindPair("rect", piece.cE);
-      var e2$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("fade", piece.cD);
-      var e3$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("strength", piece.cF);
-      var i$2 = InstanceList_this.kR();
-      var Bindable_this$17 = InstanceList_this.bX[i$2];
+      var InstanceList_this = Bindable_this$10.dI;
+      var e1$proxy4 = new $c_Ltrivalibs_graphics_painter_BindPair("rect", piece.cG);
+      var e2$proxy3 = new $c_Ltrivalibs_graphics_painter_BindPair("fade", piece.cF);
+      var e3$proxy2 = new $c_Ltrivalibs_graphics_painter_BindPair("strength", piece.cH);
+      var i$2 = InstanceList_this.l3();
+      var Bindable_this$17 = InstanceList_this.bY[i$2];
       $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$17, 0, e1$proxy4.o);
       var \u03b4scrutinee114 = e2$proxy3.o;
-      var existing$2 = (((Bindable_this$17.bW.length | 0) > 1) ? Bindable_this$17.bW[1] : null);
-      var device$proxy2 = Bindable_this$17.g4.d;
+      var existing$2 = (((Bindable_this$17.bX.length | 0) > 1) ? Bindable_this$17.bX[1] : null);
+      var device$proxy2 = Bindable_this$17.g8.d;
       if ((existing$2 !== null)) {
         var a$2 = existing$2.p;
         a$2[0] = \u03b4scrutinee114.e;
@@ -4231,8 +4229,8 @@ $p.lm = (function(base, width, height, pieces) {
       }
       $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$17, 1, $x_2);
       var \u03b4scrutinee124 = (+e3$proxy2.o);
-      var existing$3 = (((Bindable_this$17.bW.length | 0) > 2) ? Bindable_this$17.bW[2] : null);
-      var device$proxy3 = Bindable_this$17.g4.d;
+      var existing$3 = (((Bindable_this$17.bX.length | 0) > 2) ? Bindable_this$17.bX[2] : null);
+      var device$proxy3 = Bindable_this$17.g8.d;
       if ((existing$3 !== null)) {
         var a$4 = existing$3.p;
         a$4[0] = \u03b4scrutinee124;
@@ -4249,7 +4247,7 @@ $p.lm = (function(base, width, height, pieces) {
       i = ((1 + i) | 0);
     }
     var layers$1 = [Bindable_this, Bindable_this$10];
-    var panel = this.aC.bm(width, height, (void 0), (void 0), (void 0), (void 0), true, (void 0), (void 0), (void 0), (void 0), (void 0), layers$1, (void 0), (void 0), (void 0), (void 0), (void 0));
+    var panel = this.aC.bn(width, height, (void 0), (void 0), (void 0), (void 0), true, (void 0), (void 0), (void 0), (void 0), (void 0), layers$1, (void 0), (void 0), (void 0), (void 0), (void 0));
     $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(this.aC, panel);
     return panel;
   }
@@ -4269,29 +4267,29 @@ $p.constructor = $c_Lsketchlib_utils_room_Hanging$package$;
 function $h_Lsketchlib_utils_room_Hanging$package$() {
 }
 $h_Lsketchlib_utils_room_Hanging$package$.prototype = $p;
-$p.n6 = (function(uv, rect, fade, dropMul, botFadeMul) {
-  var hx = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().dc(rect);
-  var hy = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().fo(rect);
-  var dx = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(uv), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().as(rect));
-  var dy = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(uv), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().P(rect)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(fade), dropMul));
-  var hMask = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bn($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d4(dx), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(hx, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(fade), 0.5)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(hx, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(fade), 0.5)));
+$p.ni = (function(uv, rect, fade, dropMul, botFadeMul) {
+  var hx = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().de(rect);
+  var hy = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().fq(rect);
+  var dx = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bG($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(uv), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().as(rect));
+  var dy = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bG($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bG($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(uv), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4BaseG\uff3fFloatExpr\uff3fVec4Expr$().P(rect)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(fade), dropMul));
+  var hMask = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bo($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().d6(dx), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(hx, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(fade), 0.5)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bG(hx, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(fade), 0.5)));
   var upperFade = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().as(fade);
   var lowerFade = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2BaseG\uff3fFloatExpr\uff3fVec2Expr$().P(fade), botFadeMul);
-  var upper = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bn(dy, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().h1(hy), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(upperFade, 0.5)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().h1(hy), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(upperFade, 0.5)));
-  var lower = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bn(dy, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(hy, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(lowerFade, 0.5)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bF(hy, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(lowerFade, 0.5)));
+  var upper = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bo(dy, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bG($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().h7(hy), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(upperFade, 0.5)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().h7(hy), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(upperFade, 0.5)));
+  var lower = $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$().bo(dy, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().L(hy, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(lowerFade, 0.5)), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().bG(hy, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().r(lowerFade, 0.5)));
   return $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$().ax(hMask, upper), lower);
 });
-$p.lS = (function(spec, p) {
-  var hw = (0.5 * spec.bS);
-  var hh = (0.5 * spec.bR);
-  var hd = (0.5 * spec.by);
-  var p$proxy1 = (spec.by / (spec.cj * spec.bS));
+$p.m4 = (function(spec, p) {
+  var hw = (0.5 * spec.bT);
+  var hh = (0.5 * spec.bS);
+  var hd = (0.5 * spec.bz);
+  var p$proxy1 = (spec.bz / (spec.ch * spec.bT));
   var mu = ((p$proxy1 < 0.0) ? 0.0 : ((p$proxy1 > 0.45) ? 0.45 : p$proxy1));
-  var p$proxy2 = (spec.by / (spec.cj * spec.bR));
+  var p$proxy2 = (spec.bz / (spec.ch * spec.bS));
   var mv = ((p$proxy2 < 0.0) ? 0.0 : ((p$proxy2 > 0.45) ? 0.45 : p$proxy2));
-  var mesh$proxy1 = $m_Ltrivalibs_graphics_geometry_Mesh$().jQ([$m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, hd, mu, mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), hd, mu, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), hd, (1.0 - mu), (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, hd, (1.0 - mu), mv)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, hd, (1.0 - mu), mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), hd, (1.0 - mu), (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), (-hd), 1.0, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, (-hd), 1.0, mv)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, hd, mu, mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), hd, mu, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), (-hd), 0.0, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, (-hd), 0.0, mv)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, hd, mu, mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, hd, (1.0 - mu), mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, (-hd), (1.0 - mu), 0.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, (-hd), mu, 0.0)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), hd, mu, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), hd, (1.0 - mu), (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), (-hd), (1.0 - mu), 1.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), (-hd), mu, 1.0)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, (-hd), 0.0, 0.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), (-hd), 0.0, 1.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), (-hd), 1.0, 1.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, (-hd), 1.0, 0.0))], null, 0, new $c_Ltrivalibs_graphics_geometry_package$package$$anon$1(0));
-  var faces = mesh$proxy1.bz;
-  var vertexCount = $m_Ltrivalibs_graphics_geometry_buffers$package$().jX(faces);
+  var mesh$proxy1 = $m_Ltrivalibs_graphics_geometry_Mesh$().k1([$m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, hd, mu, mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), hd, mu, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), hd, (1.0 - mu), (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, hd, (1.0 - mu), mv)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, hd, (1.0 - mu), mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), hd, (1.0 - mu), (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), (-hd), 1.0, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, (-hd), 1.0, mv)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, hd, mu, mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), hd, mu, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), (-hd), 0.0, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, (-hd), 0.0, mv)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, hd, mu, mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, hd, (1.0 - mu), mv), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, (-hd), (1.0 - mu), 0.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, (-hd), mu, 0.0)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), hd, mu, (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), hd, (1.0 - mu), (1.0 - mv)), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), (-hd), (1.0 - mu), 1.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), (-hd), mu, 1.0)), $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk($p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), hh, (-hd), 0.0, 0.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, (-hw), (-hh), (-hd), 0.0, 1.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, (-hh), (-hd), 1.0, 1.0), $p_Lsketchlib_utils_room_Hanging$package$__v$1__D__D__D__D__D__T2(this, hw, hh, (-hd), 1.0, 0.0))], null, 0, new $c_Ltrivalibs_graphics_geometry_package$package$$anon$1(0));
+  var faces = mesh$proxy1.bA;
+  var vertexCount = $m_Ltrivalibs_graphics_geometry_buffers$package$().k8(faces);
   var data = new Float32Array(Math.imul(5, vertexCount));
   var vi = 0;
   var fi = 0;
@@ -4314,7 +4312,7 @@ $p.lS = (function(spec, p) {
     }
     fi = ((1 + fi) | 0);
   }
-  return p.k6(new $c_Ltrivalibs_graphics_geometry_BufferedGeometry(new $c_Ltrivalibs_graphics_buffers_VertexArray(data, vertexCount), $m_Ltrivalibs_graphics_geometry_buffers$package$().k3(faces, vertexCount)), (void 0), (void 0), (void 0), (void 0), (void 0));
+  return p.kh(new $c_Ltrivalibs_graphics_geometry_BufferedGeometry(new $c_Ltrivalibs_graphics_buffers_VertexArray(data, vertexCount), $m_Ltrivalibs_graphics_geometry_buffers$package$().ke(faces, vertexCount)), (void 0), (void 0), (void 0), (void 0), (void 0));
 });
 var $d_Lsketchlib_utils_room_Hanging$package$ = new $TypeData().i($c_Lsketchlib_utils_room_Hanging$package$, "sketchlib.utils.room.Hanging$package$", ({
   c0: 1
@@ -4335,26 +4333,26 @@ $p.constructor = $c_Lsketchlib_utils_room_Plan$package$;
 function $h_Lsketchlib_utils_room_Plan$package$() {
 }
 $h_Lsketchlib_utils_room_Plan$package$.prototype = $p;
-$p.ll = (function(fp, roomHeight) {
+$p.lx = (function(fp, roomHeight) {
   var rs = [];
   var i = 0;
-  while ((i < (fp.bx.length | 0))) {
-    var r = fp.bx[i];
-    if ((r.cJ >= roomHeight)) {
+  while ((i < (fp.by.length | 0))) {
+    var r = fp.by[i];
+    if ((r.cL >= roomHeight)) {
       rs.push(r);
     }
     i = ((1 + i) | 0);
   }
-  return $m_Lsketchlib_utils_room_Boundary$().jR(rs);
+  return $m_Lsketchlib_utils_room_Boundary$().k2(rs);
 });
-$p.le = (function(fp) {
+$p.lq = (function(fp) {
   var minX = Infinity;
   var minZ = Infinity;
   var maxX = (-Infinity);
   var maxZ = (-Infinity);
   var i = 0;
-  while ((i < (fp.bx.length | 0))) {
-    var ps = fp.bx[i].aD;
+  while ((i < (fp.by.length | 0))) {
+    var ps = fp.by[i].aD;
     var j = 0;
     while ((j < (ps.length | 0))) {
       var p = ps[j];
@@ -4395,7 +4393,7 @@ $p.constructor = $c_Lsketchlib_utils_room_Raster$package$;
 function $h_Lsketchlib_utils_room_Raster$package$() {
 }
 $h_Lsketchlib_utils_room_Raster$package$.prototype = $p;
-$p.lM = (function(f, bnd, height, soffitY) {
+$p.lY = (function(f, bnd, height, soffitY) {
   var edges = bnd.aB;
   var nx = (-f.ag.c);
   var nz = f.ag.e;
@@ -4413,12 +4411,12 @@ $p.lM = (function(f, bnd, height, soffitY) {
     i = ((1 + i) | 0);
   }
   var out = [];
-  var p$proxy4 = ((minO - f.bv) / f.aX);
+  var p$proxy4 = ((minO - f.bw) / f.aX);
   var k = (+Math.ceil(p$proxy4));
-  var p$proxy5 = ((maxO - f.bv) / f.aX);
+  var p$proxy5 = ((maxO - f.bw) / f.aX);
   var kMax = (+Math.floor(p$proxy5));
   while ((k <= kMax)) {
-    var off = (f.bv + (k * f.aX));
+    var off = (f.bw + (k * f.aX));
     var x = (nx * off);
     var y = (nz * off);
     var x$1 = 0.0;
@@ -4501,7 +4499,7 @@ $p.lM = (function(f, bnd, height, soffitY) {
     var s$1 = 0;
     while ((s$1 < (spans.length | 0))) {
       var sp = spans[s$1];
-      out.push(new $c_Lsketchlib_utils_room_Beam(new $c_Ltrivalibs_graphics_math_cpu_Vec2((x$1 + (f.ag.e * (+sp.T()))), (y$1 + (f.ag.c * (+sp.T())))), new $c_Ltrivalibs_graphics_math_cpu_Vec2((x$1 + (f.ag.e * (+sp.W()))), (y$1 + (f.ag.c * (+sp.W())))), f.bQ, height, soffitY));
+      out.push(new $c_Lsketchlib_utils_room_Beam(new $c_Ltrivalibs_graphics_math_cpu_Vec2((x$1 + (f.ag.e * (+sp.T()))), (y$1 + (f.ag.c * (+sp.T())))), new $c_Ltrivalibs_graphics_math_cpu_Vec2((x$1 + (f.ag.e * (+sp.W()))), (y$1 + (f.ag.c * (+sp.W())))), f.bR, height, soffitY));
       s$1 = ((1 + s$1) | 0);
     }
     k = (k + 1.0);
@@ -4530,14 +4528,14 @@ $p.constructor = $c_Lsketchlib_utils_room_Surfaces$package$;
 function $h_Lsketchlib_utils_room_Surfaces$package$() {
 }
 $h_Lsketchlib_utils_room_Surfaces$package$.prototype = $p;
-$p.ko = (function(bounds, y, faceUp, margin) {
+$p.ky = (function(bounds, y, faceUp, margin) {
   var x0 = ((+bounds.aS) - margin);
-  var x1 = ((+bounds.bq) + margin);
-  var z0 = ((+bounds.bp) - margin);
-  var z1 = ((+bounds.br) + margin);
+  var x1 = ((+bounds.br) + margin);
+  var z0 = ((+bounds.bq) - margin);
+  var z1 = ((+bounds.bs) + margin);
   var w = (x1 - x0);
   var d = (z1 - z0);
-  return (faceUp ? $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj($p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x0, z0), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x0, z1), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x1, z1), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x1, z0)) : $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj($p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x0, z1), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x0, z0), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x1, z0), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x1, z1)));
+  return (faceUp ? $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk($p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x0, z0), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x0, z1), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x1, z1), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x1, z0)) : $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk($p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x0, z1), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x0, z0), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x1, z0), $p_Lsketchlib_utils_room_Surfaces$package$__c$1__D__D__D__D__D__D__D__T2(this, y, x0, w, z1, d, x1, z1)));
 });
 var $d_Lsketchlib_utils_room_Surfaces$package$ = new $TypeData().i($c_Lsketchlib_utils_room_Surfaces$package$, "sketchlib.utils.room.Surfaces$package$", ({
   c3: 1
@@ -4558,12 +4556,12 @@ $p.constructor = $c_Lsketchlib_utils_room_Walls$package$;
 function $h_Lsketchlib_utils_room_Walls$package$() {
 }
 $h_Lsketchlib_utils_room_Walls$package$.prototype = $p;
-$p.mY = (function(w) {
+$p.na = (function(w) {
   var p$proxy1 = w.aZ.j;
   var other$proxy1 = w.aZ.k;
   return (+Math.atan2(p$proxy1, other$proxy1));
 });
-$p.mL = (function(w) {
+$p.mX = (function(w) {
   var x = 0.0;
   var y = 0.0;
   var z = 0.0;
@@ -4728,9 +4726,9 @@ $p.mL = (function(w) {
   x$34 = x$33;
   y$33 = y$32;
   z$33 = z$32;
-  return $x_4.bj($x_3, $x_2, $x_1, $ct_T2__O__O__(new $c_T2(), new $c_Ltrivalibs_graphics_math_cpu_Vec3((x$31 + x$34), (y$30 + y$33), (z$30 + z$33)), new $c_Ltrivalibs_graphics_math_cpu_Vec2(1.0, 0.0)));
+  return $x_4.bk($x_3, $x_2, $x_1, $ct_T2__O__O__(new $c_T2(), new $c_Ltrivalibs_graphics_math_cpu_Vec3((x$31 + x$34), (y$30 + y$33), (z$30 + z$33)), new $c_Ltrivalibs_graphics_math_cpu_Vec2(1.0, 0.0)));
 });
-$p.mE = (function(w, fromLeft, height) {
+$p.mQ = (function(w, fromLeft, height) {
   var x = 0.0;
   var y = 0.0;
   var z = 0.0;
@@ -4785,7 +4783,7 @@ $p.mE = (function(w, fromLeft, height) {
   z$9 = z$8;
   return new $c_Ltrivalibs_graphics_math_cpu_Vec3((x$7 + x$10), (y$6 + y$9), (z$6 + z$9));
 });
-$p.ns = (function(bnd, topY) {
+$p.nE = (function(bnd, topY) {
   var edges = bnd.aB;
   var out = [];
   var i = 0;
@@ -4795,7 +4793,7 @@ $p.ns = (function(bnd, topY) {
     var dz = (e.J.c - e.u.c);
     var $x_1 = new $c_Ltrivalibs_graphics_math_cpu_Vec3((0.5 * (e.u.e + e.J.e)), (0.5 * topY), (0.5 * (e.u.c + e.J.c)));
     var p$proxy2 = ((dx * dx) + (dz * dz));
-    out.push(new $c_Lsketchlib_utils_room_Wall($x_1, (+Math.sqrt(p$proxy2)), topY, new $c_Ltrivalibs_graphics_math_cpu_Vec3(e.bw.e, 0.0, e.bw.c)));
+    out.push(new $c_Lsketchlib_utils_room_Wall($x_1, (+Math.sqrt(p$proxy2)), topY, new $c_Ltrivalibs_graphics_math_cpu_Vec3(e.bx.e, 0.0, e.bx.c)));
     i = ((1 + i) | 0);
   }
   return out;
@@ -4824,11 +4822,11 @@ var $d_Ltrivalibs_dev_DevHandle = new $TypeData().i($c_Ltrivalibs_dev_DevHandle,
 }));
 /** @constructor */
 function $c_Ltrivalibs_dev_dev$package$() {
-  this.cK = null;
-  this.fN = false;
+  this.cM = null;
+  this.fP = false;
   $n_Ltrivalibs_dev_dev$package$ = this;
-  this.cK = [];
-  this.fN = false;
+  this.cM = [];
+  this.fP = false;
 }
 $p = $c_Ltrivalibs_dev_dev$package$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_dev_dev$package$;
@@ -4836,10 +4834,10 @@ $p.constructor = $c_Ltrivalibs_dev_dev$package$;
 function $h_Ltrivalibs_dev_dev$package$() {
 }
 $h_Ltrivalibs_dev_dev$package$.prototype = $p;
-$p.k0 = (function() {
+$p.kb = (function() {
   return (import.meta.hot !== (void 0));
 });
-$p.mk = (function() {
+$p.mw = (function() {
   var u = import.meta.url;
   var end = (u.indexOf("?") | 0);
   if ((end < 0)) {
@@ -4852,14 +4850,14 @@ $p.mk = (function() {
     return u;
   }
 });
-$p.nd = (function(label) {
-  return ((("trivalibs:dev:" + $m_Ltrivalibs_dev_dev$package$().mk()) + ":") + label);
+$p.np = (function(label) {
+  return ((("trivalibs:dev:" + $m_Ltrivalibs_dev_dev$package$().mw()) + ":") + label);
 });
-$p.gT = (function() {
+$p.gZ = (function() {
   return window.sessionStorage;
 });
-$p.mN = (function(key) {
-  var raw = $m_Ltrivalibs_dev_dev$package$().gT().getItem(key);
+$p.mZ = (function(key) {
+  var raw = $m_Ltrivalibs_dev_dev$package$().gZ().getItem(key);
   if ((raw === null)) {
     return null;
   } else {
@@ -4870,31 +4868,31 @@ $p.mN = (function(key) {
     }
   }
 });
-$p.nu = (function(key, json) {
-  $m_Ltrivalibs_dev_dev$package$().gT().setItem(key, JSON.stringify(json));
+$p.nG = (function(key, json) {
+  $m_Ltrivalibs_dev_dev$package$().gZ().setItem(key, JSON.stringify(json));
 });
-$p.mS = (function(key) {
-  $m_Ltrivalibs_dev_dev$package$().gT().removeItem(key);
+$p.n4 = (function(key) {
+  $m_Ltrivalibs_dev_dev$package$().gZ().removeItem(key);
 });
-$p.lH = (function() {
-  if ((!$m_Ltrivalibs_dev_dev$package$().fN)) {
-    $m_Ltrivalibs_dev_dev$package$().fN = true;
+$p.lT = (function() {
+  if ((!$m_Ltrivalibs_dev_dev$package$().fP)) {
+    $m_Ltrivalibs_dev_dev$package$().fP = true;
     window.addEventListener("pagehide", ((_$1$2) => {
       var i = 0;
-      while ((i < ($m_Ltrivalibs_dev_dev$package$().cK.length | 0))) {
-        $m_Ltrivalibs_dev_dev$package$().cK[i].e9();
+      while ((i < ($m_Ltrivalibs_dev_dev$package$().cM.length | 0))) {
+        $m_Ltrivalibs_dev_dev$package$().cM[i].e8();
         i = ((1 + i) | 0);
       }
     }));
   }
 });
-$p.mP = (function(flush) {
-  $m_Ltrivalibs_dev_dev$package$().lH();
-  $m_Ltrivalibs_dev_dev$package$().cK.push(flush);
+$p.n1 = (function(flush) {
+  $m_Ltrivalibs_dev_dev$package$().lT();
+  $m_Ltrivalibs_dev_dev$package$().cM.push(flush);
   return new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => {
-    var idx = $m_sjs_js_ArrayOps$().kf($m_Ltrivalibs_dev_dev$package$().cK, flush, 0);
+    var idx = $m_sjs_js_ArrayOps$().kp($m_Ltrivalibs_dev_dev$package$().cM, flush, 0);
     if ((idx >= 0)) {
-      $m_Ltrivalibs_dev_dev$package$().cK.splice(idx, 1);
+      $m_Ltrivalibs_dev_dev$package$().cM.splice(idx, 1);
     }
   }));
 });
@@ -4909,7 +4907,7 @@ function $m_Ltrivalibs_dev_dev$package$() {
   return $n_Ltrivalibs_dev_dev$package$;
 }
 function $p_Ltrivalibs_dev_devPreserve$__encodeCam__Ltrivalibs_graphics_scene_PerspectiveCamera__sjs_js_Any($thiz, cam) {
-  return [cam.K.j, cam.K.n, cam.K.k, cam.an, cam.bD];
+  return [cam.K.j, cam.K.n, cam.K.k, cam.an, cam.bE];
 }
 function $p_Ltrivalibs_dev_devPreserve$__applyCam__Ltrivalibs_graphics_scene_PerspectiveCamera__sjs_js_Any__V($thiz, cam, json) {
   if ((!(!Array.isArray(json)))) {
@@ -4917,11 +4915,11 @@ function $p_Ltrivalibs_dev_devPreserve$__applyCam__Ltrivalibs_graphics_scene_Per
       var pos$1 = new $c_Ltrivalibs_graphics_math_cpu_Vec3((+json[0]), (+json[1]), (+json[2]));
       var rotH$1 = (+json[3]);
       var rotV$1 = (+json[4]);
-      var fov$1 = cam.bC;
+      var fov$1 = cam.bD;
       var aspect$1 = cam.cr;
-      var near$1 = cam.cW;
-      var far$1 = cam.cV;
-      cam.gQ(fov$1, aspect$1, near$1, far$1, rotH$1, rotV$1, pos$1);
+      var near$1 = cam.cY;
+      var far$1 = cam.cX;
+      cam.gW(fov$1, aspect$1, near$1, far$1, rotH$1, rotV$1, pos$1);
     }
   }
 }
@@ -4934,28 +4932,28 @@ $p.constructor = $c_Ltrivalibs_dev_devPreserve$;
 function $h_Ltrivalibs_dev_devPreserve$() {
 }
 $h_Ltrivalibs_dev_devPreserve$.prototype = $p;
-$p.l6 = (function(cam, label) {
-  if ((!$m_Ltrivalibs_dev_dev$package$().k0())) {
+$p.li = (function(cam, label) {
+  if ((!$m_Ltrivalibs_dev_dev$package$().kb())) {
     return new $c_Ltrivalibs_dev_DevHandle(new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => (void 0))));
   } else {
-    var sk = $m_Ltrivalibs_dev_dev$package$().nd(label);
+    var sk = $m_Ltrivalibs_dev_dev$package$().np(label);
     var initPos = cam.K;
     var initRotH = cam.an;
-    var initRotV = cam.bD;
-    var stored = $m_Ltrivalibs_dev_dev$package$().mN(sk);
+    var initRotV = cam.bE;
+    var stored = $m_Ltrivalibs_dev_dev$package$().mZ(sk);
     if ((stored !== null)) {
       $p_Ltrivalibs_dev_devPreserve$__applyCam__Ltrivalibs_graphics_scene_PerspectiveCamera__sjs_js_Any__V(this, cam, stored);
     }
     return new $c_Ltrivalibs_dev_DevHandle(new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c(((unregister) => (() => {
-      unregister.e9();
-      $m_Ltrivalibs_dev_dev$package$().mS(sk);
-      var fov$proxy1 = cam.bC;
+      unregister.e8();
+      $m_Ltrivalibs_dev_dev$package$().n4(sk);
+      var fov$proxy1 = cam.bD;
       var aspect$proxy1 = cam.cr;
-      var near$proxy1 = cam.cW;
-      var far$proxy1 = cam.cV;
-      cam.gQ(fov$proxy1, aspect$proxy1, near$proxy1, far$proxy1, initRotH, initRotV, initPos);
-    }))($m_Ltrivalibs_dev_dev$package$().mP(new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => {
-      $m_Ltrivalibs_dev_dev$package$().nu(sk, $p_Ltrivalibs_dev_devPreserve$__encodeCam__Ltrivalibs_graphics_scene_PerspectiveCamera__sjs_js_Any(this, cam));
+      var near$proxy1 = cam.cY;
+      var far$proxy1 = cam.cX;
+      cam.gW(fov$proxy1, aspect$proxy1, near$proxy1, far$proxy1, initRotH, initRotV, initPos);
+    }))($m_Ltrivalibs_dev_dev$package$().n1(new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => {
+      $m_Ltrivalibs_dev_dev$package$().nG(sk, $p_Ltrivalibs_dev_devPreserve$__encodeCam__Ltrivalibs_graphics_scene_PerspectiveCamera__sjs_js_Any(this, cam));
     }))))));
   }
 });
@@ -4972,16 +4970,16 @@ function $m_Ltrivalibs_dev_devPreserve$() {
 /** @constructor */
 function $c_Ltrivalibs_graphics_buffers_BufferBinding(data, device) {
   this.p = null;
-  this.i4 = null;
-  this.fO = null;
+  this.ia = null;
+  this.fQ = null;
   this.p = data;
-  this.i4 = device;
+  this.ia = device;
   var value = (data.byteLength | 0);
   var $x_1 = device.createBuffer(({
     "size": value,
     "usage": 72
   }));
-  this.fO = $x_1;
+  this.fQ = $x_1;
 }
 $p = $c_Ltrivalibs_graphics_buffers_BufferBinding.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_buffers_BufferBinding;
@@ -4990,7 +4988,7 @@ function $h_Ltrivalibs_graphics_buffers_BufferBinding() {
 }
 $h_Ltrivalibs_graphics_buffers_BufferBinding.prototype = $p;
 $p.q = (function() {
-  this.i4.queue.writeBuffer(this.fO, 0.0, this.p.buffer);
+  this.ia.queue.writeBuffer(this.fQ, 0.0, this.p.buffer);
 });
 function $isArrayOf_Ltrivalibs_graphics_buffers_BufferBinding(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.a9)));
@@ -5027,10 +5025,10 @@ function $m_Ltrivalibs_graphics_buffers_BufferBinding$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_buffers_VertexArray(data, length) {
-  this.i5 = null;
-  this.i6 = 0;
-  this.i5 = data;
-  this.i6 = length;
+  this.ib = null;
+  this.ic = 0;
+  this.ib = data;
+  this.ic = length;
 }
 $p = $c_Ltrivalibs_graphics_buffers_VertexArray.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_buffers_VertexArray;
@@ -5043,10 +5041,10 @@ var $d_Ltrivalibs_graphics_buffers_VertexArray = new $TypeData().i($c_Ltrivalibs
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_geometry_BufferedGeometry(vertices, indices) {
-  this.fP = null;
-  this.ez = null;
-  this.fP = vertices;
-  this.ez = indices;
+  this.fR = null;
+  this.ey = null;
+  this.fR = vertices;
+  this.ey = indices;
 }
 $p = $c_Ltrivalibs_graphics_geometry_BufferedGeometry.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_geometry_BufferedGeometry;
@@ -5059,10 +5057,10 @@ var $d_Ltrivalibs_graphics_geometry_BufferedGeometry = new $TypeData().i($c_Ltri
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_geometry_FaceData(normal, section) {
-  this.eA = null;
-  this.kH = 0;
-  this.eA = normal;
-  this.kH = section;
+  this.ez = null;
+  this.kT = 0;
+  this.ez = normal;
+  this.kT = section;
 }
 $p = $c_Ltrivalibs_graphics_geometry_FaceData.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_geometry_FaceData;
@@ -5075,16 +5073,16 @@ var $d_Ltrivalibs_graphics_geometry_FaceData = new $TypeData().i($c_Ltrivalibs_g
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_geometry_Mesh(evidence$1) {
-  this.du = null;
-  this.bz = null;
-  this.dv = null;
-  this.eC = null;
+  this.dw = null;
+  this.bA = null;
+  this.dx = null;
   this.eB = null;
-  this.du = evidence$1;
-  this.bz = [];
-  this.dv = [];
-  this.eC = [];
-  this.eB = ({});
+  this.eA = null;
+  this.dw = evidence$1;
+  this.bA = [];
+  this.dx = [];
+  this.eB = [];
+  this.eA = ({});
 }
 $p = $c_Ltrivalibs_graphics_geometry_Mesh.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_geometry_Mesh;
@@ -5092,39 +5090,39 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_Mesh;
 function $h_Ltrivalibs_graphics_geometry_Mesh() {
 }
 $h_Ltrivalibs_graphics_geometry_Mesh.prototype = $p;
-$p.kS = (function(face, normal, section) {
-  var faceIdx = (this.bz.length | 0);
-  this.bz.push(face);
-  this.dv.push(new $c_Ltrivalibs_graphics_geometry_FaceData(normal, section));
+$p.l4 = (function(face, normal, section) {
+  var faceIdx = (this.bA.length | 0);
+  this.bA.push(face);
+  this.dx.push(new $c_Ltrivalibs_graphics_geometry_FaceData(normal, section));
   var n = (face.length | 0);
   var slot = 0;
   while ((slot < n)) {
     var v = face[slot];
-    var key = $m_Ltrivalibs_graphics_geometry_package$package$().mJ(this.du.bH(v));
-    if ((!(!(!(!this.eB.hasOwnProperty(key)))))) {
-      this.eC[(this.eB[key] | 0)].i8.push(new $c_Ltrivalibs_graphics_geometry_PositionFaceRef(faceIdx, slot));
+    var key = $m_Ltrivalibs_graphics_geometry_package$package$().mV(this.dw.bI(v));
+    if ((!(!(!(!this.eA.hasOwnProperty(key)))))) {
+      this.eB[(this.eA[key] | 0)].ie.push(new $c_Ltrivalibs_graphics_geometry_PositionFaceRef(faceIdx, slot));
     } else {
-      var idx = (this.eC.length | 0);
-      this.eB[key] = idx;
-      this.eC.push(new $c_Ltrivalibs_graphics_geometry_VertexPosition(this.du.bH(v), [new $c_Ltrivalibs_graphics_geometry_PositionFaceRef(faceIdx, slot)]));
+      var idx = (this.eB.length | 0);
+      this.eA[key] = idx;
+      this.eB.push(new $c_Ltrivalibs_graphics_geometry_VertexPosition(this.dw.bI(v), [new $c_Ltrivalibs_graphics_geometry_PositionFaceRef(faceIdx, slot)]));
     }
     slot = ((1 + slot) | 0);
   }
 });
-$p.lG = (function() {
+$p.lS = (function() {
   var hasQuads = false;
   var i = 0;
-  while ((i < (this.bz.length | 0))) {
-    var arr = this.bz[i];
-    if ((this.dv[i].eA === null)) {
-      var $x_2 = this.dv[i];
+  while ((i < (this.bA.length | 0))) {
+    var arr = this.bA[i];
+    if ((this.dx[i].ez === null)) {
+      var $x_2 = this.dx[i];
       if (((arr.length | 0) === 3)) {
-        var $x_1 = $m_Ltrivalibs_graphics_geometry_polygon$package$Triangle$().gN(this.bz[i], this.du);
+        var $x_1 = $m_Ltrivalibs_graphics_geometry_polygon$package$Triangle$().gT(this.bA[i], this.dw);
       } else {
         hasQuads = true;
-        var $x_1 = $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().gN(this.bz[i], this.du);
+        var $x_1 = $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().gT(this.bA[i], this.dw);
       }
-      $x_2.eA = $x_1;
+      $x_2.ez = $x_1;
     }
     i = ((1 + i) | 0);
   }
@@ -5142,9 +5140,9 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_Mesh$;
 function $h_Ltrivalibs_graphics_geometry_Mesh$() {
 }
 $h_Ltrivalibs_graphics_geometry_Mesh$.prototype = $p;
-$p.jQ = (function(faces, normal, section, evidence$1) {
+$p.k1 = (function(faces, normal, section, evidence$1) {
   var m = new $c_Ltrivalibs_graphics_geometry_Mesh(evidence$1);
-  $m_Ltrivalibs_graphics_geometry_mesh$package$().kT(m, faces, normal, section, evidence$1);
+  $m_Ltrivalibs_graphics_geometry_mesh$package$().l5(m, faces, normal, section, evidence$1);
   return m;
 });
 var $d_Ltrivalibs_graphics_geometry_Mesh$ = new $TypeData().i($c_Ltrivalibs_graphics_geometry_Mesh$, "trivalibs.graphics.geometry.Mesh$", ({
@@ -5159,10 +5157,10 @@ function $m_Ltrivalibs_graphics_geometry_Mesh$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_geometry_Plane(normal, d) {
-  this.dx = null;
-  this.dw = 0.0;
-  this.dx = normal;
-  this.dw = d;
+  this.dz = null;
+  this.dy = 0.0;
+  this.dz = normal;
+  this.dy = d;
 }
 $p = $c_Ltrivalibs_graphics_geometry_Plane.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_geometry_Plane;
@@ -5170,20 +5168,20 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_Plane;
 function $h_Ltrivalibs_graphics_geometry_Plane() {
 }
 $h_Ltrivalibs_graphics_geometry_Plane.prototype = $p;
-$p.mO = (function() {
-  var a = this.dx.j;
-  var b = this.dx.n;
-  var c = this.dx.k;
-  return new $c_Ltrivalibs_graphics_math_cpu_Mat4((1.0 - ((2.0 * a) * a)), (((-2.0) * a) * b), (((-2.0) * a) * c), 0.0, (((-2.0) * a) * b), (1.0 - ((2.0 * b) * b)), (((-2.0) * b) * c), 0.0, (((-2.0) * a) * c), (((-2.0) * b) * c), (1.0 - ((2.0 * c) * c)), 0.0, ((2.0 * a) * this.dw), ((2.0 * b) * this.dw), ((2.0 * c) * this.dw), 1.0);
+$p.n0 = (function() {
+  var a = this.dz.j;
+  var b = this.dz.n;
+  var c = this.dz.k;
+  return new $c_Ltrivalibs_graphics_math_cpu_Mat4((1.0 - ((2.0 * a) * a)), (((-2.0) * a) * b), (((-2.0) * a) * c), 0.0, (((-2.0) * a) * b), (1.0 - ((2.0 * b) * b)), (((-2.0) * b) * c), 0.0, (((-2.0) * a) * c), (((-2.0) * b) * c), (1.0 - ((2.0 * c) * c)), 0.0, ((2.0 * a) * this.dy), ((2.0 * b) * this.dy), ((2.0 * c) * this.dy), 1.0);
 });
 var $d_Ltrivalibs_graphics_geometry_Plane = new $TypeData().i($c_Ltrivalibs_graphics_geometry_Plane, "trivalibs.graphics.geometry.Plane", ({
   ce: 1
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_geometry_Plane$() {
-  this.i7 = null;
+  this.id = null;
   $n_Ltrivalibs_graphics_geometry_Plane$ = this;
-  this.i7 = new $c_Ltrivalibs_graphics_geometry_Plane(new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.0, 1.0, 0.0), 0.0);
+  this.id = new $c_Ltrivalibs_graphics_geometry_Plane(new $c_Ltrivalibs_graphics_math_cpu_Vec3(0.0, 1.0, 0.0), 0.0);
 }
 $p = $c_Ltrivalibs_graphics_geometry_Plane$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_geometry_Plane$;
@@ -5203,10 +5201,10 @@ function $m_Ltrivalibs_graphics_geometry_Plane$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_geometry_PositionFaceRef(faceIndex, vertexSlot) {
-  this.kI = 0;
-  this.kJ = 0;
-  this.kI = faceIndex;
-  this.kJ = vertexSlot;
+  this.kU = 0;
+  this.kV = 0;
+  this.kU = faceIndex;
+  this.kV = vertexSlot;
 }
 $p = $c_Ltrivalibs_graphics_geometry_PositionFaceRef.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_geometry_PositionFaceRef;
@@ -5219,10 +5217,10 @@ var $d_Ltrivalibs_graphics_geometry_PositionFaceRef = new $TypeData().i($c_Ltriv
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_geometry_VertexPosition(position, faces) {
-  this.kK = null;
-  this.i8 = null;
-  this.kK = position;
-  this.i8 = faces;
+  this.kW = null;
+  this.ie = null;
+  this.kW = position;
+  this.ie = faces;
 }
 $p = $c_Ltrivalibs_graphics_geometry_VertexPosition.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_geometry_VertexPosition;
@@ -5242,7 +5240,7 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_buffers$package$;
 function $h_Ltrivalibs_graphics_geometry_buffers$package$() {
 }
 $h_Ltrivalibs_graphics_geometry_buffers$package$.prototype = $p;
-$p.jX = (function(faces) {
+$p.k8 = (function(faces) {
   var count = 0;
   var fi = 0;
   while ((fi < (faces.length | 0))) {
@@ -5251,7 +5249,7 @@ $p.jX = (function(faces) {
   }
   return count;
 });
-$p.k3 = (function(faces, vertexCount) {
+$p.ke = (function(faces, vertexCount) {
   var hasQuads = false;
   var fi = 0;
   while ((fi < (faces.length | 0))) {
@@ -5277,10 +5275,10 @@ $p.k3 = (function(faces, vertexCount) {
       base = ((base + n) | 0);
       fi = ((1 + fi) | 0);
     }
-    return $m_Ltrivalibs_graphics_geometry_buffers$package$().mh(idxBuf, vertexCount);
+    return $m_Ltrivalibs_graphics_geometry_buffers$package$().mt(idxBuf, vertexCount);
   }
 });
-$p.mh = (function(idxBuf, vertexCount) {
+$p.mt = (function(idxBuf, vertexCount) {
   if (((idxBuf.length | 0) === 0)) {
     return null;
   } else if ((vertexCount <= 65535)) {
@@ -5320,10 +5318,10 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_mesh$package$;
 function $h_Ltrivalibs_graphics_geometry_mesh$package$() {
 }
 $h_Ltrivalibs_graphics_geometry_mesh$package$.prototype = $p;
-$p.kT = (function(m, faces, normal, section, evidence$1) {
+$p.l5 = (function(m, faces, normal, section, evidence$1) {
   var i = 0;
   while ((i < (faces.length | 0))) {
-    m.kS(faces[i], normal, section);
+    m.l4(faces[i], normal, section);
     i = ((1 + i) | 0);
   }
 });
@@ -5346,7 +5344,7 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_package$package$;
 function $h_Ltrivalibs_graphics_geometry_package$package$() {
 }
 $h_Ltrivalibs_graphics_geometry_package$package$.prototype = $p;
-$p.mJ = (function(v) {
+$p.mV = (function(v) {
   return (((($doubleToInt((10000.0 * v.j)) + ",") + $doubleToInt((10000.0 * v.n))) + ",") + $doubleToInt((10000.0 * v.k)));
 });
 var $d_Ltrivalibs_graphics_geometry_package$package$ = new $TypeData().i($c_Ltrivalibs_graphics_geometry_package$package$, "trivalibs.graphics.geometry.package$package$", ({
@@ -5368,10 +5366,10 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_polygon$package$Quad$;
 function $h_Ltrivalibs_graphics_geometry_polygon$package$Quad$() {
 }
 $h_Ltrivalibs_graphics_geometry_polygon$package$Quad$.prototype = $p;
-$p.bj = (function(tl, bl, br, tr) {
+$p.bk = (function(tl, bl, br, tr) {
   return [tl, bl, br, tr];
 });
-$p.lU = (function(width, height, normal, tangent, pivot, uvAtPivot, f) {
+$p.m6 = (function(width, height, normal, tangent, pivot, uvAtPivot, f) {
   var p$proxy1 = (((normal.j * normal.j) + (normal.n * normal.n)) + (normal.k * normal.k));
   var scalar = (+Math.sqrt(p$proxy1));
   var x = (normal.j / scalar);
@@ -5482,25 +5480,25 @@ $p.lU = (function(width, height, normal, tangent, pivot, uvAtPivot, f) {
   var trPos = new $c_Ltrivalibs_graphics_math_cpu_Vec3((tlPos.j + x$10), (tlPos.n + y$9), (tlPos.k + z$9));
   var blPos = new $c_Ltrivalibs_graphics_math_cpu_Vec3((tlPos.j + x$16), (tlPos.n + y$15), (tlPos.k + z$15));
   var brPos = new $c_Ltrivalibs_graphics_math_cpu_Vec3((blPos.j + x$10), (blPos.n + y$9), (blPos.k + z$9));
-  return $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bj(f.d5(tlPos, new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.0, 0.0)), f.d5(blPos, new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.0, 1.0)), f.d5(brPos, new $c_Ltrivalibs_graphics_math_cpu_Vec2(1.0, 1.0)), f.d5(trPos, new $c_Ltrivalibs_graphics_math_cpu_Vec2(1.0, 0.0)));
+  return $m_Ltrivalibs_graphics_geometry_polygon$package$Quad$().bk(f.d7(tlPos, new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.0, 0.0)), f.d7(blPos, new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.0, 1.0)), f.d7(brPos, new $c_Ltrivalibs_graphics_math_cpu_Vec2(1.0, 1.0)), f.d7(trPos, new $c_Ltrivalibs_graphics_math_cpu_Vec2(1.0, 0.0)));
 });
-$p.nk = (function(q) {
+$p.nw = (function(q) {
   return q[0];
 });
-$p.lc = (function(q) {
+$p.lo = (function(q) {
   return q[1];
 });
-$p.li = (function(q) {
+$p.lu = (function(q) {
   return q[2];
 });
-$p.nm = (function(q) {
+$p.ny = (function(q) {
   return q[3];
 });
-$p.gN = (function(q, evidence$1) {
-  var a = evidence$1.bH(this.nk(q));
-  var b = evidence$1.bH(this.lc(q));
-  var c = evidence$1.bH(this.li(q));
-  var d = evidence$1.bH(this.nm(q));
+$p.gT = (function(q, evidence$1) {
+  var a = evidence$1.bI(this.nw(q));
+  var b = evidence$1.bI(this.lo(q));
+  var c = evidence$1.bI(this.lu(q));
+  var d = evidence$1.bI(this.ny(q));
   var x = (c.j - a.j);
   var y = (c.n - a.n);
   var z = (c.k - a.k);
@@ -5551,19 +5549,19 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_polygon$package$Triangle$;
 function $h_Ltrivalibs_graphics_geometry_polygon$package$Triangle$() {
 }
 $h_Ltrivalibs_graphics_geometry_polygon$package$Triangle$.prototype = $p;
-$p.kQ = (function(tri) {
+$p.l2 = (function(tri) {
   return tri[0];
 });
-$p.l8 = (function(tri) {
+$p.lk = (function(tri) {
   return tri[1];
 });
-$p.lj = (function(tri) {
+$p.lv = (function(tri) {
   return tri[2];
 });
-$p.gN = (function(tri, evidence$1) {
-  var pa = evidence$1.bH(this.kQ(tri));
-  var pb = evidence$1.bH(this.l8(tri));
-  var pc = evidence$1.bH(this.lj(tri));
+$p.gT = (function(tri, evidence$1) {
+  var pa = evidence$1.bI(this.l2(tri));
+  var pb = evidence$1.bI(this.lk(tri));
+  var pc = evidence$1.bI(this.lv(tri));
   var x = (pb.j - pa.j);
   var y = (pb.n - pa.n);
   var z = (pb.k - pa.k);
@@ -5614,7 +5612,7 @@ $p.constructor = $c_Ltrivalibs_graphics_lib_args$package$;
 function $h_Ltrivalibs_graphics_lib_args$package$() {
 }
 $h_Ltrivalibs_graphics_lib_args$package$.prototype = $p;
-$p.kz = (function(x) {
+$p.kK = (function(x) {
   if ($isInt(x)) {
     var i = (x | 0);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
@@ -5636,8 +5634,9 @@ function $m_Ltrivalibs_graphics_lib_args$package$() {
 function $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__perspective__D__D__D__D__O($thiz, fovY, aspect, near, far) {
   var p$proxy1 = (0.5 * fovY);
   var f = (1.0 / (+Math.tan(p$proxy1)));
+  var infinite = (far === Infinity);
   var rInv = (1.0 / (near - far));
-  return new $c_Ltrivalibs_graphics_math_cpu_Mat4((f / aspect), 0.0, 0.0, 0.0, 0.0, f, 0.0, 0.0, 0.0, 0.0, (far * rInv), (-1.0), 0.0, 0.0, ((near * far) * rInv), 0.0);
+  return new $c_Ltrivalibs_graphics_math_cpu_Mat4((f / aspect), 0.0, 0.0, 0.0, 0.0, f, 0.0, 0.0, 0.0, 0.0, (infinite ? (-1.0) : (far * rInv)), (-1.0), 0.0, 0.0, (infinite ? (-near) : ((near * far) * rInv)), 0.0);
 }
 function $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($thiz, m, x$2, other) {
   var a00 = m.b0;
@@ -5753,14 +5752,14 @@ var $d_Ltrivalibs_graphics_math_cpu_Mat4 = new $TypeData().i($c_Ltrivalibs_graph
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_math_cpu_Quat(x, y, z, w) {
+  this.eD = 0.0;
   this.eE = 0.0;
   this.eF = 0.0;
-  this.eG = 0.0;
-  this.eD = 0.0;
-  this.eE = x;
-  this.eF = y;
-  this.eG = z;
-  this.eD = w;
+  this.eC = 0.0;
+  this.eD = x;
+  this.eE = y;
+  this.eF = z;
+  this.eC = w;
 }
 $p = $c_Ltrivalibs_graphics_math_cpu_Quat.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_math_cpu_Quat;
@@ -5780,11 +5779,11 @@ $p.constructor = $c_Ltrivalibs_graphics_math_cpu_Quat$;
 function $h_Ltrivalibs_graphics_math_cpu_Quat$() {
 }
 $h_Ltrivalibs_graphics_math_cpu_Quat$.prototype = $p;
-$p.lV = (function(angle) {
+$p.m7 = (function(angle) {
   var h = (0.5 * angle);
   return new $c_Ltrivalibs_graphics_math_cpu_Quat((+Math.sin(h)), 0.0, 0.0, (+Math.cos(h)));
 });
-$p.k9 = (function(angle) {
+$p.kk = (function(angle) {
   var h = (0.5 * angle);
   return new $c_Ltrivalibs_graphics_math_cpu_Quat(0.0, (+Math.sin(h)), 0.0, (+Math.cos(h)));
 });
@@ -5799,7 +5798,7 @@ function $m_Ltrivalibs_graphics_math_cpu_Quat$() {
   return $n_Ltrivalibs_graphics_math_cpu_Quat$;
 }
 function $f_Ltrivalibs_graphics_math_cpu_QuatImmutableOps__quatMul__O__Ltrivalibs_graphics_math_Vec4Base__O__O($thiz, q, x$2, p) {
-  return new $c_Ltrivalibs_graphics_math_cpu_Quat((((((+x$2.cc(q)) * (+x$2.cd(p))) + ((+x$2.cd(q)) * (+x$2.cc(p)))) + ((+x$2.ce(q)) * (+x$2.cf(p)))) - ((+x$2.cf(q)) * (+x$2.ce(p)))), (((((+x$2.cc(q)) * (+x$2.ce(p))) - ((+x$2.cd(q)) * (+x$2.cf(p)))) + ((+x$2.ce(q)) * (+x$2.cc(p)))) + ((+x$2.cf(q)) * (+x$2.cd(p)))), (((((+x$2.cc(q)) * (+x$2.cf(p))) + ((+x$2.cd(q)) * (+x$2.ce(p)))) - ((+x$2.ce(q)) * (+x$2.cd(p)))) + ((+x$2.cf(q)) * (+x$2.cc(p)))), (((((+x$2.cc(q)) * (+x$2.cc(p))) - ((+x$2.cd(q)) * (+x$2.cd(p)))) - ((+x$2.ce(q)) * (+x$2.ce(p)))) - ((+x$2.cf(q)) * (+x$2.cf(p)))));
+  return new $c_Ltrivalibs_graphics_math_cpu_Quat((((((+x$2.ca(q)) * (+x$2.cb(p))) + ((+x$2.cb(q)) * (+x$2.ca(p)))) + ((+x$2.cc(q)) * (+x$2.cd(p)))) - ((+x$2.cd(q)) * (+x$2.cc(p)))), (((((+x$2.ca(q)) * (+x$2.cc(p))) - ((+x$2.cb(q)) * (+x$2.cd(p)))) + ((+x$2.cc(q)) * (+x$2.ca(p)))) + ((+x$2.cd(q)) * (+x$2.cb(p)))), (((((+x$2.ca(q)) * (+x$2.cd(p))) + ((+x$2.cb(q)) * (+x$2.cc(p)))) - ((+x$2.cc(q)) * (+x$2.cb(p)))) + ((+x$2.cd(q)) * (+x$2.ca(p)))), (((((+x$2.ca(q)) * (+x$2.ca(p))) - ((+x$2.cb(q)) * (+x$2.cb(p)))) - ((+x$2.cc(q)) * (+x$2.cc(p)))) - ((+x$2.cd(q)) * (+x$2.cd(p)))));
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_math_cpu_Vec2(x, y) {
@@ -5837,14 +5836,14 @@ var $d_Ltrivalibs_graphics_math_cpu_Vec3 = new $TypeData().i($c_Ltrivalibs_graph
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_math_cpu_Vec4(x, y, z, w) {
-  this.dz = 0.0;
-  this.dA = 0.0;
   this.dB = 0.0;
-  this.dy = 0.0;
-  this.dz = x;
-  this.dA = y;
-  this.dB = z;
-  this.dy = w;
+  this.dC = 0.0;
+  this.dD = 0.0;
+  this.dA = 0.0;
+  this.dB = x;
+  this.dC = y;
+  this.dD = z;
+  this.dA = w;
 }
 $p = $c_Ltrivalibs_graphics_math_cpu_Vec4.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_math_cpu_Vec4;
@@ -5913,11 +5912,11 @@ $p.ar = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(v));
 });
-$p.ky = (function(v) {
+$p.kJ = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("vec2<f32>(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(v.e)) + ", ") + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(v.c)) + ")"));
 });
-$p.eh = (function(v) {
+$p.eg = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((((("vec3<f32>(" + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(v.j)) + ", ") + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(v.n)) + ", ") + $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().z(v.k)) + ")"));
 });
@@ -5941,7 +5940,7 @@ $p.constructor = $c_Ltrivalibs_graphics_math_gpu_expr$package$;
 function $h_Ltrivalibs_graphics_math_gpu_expr$package$() {
 }
 $h_Ltrivalibs_graphics_math_gpu_expr$package$.prototype = $p;
-$p.ks = (function(tex, uv, sampler) {
+$p.kC = (function(tex, uv, sampler) {
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((((("textureSample(" + tex.a) + ", ") + sampler.a) + ", ") + uv.a) + ")"));
 });
 $p.aO = (function(tex, uv, sampler) {
@@ -5950,13 +5949,13 @@ $p.aO = (function(tex, uv, sampler) {
 $p.fg = (function(tex, coord) {
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("textureLoad(" + tex.a) + ", ") + coord.a) + ", 0)"));
 });
-$p.ly = (function(tex, coord) {
+$p.lK = (function(tex, coord) {
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("textureLoad(" + tex.a) + ", ") + coord.a) + ", 0)"));
 });
-$p.n1 = (function(onFalse, onTrue, cond) {
+$p.nd = (function(onFalse, onTrue, cond) {
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((((("select(" + onFalse.a) + ", ") + onTrue.a) + ", ") + cond.a) + ")"));
 });
-$p.lR = (function(a, b) {
+$p.m3 = (function(a, b) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + a.a) + " > ") + b.a) + ")"));
 });
@@ -5972,10 +5971,10 @@ function $m_Ltrivalibs_graphics_math_gpu_expr$package$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$() {
-  this.ie = null;
-  this.ig = false;
-  this.ih = null;
-  this.ii = false;
+  this.il = null;
+  this.im = false;
+  this.io = null;
+  this.ip = false;
 }
 $p = $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$;
@@ -5988,32 +5987,32 @@ $p.z = (function(v) {
   return (((($f_T__indexOf__I__I(s, 46) >= 0) || ($f_T__indexOf__I__I(s, 69) >= 0)) || ($f_T__indexOf__I__I(s, 101) >= 0)) ? s : (s + ".0"));
 });
 $p.m = (function() {
-  if ((!this.ig)) {
-    this.ie = new $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$$anon$1();
-    this.ig = true;
+  if ((!this.im)) {
+    this.il = new $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$$anon$1();
+    this.im = true;
   }
-  return this.ie;
+  return this.il;
 });
-$p.cv = (function() {
-  if ((!this.ii)) {
-    this.ih = new $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$$anon$6();
-    this.ii = true;
+$p.cw = (function() {
+  if ((!this.ip)) {
+    this.io = new $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$$anon$6();
+    this.ip = true;
   }
-  return this.ih;
+  return this.io;
 });
-$p.fm = (function(v) {
+$p.fo = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".xz"));
 });
-$p.d9 = (function(v) {
+$p.db = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".xy"));
 });
-$p.nv = (function(v) {
+$p.nH = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".zw"));
 });
-$p.cy = (function(v) {
+$p.cA = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".xyz"));
 });
@@ -6090,7 +6089,7 @@ $p.c7 = (function(scalar) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("vec3<f32>(" + scalar.a) + ")"));
 });
-$p.kY = (function(scalar) {
+$p.la = (function(scalar) {
   return this.c7($m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(scalar));
 });
 var $d_Ltrivalibs_graphics_math_gpu_vec3$ = new $TypeData().i($c_Ltrivalibs_graphics_math_gpu_vec3$, "trivalibs.graphics.math.gpu.vec3$", ({
@@ -6112,7 +6111,7 @@ $p.constructor = $c_Ltrivalibs_graphics_math_gpu_vec4$;
 function $h_Ltrivalibs_graphics_math_gpu_vec4$() {
 }
 $h_Ltrivalibs_graphics_math_gpu_vec4$.prototype = $p;
-$p.l3 = (function(x, y, z, w) {
+$p.lf = (function(x, y, z, w) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((((((("vec4<f32>(" + x.a) + ", ") + y.a) + ", ") + z.a) + ", ") + w.a) + ")"));
 });
@@ -6135,25 +6134,31 @@ function $m_Ltrivalibs_graphics_math_gpu_vec4$() {
   return $n_Ltrivalibs_graphics_math_gpu_vec4$;
 }
 /** @constructor */
-function $c_Ltrivalibs_graphics_painter_BindCache() {
-  this.fT = null;
+function $c_Ltrivalibs_graphics_painter_BindCache(runtimePanel) {
+  this.iq = null;
+  this.fW = null;
+  this.fZ = 0;
+  this.fX = 0;
+  this.fY = 0;
+  this.fS = null;
   this.fV = 0;
+  this.fT = 0;
   this.fU = 0;
-  this.fQ = null;
-  this.fS = 0;
-  this.fR = 0;
-  this.cL = null;
-  this.dC = null;
-  this.eH = null;
-  this.fT = null;
+  this.cN = null;
+  this.dE = null;
+  this.eG = null;
+  this.iq = runtimePanel;
+  this.fW = null;
+  this.fZ = (-1);
+  this.fX = (-1);
+  this.fY = (-1);
+  this.fS = null;
   this.fV = (-1);
+  this.fT = (-1);
   this.fU = (-1);
-  this.fQ = null;
-  this.fS = (-1);
-  this.fR = (-1);
-  this.cL = [];
-  this.dC = [];
-  this.eH = null;
+  this.cN = [];
+  this.dE = [];
+  this.eG = null;
 }
 $p = $c_Ltrivalibs_graphics_painter_BindCache.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_BindCache;
@@ -6179,43 +6184,44 @@ var $d_Ltrivalibs_graphics_painter_BindPair = new $TypeData().i($c_Ltrivalibs_gr
   dc: 1
 }));
 function $f_Ltrivalibs_graphics_painter_Bindable__$init$__V($thiz) {
-  $thiz.ea(0);
+  $thiz.e9(0);
   $thiz.f8(null);
+  $thiz.fk(null);
 }
 function $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V($thiz, idx, value) {
-  while ((($thiz.c8().length | 0) <= idx)) {
-    $thiz.c8().push(null);
+  while ((($thiz.cv().length | 0) <= idx)) {
+    $thiz.cv().push(null);
   }
-  if ((!($thiz.c8()[idx] === value))) {
-    $thiz.c8()[idx] = value;
-    $thiz.ea(((1 + $thiz.d6()) | 0));
+  if ((!($thiz.cv()[idx] === value))) {
+    $thiz.cv()[idx] = value;
+    $thiz.e9(((1 + $thiz.d8()) | 0));
   }
 }
 function $f_Ltrivalibs_graphics_painter_Bindable__setPanelSlot__I__Ltrivalibs_graphics_painter_PanelBinding__V($thiz, idx, pb) {
-  while ((($thiz.cb().length | 0) <= idx)) {
-    $thiz.cb().push(null);
+  while ((($thiz.cx().length | 0) <= idx)) {
+    $thiz.cx().push(null);
   }
-  var old = $thiz.cb()[idx];
+  var old = $thiz.cx()[idx];
   if ((old === null)) {
     var $x_1 = true;
   } else {
-    var x = old.c2;
-    var x$2 = pb.c2;
+    var x = old.bh;
+    var x$2 = pb.bh;
     var $x_1 = (!((x === null) ? (x$2 === null) : (x === x$2)));
   }
-  if (((($x_1 || (old.dT !== pb.dT)) || (old.dU !== pb.dU)) || (old.eW !== pb.eW))) {
-    $thiz.cb()[idx] = pb;
-    $thiz.ea(((1 + $thiz.d6()) | 0));
+  if (((($x_1 || (old.cp !== pb.cp)) || (old.cq !== pb.cq)) || (old.cW !== pb.cW))) {
+    $thiz.cx()[idx] = pb;
+    $thiz.e9(((1 + $thiz.d8()) | 0));
   }
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_BlendState$() {
-  this.ij = null;
-  this.ik = null;
+  this.ir = null;
+  this.is = null;
   $n_Ltrivalibs_graphics_painter_BlendState$ = this;
   new ($a_Ltrivalibs_graphics_painter_BlendState())(new ($a_Ltrivalibs_graphics_painter_BlendFn())("src-alpha", "one-minus-src-alpha"), new ($a_Ltrivalibs_graphics_painter_BlendFn())("one", "one-minus-src-alpha"));
-  this.ij = new ($a_Ltrivalibs_graphics_painter_BlendState())(new ($a_Ltrivalibs_graphics_painter_BlendFn())("src-alpha", "one"), new ($a_Ltrivalibs_graphics_painter_BlendFn())("one", "one"));
-  this.ik = new ($a_Ltrivalibs_graphics_painter_BlendState())(new ($a_Ltrivalibs_graphics_painter_BlendFn())("dst", "zero"), new ($a_Ltrivalibs_graphics_painter_BlendFn())("dst-alpha", "zero"));
+  this.ir = new ($a_Ltrivalibs_graphics_painter_BlendState())(new ($a_Ltrivalibs_graphics_painter_BlendFn())("src-alpha", "one"), new ($a_Ltrivalibs_graphics_painter_BlendFn())("one", "one"));
+  this.is = new ($a_Ltrivalibs_graphics_painter_BlendState())(new ($a_Ltrivalibs_graphics_painter_BlendFn())("dst", "zero"), new ($a_Ltrivalibs_graphics_painter_BlendFn())("dst-alpha", "zero"));
 }
 $p = $c_Ltrivalibs_graphics_painter_BlendState$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_BlendState$;
@@ -6234,7 +6240,7 @@ function $m_Ltrivalibs_graphics_painter_BlendState$() {
   return $n_Ltrivalibs_graphics_painter_BlendState$;
 }
 function $p_Ltrivalibs_graphics_painter_CanvasSurface$__preferredFormat__T($thiz) {
-  var gpu = $m_Ltrivalibs_graphics_painter_WebGPU$().ka();
+  var gpu = $m_Ltrivalibs_graphics_painter_WebGPU$().kl();
   return ((gpu === (void 0)) ? "bgra8unorm" : gpu.getPreferredCanvasFormat());
 }
 /** @constructor */
@@ -6246,7 +6252,7 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_CanvasSurface$;
 function $h_Ltrivalibs_graphics_painter_CanvasSurface$() {
 }
 $h_Ltrivalibs_graphics_painter_CanvasSurface$.prototype = $p;
-$p.l2 = (function(canvas, format) {
+$p.le = (function(canvas, format) {
   return new $c_Ltrivalibs_graphics_painter_CanvasSurface(canvas, ((format === (void 0)) ? $p_Ltrivalibs_graphics_painter_CanvasSurface$__preferredFormat__T(this) : format));
 });
 var $d_Ltrivalibs_graphics_painter_CanvasSurface$ = new $TypeData().i($c_Ltrivalibs_graphics_painter_CanvasSurface$, "trivalibs.graphics.painter.CanvasSurface$", ({
@@ -6262,46 +6268,46 @@ function $m_Ltrivalibs_graphics_painter_CanvasSurface$() {
 function $p_Ltrivalibs_graphics_painter_Form__refreshIndexFormat__V($thiz) {
   var format = null;
   var i = 0;
-  while ((i < $thiz.ck)) {
-    var b = $thiz.cl[i];
-    if (((format === null) && (b.bU > 0))) {
-      format = b.cm;
+  while ((i < $thiz.ci)) {
+    var b = $thiz.cj[i];
+    if (((format === null) && (b.bV > 0))) {
+      format = b.ck;
     }
     i = ((1 + i) | 0);
   }
-  $thiz.g0 = format;
+  $thiz.g4 = format;
 }
 function $p_Ltrivalibs_graphics_painter_Form__upload__I__Ltrivalibs_graphics_buffers_VertexArray__sjs_js_typedarray_TypedArray__Z__V($thiz, index, verts, indices, widenTo32) {
-  while ((($thiz.cl.length | 0) <= index)) {
-    $thiz.cl.push(new $c_Ltrivalibs_graphics_painter_FormBuffers());
+  while ((($thiz.cj.length | 0) <= index)) {
+    $thiz.cj.push(new $c_Ltrivalibs_graphics_painter_FormBuffers());
   }
-  var b = $thiz.cl[index];
+  var b = $thiz.cj[index];
   $p_Ltrivalibs_graphics_painter_Form__uploadVertices__Ltrivalibs_graphics_painter_FormBuffers__Ltrivalibs_graphics_buffers_VertexArray__V($thiz, b, verts);
   if ((indices !== null)) {
     $p_Ltrivalibs_graphics_painter_Form__uploadIndices__Ltrivalibs_graphics_painter_FormBuffers__sjs_js_typedarray_TypedArray__Z__V($thiz, b, indices, widenTo32);
   } else {
-    b.bU = 0;
-    b.dE = 0;
+    b.bV = 0;
+    b.dG = 0;
   }
 }
 function $p_Ltrivalibs_graphics_painter_Form__uploadVertices__Ltrivalibs_graphics_painter_FormBuffers__Ltrivalibs_graphics_buffers_VertexArray__V($thiz, b, verts) {
-  var data = verts.i5.buffer;
+  var data = verts.ib.buffer;
   var size = (data.byteLength | 0);
   var p = ((-4) & ((3 + size) | 0));
   var padded = ((p < 4) ? 4 : p);
-  if (((b.bV === null) || (b.g3 < padded))) {
-    if ((b.bV !== null)) {
-      b.bV.destroy();
+  if (((b.bW === null) || (b.g7 < padded))) {
+    if ((b.bW !== null)) {
+      b.bW.destroy();
     }
-    b.bV = $thiz.dD.d.createBuffer(({
+    b.bW = $thiz.dF.d.createBuffer(({
       "size": padded,
       "usage": 40
     }));
-    b.g3 = padded;
+    b.g7 = padded;
   }
-  $thiz.dD.ai.writeBuffer(b.bV, 0.0, $p_Ltrivalibs_graphics_painter_Form__alignedData__sjs_js_typedarray_ArrayBuffer__sjs_js_typedarray_ArrayBuffer($thiz, data));
-  b.eJ = size;
-  b.cM = verts.i6;
+  $thiz.dF.ai.writeBuffer(b.bW, 0.0, $p_Ltrivalibs_graphics_painter_Form__alignedData__sjs_js_typedarray_ArrayBuffer__sjs_js_typedarray_ArrayBuffer($thiz, data));
+  b.eI = size;
+  b.cO = verts.ic;
 }
 function $p_Ltrivalibs_graphics_painter_Form__uploadIndices__Ltrivalibs_graphics_painter_FormBuffers__sjs_js_typedarray_TypedArray__Z__V($thiz, b, raw, widenTo32) {
   var count = 0;
@@ -6313,33 +6319,33 @@ function $p_Ltrivalibs_graphics_painter_Form__uploadIndices__Ltrivalibs_graphics
       i = ((1 + i) | 0);
     }
     count = (u32.length | 0);
-    b.cm = "uint32";
+    b.ck = "uint32";
     var data = u32.buffer;
   } else if ((!(!(raw instanceof Uint16Array)))) {
     count = (raw.length | 0);
-    b.cm = "uint16";
+    b.ck = "uint16";
     var data = raw.buffer;
   } else {
     count = (raw.length | 0);
-    b.cm = "uint32";
+    b.ck = "uint32";
     var data = raw.buffer;
   }
   var size = (data.byteLength | 0);
   var p = ((-4) & ((3 + size) | 0));
   var padded = ((p < 4) ? 4 : p);
-  if (((b.bT === null) || (b.g2 < padded))) {
-    if ((b.bT !== null)) {
-      b.bT.destroy();
+  if (((b.bU === null) || (b.g6 < padded))) {
+    if ((b.bU !== null)) {
+      b.bU.destroy();
     }
-    b.bT = $thiz.dD.d.createBuffer(({
+    b.bU = $thiz.dF.d.createBuffer(({
       "size": padded,
       "usage": 24
     }));
-    b.g2 = padded;
+    b.g6 = padded;
   }
-  $thiz.dD.ai.writeBuffer(b.bT, 0.0, $p_Ltrivalibs_graphics_painter_Form__alignedData__sjs_js_typedarray_ArrayBuffer__sjs_js_typedarray_ArrayBuffer($thiz, data));
-  b.dE = size;
-  b.bU = count;
+  $thiz.dF.ai.writeBuffer(b.bU, 0.0, $p_Ltrivalibs_graphics_painter_Form__alignedData__sjs_js_typedarray_ArrayBuffer__sjs_js_typedarray_ArrayBuffer($thiz, data));
+  b.dG = size;
+  b.bV = count;
 }
 function $p_Ltrivalibs_graphics_painter_Form__alignedData__sjs_js_typedarray_ArrayBuffer__sjs_js_typedarray_ArrayBuffer($thiz, data) {
   var size = (data.byteLength | 0);
@@ -6355,18 +6361,18 @@ function $p_Ltrivalibs_graphics_painter_Form__alignedData__sjs_js_typedarray_Arr
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_Form(painter) {
-  this.dD = null;
-  this.cl = null;
-  this.ck = 0;
-  this.g1 = null;
-  this.fZ = null;
-  this.g0 = null;
-  this.dD = painter;
-  this.cl = [];
-  this.ck = 0;
-  this.g1 = "triangle-list";
-  this.fZ = "ccw";
-  this.g0 = null;
+  this.dF = null;
+  this.cj = null;
+  this.ci = 0;
+  this.g5 = null;
+  this.g3 = null;
+  this.g4 = null;
+  this.dF = painter;
+  this.cj = [];
+  this.ci = 0;
+  this.g5 = "triangle-list";
+  this.g3 = "ccw";
+  this.g4 = null;
 }
 $p = $c_Ltrivalibs_graphics_painter_Form.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_Form;
@@ -6374,28 +6380,28 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_Form;
 function $h_Ltrivalibs_graphics_painter_Form() {
 }
 $h_Ltrivalibs_graphics_painter_Form.prototype = $p;
-$p.n2 = (function(geometry, vertices, geometries, verticesAll, topology, frontFace) {
+$p.ne = (function(geometry, vertices, geometries, verticesAll, topology, frontFace) {
   if ((topology !== (void 0))) {
-    this.g1 = topology;
+    this.g5 = topology;
   }
   if ((frontFace !== (void 0))) {
-    this.fZ = frontFace;
+    this.g3 = frontFace;
   }
   if ((geometry !== (void 0))) {
-    $p_Ltrivalibs_graphics_painter_Form__upload__I__Ltrivalibs_graphics_buffers_VertexArray__sjs_js_typedarray_TypedArray__Z__V(this, 0, geometry.fP, geometry.ez, false);
-    this.ck = 1;
+    $p_Ltrivalibs_graphics_painter_Form__upload__I__Ltrivalibs_graphics_buffers_VertexArray__sjs_js_typedarray_TypedArray__Z__V(this, 0, geometry.fR, geometry.ey, false);
+    this.ci = 1;
     $p_Ltrivalibs_graphics_painter_Form__refreshIndexFormat__V(this);
   }
   if ((vertices !== (void 0))) {
     $p_Ltrivalibs_graphics_painter_Form__upload__I__Ltrivalibs_graphics_buffers_VertexArray__sjs_js_typedarray_TypedArray__Z__V(this, 0, vertices, null, false);
-    this.ck = 1;
+    this.ci = 1;
     $p_Ltrivalibs_graphics_painter_Form__refreshIndexFormat__V(this);
   }
   if ((geometries !== (void 0))) {
     var use32 = false;
     var i = 0;
     while ((i < (geometries.length | 0))) {
-      var idx = geometries[i].ez;
+      var idx = geometries[i].ey;
       if (((idx !== null) && (!(!(idx instanceof Uint32Array))))) {
         use32 = true;
       }
@@ -6404,10 +6410,10 @@ $p.n2 = (function(geometry, vertices, geometries, verticesAll, topology, frontFa
     i = 0;
     while ((i < (geometries.length | 0))) {
       var geo = geometries[i];
-      $p_Ltrivalibs_graphics_painter_Form__upload__I__Ltrivalibs_graphics_buffers_VertexArray__sjs_js_typedarray_TypedArray__Z__V(this, i, geo.fP, geo.ez, use32);
+      $p_Ltrivalibs_graphics_painter_Form__upload__I__Ltrivalibs_graphics_buffers_VertexArray__sjs_js_typedarray_TypedArray__Z__V(this, i, geo.fR, geo.ey, use32);
       i = ((1 + i) | 0);
     }
-    this.ck = (geometries.length | 0);
+    this.ci = (geometries.length | 0);
     $p_Ltrivalibs_graphics_painter_Form__refreshIndexFormat__V(this);
   }
   if ((verticesAll !== (void 0))) {
@@ -6416,7 +6422,7 @@ $p.n2 = (function(geometry, vertices, geometries, verticesAll, topology, frontFa
       $p_Ltrivalibs_graphics_painter_Form__upload__I__Ltrivalibs_graphics_buffers_VertexArray__sjs_js_typedarray_TypedArray__Z__V(this, i$1, verticesAll[i$1], null, false);
       i$1 = ((1 + i$1) | 0);
     }
-    this.ck = (verticesAll.length | 0);
+    this.ci = (verticesAll.length | 0);
     $p_Ltrivalibs_graphics_painter_Form__refreshIndexFormat__V(this);
   }
   return this;
@@ -6426,24 +6432,24 @@ var $d_Ltrivalibs_graphics_painter_Form = new $TypeData().i($c_Ltrivalibs_graphi
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_FormBuffers() {
-  this.bV = null;
-  this.g3 = 0;
-  this.eJ = 0;
-  this.cM = 0;
-  this.bT = null;
-  this.g2 = 0;
-  this.dE = 0;
-  this.bU = 0;
-  this.cm = null;
-  this.bV = null;
-  this.g3 = 0;
-  this.eJ = 0;
-  this.cM = 0;
-  this.bT = null;
-  this.g2 = 0;
-  this.dE = 0;
-  this.bU = 0;
-  this.cm = "uint16";
+  this.bW = null;
+  this.g7 = 0;
+  this.eI = 0;
+  this.cO = 0;
+  this.bU = null;
+  this.g6 = 0;
+  this.dG = 0;
+  this.bV = 0;
+  this.ck = null;
+  this.bW = null;
+  this.g7 = 0;
+  this.eI = 0;
+  this.cO = 0;
+  this.bU = null;
+  this.g6 = 0;
+  this.dG = 0;
+  this.bV = 0;
+  this.ck = "uint16";
 }
 $p = $c_Ltrivalibs_graphics_painter_FormBuffers.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_FormBuffers;
@@ -6456,12 +6462,12 @@ var $d_Ltrivalibs_graphics_painter_FormBuffers = new $TypeData().i($c_Ltrivalibs
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_InstanceList(shade, painter) {
-  this.iq = null;
-  this.ip = null;
-  this.bX = null;
-  this.iq = shade;
-  this.ip = painter;
-  this.bX = [];
+  this.iy = null;
+  this.ix = null;
+  this.bY = null;
+  this.iy = shade;
+  this.ix = painter;
+  this.bY = [];
 }
 $p = $c_Ltrivalibs_graphics_painter_InstanceList.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_InstanceList;
@@ -6470,12 +6476,12 @@ function $h_Ltrivalibs_graphics_painter_InstanceList() {
 }
 $h_Ltrivalibs_graphics_painter_InstanceList.prototype = $p;
 $p.H = (function() {
-  return (this.bX.length | 0);
+  return (this.bY.length | 0);
 });
-$p.kR = (function() {
-  var inst = new $c_Ltrivalibs_graphics_painter_Instance(this.iq, this.ip);
-  this.bX.push(inst);
-  return (((this.bX.length | 0) - 1) | 0);
+$p.l3 = (function() {
+  var inst = new $c_Ltrivalibs_graphics_painter_Instance(this.iy, this.ix);
+  this.bY.push(inst);
+  return (((this.bY.length | 0) - 1) | 0);
 });
 var $d_Ltrivalibs_graphics_painter_InstanceList = new $TypeData().i($c_Ltrivalibs_graphics_painter_InstanceList, "trivalibs.graphics.painter.InstanceList", ({
   di: 1
@@ -6483,57 +6489,59 @@ var $d_Ltrivalibs_graphics_painter_InstanceList = new $TypeData().i($c_Ltrivalib
 function $p_Ltrivalibs_graphics_painter_Painter__fireResize__D__D__V($thiz, w, h) {
   var k = 0;
   while ((k < ($thiz.eM.length | 0))) {
-    $thiz.eM[k].d5(w, h);
+    $thiz.eM[k].d7(w, h);
     k = ((1 + k) | 0);
   }
 }
 function $p_Ltrivalibs_graphics_painter_Painter__makeShade__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaBuiltins__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__Ltrivalibs_graphics_shader_SchemaFields__T__T__T__Z__Ltrivalibs_graphics_painter_Shade($thiz, attribs, vertBuiltinIn, varyings, fragOut, uniforms, panels, vertWgsl, fragWgsl, helperFns, isLayer) {
-  var id = $thiz.cn;
-  $thiz.cn = ((1 + $thiz.cn) | 0);
+  var id = $thiz.cl;
+  $thiz.cl = ((1 + $thiz.cl) | 0);
   var groups = (((uniforms.a2.length | 0) === 0) ? [] : [uniforms]);
-  var baseWgsl = $m_Ltrivalibs_graphics_shader_schemaGen$().n5(attribs, vertBuiltinIn, varyings, $m_Ltrivalibs_graphics_shader_SchemaFields$().j4, $m_Ltrivalibs_graphics_shader_SchemaFields$().j2, fragOut, groups, helperFns, vertWgsl, fragWgsl);
-  var panelDecls = $m_Ltrivalibs_graphics_shader_schemaGen$().mD(panels);
+  var baseWgsl = $m_Ltrivalibs_graphics_shader_schemaGen$().nh(attribs, vertBuiltinIn, varyings, $m_Ltrivalibs_graphics_shader_SchemaFields$().jf, $m_Ltrivalibs_graphics_shader_SchemaFields$().jd, fragOut, groups, helperFns, vertWgsl, fragWgsl);
+  var panelDecls = $m_Ltrivalibs_graphics_shader_schemaGen$().mP(panels);
   var wgsl = ((panelDecls === "") ? baseWgsl : ((baseWgsl + "\n\n") + panelDecls));
-  console.log(wgsl);
+  if ($thiz.iU) {
+    console.log(wgsl);
+  }
   var module = $thiz.d.createShaderModule(({
     "code": wgsl
   }));
-  var vbl = (isLayer ? null : $m_Ltrivalibs_graphics_shader_schemaGen$().nr(attribs));
-  var panelBgl = $m_Ltrivalibs_graphics_shader_schemaGen$().mC($thiz.d, panels);
-  var valueBgl = (((uniforms.a2.length | 0) === 0) ? null : $m_Ltrivalibs_graphics_shader_schemaGen$().lb($thiz.d, groups)[0]);
+  var vbl = (isLayer ? null : $m_Ltrivalibs_graphics_shader_schemaGen$().nD(attribs));
+  var panelBgl = $m_Ltrivalibs_graphics_shader_schemaGen$().mO($thiz.d, panels);
+  var valueBgl = (((uniforms.a2.length | 0) === 0) ? null : $m_Ltrivalibs_graphics_shader_schemaGen$().ln($thiz.d, groups)[0]);
   var bgls = ((valueBgl === null) ? $p_Ltrivalibs_graphics_painter_Painter__uniformlessLayouts__Ltrivalibs_graphics_painter_GPUBindGroupLayout__sjs_js_Array($thiz, panelBgl) : ((panelBgl !== null) ? [valueBgl, panelBgl] : [valueBgl]));
-  return new $c_Ltrivalibs_graphics_painter_Shade(id, module, vbl, valueBgl, panelBgl, $m_Ltrivalibs_graphics_shader_layouts$().ls($thiz.d, bgls), false, $m_Ltrivalibs_graphics_shader_schemaGen$().kg(uniforms), $m_Ltrivalibs_graphics_shader_schemaGen$().kg(panels));
+  return new $c_Ltrivalibs_graphics_painter_Shade(id, module, vbl, valueBgl, panelBgl, $m_Ltrivalibs_graphics_shader_layouts$().lE($thiz.d, bgls), false, $m_Ltrivalibs_graphics_shader_schemaGen$().kq(uniforms), $m_Ltrivalibs_graphics_shader_schemaGen$().kq(panels));
 }
 function $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V($thiz, panel) {
   if (panel.eR) {
     throw new $c_sjs_js_JavaScriptException(Error("Painter.paint: the panel is frozen")).x;
   }
-  panel.gH($doubleToInt($thiz.kF()), $doubleToInt($thiz.ke()));
-  if (panel.gS()) {
+  panel.gN($doubleToInt($thiz.kR()), $doubleToInt($thiz.ko()));
+  if (panel.gY()) {
     return (void 0);
   }
-  $thiz.kr(panel);
+  $thiz.kB(panel);
 }
 function $p_Ltrivalibs_graphics_painter_Painter__renderShapeOnPass__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Shape__Z__Z__sjs_js_Array__Ltrivalibs_graphics_painter_Panel__V($thiz, pass, shape, depthTest, multisample, formats, panel) {
-  var fmts = ((formats !== null) ? formats : [$thiz.dJ]);
-  var pipeline = $p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphics_painter_Shade__Ltrivalibs_graphics_painter_BlendState__sjs_js_Array__Z__Z__T__T__T__T__Z__Ltrivalibs_graphics_painter_GPURenderPipeline($thiz, shape.gf, shape.gc, fmts, depthTest, multisample, shape.dW.g1, shape.gd, shape.dW.fZ, shape.dW.g0, false);
+  var fmts = ((formats !== null) ? formats : $thiz.ge);
+  var pipeline = $p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphics_painter_Shade__Ltrivalibs_graphics_painter_BlendState__sjs_js_Array__Z__Z__T__T__T__T__Z__Ltrivalibs_graphics_painter_GPURenderPipeline($thiz, shape.gl, shape.gi, fmts, depthTest, multisample, shape.dV.g5, shape.gj, shape.dV.g3, shape.dV.g4, false);
   pass.setPipeline(pipeline);
-  var form = shape.dW;
-  var bufferCount = form.ck;
-  var instanceCount = shape.ge.H();
-  var runtime = $p_Ltrivalibs_graphics_painter_Painter__runtimeBindingsOf__Ltrivalibs_graphics_painter_Panel__sjs_js_Dictionary($thiz, panel);
+  var form = shape.dV;
+  var bufferCount = form.ci;
+  var instanceCount = shape.gk.H();
+  var runtimePanel = $p_Ltrivalibs_graphics_painter_Painter__runtimePanelOf__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_Panel($thiz, panel);
   if ((instanceCount === 0)) {
-    $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, shape, null, runtime, null);
+    $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, shape, null, runtimePanel, null);
     var b = 0;
     while ((b < bufferCount)) {
-      var buf = form.cl[b];
-      if ((buf.cM > 0)) {
-        pass.setVertexBuffer(0, buf.bV, 0.0, buf.eJ);
-        if ((buf.bU > 0)) {
-          pass.setIndexBuffer(buf.bT, buf.cm, 0.0, buf.dE);
-          pass.drawIndexed(buf.bU);
+      var buf = form.cj[b];
+      if ((buf.cO > 0)) {
+        pass.setVertexBuffer(0, buf.bW, 0.0, buf.eI);
+        if ((buf.bV > 0)) {
+          pass.setIndexBuffer(buf.bU, buf.ck, 0.0, buf.dG);
+          pass.drawIndexed(buf.bV);
         } else {
-          pass.draw(buf.cM);
+          pass.draw(buf.cO);
         }
       }
       b = ((1 + b) | 0);
@@ -6541,17 +6549,17 @@ function $p_Ltrivalibs_graphics_painter_Painter__renderShapeOnPass__Ltrivalibs_g
   } else {
     var i = 0;
     while ((i < instanceCount)) {
-      $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, shape, shape.ge.bX[i], runtime, null);
+      $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, shape, shape.gk.bY[i], runtimePanel, null);
       var b$2 = 0;
       while ((b$2 < bufferCount)) {
-        var buf$2 = form.cl[b$2];
-        if ((buf$2.cM > 0)) {
-          pass.setVertexBuffer(0, buf$2.bV, 0.0, buf$2.eJ);
-          if ((buf$2.bU > 0)) {
-            pass.setIndexBuffer(buf$2.bT, buf$2.cm, 0.0, buf$2.dE);
-            pass.drawIndexed(buf$2.bU);
+        var buf$2 = form.cj[b$2];
+        if ((buf$2.cO > 0)) {
+          pass.setVertexBuffer(0, buf$2.bW, 0.0, buf$2.eI);
+          if ((buf$2.bV > 0)) {
+            pass.setIndexBuffer(buf$2.bU, buf$2.ck, 0.0, buf$2.dG);
+            pass.drawIndexed(buf$2.bV);
           } else {
-            pass.draw(buf$2.cM);
+            pass.draw(buf$2.cO);
           }
         }
         b$2 = ((1 + b$2) | 0);
@@ -6561,34 +6569,28 @@ function $p_Ltrivalibs_graphics_painter_Painter__renderShapeOnPass__Ltrivalibs_g
   }
 }
 function $p_Ltrivalibs_graphics_painter_Painter__renderLayerOnPass__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Layer__Z__Z__sjs_js_Array__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_Panel__V($thiz, pass, layer, depthTest, multisample, formats, srcView, panel) {
-  var fmts = ((formats !== null) ? formats : [$thiz.dJ]);
-  var pipeline = $p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphics_painter_Shade__Ltrivalibs_graphics_painter_BlendState__sjs_js_Array__Z__Z__T__T__T__T__Z__Ltrivalibs_graphics_painter_GPURenderPipeline($thiz, layer.dI, layer.g5, fmts, depthTest, multisample, "triangle-list", "none", "ccw", null, false);
+  var fmts = ((formats !== null) ? formats : $thiz.ge);
+  var pipeline = $p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphics_painter_Shade__Ltrivalibs_graphics_painter_BlendState__sjs_js_Array__Z__Z__T__T__T__T__Z__Ltrivalibs_graphics_painter_GPURenderPipeline($thiz, layer.dK, layer.g9, fmts, depthTest, multisample, "triangle-list", "none", "ccw", null, false);
   pass.setPipeline(pipeline);
-  var instanceCount = layer.dG.H();
-  var runtime = $p_Ltrivalibs_graphics_painter_Painter__runtimeBindingsOf__Ltrivalibs_graphics_painter_Panel__sjs_js_Dictionary($thiz, panel);
+  var instanceCount = layer.dI.H();
+  var runtimePanel = $p_Ltrivalibs_graphics_painter_Painter__runtimePanelOf__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_Panel($thiz, panel);
   if ((instanceCount === 0)) {
-    $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, layer, null, runtime, srcView);
+    $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, layer, null, runtimePanel, srcView);
     pass.draw(3);
   } else {
     var i = 0;
     while ((i < instanceCount)) {
-      $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, layer, layer.dG.bX[i], runtime, srcView);
+      $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, layer, layer.dI.bY[i], runtimePanel, srcView);
       pass.draw(3);
       i = ((1 + i) | 0);
     }
   }
 }
-function $p_Ltrivalibs_graphics_painter_Painter__runtimeBindingsOf__Ltrivalibs_graphics_painter_Panel__sjs_js_Dictionary($thiz, panel) {
-  if ((panel === null)) {
-    return null;
-  } else {
-    var dict = panel.dQ;
-    var keys = Object.keys(dict);
-    return (((keys.length | 0) > 0) ? dict : null);
-  }
+function $p_Ltrivalibs_graphics_painter_Painter__runtimePanelOf__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_Panel($thiz, panel) {
+  return (((panel !== null) && (panel.dR > 0)) ? panel : null);
 }
 function $p_Ltrivalibs_graphics_painter_Painter__resolveValueSlot__Ltrivalibs_graphics_painter_Shade__I__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__O($thiz, shade, i, bindings, inst, runtime) {
-  var fromInst = (((inst !== null) && (i < (inst.bW.length | 0))) ? inst.bW[i] : null);
+  var fromInst = (((inst !== null) && (i < (inst.bX.length | 0))) ? inst.bX[i] : null);
   if ((fromInst !== null)) {
     return fromInst;
   } else {
@@ -6612,77 +6614,78 @@ function $p_Ltrivalibs_graphics_painter_Painter__resolveValueSlot__Ltrivalibs_gr
   }
 }
 function $p_Ltrivalibs_graphics_painter_Painter__boundPanelSlot__I__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__Ltrivalibs_graphics_painter_PanelBinding($thiz, k, panelBindings, inst) {
-  var fromInst = (((inst !== null) && (k < (inst.dF.length | 0))) ? inst.dF[k] : null);
+  var fromInst = (((inst !== null) && (k < (inst.dH.length | 0))) ? inst.dH[k] : null);
   return ((fromInst !== null) ? fromInst : ((k < (panelBindings.length | 0)) ? panelBindings[k] : null));
 }
-function $p_Ltrivalibs_graphics_painter_Painter__fallbackPanelView__Ltrivalibs_graphics_painter_Shade__I__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_GPUTextureView($thiz, shade, k, runtime, srcView) {
-  if ((runtime !== null)) {
-    var key$proxy5 = shade.dV[k];
-    var $x_1 = (!(!(!(!runtime.hasOwnProperty(key$proxy5)))));
-  } else {
-    var $x_1 = false;
-  }
-  if ($x_1) {
-    var key$proxy6 = shade.dV[k];
-    var value = runtime[key$proxy6];
-    return ((value instanceof $c_Ltrivalibs_graphics_painter_PanelBinding) ? $p_Ltrivalibs_graphics_painter_Painter__panelBindingView__Ltrivalibs_graphics_painter_PanelBinding__Ltrivalibs_graphics_painter_GPUTextureView($thiz, value) : value.C[0].gh);
-  } else {
-    return ((k === 0) ? srcView : null);
-  }
-}
 function $p_Ltrivalibs_graphics_painter_Painter__panelBindingView__Ltrivalibs_graphics_painter_PanelBinding__Ltrivalibs_graphics_painter_GPUTextureView($thiz, pb) {
-  return (pb.eW ? pb.c2.lx() : ((pb.dU < 0) ? pb.c2.C[pb.dT].gh : pb.c2.C[pb.dT].aj[pb.dU]));
+  return (pb.cW ? pb.bh.lJ() : ((pb.cq < 0) ? pb.bh.C[pb.cp].gn : pb.bh.C[pb.cp].aj[pb.cq]));
 }
-function $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, x, inst, runtime, srcView) {
-  var shade = x.gR();
-  if ((runtime !== null)) {
-    var vg = $p_Ltrivalibs_graphics_painter_Painter__buildValueBindGroup__Ltrivalibs_graphics_painter_Shade__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUBindGroup($thiz, shade, x.c8(), inst, runtime);
-    if ((vg !== null)) {
-      pass.setBindGroup(0, vg);
-    } else if ((shade.cU !== null)) {
-      pass.setBindGroup(0, $p_Ltrivalibs_graphics_painter_Painter__emptyBindGroup__Ltrivalibs_graphics_painter_GPUBindGroup($thiz));
-    }
-    var pg = $p_Ltrivalibs_graphics_painter_Painter__buildPanelBindGroup__Ltrivalibs_graphics_painter_Shade__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_BindCache__Ltrivalibs_graphics_painter_GPUBindGroup($thiz, shade, x.cb(), inst, runtime, srcView, null);
-    if ((pg !== null)) {
-      pass.setBindGroup(1, pg);
-    }
-  } else {
-    var owner = ((inst !== null) ? inst : x);
+function $p_Ltrivalibs_graphics_painter_Painter__setBindGroups__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Instance__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_GPUTextureView__V($thiz, pass, x, inst, runtimePanel, srcView) {
+  var shade = x.gX();
+  var owner = ((inst !== null) ? inst : x);
+  var c = $p_Ltrivalibs_graphics_painter_Painter__bindCacheOf__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_BindCache($thiz, owner, runtimePanel);
+  var ownVersion = owner.d8();
+  var parentVersion = ((inst !== null) ? x.d8() : 0);
+  var runtime = ((runtimePanel !== null) ? runtimePanel.eU : null);
+  var runtimeVersion = ((runtimePanel !== null) ? runtimePanel.dR : 0);
+  if ((((c.fZ !== ownVersion) || (c.fX !== parentVersion)) || (c.fY !== runtimeVersion))) {
+    c.fW = $p_Ltrivalibs_graphics_painter_Painter__buildValueBindGroup__Ltrivalibs_graphics_painter_Shade__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUBindGroup($thiz, shade, x.cv(), inst, runtime);
+    c.fZ = ownVersion;
+    c.fX = parentVersion;
+    c.fY = runtimeVersion;
+  }
+  var vg = c.fW;
+  if ((vg !== null)) {
+    pass.setBindGroup(0, vg);
+  } else if ((shade.dU !== null)) {
+    pass.setBindGroup(0, $p_Ltrivalibs_graphics_painter_Painter__emptyBindGroup__Ltrivalibs_graphics_painter_GPUBindGroup($thiz));
+  }
+  if (((((c.fV !== ownVersion) || (c.fT !== parentVersion)) || (c.fU !== runtimeVersion)) || (!$p_Ltrivalibs_graphics_painter_Painter__panelViewsCurrent__Ltrivalibs_graphics_painter_BindCache__Ltrivalibs_graphics_painter_GPUTextureView__Z($thiz, c, srcView)))) {
+    c.fS = $p_Ltrivalibs_graphics_painter_Painter__buildPanelBindGroup__Ltrivalibs_graphics_painter_Shade__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_BindCache__Ltrivalibs_graphics_painter_GPUBindGroup($thiz, shade, x.cx(), inst, runtime, srcView, c);
+    c.fV = ownVersion;
+    c.fT = parentVersion;
+    c.fU = runtimeVersion;
+  }
+  var pg = c.fS;
+  if ((pg !== null)) {
+    pass.setBindGroup(1, pg);
+  }
+}
+function $p_Ltrivalibs_graphics_painter_Painter__bindCacheOf__Ltrivalibs_graphics_painter_Bindable__Ltrivalibs_graphics_painter_Panel__Ltrivalibs_graphics_painter_BindCache($thiz, owner, runtimePanel) {
+  if ((runtimePanel === null)) {
     if ((owner.f7() === null)) {
-      owner.f8(new $c_Ltrivalibs_graphics_painter_BindCache());
+      owner.f8(new $c_Ltrivalibs_graphics_painter_BindCache(null));
     }
-    var x$proxy12 = owner.f7();
-    var ownVersion = owner.d6();
-    var parentVersion = ((inst !== null) ? x.d6() : 0);
-    if (((x$proxy12.fV !== ownVersion) || (x$proxy12.fU !== parentVersion))) {
-      x$proxy12.fT = $p_Ltrivalibs_graphics_painter_Painter__buildValueBindGroup__Ltrivalibs_graphics_painter_Shade__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUBindGroup($thiz, shade, x.c8(), inst, null);
-      x$proxy12.fV = ownVersion;
-      x$proxy12.fU = parentVersion;
+    return owner.f7();
+  } else {
+    if ((owner.fj() === null)) {
+      owner.fk([]);
     }
-    var vg$2 = x$proxy12.fT;
-    if ((vg$2 !== null)) {
-      pass.setBindGroup(0, vg$2);
-    } else if ((shade.cU !== null)) {
-      pass.setBindGroup(0, $p_Ltrivalibs_graphics_painter_Painter__emptyBindGroup__Ltrivalibs_graphics_painter_GPUBindGroup($thiz));
+    var x$proxy13 = owner.fj();
+    var found = null;
+    var i = 0;
+    while (((found === null) && (i < (x$proxy13.length | 0)))) {
+      if ((x$proxy13[i].iq === runtimePanel)) {
+        found = x$proxy13[i];
+      }
+      i = ((1 + i) | 0);
     }
-    if ((((x$proxy12.fS !== ownVersion) || (x$proxy12.fR !== parentVersion)) || (!$p_Ltrivalibs_graphics_painter_Painter__panelViewsCurrent__Ltrivalibs_graphics_painter_BindCache__Ltrivalibs_graphics_painter_GPUTextureView__Z($thiz, x$proxy12, srcView)))) {
-      x$proxy12.fQ = $p_Ltrivalibs_graphics_painter_Painter__buildPanelBindGroup__Ltrivalibs_graphics_painter_Shade__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_BindCache__Ltrivalibs_graphics_painter_GPUBindGroup($thiz, shade, x.cb(), inst, null, srcView, x$proxy12);
-      x$proxy12.fS = ownVersion;
-      x$proxy12.fR = parentVersion;
-    }
-    var pg$2 = x$proxy12.fQ;
-    if ((pg$2 !== null)) {
-      pass.setBindGroup(1, pg$2);
+    if ((found !== null)) {
+      return found;
+    } else {
+      var c = new $c_Ltrivalibs_graphics_painter_BindCache(runtimePanel);
+      x$proxy13.push(c);
+      return c;
     }
   }
 }
 function $p_Ltrivalibs_graphics_painter_Painter__panelViewsCurrent__Ltrivalibs_graphics_painter_BindCache__Ltrivalibs_graphics_painter_GPUTextureView__Z($thiz, c, srcView) {
-  var builtSrc = c.eH;
+  var builtSrc = c.eG;
   var current = ((builtSrc === null) || (builtSrc === srcView));
   var k = 0;
-  while ((current && (k < (c.cL.length | 0)))) {
-    var p = c.cL[k];
-    if (((p !== null) && (p.dL !== (c.dC[k] | 0)))) {
+  while ((current && (k < (c.cN.length | 0)))) {
+    var p = c.cN[k];
+    if (((p !== null) && (p.dM !== (c.dE[k] | 0)))) {
       current = false;
     }
     k = ((1 + k) | 0);
@@ -6690,7 +6693,7 @@ function $p_Ltrivalibs_graphics_painter_Painter__panelViewsCurrent__Ltrivalibs_g
   return current;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__buildValueBindGroup__Ltrivalibs_graphics_painter_Shade__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUBindGroup($thiz, shade, bindings, inst, runtime) {
-  if ((shade.ga === null)) {
+  if ((shade.gg === null)) {
     return null;
   } else {
     var names = shade.eY;
@@ -6706,7 +6709,7 @@ function $p_Ltrivalibs_graphics_painter_Painter__buildValueBindGroup__Ltrivalibs
       i = ((1 + i) | 0);
     }
     var $x_1 = $thiz.d;
-    var _2 = shade.ga;
+    var _2 = shade.gg;
     return $x_1.createBindGroup(({
       "layout": _2,
       "entries": entries
@@ -6714,45 +6717,67 @@ function $p_Ltrivalibs_graphics_painter_Painter__buildValueBindGroup__Ltrivalibs
   }
 }
 function $p_Ltrivalibs_graphics_painter_Painter__buildPanelBindGroup__Ltrivalibs_graphics_painter_Shade__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_BindCache__Ltrivalibs_graphics_painter_GPUBindGroup($thiz, shade, panelBindings, inst, runtime, srcView, cache) {
-  if ((shade.cU === null)) {
+  if ((shade.dU === null)) {
     return null;
   } else {
-    var names = shade.dV;
-    if ((cache !== null)) {
-      cache.cL.length = (names.length | 0);
-      cache.dC.length = (names.length | 0);
-      cache.eH = null;
-    }
+    var names = shade.gf;
+    cache.cN.length = (names.length | 0);
+    cache.dE.length = (names.length | 0);
+    cache.eG = null;
     var entries = [];
     var k = 0;
     while ((k < (names.length | 0))) {
+      var sampled = null;
+      var view = null;
       var pb = $p_Ltrivalibs_graphics_painter_Painter__boundPanelSlot__I__sjs_js_Array__Ltrivalibs_graphics_painter_Instance__Ltrivalibs_graphics_painter_PanelBinding($thiz, k, panelBindings, inst);
-      var view = ((pb !== null) ? $p_Ltrivalibs_graphics_painter_Painter__panelBindingView__Ltrivalibs_graphics_painter_PanelBinding__Ltrivalibs_graphics_painter_GPUTextureView($thiz, pb) : $p_Ltrivalibs_graphics_painter_Painter__fallbackPanelView__Ltrivalibs_graphics_painter_Shade__I__sjs_js_Dictionary__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_GPUTextureView($thiz, shade, k, runtime, srcView));
+      if ((pb !== null)) {
+        sampled = pb.bh;
+        view = $p_Ltrivalibs_graphics_painter_Painter__panelBindingView__Ltrivalibs_graphics_painter_PanelBinding__Ltrivalibs_graphics_painter_GPUTextureView($thiz, pb);
+      } else {
+        if ((runtime !== null)) {
+          var key$proxy5 = names[k];
+          var $x_1 = (!(!(!(!runtime.hasOwnProperty(key$proxy5)))));
+        } else {
+          var $x_1 = false;
+        }
+        if ($x_1) {
+          var key$proxy6 = names[k];
+          var value = runtime[key$proxy6];
+          if ((value instanceof $c_Ltrivalibs_graphics_painter_PanelBinding)) {
+            sampled = value.bh;
+            view = $p_Ltrivalibs_graphics_painter_Painter__panelBindingView__Ltrivalibs_graphics_painter_PanelBinding__Ltrivalibs_graphics_painter_GPUTextureView($thiz, value);
+          } else {
+            sampled = value;
+            view = value.C[0].gn;
+          }
+        } else if ((k === 0)) {
+          view = srcView;
+        }
+      }
       if ((view === null)) {
         var message$proxy3 = $p_Ltrivalibs_graphics_painter_Painter__missingBindingMessage__T__T($thiz, names[k]);
         throw new $c_sjs_js_JavaScriptException(Error(message$proxy3)).x;
       }
-      if ((cache !== null)) {
-        if ((pb !== null)) {
-          cache.cL[k] = pb.c2;
-          cache.dC[k] = pb.c2.dL;
-        } else {
-          cache.cL[k] = null;
-          cache.dC[k] = 0;
-          cache.eH = view;
-        }
+      if ((sampled !== null)) {
+        cache.cN[k] = sampled;
+        cache.dE[k] = sampled.dM;
+      } else {
+        cache.cN[k] = null;
+        cache.dE[k] = 0;
+        cache.eG = view;
       }
-      var value = k;
+      var value$1 = k;
+      var _2 = view;
       entries.push(({
-        "binding": value,
-        "resource": view
+        "binding": value$1,
+        "resource": _2
       }));
       k = ((1 + k) | 0);
     }
-    var $x_1 = $thiz.d;
-    var _2 = shade.cU;
-    return $x_1.createBindGroup(({
-      "layout": _2,
+    var $x_2 = $thiz.d;
+    var _2$1 = shade.dU;
+    return $x_2.createBindGroup(({
+      "layout": _2$1,
       "entries": entries
     }));
   }
@@ -6762,7 +6787,7 @@ function $p_Ltrivalibs_graphics_painter_Painter__missingBindingMessage__T__T($th
 }
 function $p_Ltrivalibs_graphics_painter_Painter__bindingEntry__I__O__sjs_js_Dynamic($thiz, i, b) {
   if ((b instanceof $c_Ltrivalibs_graphics_buffers_BufferBinding)) {
-    var _2 = b.fO;
+    var _2 = b.fQ;
     var _2$1 = ({
       "buffer": _2
     });
@@ -6790,8 +6815,8 @@ function $p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphic
   var stripIndexFormat = (((indexFormat !== null) && ((topology === "triangle-strip") || (topology === "line-strip"))) ? indexFormat : null);
   var stripKey = ((stripIndexFormat === null) ? "" : ((stripIndexFormat === "uint32") ? "4" : "2"));
   var depthKey = ((!depthTest) ? "n" : (depthAlways ? "a" : "l"));
-  var key = (((((((((((((((shade.iR + "|") + $p_Ltrivalibs_graphics_painter_Painter__blendKeyStr__Ltrivalibs_graphics_painter_BlendState__T($thiz, blendState)) + "|") + formats.join(",")) + "|") + depthKey) + "|") + multisample) + "|") + topology) + "|") + cullMode) + "|") + frontFace) + stripKey);
-  var cached = $thiz.g9[key];
+  var key = (((((((((((((((shade.j1 + "|") + $p_Ltrivalibs_graphics_painter_Painter__blendKeyStr__Ltrivalibs_graphics_painter_BlendState__T($thiz, blendState)) + "|") + formats.join(",")) + "|") + depthKey) + "|") + multisample) + "|") + topology) + "|") + cullMode) + "|") + frontFace) + stripKey);
+  var cached = $thiz.gd[key];
   if ((cached !== (void 0))) {
     return cached;
   } else {
@@ -6813,9 +6838,9 @@ function $p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphic
       targets.push(target);
       ti = ((1 + ti) | 0);
     }
-    if ((shade.gb !== null)) {
+    if ((shade.gh !== null)) {
       var _2 = shade.eX;
-      var _2$1 = [shade.gb];
+      var _2$1 = [shade.gh];
       var vertexDescriptor = ({
         "module": _2,
         "entryPoint": "vs_main",
@@ -6828,7 +6853,7 @@ function $p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphic
         "entryPoint": "vs_main"
       });
     }
-    var _2$3 = shade.iS;
+    var _2$3 = shade.j2;
     var _2$4 = shade.eX;
     var _2$5 = ({
       "module": _2$4,
@@ -6864,31 +6889,31 @@ function $p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphic
       });
     }
     var p = $thiz.d.createRenderPipeline(desc);
-    $thiz.g9[key] = p;
+    $thiz.gd[key] = p;
     return p;
   }
 }
 function $p_Ltrivalibs_graphics_painter_Painter__sharedLinearSampler__Ltrivalibs_graphics_painter_GPUSampler($thiz) {
-  if ((!$thiz.iO)) {
-    $thiz.iN = $thiz.mZ("linear", "linear", "linear", "clamp-to-edge", (void 0), (void 0), 1);
-    $thiz.iO = true;
+  if ((!$thiz.iY)) {
+    $thiz.iX = $thiz.nb("linear", "linear", "linear", "clamp-to-edge", (void 0), (void 0), 1);
+    $thiz.iY = true;
   }
-  return $thiz.iN;
+  return $thiz.iX;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__emptyBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout($thiz) {
-  if ((!$thiz.iI)) {
+  if ((!$thiz.iR)) {
     var $x_2 = $thiz.d;
     var _2 = [];
     var $x_1 = $x_2.createBindGroupLayout(({
       "entries": _2
     }));
-    $thiz.iH = $x_1;
-    $thiz.iI = true;
+    $thiz.iQ = $x_1;
+    $thiz.iR = true;
   }
-  return $thiz.iH;
+  return $thiz.iQ;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__emptyBindGroup__Ltrivalibs_graphics_painter_GPUBindGroup($thiz) {
-  if ((!$thiz.iJ)) {
+  if ((!$thiz.iS)) {
     var $x_2 = $thiz.d;
     var _2 = $p_Ltrivalibs_graphics_painter_Painter__emptyBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout($thiz);
     var _2$1 = [];
@@ -6896,26 +6921,26 @@ function $p_Ltrivalibs_graphics_painter_Painter__emptyBindGroup__Ltrivalibs_grap
       "layout": _2,
       "entries": _2$1
     }));
-    $thiz.iG = $x_1;
-    $thiz.iJ = true;
+    $thiz.iP = $x_1;
+    $thiz.iS = true;
   }
-  return $thiz.iG;
+  return $thiz.iP;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__uniformlessLayouts__Ltrivalibs_graphics_painter_GPUBindGroupLayout__sjs_js_Array($thiz, panelBgl) {
   return ((panelBgl !== null) ? [$p_Ltrivalibs_graphics_painter_Painter__emptyBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout($thiz), panelBgl] : []);
 }
 function $p_Ltrivalibs_graphics_painter_Painter__blitSampler__Ltrivalibs_graphics_painter_GPUSampler($thiz) {
-  if ((!$thiz.iB)) {
-    $thiz.iA = $thiz.d.createSampler(({
+  if ((!$thiz.iK)) {
+    $thiz.iJ = $thiz.d.createSampler(({
       "magFilter": "nearest",
       "minFilter": "nearest"
     }));
-    $thiz.iB = true;
+    $thiz.iK = true;
   }
-  return $thiz.iA;
+  return $thiz.iJ;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__blitBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout($thiz) {
-  if ((!$thiz.iv)) {
+  if ((!$thiz.iE)) {
     var $x_2 = $thiz.d;
     var _2 = ({});
     var _2$1 = ({});
@@ -6931,34 +6956,34 @@ function $p_Ltrivalibs_graphics_painter_Painter__blitBindGroupLayout__Ltrivalibs
     var $x_1 = $x_2.createBindGroupLayout(({
       "entries": _2$2
     }));
-    $thiz.iu = $x_1;
-    $thiz.iv = true;
+    $thiz.iD = $x_1;
+    $thiz.iE = true;
   }
-  return $thiz.iu;
+  return $thiz.iD;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__blitModule__Ltrivalibs_graphics_painter_GPUShaderModule($thiz) {
-  if ((!$thiz.ix)) {
-    $thiz.iw = $thiz.d.createShaderModule(({
+  if ((!$thiz.iG)) {
+    $thiz.iF = $thiz.d.createShaderModule(({
       "code": "\nstruct VsOut {\n  @builtin(position) pos: vec4f,\n  @location(0) uv: vec2f,\n}\n\n@vertex\nfn vs_main(@builtin(vertex_index) vi: u32) -> VsOut {\n  let x = f32((vi << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(vi & 2u) * 2.0 - 1.0;\n  var out: VsOut;\n  out.pos = vec4f(x, y, 0.0, 1.0);\n  out.uv = vec2f(x * 0.5 + 0.5, 0.5 - y * 0.5);\n  return out;\n}\n\n@group(0) @binding(0) var blit_texture: texture_2d<f32>;\n@group(0) @binding(1) var blit_sampler: sampler;\n\n@fragment\nfn fs_main(in: VsOut) -> @location(0) vec4f {\n  return textureSample(blit_texture, blit_sampler, in.uv);\n}\n"
     }));
-    $thiz.ix = true;
+    $thiz.iG = true;
   }
-  return $thiz.iw;
+  return $thiz.iF;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__blitPipelineLayout__Ltrivalibs_graphics_painter_GPUPipelineLayout($thiz) {
-  if ((!$thiz.iz)) {
+  if ((!$thiz.iI)) {
     var $x_2 = $thiz.d;
     var _2 = [$p_Ltrivalibs_graphics_painter_Painter__blitBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout($thiz)];
     var $x_1 = $x_2.createPipelineLayout(({
       "bindGroupLayouts": _2
     }));
-    $thiz.iy = $x_1;
-    $thiz.iz = true;
+    $thiz.iH = $x_1;
+    $thiz.iI = true;
   }
-  return $thiz.iy;
+  return $thiz.iH;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__blitPipelineFor__T__Ltrivalibs_graphics_painter_GPURenderPipeline($thiz, format) {
-  var cached = $thiz.g6[format];
+  var cached = $thiz.ga[format];
   if ((cached !== (void 0))) {
     return cached;
   } else {
@@ -6987,32 +7012,32 @@ function $p_Ltrivalibs_graphics_painter_Painter__blitPipelineFor__T__Ltrivalibs_
       "fragment": _2$5,
       "primitive": _2$6
     }));
-    $thiz.g6[format] = p;
+    $thiz.ga[format] = p;
     return p;
   }
 }
 function $p_Ltrivalibs_graphics_painter_Painter__sourceShade__Ltrivalibs_graphics_painter_Shade($thiz) {
-  if ((!$thiz.iQ)) {
-    var id = $thiz.cn;
-    $thiz.cn = ((1 + $thiz.cn) | 0);
-    $thiz.iP = new $c_Ltrivalibs_graphics_painter_Shade(id, $p_Ltrivalibs_graphics_painter_Painter__blitModule__Ltrivalibs_graphics_painter_GPUShaderModule($thiz), null, null, null, $p_Ltrivalibs_graphics_painter_Painter__blitPipelineLayout__Ltrivalibs_graphics_painter_GPUPipelineLayout($thiz), false, ({}), ({}));
-    $thiz.iQ = true;
+  if ((!$thiz.j0)) {
+    var id = $thiz.cl;
+    $thiz.cl = ((1 + $thiz.cl) | 0);
+    $thiz.iZ = new $c_Ltrivalibs_graphics_painter_Shade(id, $p_Ltrivalibs_graphics_painter_Painter__blitModule__Ltrivalibs_graphics_painter_GPUShaderModule($thiz), null, null, null, $p_Ltrivalibs_graphics_painter_Painter__blitPipelineLayout__Ltrivalibs_graphics_painter_GPUPipelineLayout($thiz), false, ({}), ({}));
+    $thiz.j0 = true;
   }
-  return $thiz.iP;
+  return $thiz.iZ;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__drawSource__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Panel__Z__sjs_js_Array__V($thiz, pass, panel, multisample, formats) {
-  var group = panel.eV;
+  var group = panel.eW;
   if ((group === null)) {
-    if (((panel.cq === "rgba32float") && (!(!(!$thiz.d.features.has("float32-filterable")))))) {
+    if (((panel.co === "rgba32float") && (!(!(!$thiz.d.features.has("float32-filterable")))))) {
       throw new $c_sjs_js_JavaScriptException(Error("Panel: drawing an rgba32float source needs the device feature 'float32-filterable'. Pass requiredFeatures = Arr(\"float32-filterable\") to Painter.init, use rgba16float, or keep the panel on the direct path (source size and format, no shapes or layers).")).x;
     }
     var $x_1 = $thiz.d;
     var _2 = $p_Ltrivalibs_graphics_painter_Painter__blitBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout($thiz);
-    var x$proxy13 = panel.dS;
+    var x$proxy14 = panel.dT;
     var _2$1 = $p_Ltrivalibs_graphics_painter_Painter__sharedLinearSampler__Ltrivalibs_graphics_painter_GPUSampler($thiz);
     var _2$2 = [({
       "binding": 0,
-      "resource": x$proxy13
+      "resource": x$proxy14
     }), ({
       "binding": 1,
       "resource": _2$1
@@ -7021,14 +7046,14 @@ function $p_Ltrivalibs_graphics_painter_Painter__drawSource__Ltrivalibs_graphics
       "layout": _2,
       "entries": _2$2
     }));
-    panel.eV = group;
+    panel.eW = group;
   }
-  pass.setPipeline($p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphics_painter_Shade__Ltrivalibs_graphics_painter_BlendState__sjs_js_Array__Z__Z__T__T__T__T__Z__Ltrivalibs_graphics_painter_GPURenderPipeline($thiz, $p_Ltrivalibs_graphics_painter_Painter__sourceShade__Ltrivalibs_graphics_painter_Shade($thiz), panel.eU, formats, panel.c0, multisample, "triangle-list", "none", "ccw", null, true));
+  pass.setPipeline($p_Ltrivalibs_graphics_painter_Painter__getPipeline__Ltrivalibs_graphics_painter_Shade__Ltrivalibs_graphics_painter_BlendState__sjs_js_Array__Z__Z__T__T__T__T__Z__Ltrivalibs_graphics_painter_GPURenderPipeline($thiz, $p_Ltrivalibs_graphics_painter_Painter__sourceShade__Ltrivalibs_graphics_painter_Shade($thiz), panel.eV, formats, panel.c1, multisample, "triangle-list", "none", "ccw", null, true));
   pass.setBindGroup(0, group);
   pass.draw(3);
 }
 function $p_Ltrivalibs_graphics_painter_Painter__depthResolveBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout($thiz) {
-  if ((!$thiz.iD)) {
+  if ((!$thiz.iM)) {
     var $x_2 = $thiz.d;
     var _2 = ({
       "sampleType": "depth",
@@ -7042,13 +7067,13 @@ function $p_Ltrivalibs_graphics_painter_Painter__depthResolveBindGroupLayout__Lt
     var $x_1 = $x_2.createBindGroupLayout(({
       "entries": _2$1
     }));
-    $thiz.iC = $x_1;
-    $thiz.iD = true;
+    $thiz.iL = $x_1;
+    $thiz.iM = true;
   }
-  return $thiz.iC;
+  return $thiz.iL;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__depthResolvePipeline__Ltrivalibs_graphics_painter_GPURenderPipeline($thiz) {
-  if ((!$thiz.iF)) {
+  if ((!$thiz.iO)) {
     var module = $thiz.d.createShaderModule(({
       "code": "\n@group(0) @binding(0) var ms_depth: texture_depth_multisampled_2d;\n\n@vertex\nfn vs_main(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4f {\n  let x = f32((vi << 1u) & 2u) * 2.0 - 1.0;\n  let y = f32(vi & 2u) * 2.0 - 1.0;\n  return vec4f(x, y, 0.0, 1.0);\n}\n\n@fragment\nfn fs_main(@builtin(position) pos: vec4f) -> @builtin(frag_depth) f32 {\n  return textureLoad(ms_depth, vec2i(pos.xy), 0);\n}\n"
     }));
@@ -7083,15 +7108,15 @@ function $p_Ltrivalibs_graphics_painter_Painter__depthResolvePipeline__Ltrivalib
       "primitive": _2$4,
       "depthStencil": _2$5
     }));
-    $thiz.iE = $x_2;
-    $thiz.iF = true;
+    $thiz.iN = $x_2;
+    $thiz.iO = true;
   }
-  return $thiz.iE;
+  return $thiz.iN;
 }
 function $p_Ltrivalibs_graphics_painter_Painter__resolvePanelDepth__Ltrivalibs_graphics_painter_Panel__V($thiz, panel) {
   var encoder = $thiz.d.createCommandEncoder();
   var _2 = [];
-  var _2$1 = panel.mW();
+  var _2$1 = panel.n8();
   var _2$2 = ({
     "view": _2$1,
     "depthLoadOp": "clear",
@@ -7104,7 +7129,7 @@ function $p_Ltrivalibs_graphics_painter_Painter__resolvePanelDepth__Ltrivalibs_g
   }));
   var $x_1 = $thiz.d;
   var _2$3 = $p_Ltrivalibs_graphics_painter_Painter__depthResolveBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout($thiz);
-  var _2$4 = panel.jY();
+  var _2$4 = panel.k9();
   var _2$5 = [({
     "binding": 0,
     "resource": _2$4
@@ -7120,66 +7145,70 @@ function $p_Ltrivalibs_graphics_painter_Painter__resolvePanelDepth__Ltrivalibs_g
   $thiz.ai.submit([encoder.finish()]);
 }
 function $p_Ltrivalibs_graphics_painter_Painter__mipBlitSampler__Ltrivalibs_graphics_painter_GPUSampler($thiz) {
-  if ((!$thiz.iM)) {
-    $thiz.iL = $thiz.d.createSampler(({
+  if ((!$thiz.iW)) {
+    $thiz.iV = $thiz.d.createSampler(({
       "magFilter": "linear",
       "minFilter": "linear"
     }));
-    $thiz.iM = true;
+    $thiz.iW = true;
   }
-  return $thiz.iL;
+  return $thiz.iV;
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_Painter(device, surface, adapter, gpu) {
   this.d = null;
-  this.bZ = null;
-  this.it = null;
-  this.iK = null;
+  this.c0 = null;
+  this.iC = null;
+  this.iT = null;
   this.ai = null;
-  this.dJ = null;
-  this.cn = 0;
+  this.eL = null;
+  this.iU = false;
+  this.cl = 0;
   this.eM = null;
-  this.g8 = 0;
-  this.g7 = 0;
-  this.g9 = null;
-  this.g6 = null;
-  this.iN = null;
-  this.iO = false;
+  this.gc = 0;
+  this.gb = 0;
+  this.gd = null;
+  this.ge = null;
+  this.ga = null;
+  this.iX = null;
+  this.iY = false;
+  this.iQ = null;
+  this.iR = false;
+  this.iP = null;
+  this.iS = false;
+  this.iJ = null;
+  this.iK = false;
+  this.iD = null;
+  this.iE = false;
+  this.iF = null;
+  this.iG = false;
   this.iH = null;
   this.iI = false;
-  this.iG = null;
-  this.iJ = false;
-  this.iA = null;
-  this.iB = false;
-  this.iu = null;
-  this.iv = false;
-  this.iw = null;
-  this.ix = false;
-  this.iy = null;
-  this.iz = false;
-  this.iP = null;
-  this.iQ = false;
-  this.iC = null;
-  this.iD = false;
-  this.iE = null;
-  this.iF = false;
+  this.iZ = null;
+  this.j0 = false;
   this.iL = null;
   this.iM = false;
+  this.iN = null;
+  this.iO = false;
+  this.iV = null;
+  this.iW = false;
   this.d = device;
-  this.bZ = surface;
-  this.it = adapter;
-  this.iK = gpu;
+  this.c0 = surface;
+  this.iC = adapter;
+  this.iT = gpu;
   this.ai = device.queue;
   if ((adapter !== null)) {
     adapter.info;
   }
-  this.dJ = surface.fX;
-  this.cn = 0;
+  this.eL = surface.g1;
+  this.iU = false;
+  this.cl = 0;
   this.eM = [];
-  this.g8 = 0;
-  this.g7 = 0;
-  this.g9 = ({});
-  this.g6 = ({});
+  this.gc = 0;
+  this.gb = 0;
+  this.gd = ({});
+  this.ge = [this.eL];
+  this.ga = ({});
 }
 $p = $c_Ltrivalibs_graphics_painter_Painter.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_Painter;
@@ -7187,30 +7216,30 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_Painter;
 function $h_Ltrivalibs_graphics_painter_Painter() {
 }
 $h_Ltrivalibs_graphics_painter_Painter.prototype = $p;
-$p.lk = (function() {
-  var x1 = this.bZ;
+$p.lw = (function() {
+  var x1 = this.c0;
   if ((x1 instanceof $c_Ltrivalibs_graphics_painter_CanvasSurface)) {
     return x1.ah;
   }
   throw new $c_sjs_js_JavaScriptException(Error("Painter.canvas: this painter has no canvas")).x;
 });
-$p.m8 = (function() {
-  this.bZ.lo(this);
-  this.bZ.my(((arg1$2, arg2$2) => {
+$p.mk = (function() {
+  this.c0.lA(this);
+  this.c0.mK(((arg1$2, arg2$2) => {
     $p_Ltrivalibs_graphics_painter_Painter__fireResize__D__D__V(this, (arg1$2 | 0), (arg2$2 | 0));
   }));
 });
-$p.kF = (function() {
-  return ((this.g8 > 0) ? this.g8 : this.bZ.nt());
+$p.kR = (function() {
+  return ((this.gc > 0) ? this.gc : this.c0.nF());
 });
-$p.ke = (function() {
-  return ((this.g7 > 0) ? this.g7 : this.bZ.m4());
+$p.ko = (function() {
+  return ((this.gb > 0) ? this.gb : this.c0.mg());
 });
-$p.mx = (function(cb) {
+$p.mJ = (function(cb) {
   this.eM.push(cb);
-  cb.d5(this.kF(), this.ke());
+  cb.d7(this.kR(), this.ko());
 });
-$p.mZ = (function(magFilter, minFilter, mipmapFilter, addressMode, addressModeU, addressModeV, maxAnisotropy) {
+$p.nb = (function(magFilter, minFilter, mipmapFilter, addressMode, addressModeU, addressModeV, maxAnisotropy) {
   var $x_1 = this.d;
   var a$proxy1 = ((addressModeU === (void 0)) ? addressMode : addressModeU);
   var a$proxy2 = ((addressModeV === (void 0)) ? addressMode : addressModeV);
@@ -7223,40 +7252,40 @@ $p.mZ = (function(magFilter, minFilter, mipmapFilter, addressMode, addressModeU,
     "maxAnisotropy": maxAnisotropy
   }));
 });
-$p.k6 = (function(geometry, vertices, geometries, verticesAll, topology, frontFace) {
-  return new $c_Ltrivalibs_graphics_painter_Form(this).n2(geometry, vertices, geometries, verticesAll, topology, frontFace);
+$p.kh = (function(geometry, vertices, geometries, verticesAll, topology, frontFace) {
+  return new $c_Ltrivalibs_graphics_painter_Form(this).ne(geometry, vertices, geometries, verticesAll, topology, frontFace);
 });
-$p.cw = (function(form, shade, cullMode, blendState) {
-  return new $c_Ltrivalibs_graphics_painter_Shape(this, form, shade).n4(cullMode, blendState);
+$p.cy = (function(form, shade, cullMode, blendState) {
+  return new $c_Ltrivalibs_graphics_painter_Shape(this, form, shade).ng(cullMode, blendState);
 });
-$p.bl = (function(shade, blendState, mipSource, mipTarget) {
-  return new $c_Ltrivalibs_graphics_painter_Layer(this, shade).n3(blendState, mipSource, mipTarget);
+$p.bm = (function(shade, blendState, mipSource, mipTarget) {
+  return new $c_Ltrivalibs_graphics_painter_Layer(this, shade).nf(blendState, mipSource, mipTarget);
 });
-$p.bm = (function(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha) {
-  return new $c_Ltrivalibs_graphics_painter_Panel(this).ef(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha);
+$p.bn = (function(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha) {
+  return new $c_Ltrivalibs_graphics_painter_Panel(this).ee(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha);
 });
-$p.n7 = (function(panel) {
+$p.nj = (function(panel) {
   var encoder = this.d.createCommandEncoder();
-  this.ld(encoder, panel, this.bZ.lv(), this.dJ);
-  this.bZ.mK(encoder);
+  this.lp(encoder, panel, this.c0.lH(), this.eL);
+  this.c0.mW(encoder);
 });
-$p.kr = (function(panel) {
-  var msaa = panel.co;
+$p.kB = (function(panel) {
+  var msaa = panel.cm;
   var encoder = this.d.createCommandEncoder();
-  var panelFormats = panel.d7();
+  var panelFormats = panel.d9();
   var colorAttachments = [];
   var t = 0;
-  while ((t < panel.nf())) {
+  while ((t < panel.nr())) {
     if ((panel.eN !== null)) {
       var x$proxy4 = panel.eN;
       if (msaa) {
-        var _2 = panel.km(t);
+        var _2 = panel.kw(t);
         var TextureViewBundle_this = panel.C[t];
         var _2$1 = TextureViewBundle_this.aj[0];
-        var value = x$proxy4.dz;
-        var value$1 = x$proxy4.dA;
-        var value$2 = x$proxy4.dB;
-        var value$3 = x$proxy4.dy;
+        var value = x$proxy4.dB;
+        var value$1 = x$proxy4.dC;
+        var value$2 = x$proxy4.dD;
+        var value$3 = x$proxy4.dA;
         var _2$2 = ({
           "r": value,
           "g": value$1,
@@ -7273,10 +7302,10 @@ $p.kr = (function(panel) {
       } else {
         var TextureViewBundle_this$2 = panel.C[t];
         var _2$3 = TextureViewBundle_this$2.aj[0];
-        var value$4 = x$proxy4.dz;
-        var value$5 = x$proxy4.dA;
-        var value$6 = x$proxy4.dB;
-        var value$7 = x$proxy4.dy;
+        var value$4 = x$proxy4.dB;
+        var value$5 = x$proxy4.dC;
+        var value$6 = x$proxy4.dD;
+        var value$7 = x$proxy4.dA;
         var _2$4 = ({
           "r": value$4,
           "g": value$5,
@@ -7291,7 +7320,7 @@ $p.kr = (function(panel) {
         });
       }
     } else if (msaa) {
-      var _2$5 = panel.km(t);
+      var _2$5 = panel.kw(t);
       var TextureViewBundle_this$3 = panel.C[t];
       var _2$6 = TextureViewBundle_this$3.aj[0];
       var attachment = ({
@@ -7315,8 +7344,8 @@ $p.kr = (function(panel) {
   var passDesc = ({
     "colorAttachments": colorAttachments
   });
-  if (panel.c0) {
-    var _2$8 = panel.jY();
+  if (panel.c1) {
+    var _2$8 = panel.k9();
     passDesc.depthStencilAttachment = ({
       "view": _2$8,
       "depthLoadOp": "clear",
@@ -7325,12 +7354,12 @@ $p.kr = (function(panel) {
     });
   }
   var shapePass = encoder.beginRenderPass(passDesc);
-  if (panel.lE()) {
+  if (panel.lQ()) {
     $p_Ltrivalibs_graphics_painter_Painter__drawSource__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Panel__Z__sjs_js_Array__V(this, shapePass, panel, msaa, panelFormats);
   }
   var i = 0;
-  while ((i < (panel.dR.length | 0))) {
-    $p_Ltrivalibs_graphics_painter_Painter__renderShapeOnPass__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Shape__Z__Z__sjs_js_Array__Ltrivalibs_graphics_painter_Panel__V(this, shapePass, panel.dR[i], panel.c0, msaa, panelFormats, panel);
+  while ((i < (panel.dS.length | 0))) {
+    $p_Ltrivalibs_graphics_painter_Painter__renderShapeOnPass__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Shape__Z__Z__sjs_js_Array__Ltrivalibs_graphics_painter_Panel__V(this, shapePass, panel.dS[i], panel.c1, msaa, panelFormats, panel);
     i = ((1 + i) | 0);
   }
   shapePass.end();
@@ -7341,17 +7370,17 @@ $p.kr = (function(panel) {
   var curEncoder = null;
   var curPass = null;
   var j = 0;
-  while ((j < (panel.bA.length | 0))) {
-    var layer = panel.bA[j];
-    var needsPingPong = layer.mI(panel);
-    if ((layer.dH >= 0)) {
+  while ((j < (panel.bB.length | 0))) {
+    var layer = panel.bB[j];
+    var needsPingPong = layer.mU(panel);
+    if ((layer.dJ >= 0)) {
       if ((curPass !== null)) {
         curPass.end();
         this.ai.submit([curEncoder.finish()]);
         curPass = null;
       }
-      var mipDstView = panel.C[0].aj[layer.dH];
-      var mipSrcView = ((layer.eK >= 0) ? panel.C[0].aj[layer.eK] : panel.gX());
+      var mipDstView = panel.C[0].aj[layer.dJ];
+      var mipSrcView = ((layer.eJ >= 0) ? panel.C[0].aj[layer.eJ] : panel.h3());
       var enc = this.d.createCommandEncoder();
       var _2$9 = [({
         "view": mipDstView,
@@ -7371,7 +7400,7 @@ $p.kr = (function(panel) {
         curPass = null;
       }
       var enc$2 = this.d.createCommandEncoder();
-      var _2$10 = panel.mH();
+      var _2$10 = panel.mT();
       var _2$11 = ({
         "r": 0,
         "g": 0,
@@ -7387,15 +7416,15 @@ $p.kr = (function(panel) {
       var ppPass = enc$2.beginRenderPass(({
         "colorAttachments": _2$12
       }));
-      $p_Ltrivalibs_graphics_painter_Painter__renderLayerOnPass__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Layer__Z__Z__sjs_js_Array__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_Panel__V(this, ppPass, layer, false, false, panelFormats, panel.gX(), panel);
+      $p_Ltrivalibs_graphics_painter_Painter__renderLayerOnPass__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Layer__Z__Z__sjs_js_Array__Ltrivalibs_graphics_painter_GPUTextureView__Ltrivalibs_graphics_painter_Panel__V(this, ppPass, layer, false, false, panelFormats, panel.h3(), panel);
       ppPass.end();
       this.ai.submit([enc$2.finish()]);
-      panel.ne();
+      panel.nq();
     } else {
       if ((curPass === null)) {
         curEncoder = this.d.createCommandEncoder();
         var $x_1 = curEncoder;
-        var _2$13 = panel.gX();
+        var _2$13 = panel.h3();
         var _2$14 = [({
           "view": _2$13,
           "loadOp": "load",
@@ -7415,17 +7444,17 @@ $p.kr = (function(panel) {
   }
   var hasMipTargetLayers = false;
   var mi = 0;
-  while ((mi < (panel.bA.length | 0))) {
-    if ((panel.bA[mi].dH >= 0)) {
+  while ((mi < (panel.bB.length | 0))) {
+    if ((panel.bB[mi].dJ >= 0)) {
       hasMipTargetLayers = true;
     }
     mi = ((1 + mi) | 0);
   }
-  if (((panel.ec() > 1) && (!hasMipTargetLayers))) {
-    this.gI(panel);
+  if (((panel.eb() > 1) && (!hasMipTargetLayers))) {
+    this.gO(panel);
   }
 });
-$p.ld = (function(encoder, panel, dst, dstFormat) {
+$p.lp = (function(encoder, panel, dst, dstFormat) {
   var _2 = dst.createView();
   var _2$1 = ({
     "r": 0,
@@ -7443,7 +7472,7 @@ $p.ld = (function(encoder, panel, dst, dstFormat) {
     "colorAttachments": _2$2
   }));
   var bundle = panel.C[0];
-  var group = bundle.gg;
+  var group = bundle.gm;
   if ((group === null)) {
     var $x_1 = this.d;
     var _2$3 = $p_Ltrivalibs_graphics_painter_Painter__blitBindGroupLayout__Ltrivalibs_graphics_painter_GPUBindGroupLayout(this);
@@ -7460,19 +7489,19 @@ $p.ld = (function(encoder, panel, dst, dstFormat) {
       "layout": _2$3,
       "entries": _2$6
     }));
-    bundle.gg = group;
+    bundle.gm = group;
   }
   pass.setPipeline($p_Ltrivalibs_graphics_painter_Painter__blitPipelineFor__T__Ltrivalibs_graphics_painter_GPURenderPipeline(this, dstFormat));
   pass.setBindGroup(0, group);
   pass.draw(3);
   pass.end();
 });
-$p.gI = (function(panel) {
-  var mipCount = panel.ec();
+$p.gO = (function(panel) {
+  var mipCount = panel.eb();
   if ((mipCount <= 1)) {
     return (void 0);
   }
-  var pipeline = $p_Ltrivalibs_graphics_painter_Painter__blitPipelineFor__T__Ltrivalibs_graphics_painter_GPURenderPipeline(this, panel.d7()[0]);
+  var pipeline = $p_Ltrivalibs_graphics_painter_Painter__blitPipelineFor__T__Ltrivalibs_graphics_painter_GPURenderPipeline(this, panel.d9()[0]);
   var i = 1;
   while ((i < mipCount)) {
     var srcView = panel.C[0].aj[((i - 1) | 0)];
@@ -7517,13 +7546,13 @@ $p.gI = (function(panel) {
 });
 Object.defineProperty($p, "adapter", ({
   "get": (function() {
-    return this.it;
+    return this.iC;
   }),
   "configurable": true
 }));
 Object.defineProperty($p, "gpu", ({
   "get": (function() {
-    return this.iK;
+    return this.iT;
   }),
   "configurable": true
 }));
@@ -7532,7 +7561,7 @@ var $d_Ltrivalibs_graphics_painter_Painter = new $TypeData().i($c_Ltrivalibs_gra
 }));
 function $p_Ltrivalibs_graphics_painter_Painter$__createPainter__Ltrivalibs_graphics_painter_GPUDevice__Ltrivalibs_graphics_painter_Surface__Ltrivalibs_graphics_painter_GPUAdapter__Ltrivalibs_graphics_painter_GPU__Ltrivalibs_graphics_painter_Painter($thiz, device, surface, adapter, gpu) {
   var painter = new $c_Ltrivalibs_graphics_painter_Painter(device, surface, adapter, gpu);
-  painter.m8();
+  painter.mk();
   return painter;
 }
 /** @constructor */
@@ -7544,24 +7573,24 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_Painter$;
 function $h_Ltrivalibs_graphics_painter_Painter$() {
 }
 $h_Ltrivalibs_graphics_painter_Painter$.prototype = $p;
-$p.m7 = (function(canvas) {
-  var maybeGpu = $m_Ltrivalibs_graphics_painter_WebGPU$().ka();
+$p.mj = (function(canvas) {
+  var maybeGpu = $m_Ltrivalibs_graphics_painter_WebGPU$().kl();
   if ((maybeGpu === (void 0))) {
     return Promise.reject(Error("WebGPU is not supported"));
   } else {
-    var surface = $m_Ltrivalibs_graphics_painter_CanvasSurface$().l2(canvas, maybeGpu.getPreferredCanvasFormat());
-    var promise$proxy2 = $m_Ltrivalibs_graphics_painter_WebGPU$().mT(maybeGpu, (void 0), false, (void 0), false);
+    var surface = $m_Ltrivalibs_graphics_painter_CanvasSurface$().le(canvas, maybeGpu.getPreferredCanvasFormat());
+    var promise$proxy2 = $m_Ltrivalibs_graphics_painter_WebGPU$().n5(maybeGpu, (void 0), false, (void 0), false);
     var f$proxy16 = new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((adapter$2) => {
-      var promise$proxy1 = $m_Ltrivalibs_graphics_painter_WebGPU$().mU(adapter$2, (void 0), (void 0));
+      var promise$proxy1 = $m_Ltrivalibs_graphics_painter_WebGPU$().n6(adapter$2, (void 0), (void 0));
       var f$proxy15 = new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((device$2) => $p_Ltrivalibs_graphics_painter_Painter$__createPainter__Ltrivalibs_graphics_painter_GPUDevice__Ltrivalibs_graphics_painter_Surface__Ltrivalibs_graphics_painter_GPUAdapter__Ltrivalibs_graphics_painter_GPU__Ltrivalibs_graphics_painter_Painter(this, device$2, surface, adapter$2, maybeGpu)));
-      return promise$proxy1.then($m_sjs_js_Any$().d8(f$proxy15));
+      return promise$proxy1.then($m_sjs_js_Any$().da(f$proxy15));
     }));
-    return promise$proxy2.then($m_sjs_js_Any$().d8(f$proxy16));
+    return promise$proxy2.then($m_sjs_js_Any$().da(f$proxy16));
   }
 });
-$p.m6 = (function(canvas, setup) {
-  var promise$proxy3 = this.m7(canvas);
-  return promise$proxy3.then($m_sjs_js_Any$().d8(setup));
+$p.mi = (function(canvas, setup) {
+  var promise$proxy3 = this.mj(canvas);
+  return promise$proxy3.then($m_sjs_js_Any$().da(setup));
 });
 var $d_Ltrivalibs_graphics_painter_Painter$ = new $TypeData().i($c_Ltrivalibs_graphics_painter_Painter$, "trivalibs.graphics.painter.Painter$", ({
   dl: 1
@@ -7573,35 +7602,38 @@ function $m_Ltrivalibs_graphics_painter_Painter$() {
   }
   return $n_Ltrivalibs_graphics_painter_Painter$;
 }
+function $p_Ltrivalibs_graphics_painter_Panel__sameRuntimeValue__O__O__Z($thiz, a, b) {
+  return ((a === b) || (((a instanceof $c_Ltrivalibs_graphics_painter_PanelBinding) && (b instanceof $c_Ltrivalibs_graphics_painter_PanelBinding)) && ((((a.bh === b.bh) && (a.cp === b.cp)) && (a.cq === b.cq)) && (a.cW === b.cW))));
+}
 function $p_Ltrivalibs_graphics_painter_Panel__allocDepth__V($thiz) {
-  $thiz.fn();
-  if (($thiz.c1 !== null)) {
-    $thiz.c1.destroy();
+  $thiz.fp();
+  if (($thiz.c2 !== null)) {
+    $thiz.c2.destroy();
   }
-  if (($thiz.dP !== null)) {
-    $thiz.dP.destroy();
+  if (($thiz.dQ !== null)) {
+    $thiz.dQ.destroy();
   }
-  var depthUsage = ($thiz.cP ? 20 : 16);
+  var depthUsage = ($thiz.cR ? 20 : 16);
   var $x_1 = $thiz.a7.d;
-  var value = $thiz.cO;
-  var value$1 = $thiz.cN;
+  var value = $thiz.cQ;
+  var value$1 = $thiz.cP;
   var _2 = ({
     "width": value,
     "height": value$1
   });
-  var _2$1 = ($thiz.co ? 4 : 1);
+  var _2$1 = ($thiz.cm ? 4 : 1);
   var depthTex = $x_1.createTexture(({
     "size": _2,
     "format": "depth24plus",
     "usage": depthUsage,
     "sampleCount": _2$1
   }));
-  $thiz.c1 = depthTex;
-  $thiz.dM = depthTex.createView();
-  if (($thiz.cP && $thiz.co)) {
+  $thiz.c2 = depthTex;
+  $thiz.dN = depthTex.createView();
+  if (($thiz.cR && $thiz.cm)) {
     var $x_2 = $thiz.a7.d;
-    var value$2 = $thiz.cO;
-    var value$3 = $thiz.cN;
+    var value$2 = $thiz.cQ;
+    var value$3 = $thiz.cP;
     var _2$2 = ({
       "width": value$2,
       "height": value$3
@@ -7612,19 +7644,19 @@ function $p_Ltrivalibs_graphics_painter_Panel__allocDepth__V($thiz) {
       "usage": 20,
       "sampleCount": 1
     }));
-    $thiz.dP = resTex;
-    $thiz.cR = resTex.createView();
+    $thiz.dQ = resTex;
+    $thiz.cT = resTex.createView();
     $thiz.eO = true;
   } else {
-    $thiz.dP = null;
-    $thiz.cR = null;
+    $thiz.dQ = null;
+    $thiz.cT = null;
     $thiz.eO = false;
   }
 }
 function $p_Ltrivalibs_graphics_painter_Panel__needsPong__Z($thiz) {
   var i = 0;
-  while ((i < ($thiz.bA.length | 0))) {
-    if ($thiz.bA[i].kk()) {
+  while ((i < ($thiz.bB.length | 0))) {
+    if ($thiz.bB[i].ku()) {
       return true;
     }
     i = ((1 + i) | 0);
@@ -7646,13 +7678,13 @@ function $p_Ltrivalibs_graphics_painter_Panel__buildViews__Ltrivalibs_graphics_p
   return new $c_Ltrivalibs_graphics_painter_TextureViewBundle(perMip, tex.createView());
 }
 function $p_Ltrivalibs_graphics_painter_Panel__allocationKey__T($thiz) {
-  return ((((((((((($thiz.aE.length | 0) > 0) ? $thiz.aE.join(",") : ($thiz.aF ? $thiz.cp : "preferred")) + "|") + $thiz.co) + "|") + $thiz.c0) + "|") + $thiz.cQ) + "|") + $p_Ltrivalibs_graphics_painter_Panel__needsPong__Z($thiz));
+  return ((((((((((($thiz.aE.length | 0) > 0) ? $thiz.aE.join(",") : ($thiz.aF ? $thiz.cn : "preferred")) + "|") + $thiz.cm) + "|") + $thiz.c1) + "|") + $thiz.cS) + "|") + $p_Ltrivalibs_graphics_painter_Panel__needsPong__Z($thiz));
 }
 function $p_Ltrivalibs_graphics_painter_Panel__colorUsage__I($thiz) {
   return ($thiz.aF ? 23 : 20);
 }
 function $p_Ltrivalibs_graphics_painter_Panel__allocationStale__I__I__Z($thiz, w, h) {
-  return ((((w !== $thiz.cO) || (h !== $thiz.cN)) || $thiz.dO) || (($thiz.dK & $p_Ltrivalibs_graphics_painter_Panel__colorUsage__I($thiz)) !== $p_Ltrivalibs_graphics_painter_Panel__colorUsage__I($thiz)));
+  return ((((w !== $thiz.cQ) || (h !== $thiz.cP)) || $thiz.dP) || (($thiz.dL & $p_Ltrivalibs_graphics_painter_Panel__colorUsage__I($thiz)) !== $p_Ltrivalibs_graphics_painter_Panel__colorUsage__I($thiz)));
 }
 function $p_Ltrivalibs_graphics_painter_Panel__reallocate__I__I__V($thiz, w, h) {
   var d = 0;
@@ -7661,25 +7693,25 @@ function $p_Ltrivalibs_graphics_painter_Panel__reallocate__I__I__V($thiz, w, h) 
     d = ((1 + d) | 0);
   }
   d = 0;
-  while ((d < ($thiz.dN.length | 0))) {
-    $thiz.dN[d].destroy();
+  while ((d < ($thiz.dO.length | 0))) {
+    $thiz.dO[d].destroy();
     d = ((1 + d) | 0);
   }
-  if (((!$thiz.c0) && ($thiz.c1 !== null))) {
-    $thiz.c1.destroy();
-    $thiz.c1 = null;
-    $thiz.dM = null;
+  if (((!$thiz.c1) && ($thiz.c2 !== null))) {
+    $thiz.c2.destroy();
+    $thiz.c2 = null;
+    $thiz.dN = null;
   }
-  $thiz.cO = w;
-  $thiz.cN = h;
-  $thiz.dK = $p_Ltrivalibs_graphics_painter_Panel__colorUsage__I($thiz);
-  $thiz.dO = false;
-  var mipCount = $thiz.ec();
-  var fmts = $thiz.d7();
+  $thiz.cQ = w;
+  $thiz.cP = h;
+  $thiz.dL = $p_Ltrivalibs_graphics_painter_Panel__colorUsage__I($thiz);
+  $thiz.dP = false;
+  var mipCount = $thiz.eb();
+  var fmts = $thiz.d9();
   var hasPong = $p_Ltrivalibs_graphics_painter_Panel__needsPong__Z($thiz);
   $thiz.am = [];
   $thiz.C = [];
-  $thiz.dN = [];
+  $thiz.dO = [];
   $thiz.eS = [];
   var i = 0;
   while ((i < (fmts.length | 0))) {
@@ -7689,7 +7721,7 @@ function $p_Ltrivalibs_graphics_painter_Panel__reallocate__I__I__V($thiz, w, h) 
       "width": w,
       "height": h
     });
-    var value = $thiz.dK;
+    var value = $thiz.dL;
     var tex = $x_1.createTexture(({
       "size": _2,
       "format": fmt,
@@ -7698,7 +7730,7 @@ function $p_Ltrivalibs_graphics_painter_Panel__reallocate__I__I__V($thiz, w, h) 
     }));
     $thiz.am.push(tex);
     $thiz.C.push($p_Ltrivalibs_graphics_painter_Panel__buildViews__Ltrivalibs_graphics_painter_GPUTexture__I__Ltrivalibs_graphics_painter_TextureViewBundle($thiz, tex, mipCount));
-    if ($thiz.co) {
+    if ($thiz.cm) {
       var $x_2 = $thiz.a7.d;
       var _2$1 = ({
         "width": w,
@@ -7710,7 +7742,7 @@ function $p_Ltrivalibs_graphics_painter_Panel__reallocate__I__I__V($thiz, w, h) 
         "sampleCount": 4,
         "usage": 16
       }));
-      $thiz.dN.push(msaaTex);
+      $thiz.dO.push(msaaTex);
       $thiz.eS.push(msaaTex.createView());
     }
     i = ((1 + i) | 0);
@@ -7722,7 +7754,7 @@ function $p_Ltrivalibs_graphics_painter_Panel__reallocate__I__I__V($thiz, w, h) 
       "height": h
     });
     var f$proxy6 = fmts[0];
-    var value$1 = $thiz.dK;
+    var value$1 = $thiz.dL;
     var pongTex = $x_3.createTexture(({
       "size": _2$2,
       "format": f$proxy6,
@@ -7732,43 +7764,43 @@ function $p_Ltrivalibs_graphics_painter_Panel__reallocate__I__I__V($thiz, w, h) 
     $thiz.am.push(pongTex);
     $thiz.C.push($p_Ltrivalibs_graphics_painter_Panel__buildViews__Ltrivalibs_graphics_painter_GPUTexture__I__Ltrivalibs_graphics_painter_TextureViewBundle($thiz, pongTex, mipCount));
   }
-  if ($thiz.c0) {
+  if ($thiz.c1) {
     $p_Ltrivalibs_graphics_painter_Panel__allocDepth__V($thiz);
   }
-  $thiz.fn();
+  $thiz.fp();
 }
 function $p_Ltrivalibs_graphics_painter_Panel__noteSource__sjs_js_Object__V($thiz, source) {
   $thiz.aF = true;
-  if ($m_Ltrivalibs_graphics_painter_sources$package$TextureSource$().kh(source)) {
-    $m_Ltrivalibs_graphics_painter_pixels$package$PixelTarget$().nq(source, "Panel.set(source)");
+  if ($m_Ltrivalibs_graphics_painter_sources$package$TextureSource$().kr(source)) {
+    $m_Ltrivalibs_graphics_painter_pixels$package$PixelTarget$().nC(source, "Panel.set(source)");
     $thiz.aH = (source.width | 0);
     $thiz.aG = (source.height | 0);
-    $thiz.cp = source.format;
-    $thiz.cq = $thiz.cp;
+    $thiz.cn = source.format;
+    $thiz.co = $thiz.cn;
   } else {
     $thiz.aH = $p_Ltrivalibs_graphics_painter_sources$package$TextureSource$__size__sjs_js_Object__T__T__T__T__I($m_Ltrivalibs_graphics_painter_sources$package$TextureSource$(), source, "videoWidth", "naturalWidth", "displayWidth", "width");
     $thiz.aG = $p_Ltrivalibs_graphics_painter_sources$package$TextureSource$__size__sjs_js_Object__T__T__T__T__I($m_Ltrivalibs_graphics_painter_sources$package$TextureSource$(), source, "videoHeight", "naturalHeight", "displayHeight", "height");
     if ((($thiz.aH <= 0) || ($thiz.aG <= 0))) {
       throw new $c_sjs_js_JavaScriptException(Error("Panel.set(source): the image has no size yet \u2014 an <img> still loading, or a <video> before its first frame")).x;
     }
-    $thiz.cp = "rgba8unorm";
-    $thiz.cq = $thiz.d7()[0];
+    $thiz.cn = "rgba8unorm";
+    $thiz.co = $thiz.d9()[0];
   }
 }
 function $p_Ltrivalibs_graphics_painter_Panel__uploadSource__sjs_js_Object__V($thiz, source) {
   if ($thiz.fb()) {
     $p_Ltrivalibs_graphics_painter_Panel__releaseSourceTexture__V($thiz);
-    $thiz.bB = false;
-    $thiz.gH(0, 0);
-    $m_Ltrivalibs_graphics_painter_sources$package$TextureSource$().kC($thiz.a7.ai, source, $thiz.am[0], $thiz.aH, $thiz.aG, $thiz.eP, $thiz.eT);
-    $thiz.bB = true;
-    if (($thiz.ec() > 1)) {
-      $thiz.a7.gI($thiz);
+    $thiz.bC = false;
+    $thiz.gN(0, 0);
+    $m_Ltrivalibs_graphics_painter_sources$package$TextureSource$().kO($thiz.a7.ai, source, $thiz.am[0], $thiz.aH, $thiz.aG, $thiz.eP, $thiz.eT);
+    $thiz.bC = true;
+    if (($thiz.eb() > 1)) {
+      $thiz.a7.gO($thiz);
     }
   } else {
-    $thiz.bB = false;
+    $thiz.bC = false;
     var current = $thiz.bg;
-    if (((((current === null) || ((current.width | 0) !== $thiz.aH)) || ((current.height | 0) !== $thiz.aG)) || (current.format !== $thiz.cq))) {
+    if (((((current === null) || ((current.width | 0) !== $thiz.aH)) || ((current.height | 0) !== $thiz.aG)) || (current.format !== $thiz.co))) {
       $p_Ltrivalibs_graphics_painter_Panel__releaseSourceTexture__V($thiz);
       var $x_1 = $thiz.a7.d;
       var value = $thiz.aH;
@@ -7777,38 +7809,38 @@ function $p_Ltrivalibs_graphics_painter_Panel__uploadSource__sjs_js_Object__V($t
         "width": value,
         "height": value$1
       });
-      var f$proxy9 = $thiz.cq;
+      var f$proxy9 = $thiz.co;
       var tex = $x_1.createTexture(({
         "size": _2,
         "format": f$proxy9,
         "usage": 23
       }));
       $thiz.bg = tex;
-      $thiz.dS = tex.createView();
+      $thiz.dT = tex.createView();
     }
-    $m_Ltrivalibs_graphics_painter_sources$package$TextureSource$().kC($thiz.a7.ai, source, $thiz.bg, $thiz.aH, $thiz.aG, $thiz.eP, $thiz.eT);
+    $m_Ltrivalibs_graphics_painter_sources$package$TextureSource$().kO($thiz.a7.ai, source, $thiz.bg, $thiz.aH, $thiz.aG, $thiz.eP, $thiz.eT);
   }
 }
 function $p_Ltrivalibs_graphics_painter_Panel__releaseSource__V($thiz) {
   $p_Ltrivalibs_graphics_painter_Panel__releaseSourceTexture__V($thiz);
-  $thiz.bB = false;
+  $thiz.bC = false;
 }
 function $p_Ltrivalibs_graphics_painter_Panel__releaseSourceTexture__V($thiz) {
   if (($thiz.bg !== null)) {
     $thiz.bg.destroy();
   }
   $thiz.bg = null;
-  $thiz.dS = null;
-  $thiz.eV = null;
+  $thiz.dT = null;
+  $thiz.eW = null;
 }
 function $p_Ltrivalibs_graphics_painter_Panel__adoptSlot0AsSource__V($thiz) {
   $p_Ltrivalibs_graphics_painter_Panel__releaseSourceTexture__V($thiz);
   $thiz.bg = $thiz.am.shift();
   var TextureViewBundle_this = $thiz.C.shift();
-  $thiz.dS = TextureViewBundle_this.aj[0];
-  $thiz.bB = false;
-  $thiz.dO = true;
-  $thiz.fn();
+  $thiz.dT = TextureViewBundle_this.aj[0];
+  $thiz.bC = false;
+  $thiz.dP = true;
+  $thiz.fp();
 }
 function $p_Ltrivalibs_graphics_painter_Panel__restoreSourceToSlot0__V($thiz) {
   var encoder = $thiz.a7.d.createCommandEncoder();
@@ -7826,9 +7858,9 @@ function $p_Ltrivalibs_graphics_painter_Panel__restoreSourceToSlot0__V($thiz) {
   }));
   $thiz.a7.ai.submit([encoder.finish()]);
   $p_Ltrivalibs_graphics_painter_Panel__releaseSourceTexture__V($thiz);
-  $thiz.bB = true;
-  if (($thiz.ec() > 1)) {
-    $thiz.a7.gI($thiz);
+  $thiz.bC = true;
+  if (($thiz.eb() > 1)) {
+    $thiz.a7.gO($thiz);
   }
 }
 function $p_Ltrivalibs_graphics_painter_Panel__alternative$proxy1$1__O__O($thiz, format$1) {
@@ -7843,85 +7875,87 @@ function $p_Ltrivalibs_graphics_painter_Panel__alternative$proxy3$1__O__O($thiz,
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_Panel(painter) {
   this.a7 = null;
-  this.cT = 0;
-  this.cS = 0;
+  this.cV = 0;
+  this.cU = 0;
   this.eN = null;
-  this.c0 = false;
-  this.co = false;
-  this.cQ = 0;
+  this.c1 = false;
+  this.cm = false;
+  this.cS = 0;
   this.aE = null;
-  this.dR = null;
-  this.bA = null;
-  this.eU = null;
+  this.dS = null;
+  this.bB = null;
+  this.eV = null;
   this.eQ = false;
   this.eP = false;
   this.eT = false;
-  this.dQ = null;
-  this.dL = 0;
+  this.eU = null;
+  this.dR = 0;
+  this.dM = 0;
   this.am = null;
   this.C = null;
-  this.c1 = null;
-  this.dM = null;
-  this.cP = false;
-  this.dP = null;
-  this.cR = null;
-  this.eO = false;
+  this.c2 = null;
   this.dN = null;
+  this.cR = false;
+  this.dQ = null;
+  this.cT = null;
+  this.eO = false;
+  this.dO = null;
   this.eS = null;
-  this.cO = 0;
-  this.cN = 0;
-  this.dK = 0;
-  this.dO = false;
+  this.cQ = 0;
+  this.cP = 0;
+  this.dL = 0;
+  this.dP = false;
   this.eR = false;
   this.aF = false;
   this.aH = 0;
   this.aG = 0;
-  this.cp = null;
-  this.cq = null;
-  this.bB = false;
+  this.cn = null;
+  this.co = null;
+  this.bC = false;
   this.bg = null;
-  this.dS = null;
-  this.eV = null;
+  this.dT = null;
+  this.eW = null;
   this.a7 = painter;
-  this.cT = 0;
-  this.cS = 0;
+  this.cV = 0;
+  this.cU = 0;
   this.eN = null;
-  this.c0 = false;
-  this.co = false;
-  this.cQ = 1;
+  this.c1 = false;
+  this.cm = false;
+  this.cS = 1;
   this.aE = [];
-  this.dR = [];
-  this.bA = [];
-  this.eU = null;
+  this.dS = [];
+  this.bB = [];
+  this.eV = null;
   this.eQ = false;
   this.eP = false;
   this.eT = false;
-  this.dQ = ({});
-  this.dL = 0;
+  this.eU = ({});
+  this.dR = 0;
+  this.dM = 0;
   this.am = [];
   this.C = [];
-  this.c1 = null;
-  this.dM = null;
-  this.cP = false;
-  this.dP = null;
-  this.cR = null;
+  this.c2 = null;
+  this.dN = null;
+  this.cR = false;
+  this.dQ = null;
+  this.cT = null;
   this.eO = false;
-  this.dN = [];
+  this.dO = [];
   this.eS = [];
-  this.cO = 0;
-  this.cN = 0;
-  this.dK = 0;
-  this.dO = false;
+  this.cQ = 0;
+  this.cP = 0;
+  this.dL = 0;
+  this.dP = false;
   this.eR = false;
   this.aF = false;
   this.aH = 0;
   this.aG = 0;
-  this.cp = "rgba8unorm";
-  this.cq = "rgba8unorm";
-  this.bB = false;
+  this.cn = "rgba8unorm";
+  this.co = "rgba8unorm";
+  this.bC = false;
   this.bg = null;
-  this.dS = null;
-  this.eV = null;
+  this.dT = null;
+  this.eW = null;
 }
 $p = $c_Ltrivalibs_graphics_painter_Panel.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_Panel;
@@ -7929,10 +7963,10 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_Panel;
 function $h_Ltrivalibs_graphics_painter_Panel() {
 }
 $h_Ltrivalibs_graphics_painter_Panel.prototype = $p;
-$p.ec = (function() {
-  if ((this.cQ === 0)) {
-    var p$proxy1 = this.cO;
-    var other$proxy1 = this.cN;
+$p.eb = (function() {
+  if ((this.cS === 0)) {
+    var p$proxy1 = this.cQ;
+    var other$proxy1 = this.cP;
     var maxDim = ((p$proxy1 > other$proxy1) ? p$proxy1 : other$proxy1);
     if ((maxDim <= 0)) {
       return 1;
@@ -7941,96 +7975,103 @@ $p.ec = (function() {
       return ((1 + $doubleToInt(((+Math.log(p$proxy2)) / (+Math.log(2.0))))) | 0);
     }
   } else {
-    return this.cQ;
+    return this.cS;
   }
 });
-$p.d7 = (function() {
-  return (((this.aE.length | 0) > 0) ? this.aE : (this.aF ? [this.cp] : [this.a7.dJ]));
+$p.d9 = (function() {
+  return (((this.aE.length | 0) > 0) ? this.aE : (this.aF ? [this.cn] : [this.a7.eL]));
 });
-$p.gS = (function() {
-  return ((((this.aF && ((this.dR.length | 0) === 0)) && ((this.bA.length | 0) === 0)) && (this.eU === null)) && (!this.eQ));
+$p.gY = (function() {
+  return ((((this.aF && ((this.dS.length | 0) === 0)) && ((this.bB.length | 0) === 0)) && (this.eV === null)) && (!this.eQ));
 });
 $p.fb = (function() {
-  return ((((this.gS() && ((this.cT === 0) || (this.cT === this.aH))) && ((this.cS === 0) || (this.cS === this.aG))) && ((this.aE.length | 0) <= 1)) && (this.d7()[0] === this.cq));
+  return ((((this.gY() && ((this.cV === 0) || (this.cV === this.aH))) && ((this.cU === 0) || (this.cU === this.aG))) && ((this.aE.length | 0) <= 1)) && (this.d9()[0] === this.co));
 });
-$p.lE = (function() {
+$p.lQ = (function() {
   return (this.aF && (!this.fb()));
 });
-$p.nf = (function() {
-  return (this.d7().length | 0);
+$p.nr = (function() {
+  return (this.d9().length | 0);
 });
-$p.gX = (function() {
+$p.h3 = (function() {
   var TextureViewBundle_this = this.C[0];
   return TextureViewBundle_this.aj[0];
 });
-$p.mH = (function() {
+$p.mT = (function() {
   var TextureViewBundle_this = this.C[1];
   return TextureViewBundle_this.aj[0];
 });
-$p.jY = (function() {
-  return this.dM;
+$p.k9 = (function() {
+  return this.dN;
 });
-$p.mW = (function() {
-  return this.cR;
+$p.n8 = (function() {
+  return this.cT;
 });
-$p.km = (function(index) {
+$p.kw = (function(index) {
   return this.eS[index];
 });
-$p.ne = (function() {
+$p.nq = (function() {
   var t = this.am[0];
   this.am[0] = this.am[1];
   this.am[1] = t;
   var sv = this.C[0];
   this.C[0] = this.C[1];
   this.C[1] = sv;
-  this.fn();
+  this.fp();
 });
-$p.fn = (function() {
-  this.dL = ((1 + this.dL) | 0);
+$p.fp = (function() {
+  this.dM = ((1 + this.dM) | 0);
 });
-$p.lx = (function() {
-  if ((this.eR && (!this.cP))) {
+$p.kE = (function(name, value) {
+  var bindings = this.eU;
+  if (((!(!(!(!(!bindings.hasOwnProperty(name)))))) || (!$p_Ltrivalibs_graphics_painter_Panel__sameRuntimeValue__O__O__Z(this, bindings[name], value)))) {
+    bindings[name] = value;
+    this.dR = ((1 + this.dR) | 0);
+  }
+});
+$p.lJ = (function() {
+  if ((this.eR && (!this.cR))) {
     throw new $c_sjs_js_JavaScriptException(Error("Panel: a frozen panel keeps its depth only if it was sampled before freeze(). Bind binding(depth = true) before freezing.")).x;
   }
-  if (((!this.cP) && (this.c1 !== null))) {
-    this.cP = true;
+  if (((!this.cR) && (this.c2 !== null))) {
+    this.cR = true;
     $p_Ltrivalibs_graphics_painter_Panel__allocDepth__V(this);
   }
-  return ((this.cR !== null) ? this.cR : this.dM);
+  return ((this.cT !== null) ? this.cT : this.dN);
 });
-$p.ef = (function(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha) {
+$p.ee = (function(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha) {
   if (this.eR) {
     throw new $c_sjs_js_JavaScriptException(Error("Panel.set: the panel is frozen")).x;
   }
   var allocationBefore = $p_Ltrivalibs_graphics_painter_Panel__allocationKey__T(this);
   if ((width !== (void 0))) {
     var v = (width | 0);
-    this.cT = v;
+    this.cV = v;
   }
   if ((height !== (void 0))) {
     var v$1 = (height | 0);
-    this.cS = v$1;
+    this.cU = v$1;
   }
   if ((clearColor !== (void 0))) {
-    this.eN = ((clearColor === null) ? null : new $c_Ltrivalibs_graphics_math_cpu_Vec4(clearColor.dz, clearColor.dA, clearColor.dB, clearColor.dy));
+    this.eN = ((clearColor === null) ? null : new $c_Ltrivalibs_graphics_math_cpu_Vec4(clearColor.dB, clearColor.dC, clearColor.dD, clearColor.dA));
   }
   if ((depthTest !== (void 0))) {
     var v$2 = (!(!depthTest));
-    this.c0 = v$2;
+    this.c1 = v$2;
   }
   if ((multisample !== (void 0))) {
     var v$3 = (!(!multisample));
-    this.co = v$3;
+    this.cm = v$3;
   }
   if ((mips !== (void 0))) {
     if ((!(!mips))) {
-      this.cQ = 0;
+      this.cS = 0;
     }
   }
   if ((mipLevels !== (void 0))) {
     var v$5 = (mipLevels | 0);
     if ((v$5 > 0)) {
-      this.cQ = v$5;
+      this.cS = v$5;
     }
   }
   var x$1 = ((formats === (void 0)) ? $p_Ltrivalibs_graphics_painter_Panel__alternative$proxy1$1__O__O(this, format) : formats);
@@ -8039,14 +8080,14 @@ $p.ef = (function(width, height, clearColor, depthTest, multisample, mipLevels, 
   }
   var x$2 = ((shapes === (void 0)) ? $p_Ltrivalibs_graphics_painter_Panel__alternative$proxy2$1__O__O(this, shape) : shapes);
   if ((x$2 !== (void 0))) {
-    this.dR = x$2;
+    this.dS = x$2;
   }
   var x$3 = ((layers === (void 0)) ? $p_Ltrivalibs_graphics_painter_Panel__alternative$proxy3$1__O__O(this, layer) : layers);
   if ((x$3 !== (void 0))) {
-    this.bA = x$3;
+    this.bB = x$3;
   }
   if ((sourceBlend !== (void 0))) {
-    this.eU = sourceBlend;
+    this.eV = sourceBlend;
   }
   if ((followSurface !== (void 0))) {
     var v$6 = (!(!followSurface));
@@ -8063,7 +8104,7 @@ $p.ef = (function(width, height, clearColor, depthTest, multisample, mipLevels, 
   if ((source !== (void 0))) {
     if ((source === null)) {
       if ((this.aF && ((this.aE.length | 0) === 0))) {
-        this.aE = [this.cp];
+        this.aE = [this.cn];
       }
       this.aF = false;
     } else {
@@ -8077,7 +8118,7 @@ $p.ef = (function(width, height, clearColor, depthTest, multisample, mipLevels, 
     throw new $c_sjs_js_JavaScriptException(Error("Panel: MRT (multiple formats) cannot have a source. Bind the source panel as a texture of the MRT shapes instead.")).x;
   }
   if (($p_Ltrivalibs_graphics_painter_Panel__allocationKey__T(this) !== allocationBefore)) {
-    this.dO = true;
+    this.dP = true;
   }
   if ((source !== (void 0))) {
     if ((source === null)) {
@@ -8086,26 +8127,26 @@ $p.ef = (function(width, height, clearColor, depthTest, multisample, mipLevels, 
       $p_Ltrivalibs_graphics_painter_Panel__uploadSource__sjs_js_Object__V(this, source);
     }
   }
-  if (this.gS()) {
-    this.gH(0, 0);
+  if (this.gY()) {
+    this.gN(0, 0);
     if ((!this.fb())) {
-      this.a7.kr(this);
+      this.a7.kB(this);
     }
   }
   return this;
 });
-$p.gH = (function(surfaceW, surfaceH) {
+$p.gN = (function(surfaceW, surfaceH) {
   var useSource = (this.aF && (!this.eQ));
-  var w = ((this.cT > 0) ? this.cT : (useSource ? this.aH : surfaceW));
-  var h = ((this.cS > 0) ? this.cS : (useSource ? this.aG : surfaceH));
+  var w = ((this.cV > 0) ? this.cV : (useSource ? this.aH : surfaceW));
+  var h = ((this.cU > 0) ? this.cU : (useSource ? this.aG : surfaceH));
   var direct = this.fb();
-  if ((this.bB && ((!direct) || $p_Ltrivalibs_graphics_painter_Panel__allocationStale__I__I__Z(this, w, h)))) {
+  if ((this.bC && ((!direct) || $p_Ltrivalibs_graphics_painter_Panel__allocationStale__I__I__Z(this, w, h)))) {
     $p_Ltrivalibs_graphics_painter_Panel__adoptSlot0AsSource__V(this);
   }
   if ($p_Ltrivalibs_graphics_painter_Panel__allocationStale__I__I__Z(this, w, h)) {
     $p_Ltrivalibs_graphics_painter_Panel__reallocate__I__I__V(this, w, h);
   }
-  if (((direct && (!this.bB)) && (this.bg !== null))) {
+  if (((direct && (!this.bC)) && (this.bg !== null))) {
     $p_Ltrivalibs_graphics_painter_Panel__restoreSourceToSlot0__V(this);
   }
 });
@@ -8114,14 +8155,14 @@ var $d_Ltrivalibs_graphics_painter_Panel = new $TypeData().i($c_Ltrivalibs_graph
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_PanelBinding(panel, index, mipLevel, depth) {
-  this.c2 = null;
-  this.dT = 0;
-  this.dU = 0;
-  this.eW = false;
-  this.c2 = panel;
-  this.dT = index;
-  this.dU = mipLevel;
-  this.eW = depth;
+  this.bh = null;
+  this.cp = 0;
+  this.cq = 0;
+  this.cW = false;
+  this.bh = panel;
+  this.cp = index;
+  this.cq = mipLevel;
+  this.cW = depth;
 }
 $p = $c_Ltrivalibs_graphics_painter_PanelBinding.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_PanelBinding;
@@ -8152,22 +8193,22 @@ function $p_Ltrivalibs_graphics_painter_Shade__slotNames__sjs_js_Dictionary__sjs
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_Shade(id, shaderModule, vertexBufferLayout, valueBindGroupLayout, panelBindGroupLayout, pipelineLayout, isLayer, uniformIndices, panelIndices) {
-  this.iR = 0;
+  this.j1 = 0;
   this.eX = null;
-  this.gb = null;
-  this.ga = null;
-  this.cU = null;
-  this.iS = null;
+  this.gh = null;
+  this.gg = null;
+  this.dU = null;
+  this.j2 = null;
   this.eY = null;
-  this.dV = null;
-  this.iR = id;
+  this.gf = null;
+  this.j1 = id;
   this.eX = shaderModule;
-  this.gb = vertexBufferLayout;
-  this.ga = valueBindGroupLayout;
-  this.cU = panelBindGroupLayout;
-  this.iS = pipelineLayout;
+  this.gh = vertexBufferLayout;
+  this.gg = valueBindGroupLayout;
+  this.dU = panelBindGroupLayout;
+  this.j2 = pipelineLayout;
   this.eY = $p_Ltrivalibs_graphics_painter_Shade__slotNames__sjs_js_Dictionary__sjs_js_Array(this, uniformIndices);
-  this.dV = $p_Ltrivalibs_graphics_painter_Shade__slotNames__sjs_js_Dictionary__sjs_js_Array(this, panelIndices);
+  this.gf = $p_Ltrivalibs_graphics_painter_Shade__slotNames__sjs_js_Dictionary__sjs_js_Array(this, panelIndices);
 }
 $p = $c_Ltrivalibs_graphics_painter_Shade.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_Shade;
@@ -8181,11 +8222,11 @@ var $d_Ltrivalibs_graphics_painter_Shade = new $TypeData().i($c_Ltrivalibs_graph
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_TextureViewBundle(perMip, sampling) {
   this.aj = null;
-  this.gh = null;
-  this.gg = null;
+  this.gn = null;
+  this.gm = null;
   this.aj = perMip;
-  this.gh = sampling;
-  this.gg = null;
+  this.gn = sampling;
+  this.gm = null;
 }
 $p = $c_Ltrivalibs_graphics_painter_TextureViewBundle.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_TextureViewBundle;
@@ -8205,13 +8246,13 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_WebGPU$;
 function $h_Ltrivalibs_graphics_painter_WebGPU$() {
 }
 $h_Ltrivalibs_graphics_painter_WebGPU$.prototype = $p;
-$p.ka = (function() {
+$p.kl = (function() {
   return (((typeof navigator) === "undefined") ? (void 0) : navigator.gpu);
 });
-$p.lY = (function(canvas) {
+$p.ma = (function(canvas) {
   return canvas.getContext("webgpu");
 });
-$p.mT = (function(gpu, powerPreference, forceFallbackAdapter, requireAdapter, logAdapter) {
+$p.n5 = (function(gpu, powerPreference, forceFallbackAdapter, requireAdapter, logAdapter) {
   var options = ({});
   if ((powerPreference !== (void 0))) {
     options.powerPreference = powerPreference;
@@ -8229,20 +8270,20 @@ $p.mT = (function(gpu, powerPreference, forceFallbackAdapter, requireAdapter, lo
   }));
   var f$proxy1 = new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((adapter$2) => {
     if (logAdapter) {
-      var s = ("WebGPU adapter: " + this.jZ(adapter$2.info));
+      var s = ("WebGPU adapter: " + this.ka(adapter$2.info));
       console.log(s);
     }
     if ((requireAdapter !== (void 0))) {
       if ((!(!(!requireAdapter(adapter$2.info))))) {
-        var message$proxy1 = ("WebGPU adapter rejected by requireAdapter: " + this.jZ(adapter$2.info));
+        var message$proxy1 = ("WebGPU adapter rejected by requireAdapter: " + this.ka(adapter$2.info));
         throw new $c_sjs_js_JavaScriptException(Error(message$proxy1)).x;
       }
     }
     return adapter$2;
   }));
-  return promise$proxy2.then($m_sjs_js_Any$().d8(f$proxy1));
+  return promise$proxy2.then($m_sjs_js_Any$().da(f$proxy1));
 });
-$p.mU = (function(adapter, requiredFeatures, requiredLimits) {
+$p.n6 = (function(adapter, requiredFeatures, requiredLimits) {
   var descriptor = ({});
   if ((requiredFeatures !== (void 0))) {
     descriptor.requiredFeatures = requiredFeatures;
@@ -8252,7 +8293,7 @@ $p.mU = (function(adapter, requiredFeatures, requiredLimits) {
   }
   return adapter.requestDevice(descriptor);
 });
-$p.jZ = (function(info) {
+$p.ka = (function(info) {
   return ((info === (void 0)) ? "(no adapter info)" : ((((((info.vendor + " / ") + info.architecture) + " / ") + info.device) + " / ") + info.description));
 });
 var $d_Ltrivalibs_graphics_painter_WebGPU$ = new $TypeData().i($c_Ltrivalibs_graphics_painter_WebGPU$, "trivalibs.graphics.painter.WebGPU$", ({
@@ -8274,10 +8315,10 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_pixels$package$PixelData$;
 function $h_Ltrivalibs_graphics_painter_pixels$package$PixelData$() {
 }
 $h_Ltrivalibs_graphics_painter_pixels$package$PixelData$.prototype = $p;
-$p.me = (function(data) {
+$p.mq = (function(data) {
   return (data.length | 0);
 });
-$p.mj = (function(format, data) {
+$p.mv = (function(format, data) {
   return ((format === "rgba8unorm") ? (!(!(data instanceof Uint8Array))) : ((format === "rgba32float") ? (!(!(data instanceof Float32Array))) : (((typeof Float16Array) !== "undefined") && (!(!(data instanceof Float16Array))))));
 });
 var $d_Ltrivalibs_graphics_painter_pixels$package$PixelData$ = new $TypeData().i($c_Ltrivalibs_graphics_painter_pixels$package$PixelData$, "trivalibs.graphics.painter.pixels$package$PixelData$", ({
@@ -8292,12 +8333,12 @@ function $m_Ltrivalibs_graphics_painter_pixels$package$PixelData$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$() {
-  this.kN = null;
-  this.kL = null;
-  this.kM = null;
-  this.kN = "rgba8unorm";
-  this.kL = "rgba16float";
-  this.kM = "rgba32float";
+  this.kZ = null;
+  this.kX = null;
+  this.kY = null;
+  this.kZ = "rgba8unorm";
+  this.kX = "rgba16float";
+  this.kY = "rgba32float";
 }
 $p = $c_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$;
@@ -8305,7 +8346,7 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$;
 function $h_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$() {
 }
 $h_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$.prototype = $p;
-$p.jT = (function(f) {
+$p.k4 = (function(f) {
   return ((f === "rgba8unorm") ? 4 : ((f === "rgba16float") ? 8 : ((f === "rgba32float") ? 16 : 0)));
 });
 var $d_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$ = new $TypeData().i($c_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$, "trivalibs.graphics.painter.pixels$package$PixelFormat$", ({
@@ -8327,11 +8368,11 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_pixels$package$PixelTarget$;
 function $h_Ltrivalibs_graphics_painter_pixels$package$PixelTarget$() {
 }
 $h_Ltrivalibs_graphics_painter_pixels$package$PixelTarget$.prototype = $p;
-$p.nq = (function(target, where) {
+$p.nC = (function(target, where) {
   var width = (target.width | 0);
   var height = (target.height | 0);
   var format = target.format;
-  if (($m_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$().jT(format) === 0)) {
+  if (($m_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$().k4(format) === 0)) {
     var message$proxy3 = (((where + ": unsupported pixel target format '") + format) + "'; use rgba8unorm, rgba16float or rgba32float");
     throw new $c_sjs_js_JavaScriptException(Error(message$proxy3)).x;
   }
@@ -8347,11 +8388,11 @@ $p.nq = (function(target, where) {
     }
   } else {
     var data = target.data;
-    if (((data === (void 0)) || (!$m_Ltrivalibs_graphics_painter_pixels$package$PixelData$().mj(format, data)))) {
+    if (((data === (void 0)) || (!$m_Ltrivalibs_graphics_painter_pixels$package$PixelData$().mv(format, data)))) {
       var message$proxy6 = (((where + ": PixelImage.data must be the array type of '") + format) + "' (Uint8Array / Float16Array / Float32Array)");
       throw new $c_sjs_js_JavaScriptException(Error(message$proxy6)).x;
     }
-    var length = $m_Ltrivalibs_graphics_painter_pixels$package$PixelData$().me(data);
+    var length = $m_Ltrivalibs_graphics_painter_pixels$package$PixelData$().mq(data);
     if ((length !== (Math.imul(width, height) << 2))) {
       var message$proxy7 = ((((where + ": PixelImage.data length ") + length) + " is not width \u00b7 height \u00b7 4 = ") + (Math.imul(width, height) << 2));
       throw new $c_sjs_js_JavaScriptException(Error(message$proxy7)).x;
@@ -8381,15 +8422,15 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_sources$package$TextureSource$;
 function $h_Ltrivalibs_graphics_painter_sources$package$TextureSource$() {
 }
 $h_Ltrivalibs_graphics_painter_sources$package$TextureSource$.prototype = $p;
-$p.kh = (function(source) {
+$p.kr = (function(source) {
   return ((!(!("data" in source))) && (!(!("format" in source))));
 });
-$p.kC = (function(queue, source, texture, width, height, flipY, premultipliedAlpha) {
-  if (this.kh(source)) {
+$p.kO = (function(queue, source, texture, width, height, flipY, premultipliedAlpha) {
+  if (this.kr(source)) {
     var data = source.data;
     var $x_1 = data.buffer;
     var value = (data.byteOffset | 0);
-    var value$1 = Math.imul(width, $m_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$().jT(source.format));
+    var value$1 = Math.imul(width, $m_Ltrivalibs_graphics_painter_pixels$package$PixelFormat$().k4(source.format));
     queue.writeTexture(({
       "texture": texture
     }), $x_1, ({
@@ -8425,14 +8466,14 @@ function $m_Ltrivalibs_graphics_painter_sources$package$TextureSource$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController(cam, in$1, sensitivity, speed) {
-  this.iX = null;
+  this.j8 = null;
   this.V = null;
-  this.gi = 0.0;
-  this.iY = 0.0;
-  this.iX = cam;
+  this.go = 0.0;
+  this.j9 = 0.0;
+  this.j8 = cam;
   this.V = in$1;
-  this.gi = sensitivity;
-  this.iY = speed;
+  this.go = sensitivity;
+  this.j9 = speed;
 }
 $p = $c_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController;
@@ -8440,13 +8481,13 @@ $p.constructor = $c_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController;
 function $h_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController() {
 }
 $h_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController.prototype = $p;
-$p.cx = (function(tpf) {
-  var dist = ((this.iY * tpf) / 1000.0);
+$p.cz = (function(tpf) {
+  var dist = ((this.j9 * tpf) / 1000.0);
   var forward = 0.0;
-  if (((this.V.a9.aP("KeyW") || this.V.a9.aP("ArrowUp")) || (this.V.gt.cu && (this.V.a9.kp() === 1)))) {
+  if (((this.V.a9.aP("KeyW") || this.V.a9.aP("ArrowUp")) || (this.V.gz.cu && (this.V.a9.kz() === 1)))) {
     forward = (forward + dist);
   }
-  if ((((this.V.a9.aP("KeyS") || this.V.a9.aP("ArrowDown")) || this.V.a9.mb(2)) || (this.V.a9.kp() >= 2))) {
+  if ((((this.V.a9.aP("KeyS") || this.V.a9.aP("ArrowDown")) || this.V.a9.mn(2)) || (this.V.a9.kz() >= 2))) {
     forward = (forward - dist);
   }
   var left = 0.0;
@@ -8463,30 +8504,30 @@ $p.cx = (function(tpf) {
   if ((this.V.a9.aP("ShiftLeft") || this.V.a9.aP("ShiftRight"))) {
     up = (up - dist);
   }
-  var drag = this.V.gs.lw();
-  var deltaH = (((+drag.T()) * this.gi) / 1000.0);
-  var deltaV = (((+drag.W()) * this.gi) / 1000.0);
-  this.iX.mo(forward, left, up, deltaH, deltaV);
+  var drag = this.V.gy.lI();
+  var deltaH = (((+drag.T()) * this.go) / 1000.0);
+  var deltaV = (((+drag.W()) * this.go) / 1000.0);
+  this.j8.mA(forward, left, up, deltaH, deltaV);
 });
 var $d_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController = new $TypeData().i($c_Ltrivalibs_graphics_scene_BasicFirstPersonCameraController, "trivalibs.graphics.scene.BasicFirstPersonCameraController", ({
   dx: 1
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_scene_PerspectiveCamera(fov, aspect, near, far, rotH, rotV, pos, proj) {
-  this.bC = 0.0;
-  this.cr = 0.0;
-  this.cW = 0.0;
-  this.cV = 0.0;
-  this.an = 0.0;
   this.bD = 0.0;
+  this.cr = 0.0;
+  this.cY = 0.0;
+  this.cX = 0.0;
+  this.an = 0.0;
+  this.bE = 0.0;
   this.K = null;
   this.f0 = null;
-  this.bC = fov;
+  this.bD = fov;
   this.cr = aspect;
-  this.cW = near;
-  this.cV = far;
+  this.cY = near;
+  this.cX = far;
   this.an = rotH;
-  this.bD = rotV;
+  this.bE = rotV;
   this.K = pos;
   this.f0 = proj;
 }
@@ -8496,29 +8537,29 @@ $p.constructor = $c_Ltrivalibs_graphics_scene_PerspectiveCamera;
 function $h_Ltrivalibs_graphics_scene_PerspectiveCamera() {
 }
 $h_Ltrivalibs_graphics_scene_PerspectiveCamera.prototype = $p;
-$p.gQ = (function(fov, aspect, near, far, rotH, rotV, pos) {
-  var needsProj = ((((fov !== this.bC) || (aspect !== this.cr)) || (near !== this.cW)) || (far !== this.cV));
-  this.bC = fov;
+$p.gW = (function(fov, aspect, near, far, rotH, rotV, pos) {
+  var needsProj = ((((fov !== this.bD) || (aspect !== this.cr)) || (near !== this.cY)) || (far !== this.cX));
+  this.bD = fov;
   this.cr = aspect;
-  this.cW = near;
-  this.cV = far;
+  this.cY = near;
+  this.cX = far;
   if ((rotH !== this.an)) {
-    this.an = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().h0(rotH);
+    this.an = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().h6(rotH);
   }
-  if ((rotV !== this.bD)) {
-    this.bD = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().gY(rotV);
+  if ((rotV !== this.bE)) {
+    this.bE = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().h4(rotV);
   }
   this.K = pos;
   if (needsProj) {
-    this.f0 = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__perspective__D__D__D__D__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().gZ(this.bC, this.cr), aspect, near, far);
+    this.f0 = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__perspective__D__D__D__D__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().h5(this.bD, this.cr), aspect, near, far);
   }
 });
-$p.mo = (function(forward, left, up, deltaH, deltaV) {
+$p.mA = (function(forward, left, up, deltaH, deltaV) {
   if ((deltaH !== 0.0)) {
-    this.an = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().h0((this.an + deltaH));
+    this.an = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().h6((this.an + deltaH));
   }
   if ((deltaV !== 0.0)) {
-    this.bD = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().gY((this.bD + deltaV));
+    this.bE = $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().h4((this.bE + deltaV));
   }
   if ((up !== 0.0)) {
     this.K = new $c_Ltrivalibs_graphics_math_cpu_Vec3(this.K.j, (this.K.n + up), this.K.k);
@@ -8570,13 +8611,13 @@ $p.mo = (function(forward, left, up, deltaH, deltaV) {
     this.K = new $c_Ltrivalibs_graphics_math_cpu_Vec3((v$1.j + x$9), (v$1.n + y$7), (v$1.k + z$9));
   }
 });
-$p.nn = (function() {
-  return new $c_Ltrivalibs_graphics_scene_Transform(this.K, $f_Ltrivalibs_graphics_math_cpu_QuatImmutableOps__quatMul__O__Ltrivalibs_graphics_math_Vec4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fQuatImmutableOps\uff3fQuat$(), $m_Ltrivalibs_graphics_math_cpu_Quat$().k9(this.an), $m_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fVec4Mutable\uff3fQuat$(), $m_Ltrivalibs_graphics_math_cpu_Quat$().lV(this.bD)), new $c_Ltrivalibs_graphics_math_cpu_Vec3(1.0, 1.0, 1.0));
+$p.nz = (function() {
+  return new $c_Ltrivalibs_graphics_scene_Transform(this.K, $f_Ltrivalibs_graphics_math_cpu_QuatImmutableOps__quatMul__O__Ltrivalibs_graphics_math_Vec4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fQuatImmutableOps\uff3fQuat$(), $m_Ltrivalibs_graphics_math_cpu_Quat$().kk(this.an), $m_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fVec4Mutable\uff3fQuat$(), $m_Ltrivalibs_graphics_math_cpu_Quat$().m7(this.bE)), new $c_Ltrivalibs_graphics_math_cpu_Vec3(1.0, 1.0, 1.0));
 });
-$p.kE = (function() {
+$p.kQ = (function() {
   var $x_1 = $m_Ltrivalibs_graphics_math_cpu_Mat4$();
-  var t = this.nn();
-  return $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__inverse__O__Ltrivalibs_graphics_math_Mat4Base__O($x_1, $m_Ltrivalibs_graphics_math_cpu_Mat4$().lW(t.j1, t.iZ, t.j0), $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$());
+  var t = this.nz();
+  return $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__inverse__O__Ltrivalibs_graphics_math_Mat4Base__O($x_1, $m_Ltrivalibs_graphics_math_cpu_Mat4$().m8(t.jc, t.ja, t.jb), $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$());
 });
 var $d_Ltrivalibs_graphics_scene_PerspectiveCamera = new $TypeData().i($c_Ltrivalibs_graphics_scene_PerspectiveCamera, "trivalibs.graphics.scene.PerspectiveCamera", ({
   dy: 1
@@ -8590,21 +8631,21 @@ $p.constructor = $c_Ltrivalibs_graphics_scene_PerspectiveCamera$;
 function $h_Ltrivalibs_graphics_scene_PerspectiveCamera$() {
 }
 $h_Ltrivalibs_graphics_scene_PerspectiveCamera$.prototype = $p;
-$p.h0 = (function(a) {
+$p.h6 = (function(a) {
   var r = (a % 6.283185307179586);
   return ((r < 0.0) ? (r + 6.283185307179586) : r);
 });
-$p.gY = (function(a) {
+$p.h4 = (function(a) {
   return ((a < (-1.5707963267948966)) ? (-1.5707963267948966) : ((a > 1.5707963267948966) ? 1.5707963267948966 : a));
 });
-$p.gZ = (function(fov, aspect) {
+$p.h5 = (function(fov, aspect) {
   var p$proxy5 = (0.5 * fov);
   var p$proxy6 = ((+Math.tan(p$proxy5)) / (+Math.min(aspect, 1.0)));
   return (2.0 * (+Math.atan(p$proxy6)));
 });
-$p.kX = (function(fov, aspect, near, far, rotH, rotV, pos) {
-  var proj = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__perspective__D__D__D__D__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), this.gZ(fov, aspect), aspect, near, far);
-  return new $c_Ltrivalibs_graphics_scene_PerspectiveCamera(fov, aspect, near, far, this.h0(rotH), this.gY(rotV), pos, proj);
+$p.l9 = (function(fov, aspect, near, far, rotH, rotV, pos) {
+  var proj = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__perspective__D__D__D__D__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), this.h5(fov, aspect), aspect, near, far);
+  return new $c_Ltrivalibs_graphics_scene_PerspectiveCamera(fov, aspect, near, far, this.h6(rotH), this.h4(rotV), pos, proj);
 });
 var $d_Ltrivalibs_graphics_scene_PerspectiveCamera$ = new $TypeData().i($c_Ltrivalibs_graphics_scene_PerspectiveCamera$, "trivalibs.graphics.scene.PerspectiveCamera$", ({
   dz: 1
@@ -8618,12 +8659,12 @@ function $m_Ltrivalibs_graphics_scene_PerspectiveCamera$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_scene_Transform(translation, rotation, scale) {
-  this.j1 = null;
-  this.iZ = null;
-  this.j0 = null;
-  this.j1 = translation;
-  this.iZ = rotation;
-  this.j0 = scale;
+  this.jc = null;
+  this.ja = null;
+  this.jb = null;
+  this.jc = translation;
+  this.ja = rotation;
+  this.jb = scale;
 }
 $p = $c_Ltrivalibs_graphics_scene_Transform.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_scene_Transform;
@@ -8636,9 +8677,9 @@ var $d_Ltrivalibs_graphics_scene_Transform = new $TypeData().i($c_Ltrivalibs_gra
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_SchemaBuiltins() {
-  this.cX = null;
+  this.cZ = null;
   this.f1 = null;
-  this.cX = [];
+  this.cZ = [];
   this.f1 = [];
 }
 $p = $c_Ltrivalibs_graphics_shader_SchemaBuiltins.prototype = new $h_O();
@@ -8647,8 +8688,8 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_SchemaBuiltins;
 function $h_Ltrivalibs_graphics_shader_SchemaBuiltins() {
 }
 $h_Ltrivalibs_graphics_shader_SchemaBuiltins.prototype = $p;
-$p.e8 = (function(name, tpe) {
-  this.cX.push(name);
+$p.e7 = (function(name, tpe) {
+  this.cZ.push(name);
   this.f1.push(tpe);
   return this;
 });
@@ -8659,10 +8700,10 @@ var $d_Ltrivalibs_graphics_shader_SchemaBuiltins = new $TypeData().i($c_Ltrivali
 function $c_Ltrivalibs_graphics_shader_SchemaFields() {
   this.a2 = null;
   this.c3 = null;
-  this.dX = null;
+  this.dW = null;
   this.a2 = [];
   this.c3 = [];
-  this.dX = [];
+  this.dW = [];
 }
 $p = $c_Ltrivalibs_graphics_shader_SchemaFields.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_SchemaFields;
@@ -8673,7 +8714,7 @@ $h_Ltrivalibs_graphics_shader_SchemaFields.prototype = $p;
 $p.b = (function(name, tpe, vis) {
   this.a2.push(name);
   this.c3.push(tpe);
-  this.dX.push(vis);
+  this.dW.push(vis);
   return this;
 });
 var $d_Ltrivalibs_graphics_shader_SchemaFields = new $TypeData().i($c_Ltrivalibs_graphics_shader_SchemaFields, "trivalibs.graphics.shader.SchemaFields", ({
@@ -8682,19 +8723,19 @@ var $d_Ltrivalibs_graphics_shader_SchemaFields = new $TypeData().i($c_Ltrivalibs
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_SchemaFields$() {
   this.c4 = null;
-  this.j4 = null;
-  this.j2 = null;
+  this.jf = null;
+  this.jd = null;
   this.aK = null;
-  this.j3 = null;
+  this.je = null;
   this.Q = null;
   this.aJ = null;
   this.aI = null;
   $n_Ltrivalibs_graphics_shader_SchemaFields$ = this;
-  this.c4 = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins().e8("vertexIndex", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given\uff3fBuiltinType\uff3fBuiltinVertexIndex$()).e8("instanceIndex", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinInstanceIndex$given\uff3fBuiltinType\uff3fBuiltinInstanceIndex$());
-  this.j4 = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins().e8("position", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinPosition$given\uff3fBuiltinType\uff3fBuiltinPosition$());
-  this.j2 = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins().e8("frontFacing", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinFrontFacing$given\uff3fBuiltinType\uff3fBuiltinFrontFacing$());
-  this.aK = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins().e8("vertex_index", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given\uff3fBuiltinType\uff3fBuiltinVertexIndex$());
-  this.j3 = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins();
+  this.c4 = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins().e7("vertexIndex", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given\uff3fBuiltinType\uff3fBuiltinVertexIndex$()).e7("instanceIndex", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinInstanceIndex$given\uff3fBuiltinType\uff3fBuiltinInstanceIndex$());
+  this.jf = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins().e7("position", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinPosition$given\uff3fBuiltinType\uff3fBuiltinPosition$());
+  this.jd = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins().e7("frontFacing", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinFrontFacing$given\uff3fBuiltinType\uff3fBuiltinFrontFacing$());
+  this.aK = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins().e7("vertex_index", $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given\uff3fBuiltinType\uff3fBuiltinVertexIndex$());
+  this.je = new $c_Ltrivalibs_graphics_shader_SchemaBuiltins();
   this.Q = new $c_Ltrivalibs_graphics_shader_SchemaFields().b("color", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec4$(), 0);
   this.aJ = new $c_Ltrivalibs_graphics_shader_SchemaFields().b("uv", $m_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec2$(), 0);
   this.aI = new $c_Ltrivalibs_graphics_shader_SchemaFields();
@@ -8731,9 +8772,9 @@ var $d_Ltrivalibs_graphics_shader_dsl_AssignTarget = new $TypeData().i($c_Ltriva
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_dsl_FnRegistry() {
-  this.gj = null;
+  this.gp = null;
   this.D = null;
-  this.gj = ({});
+  this.gp = ({});
   this.D = [];
 }
 $p = $c_Ltrivalibs_graphics_shader_dsl_FnRegistry.prototype = new $h_O();
@@ -8742,14 +8783,14 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_FnRegistry;
 function $h_Ltrivalibs_graphics_shader_dsl_FnRegistry() {
 }
 $h_Ltrivalibs_graphics_shader_dsl_FnRegistry.prototype = $p;
-$p.kD = (function(d) {
-  if ((!(!(!(!(!this.gj.hasOwnProperty(d.ak))))))) {
-    this.gj[d.ak] = true;
-    var array = d.cZ;
+$p.kP = (function(d) {
+  if ((!(!(!(!(!this.gp.hasOwnProperty(d.ak))))))) {
+    this.gp[d.ak] = true;
+    var array = d.d1;
     var len = (array.length | 0);
     var i = 0;
     while ((i < len)) {
-      this.kD(array[i]);
+      this.kP(array[i]);
       i = ((1 + i) | 0);
     }
     this.D.push(d);
@@ -8769,10 +8810,10 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_FnRegistry$;
 function $h_Ltrivalibs_graphics_shader_dsl_FnRegistry$() {
 }
 $h_Ltrivalibs_graphics_shader_dsl_FnRegistry$.prototype = $p;
-$p.kB = (function(d) {
+$p.kM = (function(d) {
   var r = this.h;
   if ((r !== null)) {
-    r.kD(d);
+    r.kP(d);
   }
 });
 var $d_Ltrivalibs_graphics_shader_dsl_FnRegistry$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_dsl_FnRegistry$, "trivalibs.graphics.shader.dsl.FnRegistry$", ({
@@ -8790,13 +8831,13 @@ function $c_Ltrivalibs_graphics_shader_dsl_FragmentCtx(in$1, out, bindings, text
   this.E = null;
   this.R = null;
   this.s = null;
-  this.kO = null;
-  this.cY = null;
+  this.l0 = null;
+  this.d0 = null;
   this.E = in$1;
   this.R = out;
   this.s = bindings;
-  this.kO = textures;
-  this.cY = ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "in.position"));
+  this.l0 = textures;
+  this.d0 = ($m_Ltrivalibs_graphics_math_gpu_expr$package$(), $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), "in.position"));
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
 }
 $p = $c_Ltrivalibs_graphics_shader_dsl_FragmentCtx.prototype = new $h_O();
@@ -8809,28 +8850,28 @@ var $d_Ltrivalibs_graphics_shader_dsl_FragmentCtx = new $TypeData().i($c_Ltrival
   dL: 1
 }));
 function $p_Ltrivalibs_graphics_shader_dsl_LayerProgram__fnRec__Ltrivalibs_graphics_shader_dsl_WgslFnData__V($thiz, data) {
-  if ((!(!(!(!(!$thiz.gk.hasOwnProperty(data.ak))))))) {
-    var dict = $thiz.gk;
+  if ((!(!(!(!(!$thiz.gq.hasOwnProperty(data.ak))))))) {
+    var dict = $thiz.gq;
     var key = data.ak;
     dict[key] = true;
-    var array = data.cZ;
+    var array = data.d1;
     var len = (array.length | 0);
     var i = 0;
     while ((i < len)) {
       $p_Ltrivalibs_graphics_shader_dsl_LayerProgram__fnRec__Ltrivalibs_graphics_shader_dsl_WgslFnData__V($thiz, array[i]);
       i = ((1 + i) | 0);
     }
-    $thiz.gl.push(data.f2);
+    $thiz.gr.push(data.f2);
   }
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_dsl_LayerProgram() {
   this.I = null;
-  this.gl = null;
-  this.gk = null;
+  this.gr = null;
+  this.gq = null;
   this.I = "";
-  this.gl = [];
-  this.gk = ({});
+  this.gr = [];
+  this.gq = ({});
 }
 $p = $c_Ltrivalibs_graphics_shader_dsl_LayerProgram.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_LayerProgram;
@@ -8839,36 +8880,36 @@ function $h_Ltrivalibs_graphics_shader_dsl_LayerProgram() {
 }
 $h_Ltrivalibs_graphics_shader_dsl_LayerProgram.prototype = $p;
 $p.U = (function() {
-  return this.gl.join("\n\n");
+  return this.gr.join("\n\n");
 });
 var $d_Ltrivalibs_graphics_shader_dsl_LayerProgram = new $TypeData().i($c_Ltrivalibs_graphics_shader_dsl_LayerProgram, "trivalibs.graphics.shader.dsl.LayerProgram", ({
   dM: 1
 }));
 function $p_Ltrivalibs_graphics_shader_dsl_Program__fnRec__Ltrivalibs_graphics_shader_dsl_WgslFnData__V($thiz, data) {
-  if ((!(!(!(!(!$thiz.gm.hasOwnProperty(data.ak))))))) {
-    var dict = $thiz.gm;
+  if ((!(!(!(!(!$thiz.gs.hasOwnProperty(data.ak))))))) {
+    var dict = $thiz.gs;
     var key = data.ak;
     dict[key] = true;
-    var array = data.cZ;
+    var array = data.d1;
     var len = (array.length | 0);
     var i = 0;
     while ((i < len)) {
       $p_Ltrivalibs_graphics_shader_dsl_Program__fnRec__Ltrivalibs_graphics_shader_dsl_WgslFnData__V($thiz, array[i]);
       i = ((1 + i) | 0);
     }
-    $thiz.gn.push(data.f2);
+    $thiz.gt.push(data.f2);
   }
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_dsl_Program() {
   this.av = null;
   this.a8 = null;
-  this.gn = null;
-  this.gm = null;
+  this.gt = null;
+  this.gs = null;
   this.av = "";
   this.a8 = "";
-  this.gn = [];
-  this.gm = ({});
+  this.gt = [];
+  this.gs = ({});
 }
 $p = $c_Ltrivalibs_graphics_shader_dsl_Program.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_Program;
@@ -8877,19 +8918,19 @@ function $h_Ltrivalibs_graphics_shader_dsl_Program() {
 }
 $h_Ltrivalibs_graphics_shader_dsl_Program.prototype = $p;
 $p.U = (function() {
-  return this.gn.join("\n\n");
+  return this.gt.join("\n\n");
 });
 var $d_Ltrivalibs_graphics_shader_dsl_Program = new $TypeData().i($c_Ltrivalibs_graphics_shader_dsl_Program, "trivalibs.graphics.shader.dsl.Program", ({
   dN: 1
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_dsl_VertexCtx(in$1, out, bindings, textures) {
-  this.bh = null;
+  this.bi = null;
   this.aL = null;
-  this.dY = null;
-  this.bh = in$1;
+  this.dX = null;
+  this.bi = in$1;
   this.aL = out;
-  this.dY = bindings;
+  this.dX = bindings;
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
 }
@@ -8906,10 +8947,10 @@ var $d_Ltrivalibs_graphics_shader_dsl_VertexCtx = new $TypeData().i($c_Ltrivalib
 function $c_Ltrivalibs_graphics_shader_dsl_WgslFnData(name, src, deps) {
   this.ak = null;
   this.f2 = null;
-  this.cZ = null;
+  this.d1 = null;
   this.ak = name;
   this.f2 = src;
-  this.cZ = deps;
+  this.d1 = deps;
 }
 $p = $c_Ltrivalibs_graphics_shader_dsl_WgslFnData.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_WgslFnData;
@@ -8951,19 +8992,19 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$;
 function $h_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$() {
 }
 $h_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$.prototype = $p;
-$p.db = (function(fn, ds) {
+$p.dd = (function(fn, ds) {
   var seen = ({});
   var merged = [];
   var i = 0;
-  while ((i < (fn.cZ.length | 0))) {
-    var d = fn.cZ[i];
+  while ((i < (fn.d1.length | 0))) {
+    var d = fn.d1[i];
     if ((!(!(!(!(!seen.hasOwnProperty(d.ak))))))) {
       seen[d.ak] = true;
       merged.push(d);
     }
     i = ((1 + i) | 0);
   }
-  ds.k5(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((d$3) => {
+  ds.kg(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((d$3) => {
     if ((!(!(!(!(!seen.hasOwnProperty(d$3.ak))))))) {
       seen[d$3.ak] = true;
       merged.push(d$3);
@@ -8971,12 +9012,12 @@ $p.db = (function(fn, ds) {
   })));
   return new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData(fn.ak, fn.f2, merged);
 });
-$p.gC = (function(fn, a1, a2, a3, a4) {
-  $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().kB(fn);
+$p.gI = (function(fn, a1, a2, a3, a4) {
+  $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().kM(fn);
   return (((((((((fn.ak + "(") + a1) + ", ") + a2) + ", ") + a3) + ", ") + a4) + ")");
 });
 $p.f9 = (function(fn, a1, a2, a3, a4, a5) {
-  $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().kB(fn);
+  $m_Ltrivalibs_graphics_shader_dsl_FnRegistry$().kM(fn);
   return (((((((((((fn.ak + "(") + a1) + ", ") + a2) + ", ") + a3) + ", ") + a4) + ", ") + a5) + ")");
 });
 var $d_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$, "trivalibs.graphics.shader.dsl.fn$package$WgslFn$", ({
@@ -8998,7 +9039,7 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_layouts$;
 function $h_Ltrivalibs_graphics_shader_layouts$() {
 }
 $h_Ltrivalibs_graphics_shader_layouts$.prototype = $p;
-$p.ls = (function(device, bindGroupLayouts) {
+$p.lE = (function(device, bindGroupLayouts) {
   return device.createPipelineLayout(({
     "bindGroupLayouts": bindGroupLayouts
   }));
@@ -9022,31 +9063,31 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_lib_blur_Blur$;
 function $h_Ltrivalibs_graphics_shader_lib_blur_Blur$() {
 }
 $h_Ltrivalibs_graphics_shader_lib_blur_Blur$.prototype = $p;
-$p.lf = (function(tex, s, uv, radius, res) {
+$p.lr = (function(tex, s, uv, radius, res) {
   if ((res === null)) {
     var WgslFn$_this = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$();
-    var fn$proxy1 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().lh();
-    var s$proxy1 = WgslFn$_this.gC(fn$proxy1, tex, s, uv, radius);
+    var fn$proxy1 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().lt();
+    var s$proxy1 = WgslFn$_this.gI(fn$proxy1, tex, s, uv, radius);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), s$proxy1);
   } else {
     var WgslFn$_this$2 = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$();
-    var fn$proxy2 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().lg();
+    var fn$proxy2 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().ls();
     var s$proxy2 = WgslFn$_this$2.f9(fn$proxy2, tex, s, uv, res, radius);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), s$proxy2);
   }
 });
-$p.ng = (function(tex, s, uv, radius, res) {
+$p.ns = (function(tex, s, uv, radius, res) {
   if ((res === null)) {
     var WgslFn$_this = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$();
-    var fn$proxy3 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().ni();
-    var s$proxy3 = WgslFn$_this.gC(fn$proxy3, tex, s, uv, radius);
+    var fn$proxy3 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().nu();
+    var s$proxy3 = WgslFn$_this.gI(fn$proxy3, tex, s, uv, radius);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), s$proxy3);
   } else {
     var WgslFn$_this$2 = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$();
-    var fn$proxy4 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().nh();
+    var fn$proxy4 = $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$().nt();
     var s$proxy4 = WgslFn$_this$2.f9(fn$proxy4, tex, s, uv, res, radius);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), s$proxy4);
@@ -9064,16 +9105,16 @@ function $m_Ltrivalibs_graphics_shader_lib_blur_Blur$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$() {
-  this.ja = null;
-  this.jb = false;
-  this.j6 = null;
-  this.j9 = false;
-  this.jc = null;
-  this.jf = false;
-  this.j7 = null;
-  this.j8 = false;
-  this.jd = null;
-  this.je = false;
+  this.jl = null;
+  this.jm = false;
+  this.jh = null;
+  this.jk = false;
+  this.jn = null;
+  this.jq = false;
+  this.ji = null;
+  this.jj = false;
+  this.jo = null;
+  this.jp = false;
 }
 $p = $c_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$;
@@ -9081,40 +9122,40 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$;
 function $h_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$() {
 }
 $h_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$.prototype = $p;
-$p.lX = (function() {
-  if ((!this.jb)) {
-    this.ja = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_gaussian_9", "fn blur_gaussian_9(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, res: vec2<f32>, dir: vec2<f32>) -> vec4<f32> {\n  let off1 = vec2<f32>(1.3846153846) * dir / res;\n    let off2 = vec2<f32>(3.2307692308) * dir / res;\n    var color = textureSample(tex, s, uv) * 0.2270270270;\n    color += textureSample(tex, s, uv + off1) * 0.3162162162;\n    color += textureSample(tex, s, uv - off1) * 0.3162162162;\n    color += textureSample(tex, s, uv + off2) * 0.0702702703;\n    color += textureSample(tex, s, uv - off2) * 0.0702702703;\n    return color;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.jb = true;
+$p.m9 = (function() {
+  if ((!this.jm)) {
+    this.jl = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_gaussian_9", "fn blur_gaussian_9(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, res: vec2<f32>, dir: vec2<f32>) -> vec4<f32> {\n  let off1 = vec2<f32>(1.3846153846) * dir / res;\n    let off2 = vec2<f32>(3.2307692308) * dir / res;\n    var color = textureSample(tex, s, uv) * 0.2270270270;\n    color += textureSample(tex, s, uv + off1) * 0.3162162162;\n    color += textureSample(tex, s, uv - off1) * 0.3162162162;\n    color += textureSample(tex, s, uv + off2) * 0.0702702703;\n    color += textureSample(tex, s, uv - off2) * 0.0702702703;\n    return color;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.jm = true;
   }
-  return this.ja;
+  return this.jl;
 });
-$p.lg = (function() {
-  if ((!this.j9)) {
-    this.j6 = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_box_2d", "fn blur_box_2d(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, res: vec2<f32>, radius: f32) -> vec4<f32> {\n  let o = vec2<f32>(radius) / res;\n    var color = textureSample(tex, s, uv - o);\n    color += textureSample(tex, s, uv + vec2<f32>(o.x, -o.y));\n    color += textureSample(tex, s, uv + vec2<f32>(-o.x, o.y));\n    color += textureSample(tex, s, uv + o);\n    return color * 0.25;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.j9 = true;
+$p.ls = (function() {
+  if ((!this.jk)) {
+    this.jh = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_box_2d", "fn blur_box_2d(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, res: vec2<f32>, radius: f32) -> vec4<f32> {\n  let o = vec2<f32>(radius) / res;\n    var color = textureSample(tex, s, uv - o);\n    color += textureSample(tex, s, uv + vec2<f32>(o.x, -o.y));\n    color += textureSample(tex, s, uv + vec2<f32>(-o.x, o.y));\n    color += textureSample(tex, s, uv + o);\n    return color * 0.25;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.jk = true;
   }
-  return this.j6;
+  return this.jh;
 });
-$p.nh = (function() {
-  if ((!this.jf)) {
-    this.jc = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_tent_2d", "fn blur_tent_2d(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, res: vec2<f32>, radius: f32) -> vec4<f32> {\n  let o = vec2<f32>(radius) / res;\n    var color = textureSample(tex, s, uv) * 0.25;\n    color += (textureSample(tex, s, uv + vec2<f32>(0.0, o.y)) + textureSample(tex, s, uv + vec2<f32>(0.0, -o.y)) + textureSample(tex, s, uv + vec2<f32>(o.x, 0.0)) + textureSample(tex, s, uv + vec2<f32>(-o.x, 0.0))) * 0.125;\n    color += (textureSample(tex, s, uv + o) + textureSample(tex, s, uv + vec2<f32>(-o.x, o.y)) + textureSample(tex, s, uv + vec2<f32>(o.x, -o.y)) + textureSample(tex, s, uv - o)) * 0.0625;\n    return color;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.jf = true;
+$p.nt = (function() {
+  if ((!this.jq)) {
+    this.jn = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_tent_2d", "fn blur_tent_2d(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, res: vec2<f32>, radius: f32) -> vec4<f32> {\n  let o = vec2<f32>(radius) / res;\n    var color = textureSample(tex, s, uv) * 0.25;\n    color += (textureSample(tex, s, uv + vec2<f32>(0.0, o.y)) + textureSample(tex, s, uv + vec2<f32>(0.0, -o.y)) + textureSample(tex, s, uv + vec2<f32>(o.x, 0.0)) + textureSample(tex, s, uv + vec2<f32>(-o.x, 0.0))) * 0.125;\n    color += (textureSample(tex, s, uv + o) + textureSample(tex, s, uv + vec2<f32>(-o.x, o.y)) + textureSample(tex, s, uv + vec2<f32>(o.x, -o.y)) + textureSample(tex, s, uv - o)) * 0.0625;\n    return color;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.jq = true;
   }
-  return this.jc;
+  return this.jn;
 });
-$p.lh = (function() {
-  if ((!this.j8)) {
-    this.j7 = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_box_2d_auto", "fn blur_box_2d_auto(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, radius: f32) -> vec4<f32> {\n  let o = vec2<f32>(radius) / vec2<f32>(textureDimensions(tex));\n    var color = textureSample(tex, s, uv - o);\n    color += textureSample(tex, s, uv + vec2<f32>(o.x, -o.y));\n    color += textureSample(tex, s, uv + vec2<f32>(-o.x, o.y));\n    color += textureSample(tex, s, uv + o);\n    return color * 0.25;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.j8 = true;
+$p.lt = (function() {
+  if ((!this.jj)) {
+    this.ji = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_box_2d_auto", "fn blur_box_2d_auto(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, radius: f32) -> vec4<f32> {\n  let o = vec2<f32>(radius) / vec2<f32>(textureDimensions(tex));\n    var color = textureSample(tex, s, uv - o);\n    color += textureSample(tex, s, uv + vec2<f32>(o.x, -o.y));\n    color += textureSample(tex, s, uv + vec2<f32>(-o.x, o.y));\n    color += textureSample(tex, s, uv + o);\n    return color * 0.25;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.jj = true;
   }
-  return this.j7;
+  return this.ji;
 });
-$p.ni = (function() {
-  if ((!this.je)) {
-    this.jd = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_tent_2d_auto", "fn blur_tent_2d_auto(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, radius: f32) -> vec4<f32> {\n  let o = vec2<f32>(radius) / vec2<f32>(textureDimensions(tex));\n    var color = textureSample(tex, s, uv) * 0.25;\n    color += (textureSample(tex, s, uv + vec2<f32>(0.0, o.y)) + textureSample(tex, s, uv + vec2<f32>(0.0, -o.y)) + textureSample(tex, s, uv + vec2<f32>(o.x, 0.0)) + textureSample(tex, s, uv + vec2<f32>(-o.x, 0.0))) * 0.125;\n    color += (textureSample(tex, s, uv + o) + textureSample(tex, s, uv + vec2<f32>(-o.x, o.y)) + textureSample(tex, s, uv + vec2<f32>(o.x, -o.y)) + textureSample(tex, s, uv - o)) * 0.0625;\n    return color;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.je = true;
+$p.nu = (function() {
+  if ((!this.jp)) {
+    this.jo = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("blur_tent_2d_auto", "fn blur_tent_2d_auto(tex: texture_2d<f32>, s: sampler, uv: vec2<f32>, radius: f32) -> vec4<f32> {\n  let o = vec2<f32>(radius) / vec2<f32>(textureDimensions(tex));\n    var color = textureSample(tex, s, uv) * 0.25;\n    color += (textureSample(tex, s, uv + vec2<f32>(0.0, o.y)) + textureSample(tex, s, uv + vec2<f32>(0.0, -o.y)) + textureSample(tex, s, uv + vec2<f32>(o.x, 0.0)) + textureSample(tex, s, uv + vec2<f32>(-o.x, 0.0))) * 0.125;\n    color += (textureSample(tex, s, uv + o) + textureSample(tex, s, uv + vec2<f32>(-o.x, o.y)) + textureSample(tex, s, uv + vec2<f32>(o.x, -o.y)) + textureSample(tex, s, uv - o)) * 0.0625;\n    return color;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.jp = true;
   }
-  return this.jd;
+  return this.jo;
 });
 var $d_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$, "trivalibs.graphics.shader.lib.blur.Blur$wgsl$", ({
   dY: 1
@@ -9128,16 +9169,16 @@ function $m_Ltrivalibs_graphics_shader_lib_blur_Blur$wgsl$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$() {
-  this.jg = null;
-  this.jh = false;
-  this.ji = null;
-  this.jj = false;
-  this.jk = null;
-  this.jl = false;
-  this.jo = null;
-  this.jp = false;
-  this.jm = null;
-  this.jn = false;
+  this.jr = null;
+  this.js = false;
+  this.jt = null;
+  this.ju = false;
+  this.jv = null;
+  this.jw = false;
+  this.jz = null;
+  this.jA = false;
+  this.jx = null;
+  this.jy = false;
 }
 $p = $c_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$;
@@ -9145,40 +9186,40 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$;
 function $h_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$() {
 }
 $h_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$.prototype = $p;
-$p.kl = (function() {
-  if ((!this.jh)) {
-    this.jg = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_mod289_3", "fn noise_mod289_3(x: vec3<f32>) -> vec3<f32> {\n  return x - floor(x * (1.0 / 289.0)) * 289.0;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.jh = true;
+$p.kv = (function() {
+  if ((!this.js)) {
+    this.jr = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_mod289_3", "fn noise_mod289_3(x: vec3<f32>) -> vec3<f32> {\n  return x - floor(x * (1.0 / 289.0)) * 289.0;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.js = true;
   }
-  return this.jg;
+  return this.jr;
 });
-$p.mn = (function() {
-  if ((!this.jj)) {
-    this.ji = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_mod289_4", "fn noise_mod289_4(x: vec4<f32>) -> vec4<f32> {\n  return x - floor(x * (1.0 / 289.0)) * 289.0;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.jj = true;
+$p.mz = (function() {
+  if ((!this.ju)) {
+    this.jt = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_mod289_4", "fn noise_mod289_4(x: vec4<f32>) -> vec4<f32> {\n  return x - floor(x * (1.0 / 289.0)) * 289.0;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.ju = true;
   }
-  return this.ji;
-});
-$p.kn = (function() {
-  if ((!this.jl)) {
-    this.jk = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().db(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_permute_4", "fn noise_permute_4(x: vec4<f32>) -> vec4<f32> {\n  return noise_mod289_4(((x * 34.0) + 10.0) * x);\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([this.mn()]));
-    this.jl = true;
-  }
-  return this.jk;
+  return this.jt;
 });
 $p.kx = (function() {
-  if ((!this.jp)) {
-    this.jo = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_taylor_inv_sqrt_4", "fn noise_taylor_inv_sqrt_4(r: vec4<f32>) -> vec4<f32> {\n  return 1.79284291400159 - 0.85373472095314 * r;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.jp = true;
+  if ((!this.jw)) {
+    this.jv = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().dd(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_permute_4", "fn noise_permute_4(x: vec4<f32>) -> vec4<f32> {\n  return noise_mod289_4(((x * 34.0) + 10.0) * x);\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([this.mz()]));
+    this.jw = true;
   }
-  return this.jo;
+  return this.jv;
 });
-$p.n0 = (function() {
-  if ((!this.jn)) {
-    this.jm = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().db(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_seed_offsets", "fn noise_seed_offsets(seed: f32) -> vec2<f32> {\n  let h = hash1i(bitcast<u32>(seed));\n  return vec2<f32>(f32(h % 289u), f32((h / 289u) % 289u));\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$().m2()]));
-    this.jn = true;
+$p.kI = (function() {
+  if ((!this.jA)) {
+    this.jz = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_taylor_inv_sqrt_4", "fn noise_taylor_inv_sqrt_4(r: vec4<f32>) -> vec4<f32> {\n  return 1.79284291400159 - 0.85373472095314 * r;\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.jA = true;
   }
-  return this.jm;
+  return this.jz;
+});
+$p.nc = (function() {
+  if ((!this.jy)) {
+    this.jx = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().dd(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_seed_offsets", "fn noise_seed_offsets(seed: f32) -> vec2<f32> {\n  let h = hash1i(bitcast<u32>(seed));\n  return vec2<f32>(f32(h % 289u), f32((h / 289u) % 289u));\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$().me()]));
+    this.jy = true;
+  }
+  return this.jx;
 });
 var $d_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$, "trivalibs.graphics.shader.lib.noise.NoiseCommon$", ({
   dZ: 1
@@ -9202,15 +9243,15 @@ $h_Ltrivalibs_graphics_shader_lib_noise_Simplex$.prototype = $p;
 $p.fd = (function(pos, octaves, lacunarity, gain, seed) {
   if ((seed === null)) {
     var WgslFn$_this = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$();
-    var fn$proxy9 = $m_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$().lN();
-    var a2$proxy6 = $m_Ltrivalibs_graphics_lib_args$package$().kz(octaves);
-    var s$proxy9 = WgslFn$_this.gC(fn$proxy9, pos, a2$proxy6, lacunarity, gain);
+    var fn$proxy9 = $m_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$().lZ();
+    var a2$proxy6 = $m_Ltrivalibs_graphics_lib_args$package$().kK(octaves);
+    var s$proxy9 = WgslFn$_this.gI(fn$proxy9, pos, a2$proxy6, lacunarity, gain);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), s$proxy9);
   } else {
     var WgslFn$_this$2 = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$();
-    var fn$proxy10 = $m_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$().lO();
-    var a2$proxy7 = $m_Ltrivalibs_graphics_lib_args$package$().kz(octaves);
+    var fn$proxy10 = $m_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$().m0();
+    var a2$proxy7 = $m_Ltrivalibs_graphics_lib_args$package$().kK(octaves);
     var s$proxy10 = WgslFn$_this$2.f9(fn$proxy10, pos, a2$proxy7, lacunarity, gain, seed);
     $m_Ltrivalibs_graphics_math_gpu_expr$package$();
     return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), s$proxy10);
@@ -9238,14 +9279,14 @@ function $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__fbmBody__T__Z__T
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$() {
-  this.ju = null;
-  this.jx = false;
-  this.jv = null;
-  this.jw = false;
-  this.jq = null;
-  this.jt = false;
-  this.jr = null;
-  this.js = false;
+  this.jF = null;
+  this.jI = false;
+  this.jG = null;
+  this.jH = false;
+  this.jB = null;
+  this.jE = false;
+  this.jC = null;
+  this.jD = false;
 }
 $p = $c_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$;
@@ -9253,33 +9294,33 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$;
 function $h_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$() {
 }
 $h_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$.prototype = $p;
-$p.mu = (function() {
-  if ((!this.jx)) {
-    this.ju = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().db(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_noise_3d", (("fn simplex_noise_3d(v: vec3<f32>) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__body3__Z__T(this, false)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kl(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kn(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kx()]));
-    this.jx = true;
+$p.mG = (function() {
+  if ((!this.jI)) {
+    this.jF = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().dd(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_noise_3d", (("fn simplex_noise_3d(v: vec3<f32>) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__body3__Z__T(this, false)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kv(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kx(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kI()]));
+    this.jI = true;
   }
-  return this.ju;
+  return this.jF;
 });
-$p.mv = (function() {
-  if ((!this.jw)) {
-    this.jv = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().db(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_noise_3d_so", (("fn simplex_noise_3d_so(v: vec3<f32>, so: vec2<f32>) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__body3__Z__T(this, true)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kl(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kn(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kx()]));
-    this.jw = true;
+$p.mH = (function() {
+  if ((!this.jH)) {
+    this.jG = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().dd(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_noise_3d_so", (("fn simplex_noise_3d_so(v: vec3<f32>, so: vec2<f32>) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__body3__Z__T(this, true)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kv(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kx(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().kI()]));
+    this.jH = true;
   }
-  return this.jv;
+  return this.jG;
 });
-$p.lN = (function() {
-  if ((!this.jt)) {
-    this.jq = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().db(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_fbm_3d", (("fn simplex_fbm_3d(v: vec3<f32>, octaves: i32, lacunarity: f32, gain: f32) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__fbmBody__T__Z__T(this, "simplex_noise_3d", false)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([this.mu()]));
-    this.jt = true;
+$p.lZ = (function() {
+  if ((!this.jE)) {
+    this.jB = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().dd(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_fbm_3d", (("fn simplex_fbm_3d(v: vec3<f32>, octaves: i32, lacunarity: f32, gain: f32) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__fbmBody__T__Z__T(this, "simplex_noise_3d", false)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([this.mG()]));
+    this.jE = true;
   }
-  return this.jq;
+  return this.jB;
 });
-$p.lO = (function() {
-  if ((!this.js)) {
-    this.jr = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().db(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_fbm_3d_seeded", (("fn simplex_fbm_3d_seeded(v: vec3<f32>, octaves: i32, lacunarity: f32, gain: f32, seed: f32) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__fbmBody__T__Z__T(this, "simplex_noise_3d_so", true)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([this.mv(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().n0()]));
-    this.js = true;
+$p.m0 = (function() {
+  if ((!this.jD)) {
+    this.jC = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().dd(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_fbm_3d_seeded", (("fn simplex_fbm_3d_seeded(v: vec3<f32>, octaves: i32, lacunarity: f32, gain: f32, seed: f32) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__fbmBody__T__Z__T(this, "simplex_noise_3d_so", true)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab()), new $c_sjsr_WrappedVarArgs([this.mH(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().nc()]));
+    this.jD = true;
   }
-  return this.jr;
+  return this.jC;
 });
 var $d_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$, "trivalibs.graphics.shader.lib.noise.Simplex$wgsl$", ({
   e1: 1
@@ -9293,8 +9334,8 @@ function $m_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$() {
-  this.jy = null;
-  this.jz = false;
+  this.jJ = null;
+  this.jK = false;
 }
 $p = $c_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$;
@@ -9302,12 +9343,12 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$;
 function $h_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$() {
 }
 $h_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$.prototype = $p;
-$p.m2 = (function() {
-  if ((!this.jz)) {
-    this.jy = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("hash1i", "fn hash1i(x: u32) -> u32 {\n  var v = x;\n    v ^= v >> 16u;\n    v = v * 0x21f0aaadu;\n    v ^= v >> 15u;\n    v = v * 0xd35a2d97u;\n    return v ^ (v >> 15u);\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
-    this.jz = true;
+$p.me = (function() {
+  if ((!this.jK)) {
+    this.jJ = new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("hash1i", "fn hash1i(x: u32) -> u32 {\n  var v = x;\n    v ^= v >> 16u;\n    v = v * 0x21f0aaadu;\n    v ^= v >> 15u;\n    v = v * 0xd35a2d97u;\n    return v ^ (v >> 15u);\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().ab());
+    this.jK = true;
   }
-  return this.jy;
+  return this.jJ;
 });
 var $d_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_lib_random_Hash$wgsl$, "trivalibs.graphics.shader.lib.random.Hash$wgsl$", ({
   e2: 1
@@ -9328,32 +9369,32 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_schemaGen$;
 function $h_Ltrivalibs_graphics_shader_schemaGen$() {
 }
 $h_Ltrivalibs_graphics_shader_schemaGen$.prototype = $p;
-$p.gU = (function(name, locations, builtins) {
+$p.h0 = (function(name, locations, builtins) {
   var lines = [];
   var i = 0;
   while ((i < (locations.a2.length | 0))) {
-    lines.push((((((("  @location(" + i) + ") ") + locations.a2[i]) + ": ") + locations.c3[i].bo()) + ","));
+    lines.push((((((("  @location(" + i) + ") ") + locations.a2[i]) + ": ") + locations.c3[i].bp()) + ","));
     i = ((1 + i) | 0);
   }
   i = 0;
-  while ((i < (builtins.cX.length | 0))) {
+  while ((i < (builtins.cZ.length | 0))) {
     var b = builtins.f1[i];
-    lines.push((((((("  @builtin(" + b.ej()) + ") ") + builtins.cX[i]) + ": ") + b.ek()) + ","));
+    lines.push((((((("  @builtin(" + b.ei()) + ") ") + builtins.cZ[i]) + ": ") + b.ej()) + ","));
     i = ((1 + i) | 0);
   }
   return (((lines.length | 0) === 0) ? "" : (((("struct " + name) + " {\n") + lines.join("\n")) + "\n}"));
 });
-$p.lT = (function(builtins) {
+$p.m5 = (function(builtins) {
   var s = "";
   var i = 0;
-  while ((i < (builtins.cX.length | 0))) {
+  while ((i < (builtins.cZ.length | 0))) {
     var b = builtins.f1[i];
-    s = ((s + ((((", @builtin(" + b.ej()) + ") ") + builtins.cX[i]) + ": ")) + b.ek());
+    s = ((s + ((((", @builtin(" + b.ei()) + ") ") + builtins.cZ[i]) + ": ")) + b.ej());
     i = ((1 + i) | 0);
   }
   return s;
 });
-$p.no = (function(groups) {
+$p.nA = (function(groups) {
   var decls = [];
   var g = 0;
   while ((g < (groups.length | 0))) {
@@ -9362,24 +9403,24 @@ $p.no = (function(groups) {
     while ((i < (f.a2.length | 0))) {
       var name = f.a2[i];
       var t = f.c3[i];
-      decls.push((t.bG() ? (((((("@group(" + g) + ") @binding(") + i) + ") var ") + name) + ": sampler;") : (((((((("@group(" + g) + ") @binding(") + i) + ") var<uniform> ") + name) + ": ") + t.bo()) + ";")));
+      decls.push((t.bH() ? (((((("@group(" + g) + ") @binding(") + i) + ") var ") + name) + ": sampler;") : (((((((("@group(" + g) + ") @binding(") + i) + ") var<uniform> ") + name) + ": ") + t.bp()) + ";")));
       i = ((1 + i) | 0);
     }
     g = ((1 + g) | 0);
   }
   return decls.join("\n");
 });
-$p.mD = (function(panels) {
+$p.mP = (function(panels) {
   var decls = [];
   var i = 0;
   while ((i < (panels.a2.length | 0))) {
-    decls.push((((((("@group(1) @binding(" + i) + ") var ") + panels.a2[i]) + ": ") + panels.c3[i].bo()) + ";"));
+    decls.push((((((("@group(1) @binding(" + i) + ") var ") + panels.a2[i]) + ": ") + panels.c3[i].bp()) + ";"));
     i = ((1 + i) | 0);
   }
   return decls.join("\n");
 });
-$p.n5 = (function(attribs, vertBuiltinIn, varyings, vertBuiltinOut, fragBuiltinIn, fragOut, uniformGroups, helperFns, vertexBody, fragmentBody) {
-  var all = [this.gU("VertexInput", attribs, vertBuiltinIn), this.gU("VertexOutput", varyings, vertBuiltinOut), this.gU("FragmentOutput", fragOut, $m_Ltrivalibs_graphics_shader_SchemaFields$().j3), this.no(uniformGroups), helperFns, (("@vertex\nfn vs_main(in: VertexInput) -> VertexOutput {\n  var out: VertexOutput;\n" + vertexBody) + "\n  return out;\n}"), (((("@fragment\nfn fs_main(in: VertexOutput" + this.lT(fragBuiltinIn)) + ") -> FragmentOutput {\n  var out: FragmentOutput;\n") + fragmentBody) + "\n  return out;\n}")];
+$p.nh = (function(attribs, vertBuiltinIn, varyings, vertBuiltinOut, fragBuiltinIn, fragOut, uniformGroups, helperFns, vertexBody, fragmentBody) {
+  var all = [this.h0("VertexInput", attribs, vertBuiltinIn), this.h0("VertexOutput", varyings, vertBuiltinOut), this.h0("FragmentOutput", fragOut, $m_Ltrivalibs_graphics_shader_SchemaFields$().je), this.nA(uniformGroups), helperFns, (("@vertex\nfn vs_main(in: VertexInput) -> VertexOutput {\n  var out: VertexOutput;\n" + vertexBody) + "\n  return out;\n}"), (((("@fragment\nfn fs_main(in: VertexOutput" + this.m5(fragBuiltinIn)) + ") -> FragmentOutput {\n  var out: FragmentOutput;\n") + fragmentBody) + "\n  return out;\n}")];
   var parts = [];
   var i = 0;
   while ((i < (all.length | 0))) {
@@ -9390,7 +9431,7 @@ $p.n5 = (function(attribs, vertBuiltinIn, varyings, vertBuiltinOut, fragBuiltinI
   }
   return parts.join("\n\n");
 });
-$p.nr = (function(attribs) {
+$p.nD = (function(attribs) {
   var attributes = [];
   var offset = 0;
   var i = 0;
@@ -9398,13 +9439,13 @@ $p.nr = (function(attribs) {
     var f = attribs.c3[i];
     var value = i;
     var value$1 = (offset << 2);
-    var s = f.ei();
+    var s = f.eh();
     attributes.push(({
       "shaderLocation": value,
       "offset": value$1,
       "format": s
     }));
-    offset = ((offset + f.eb()) | 0);
+    offset = ((offset + f.ea()) | 0);
     i = ((1 + i) | 0);
   }
   var value$2 = (offset << 2);
@@ -9413,13 +9454,13 @@ $p.nr = (function(attribs) {
     "attributes": attributes
   });
 });
-$p.la = (function(uniforms) {
+$p.lm = (function(uniforms) {
   var entries = [];
   var i = 0;
   while ((i < (uniforms.a2.length | 0))) {
-    if (uniforms.c3[i].bG()) {
+    if (uniforms.c3[i].bH()) {
       var value = i;
-      var value$1 = (uniforms.dX[i] | 0);
+      var value$1 = (uniforms.dW[i] | 0);
       var _2 = ({});
       var $x_1 = ({
         "binding": value,
@@ -9428,7 +9469,7 @@ $p.la = (function(uniforms) {
       });
     } else {
       var value$2 = i;
-      var value$3 = (uniforms.dX[i] | 0);
+      var value$3 = (uniforms.dW[i] | 0);
       var _2$1 = ({
         "type": "uniform"
       });
@@ -9443,11 +9484,11 @@ $p.la = (function(uniforms) {
   }
   return entries;
 });
-$p.lb = (function(device, groups) {
+$p.ln = (function(device, groups) {
   var out = [];
   var g = 0;
   while ((g < (groups.length | 0))) {
-    var _2 = this.la(groups[g]);
+    var _2 = this.lm(groups[g]);
     var $x_1 = device.createBindGroupLayout(({
       "entries": _2
     }));
@@ -9456,7 +9497,7 @@ $p.lb = (function(device, groups) {
   }
   return out;
 });
-$p.mC = (function(device, panels) {
+$p.mO = (function(device, panels) {
   if (((panels.a2.length | 0) === 0)) {
     return null;
   } else {
@@ -9464,8 +9505,8 @@ $p.mC = (function(device, panels) {
     var i = 0;
     while ((i < (panels.a2.length | 0))) {
       var value = i;
-      var value$1 = (panels.dX[i] | 0);
-      var _2 = (panels.c3[i].c9() ? ({
+      var value$1 = (panels.dW[i] | 0);
+      var _2 = (panels.c3[i].c8() ? ({
         "sampleType": "depth"
       }) : ({}));
       entries.push(({
@@ -9480,7 +9521,7 @@ $p.mC = (function(device, panels) {
     }));
   }
 });
-$p.kg = (function(fields) {
+$p.kq = (function(fields) {
   var dict = ({});
   var i = 0;
   while ((i < (fields.a2.length | 0))) {
@@ -9503,20 +9544,20 @@ function $m_Ltrivalibs_graphics_shader_schemaGen$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_utils_animation_Animator(frame, onFpsCallback) {
-  this.jA = null;
-  this.gq = null;
-  this.e0 = 0;
-  this.e1 = 0.0;
+  this.jL = null;
+  this.gw = null;
+  this.dZ = 0;
+  this.e0 = 0.0;
   this.f3 = 0.0;
   this.f4 = 0.0;
-  this.gr = false;
-  this.jA = frame;
-  this.gq = onFpsCallback;
-  this.e0 = 0;
-  this.e1 = 0.0;
+  this.gx = false;
+  this.jL = frame;
+  this.gw = onFpsCallback;
+  this.dZ = 0;
+  this.e0 = 0.0;
   this.f3 = 0.0;
   this.f4 = (-1.0);
-  this.gr = false;
+  this.gx = false;
 }
 $p = $c_Ltrivalibs_utils_animation_Animator.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_utils_animation_Animator;
@@ -9524,39 +9565,39 @@ $p.constructor = $c_Ltrivalibs_utils_animation_Animator;
 function $h_Ltrivalibs_utils_animation_Animator() {
 }
 $h_Ltrivalibs_utils_animation_Animator.prototype = $p;
-$p.kq = (function(time) {
-  this.e0 = ((1 + this.e0) | 0);
-  if ((this.e1 === 0.0)) {
-    this.e1 = time;
+$p.kA = (function(time) {
+  this.dZ = ((1 + this.dZ) | 0);
+  if ((this.e0 === 0.0)) {
+    this.e0 = time;
     this.f3 = time;
   }
-  var fpsElapsed = (time - this.e1);
+  var fpsElapsed = (time - this.e0);
   if ((fpsElapsed >= 1000.0)) {
-    var fps = ((1000.0 * this.e0) / fpsElapsed);
+    var fps = ((1000.0 * this.dZ) / fpsElapsed);
     if (((time - this.f3) >= 1000.0)) {
       var s = (fps.toFixed(1) + " FPS");
       console.log(s);
       this.f3 = time;
-      if ((this.gq !== null)) {
-        (0, this.gq)(fps);
+      if ((this.gw !== null)) {
+        (0, this.gw)(fps);
       }
     }
-    this.e0 = 0;
-    this.e1 = time;
+    this.dZ = 0;
+    this.e0 = time;
   }
   var delta = ((this.f4 < 0.0) ? 0.0 : (time - this.f4));
   this.f4 = time;
-  (0, this.jA)(delta);
-  if (this.gr) {
-    requestAnimationFrame($m_sjs_js_Any$().d8(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v1$2) => {
-      this.kq((+v1$2));
+  (0, this.jL)(delta);
+  if (this.gx) {
+    requestAnimationFrame($m_sjs_js_Any$().da(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v1$2) => {
+      this.kA((+v1$2));
     }))));
   }
 });
-$p.nc = (function() {
-  this.gr = true;
-  return requestAnimationFrame($m_sjs_js_Any$().d8(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v1$2) => {
-    this.kq((+v1$2));
+$p.no = (function() {
+  this.gx = true;
+  return requestAnimationFrame($m_sjs_js_Any$().da(new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((v1$2) => {
+    this.kA((+v1$2));
   }))));
 });
 var $d_Ltrivalibs_utils_animation_Animator = new $TypeData().i($c_Ltrivalibs_utils_animation_Animator, "trivalibs.utils.animation.Animator", ({
@@ -9571,9 +9612,9 @@ $p.constructor = $c_Ltrivalibs_utils_animation_animate$package$;
 function $h_Ltrivalibs_utils_animation_animate$package$() {
 }
 $h_Ltrivalibs_utils_animation_animate$package$.prototype = $p;
-$p.kW = (function(frame) {
+$p.l8 = (function(frame) {
   var animator = new $c_Ltrivalibs_utils_animation_Animator(frame, null);
-  animator.nc();
+  animator.no();
   return animator;
 });
 var $d_Ltrivalibs_utils_animation_animate$package$ = new $TypeData().i($c_Ltrivalibs_utils_animation_animate$package$, "trivalibs.utils.animation.animate$package$", ({
@@ -9589,11 +9630,11 @@ function $m_Ltrivalibs_utils_animation_animate$package$() {
 /** @constructor */
 function $c_Ltrivalibs_utils_events_CanvasInput(input, drag, hold) {
   this.a9 = null;
-  this.gs = null;
-  this.gt = null;
+  this.gy = null;
+  this.gz = null;
   this.a9 = input;
-  this.gs = drag;
-  this.gt = hold;
+  this.gy = drag;
+  this.gz = hold;
 }
 $p = $c_Ltrivalibs_utils_events_CanvasInput.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_utils_events_CanvasInput;
@@ -9601,26 +9642,26 @@ $p.constructor = $c_Ltrivalibs_utils_events_CanvasInput;
 function $h_Ltrivalibs_utils_events_CanvasInput() {
 }
 $h_Ltrivalibs_utils_events_CanvasInput.prototype = $p;
-$p.cx = (function(tpf) {
-  this.gs.cx(tpf);
-  this.gt.cx(tpf);
+$p.cz = (function(tpf) {
+  this.gy.cz(tpf);
+  this.gz.cz(tpf);
 });
 var $d_Ltrivalibs_utils_events_CanvasInput = new $TypeData().i($c_Ltrivalibs_utils_events_CanvasInput, "trivalibs.utils.events.CanvasInput", ({
   ee: 1
 }));
 function $ct_Ltrivalibs_utils_events_DragGesture__F0__D__D__($thiz, pointersOf, glideMinSpeed, glideHalfLife) {
-  $thiz.jD = pointersOf;
-  $thiz.jC = glideHalfLife;
-  $thiz.d0 = null;
-  $thiz.gv = 0.0;
-  $thiz.gw = 0.0;
+  $thiz.jO = pointersOf;
+  $thiz.jN = glideHalfLife;
+  $thiz.d2 = null;
+  $thiz.gB = 0.0;
+  $thiz.gC = 0.0;
   $thiz.cs = 0.0;
   $thiz.ct = 0.0;
   $thiz.aM = 0.0;
   $thiz.aN = 0.0;
-  $thiz.gu = (glideHalfLife > 0.0);
+  $thiz.gA = (glideHalfLife > 0.0);
   var s = (glideMinSpeed / 1000.0);
-  $thiz.jB = ((s < 0.001) ? 0.001 : s);
+  $thiz.jM = ((s < 0.001) ? 0.001 : s);
   return $thiz;
 }
 function $ct_Ltrivalibs_utils_events_DragGesture__Ltrivalibs_utils_events_InputState__D__D__($thiz, input, glideMinSpeed, glideHalfLife) {
@@ -9632,17 +9673,17 @@ function $ps_Ltrivalibs_utils_events_DragGesture__DragGesture$superArg$1__Ltriva
 }
 /** @constructor */
 function $c_Ltrivalibs_utils_events_DragGesture() {
-  this.jD = null;
-  this.jC = 0.0;
-  this.d0 = null;
-  this.gv = 0.0;
-  this.gw = 0.0;
+  this.jO = null;
+  this.jN = 0.0;
+  this.d2 = null;
+  this.gB = 0.0;
+  this.gC = 0.0;
   this.cs = 0.0;
   this.ct = 0.0;
   this.aM = 0.0;
   this.aN = 0.0;
-  this.gu = false;
-  this.jB = 0.0;
+  this.gA = false;
+  this.jM = 0.0;
 }
 $p = $c_Ltrivalibs_utils_events_DragGesture.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_utils_events_DragGesture;
@@ -9650,21 +9691,21 @@ $p.constructor = $c_Ltrivalibs_utils_events_DragGesture;
 function $h_Ltrivalibs_utils_events_DragGesture() {
 }
 $h_Ltrivalibs_utils_events_DragGesture.prototype = $p;
-$p.lw = (function() {
+$p.lI = (function() {
   return $ct_T2__O__O__(new $c_T2(), this.cs, this.ct);
 });
-$p.cx = (function(tpf) {
-  var d = $m_Ltrivalibs_utils_events_gestures$package$().k1(this.jD.e9());
+$p.cz = (function(tpf) {
+  var d = $m_Ltrivalibs_utils_events_gestures$package$().kc(this.jO.e8());
   if ((d === null)) {
-    this.d0 = null;
-    if (this.gu) {
+    this.d2 = null;
+    if (this.gA) {
       var p$proxy1 = ((this.aM * this.aM) + (this.aN * this.aN));
-      var $x_1 = ((+Math.sqrt(p$proxy1)) >= this.jB);
+      var $x_1 = ((+Math.sqrt(p$proxy1)) >= this.jM);
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
-      var e$proxy1 = (tpf / this.jC);
+      var e$proxy1 = (tpf / this.jN);
       var f = (+Math.pow(0.5, e$proxy1));
       this.aM = (this.aM * f);
       this.aN = (this.aN * f);
@@ -9677,39 +9718,39 @@ $p.cx = (function(tpf) {
       this.ct = 0.0;
     }
   } else {
-    if ((((this.d0 !== null) && (d.bi !== null)) && $m_sr_BoxesRunTime$().fc((+this.d0), (+d.bi)))) {
-      this.cs = (d.d2 - this.gv);
-      this.ct = (d.d3 - this.gw);
-      if ((this.gu && (tpf > 0.0))) {
+    if ((((this.d2 !== null) && (d.bj !== null)) && $m_sr_BoxesRunTime$().fc((+this.d2), (+d.bj)))) {
+      this.cs = (d.d4 - this.gB);
+      this.ct = (d.d5 - this.gC);
+      if ((this.gA && (tpf > 0.0))) {
         var e$proxy2 = (tpf / 40.0);
         var k = (1.0 - (+Math.pow(0.5, e$proxy2)));
         this.aM = (this.aM + (((this.cs / tpf) - this.aM) * k));
         this.aN = (this.aN + (((this.ct / tpf) - this.aN) * k));
       }
     } else {
-      if ((this.d0 === null)) {
+      if ((this.d2 === null)) {
         this.aM = 0.0;
         this.aN = 0.0;
       }
       this.cs = 0.0;
       this.ct = 0.0;
     }
-    this.d0 = d.bi;
-    this.gv = d.d2;
-    this.gw = d.d3;
+    this.d2 = d.bj;
+    this.gB = d.d4;
+    this.gC = d.d5;
   }
 });
 var $d_Ltrivalibs_utils_events_DragGesture = new $TypeData().i($c_Ltrivalibs_utils_events_DragGesture, "trivalibs.utils.events.DragGesture", ({
   ef: 1
 }));
 function $ct_Ltrivalibs_utils_events_HoldGesture__F0__D__D__($thiz, pointersOf, holdDelay, holdRadius) {
-  $thiz.jG = pointersOf;
-  $thiz.jE = holdDelay;
-  $thiz.jF = holdRadius;
-  $thiz.e3 = null;
-  $thiz.d1 = 0.0;
-  $thiz.e4 = false;
-  $thiz.e2 = false;
+  $thiz.jR = pointersOf;
+  $thiz.jP = holdDelay;
+  $thiz.jQ = holdRadius;
+  $thiz.e2 = null;
+  $thiz.d3 = 0.0;
+  $thiz.e3 = false;
+  $thiz.e1 = false;
   $thiz.cu = false;
   return $thiz;
 }
@@ -9722,13 +9763,13 @@ function $ps_Ltrivalibs_utils_events_HoldGesture__HoldGesture$superArg$1__Ltriva
 }
 /** @constructor */
 function $c_Ltrivalibs_utils_events_HoldGesture() {
-  this.jG = null;
-  this.jE = 0.0;
-  this.jF = 0.0;
-  this.e3 = null;
-  this.d1 = 0.0;
-  this.e4 = false;
-  this.e2 = false;
+  this.jR = null;
+  this.jP = 0.0;
+  this.jQ = 0.0;
+  this.e2 = null;
+  this.d3 = 0.0;
+  this.e3 = false;
+  this.e1 = false;
   this.cu = false;
 }
 $p = $c_Ltrivalibs_utils_events_HoldGesture.prototype = new $h_O();
@@ -9737,37 +9778,37 @@ $p.constructor = $c_Ltrivalibs_utils_events_HoldGesture;
 function $h_Ltrivalibs_utils_events_HoldGesture() {
 }
 $h_Ltrivalibs_utils_events_HoldGesture.prototype = $p;
-$p.cx = (function(tpf) {
-  var d = $m_Ltrivalibs_utils_events_gestures$package$().k1(this.jG.e9());
+$p.cz = (function(tpf) {
+  var d = $m_Ltrivalibs_utils_events_gestures$package$().kc(this.jR.e8());
   if ((d === null)) {
-    this.e3 = null;
-    this.d1 = 0.0;
-    this.e4 = false;
-    this.e2 = false;
+    this.e2 = null;
+    this.d3 = 0.0;
+    this.e3 = false;
+    this.e1 = false;
     this.cu = false;
   } else {
-    var pid = d.bi;
-    if ((!(((this.e3 !== null) && (pid !== null)) && $m_sr_BoxesRunTime$().fc((+this.e3), (+pid))))) {
-      this.e3 = pid;
-      this.d1 = 0.0;
-      this.e4 = false;
-      this.e2 = false;
+    var pid = d.bj;
+    if ((!(((this.e2 !== null) && (pid !== null)) && $m_sr_BoxesRunTime$().fc((+this.e2), (+pid))))) {
+      this.e2 = pid;
+      this.d3 = 0.0;
+      this.e3 = false;
+      this.e1 = false;
     }
-    this.d1 = (this.d1 + tpf);
-    if (this.e2) {
+    this.d3 = (this.d3 + tpf);
+    if (this.e1) {
       this.cu = true;
-    } else if ((this.d1 < this.jE)) {
-      var dx = (d.d2 - d.gy);
-      var dy = (d.d3 - d.gz);
+    } else if ((this.d3 < this.jP)) {
+      var dx = (d.d4 - d.gE);
+      var dy = (d.d5 - d.gF);
       var p$proxy2 = ((dx * dx) + (dy * dy));
-      if (((+Math.sqrt(p$proxy2)) > this.jF)) {
-        this.e4 = true;
+      if (((+Math.sqrt(p$proxy2)) > this.jQ)) {
+        this.e3 = true;
       }
       this.cu = false;
-    } else if (this.e4) {
+    } else if (this.e3) {
       this.cu = false;
     } else {
-      this.e2 = true;
+      this.e1 = true;
       this.cu = true;
     }
   }
@@ -9777,9 +9818,9 @@ var $d_Ltrivalibs_utils_events_HoldGesture = new $TypeData().i($c_Ltrivalibs_uti
 }));
 function $p_Ltrivalibs_utils_events_InputState__freeSlot__Ltrivalibs_utils_events_Pointer($thiz) {
   var i = 0;
-  while ((i < ($thiz.e7.length | 0))) {
-    if (($thiz.e7[i].bi === null)) {
-      return $thiz.e7[i];
+  while ((i < ($thiz.e6.length | 0))) {
+    if (($thiz.e6[i].bj === null)) {
+      return $thiz.e6[i];
     }
     i = ((1 + i) | 0);
   }
@@ -9789,7 +9830,7 @@ function $p_Ltrivalibs_utils_events_InputState__slotById__D__Ltrivalibs_utils_ev
   var i = 0;
   while ((i < ($thiz.aw.length | 0))) {
     var p = $thiz.aw[i];
-    if (((p.bi !== null) && $m_sr_BoxesRunTime$().fc((+p.bi), id))) {
+    if (((p.bj !== null) && $m_sr_BoxesRunTime$().fc((+p.bj), id))) {
       return p;
     }
     i = ((1 + i) | 0);
@@ -9799,8 +9840,8 @@ function $p_Ltrivalibs_utils_events_InputState__slotById__D__Ltrivalibs_utils_ev
 function $p_Ltrivalibs_utils_events_InputState__removePointer__D__V($thiz, id) {
   var p = $p_Ltrivalibs_utils_events_InputState__slotById__D__Ltrivalibs_utils_events_Pointer($thiz, id);
   if ((p !== null)) {
-    p.bi = null;
-    var idx = $m_sjs_js_ArrayOps$().kf($thiz.aw, p, 0);
+    p.bj = null;
+    var idx = $m_sjs_js_ArrayOps$().kp($thiz.aw, p, 0);
     if ((idx >= 0)) {
       $thiz.aw.splice(idx, 1);
     }
@@ -9808,44 +9849,44 @@ function $p_Ltrivalibs_utils_events_InputState__removePointer__D__V($thiz, id) {
 }
 function $p_Ltrivalibs_utils_events_InputState__install__V($thiz) {
   var i = 0;
-  while ((i < $thiz.jL)) {
-    $thiz.e7.push(new $c_Ltrivalibs_utils_events_Pointer());
+  while ((i < $thiz.jW)) {
+    $thiz.e6.push(new $c_Ltrivalibs_utils_events_Pointer());
     i = ((1 + i) | 0);
   }
-  $m_Ltrivalibs_utils_events_keyboard$package$().md($thiz.e5, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$3) => {
-    if ((!(!(!(!(!$thiz.e6.hasOwnProperty(k$3))))))) {
+  $m_Ltrivalibs_utils_events_keyboard$package$().mp($thiz.e4, new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$3) => {
+    if ((!(!(!(!(!$thiz.e5.hasOwnProperty(k$3))))))) {
       var value$proxy1 = (+Date.now());
-      $thiz.e6[k$3] = value$proxy1;
+      $thiz.e5[k$3] = value$proxy1;
       if ((!($thiz.aa === (void 0)))) {
         (0, $thiz.aa)();
       }
     }
   })), new $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(((k$3$1) => {
-    delete $thiz.e6[k$3$1];
+    delete $thiz.e5[k$3$1];
     if ((!($thiz.aa === (void 0)))) {
       (0, $thiz.aa)();
     }
   })), false);
-  $m_Ltrivalibs_utils_events_pointer$package$().mF($thiz.jI, $m_Ltrivalibs_utils_events_pointer$package$().mG(), new $c_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078(((v1$2, v2$2, v3$2, v4$2, v5$2) => {
+  $m_Ltrivalibs_utils_events_pointer$package$().mR($thiz.jT, $m_Ltrivalibs_utils_events_pointer$package$().mS(), new $c_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078(((v1$2, v2$2, v3$2, v4$2, v5$2) => {
     var button = (v1$2 | 0);
     var id = (+v2$2);
     var x$1 = (+v3$2);
     var y = (+v4$2);
-    if ($thiz.jK) {
-      $thiz.e5.focus();
+    if ($thiz.jV) {
+      $thiz.e4.focus();
     }
     var key$proxy3 = ("" + button);
     var value$proxy2 = (+Date.now());
     $thiz.f5[key$proxy3] = value$proxy2;
     var slot = $p_Ltrivalibs_utils_events_InputState__freeSlot__Ltrivalibs_utils_events_Pointer($thiz);
     if ((slot !== null)) {
-      slot.bi = id;
-      slot.gx = button;
+      slot.bj = id;
+      slot.gD = button;
       (+Date.now());
-      slot.gy = x$1;
-      slot.gz = y;
-      slot.d2 = x$1;
-      slot.d3 = y;
+      slot.gE = x$1;
+      slot.gF = y;
+      slot.d4 = x$1;
+      slot.d5 = y;
       $thiz.aw.push(slot);
       ($thiz.aw.length | 0);
     }
@@ -9858,8 +9899,8 @@ function $p_Ltrivalibs_utils_events_InputState__install__V($thiz) {
     var y$1 = (+v3$2$1);
     var p = $p_Ltrivalibs_utils_events_InputState__slotById__D__Ltrivalibs_utils_events_Pointer($thiz, id$1);
     if ((p !== null)) {
-      p.d2 = x$2;
-      p.d3 = y$1;
+      p.d4 = x$2;
+      p.d5 = y$1;
       if ((($thiz.aw.length | 0) > 0)) {
         $thiz.aw[0];
       }
@@ -9877,45 +9918,45 @@ function $p_Ltrivalibs_utils_events_InputState__install__V($thiz) {
     if ((!($thiz.aa === (void 0)))) {
       (0, $thiz.aa)();
     }
-  })), $thiz.jM);
-  $thiz.e5.addEventListener("focus", $thiz.jJ);
-  $thiz.e5.addEventListener("blur", $thiz.jH);
+  })), $thiz.jX);
+  $thiz.e4.addEventListener("focus", $thiz.jU);
+  $thiz.e4.addEventListener("blur", $thiz.jS);
 }
 /** @constructor */
 function $c_Ltrivalibs_utils_events_InputState(el, keyTarget, suppressContextMenu, onActivity, focusOnPointerDown, maxPointers) {
-  this.jI = null;
-  this.e5 = null;
-  this.jM = false;
+  this.jT = null;
+  this.e4 = null;
+  this.jX = false;
   this.aa = null;
-  this.jK = false;
-  this.jL = 0;
-  this.e6 = null;
+  this.jV = false;
+  this.jW = 0;
+  this.e5 = null;
   this.f5 = null;
-  this.e7 = null;
+  this.e6 = null;
   this.aw = null;
-  this.jJ = null;
-  this.jH = null;
-  this.jI = el;
-  this.e5 = keyTarget;
-  this.jM = suppressContextMenu;
+  this.jU = null;
+  this.jS = null;
+  this.jT = el;
+  this.e4 = keyTarget;
+  this.jX = suppressContextMenu;
   this.aa = onActivity;
-  this.jK = focusOnPointerDown;
-  this.jL = maxPointers;
-  this.e6 = ({});
+  this.jV = focusOnPointerDown;
+  this.jW = maxPointers;
+  this.e5 = ({});
   this.f5 = ({});
-  this.e7 = [];
+  this.e6 = [];
   this.aw = [];
   if ($m_sr_BoxesRunTime$().N(keyTarget, window)) {
     (!(!document.hasFocus()));
   } else {
     $m_sr_BoxesRunTime$().N(keyTarget, document.activeElement);
   }
-  this.jJ = ((_$1$3) => {
+  this.jU = ((_$1$3) => {
     if ((!(this.aa === (void 0)))) {
       (0, this.aa)();
     }
   });
-  this.jH = ((_$2$3) => {
+  this.jS = ((_$2$3) => {
     if ((!(this.aa === (void 0)))) {
       (0, this.aa)();
     }
@@ -9929,13 +9970,13 @@ function $h_Ltrivalibs_utils_events_InputState() {
 }
 $h_Ltrivalibs_utils_events_InputState.prototype = $p;
 $p.aP = (function(key) {
-  return (!(!(!(!this.e6.hasOwnProperty(key)))));
+  return (!(!(!(!this.e5.hasOwnProperty(key)))));
 });
-$p.mb = (function(button) {
+$p.mn = (function(button) {
   var key$proxy7 = ("" + button);
   return (!(!(!(!this.f5.hasOwnProperty(key$proxy7)))));
 });
-$p.kp = (function() {
+$p.kz = (function() {
   return (this.aw.length | 0);
 });
 var $d_Ltrivalibs_utils_events_InputState = new $TypeData().i($c_Ltrivalibs_utils_events_InputState, "trivalibs.utils.events.InputState", ({
@@ -9943,18 +9984,18 @@ var $d_Ltrivalibs_utils_events_InputState = new $TypeData().i($c_Ltrivalibs_util
 }));
 /** @constructor */
 function $c_Ltrivalibs_utils_events_Pointer() {
-  this.bi = null;
-  this.gx = 0;
-  this.gy = 0.0;
-  this.gz = 0.0;
-  this.d2 = 0.0;
-  this.d3 = 0.0;
-  this.bi = null;
-  this.gx = 0;
-  this.gy = 0.0;
-  this.gz = 0.0;
-  this.d2 = 0.0;
-  this.d3 = 0.0;
+  this.bj = null;
+  this.gD = 0;
+  this.gE = 0.0;
+  this.gF = 0.0;
+  this.d4 = 0.0;
+  this.d5 = 0.0;
+  this.bj = null;
+  this.gD = 0;
+  this.gE = 0.0;
+  this.gF = 0.0;
+  this.d4 = 0.0;
+  this.d5 = 0.0;
 }
 $p = $c_Ltrivalibs_utils_events_Pointer.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_utils_events_Pointer;
@@ -9974,11 +10015,11 @@ $p.constructor = $c_Ltrivalibs_utils_events_gestures$package$;
 function $h_Ltrivalibs_utils_events_gestures$package$() {
 }
 $h_Ltrivalibs_utils_events_gestures$package$.prototype = $p;
-$p.k1 = (function(pointers) {
+$p.kc = (function(pointers) {
   var i = 0;
   while ((i < (pointers.length | 0))) {
     var p = pointers[i];
-    if ((p.gx === 0)) {
+    if ((p.gD === 0)) {
       return p;
     }
     i = ((1 + i) | 0);
@@ -10004,7 +10045,7 @@ $p.constructor = $c_Ltrivalibs_utils_events_interactive\uff3fcanvas$package$;
 function $h_Ltrivalibs_utils_events_interactive\uff3fcanvas$package$() {
 }
 $h_Ltrivalibs_utils_events_interactive\uff3fcanvas$package$.prototype = $p;
-$p.m9 = (function(canvas, initialFocus, holdDelay, holdRadius, suppressContextMenu, onActivity, dragGlideHalfLife, dragGlideMinSpeed) {
+$p.ml = (function(canvas, initialFocus, holdDelay, holdRadius, suppressContextMenu, onActivity, dragGlideHalfLife, dragGlideMinSpeed) {
   canvas.setAttribute("tabindex", "0");
   var \u03b41$ = canvas.style;
   \u03b41$.setProperty("outline", "none");
@@ -10043,7 +10084,7 @@ $p.constructor = $c_Ltrivalibs_utils_events_keyboard$package$;
 function $h_Ltrivalibs_utils_events_keyboard$package$() {
 }
 $h_Ltrivalibs_utils_events_keyboard$package$.prototype = $p;
-$p.md = (function(el, onDown, onUp, keepDefault) {
+$p.mp = (function(el, onDown, onUp, keepDefault) {
   var down = ((e$3) => {
     var isTab = (e$3.code === "Tab");
     if (((!keepDefault) && (!isTab))) {
@@ -10082,15 +10123,15 @@ $p.constructor = $c_Ltrivalibs_utils_events_pointer$package$;
 function $h_Ltrivalibs_utils_events_pointer$package$() {
 }
 $h_Ltrivalibs_utils_events_pointer$package$.prototype = $p;
-$p.mF = (function(el, moveTarget, onDown, onMove, onUp, onCancel, suppressContextMenu) {
+$p.mR = (function(el, moveTarget, onDown, onMove, onUp, onCancel, suppressContextMenu) {
   var downFn = ((e$3) => {
-    onDown.kZ((e$3.button | 0), (+e$3.pointerId), (+e$3.clientX), (+e$3.clientY), (!(!e$3.isPrimary)));
+    onDown.lb((e$3.button | 0), (+e$3.pointerId), (+e$3.clientX), (+e$3.clientY), (!(!e$3.isPrimary)));
   });
   var moveFn = ((e$3$1) => {
-    onMove.l1((+e$3$1.pointerId), (+e$3$1.clientX), (+e$3$1.clientY));
+    onMove.ld((+e$3$1.pointerId), (+e$3$1.clientX), (+e$3$1.clientY));
   });
   var upFn = ((e$3$2) => {
-    onUp.l0((e$3$2.button | 0), (+e$3$2.pointerId), (+e$3$2.clientX), (+e$3$2.clientY));
+    onUp.lc((e$3$2.button | 0), (+e$3$2.pointerId), (+e$3$2.clientX), (+e$3$2.clientY));
   });
   var cancelFn = ((e$3$3) => {
     onCancel.f((+e$3$3.pointerId));
@@ -10115,7 +10156,7 @@ $p.mF = (function(el, moveTarget, onDown, onMove, onUp, onCancel, suppressContex
     }
   }));
 });
-$p.mG = (function() {
+$p.mS = (function() {
   return window;
 });
 var $d_Ltrivalibs_utils_events_pointer$package$ = new $TypeData().i($c_Ltrivalibs_utils_events_pointer$package$, "trivalibs.utils.events.pointer$package$", ({
@@ -10130,9 +10171,9 @@ function $m_Ltrivalibs_utils_events_pointer$package$() {
 }
 /** @constructor */
 function $c_jl_Character$() {
-  this.fp = null;
+  this.fr = null;
   $n_jl_Character$ = this;
-  this.fp = $constArrUDiffs_I(67, "1C]4m6m=c4]4]4]4]4]4]4]4]4]3g4]2m9]2m1Jm1m9s4g5mm6]3]4mm12>mEm1m6m1]3]=]DI]1<m24mIs4g2c4w9];]4]<]3m3m=m3mH]8]2m=mBHm3]4mK3{gggg2:g=m@]13]4E]");
+  this.fr = $constArrUDiffs_I(67, "1C]4m6m=c4]4]4]4]4]4]4]4]4]3g4]2m9]2m1Jm1m9s4g5mm6]3]4mm12>mEm1m6m1]3]=]DI]1<m24mIs4g2c4w9];]4]<]3m3m=m3mH]8]2m=mBHm3]4mK3{gggg2:g=m@]13]4E]");
 }
 $p = $c_jl_Character$.prototype = new $h_O();
 $p.constructor = $c_jl_Character$;
@@ -10140,13 +10181,13 @@ $p.constructor = $c_jl_Character$;
 function $h_jl_Character$() {
 }
 $h_jl_Character$.prototype = $p;
-$p.nl = (function(codePoint) {
+$p.nx = (function(codePoint) {
   if (((codePoint >>> 0) > 1114111)) {
     throw $ct_jl_IllegalArgumentException__(new $c_jl_IllegalArgumentException());
   }
   return String.fromCodePoint(codePoint);
 });
-$p.lz = (function(codePoint, radix) {
+$p.lL = (function(codePoint, radix) {
   if ((codePoint < 256)) {
     var value = (((((codePoint - 48) | 0) >>> 0) <= 9) ? ((codePoint - 48) | 0) : (((((codePoint - 65) | 0) >>> 0) <= 25) ? ((codePoint - 55) | 0) : (((((codePoint - 97) | 0) >>> 0) <= 25) ? ((codePoint - 87) | 0) : (-1))));
   } else if (((((codePoint - 65313) | 0) >>> 0) <= 25)) {
@@ -10154,12 +10195,12 @@ $p.lz = (function(codePoint, radix) {
   } else if (((((codePoint - 65345) | 0) >>> 0) <= 25)) {
     var value = ((codePoint - 65335) | 0);
   } else {
-    var p = $m_ju_Arrays$().l9(this.fp, codePoint);
+    var p = $m_ju_Arrays$().ll(this.fr, codePoint);
     var zeroCodePointIndex = ((p < 0) ? (((-2) - p) | 0) : p);
     if ((zeroCodePointIndex < 0)) {
       var value = (-1);
     } else {
-      var v = ((codePoint - this.fp.l[zeroCodePointIndex]) | 0);
+      var v = ((codePoint - this.fr.l[zeroCodePointIndex]) | 0);
       var value = ((v > 9) ? (-1) : v);
     }
   }
@@ -10185,16 +10226,16 @@ $p.constructor = $c_jl_Integer$;
 function $h_jl_Integer$() {
 }
 $h_jl_Integer$.prototype = $p;
-$p.ed = (function(s) {
+$p.ec = (function(s) {
   throw new $c_jl_NumberFormatException((("For input string: \"" + s) + "\""));
 });
-$p.mc = (function(s, radix, overflowBarrier) {
+$p.mo = (function(s, radix, overflowBarrier) {
   if ((s === null)) {
-    $m_jl_Integer$().ed(s);
+    $m_jl_Integer$().ec(s);
   }
   var len = s.length;
   if ((len === 0)) {
-    $m_jl_Integer$().ed(s);
+    $m_jl_Integer$().ec(s);
   }
   var character = $m_jl_Character$();
   var firstChar = s.charCodeAt(0);
@@ -10202,14 +10243,14 @@ $p.mc = (function(s, radix, overflowBarrier) {
   var sign = (negative ? (-1) : 0);
   var i = ((negative || (firstChar === 43)) | 0);
   if ((i >= len)) {
-    $m_jl_Integer$().ed(s);
+    $m_jl_Integer$().ec(s);
   }
   var java$lang$IntFloatBits$Int32Box$$value = 0;
   java$lang$IntFloatBits$Int32Box$$value = 0;
   while ((i !== len)) {
-    var x = character.lz(s.charCodeAt(i), radix);
+    var x = character.lL(s.charCodeAt(i), radix);
     if (((x < 0) || ((java$lang$IntFloatBits$Int32Box$$value >>> 0) > (overflowBarrier >>> 0)))) {
-      $m_jl_Integer$().ed(s);
+      $m_jl_Integer$().ec(s);
     }
     var x$2 = java$lang$IntFloatBits$Int32Box$$value;
     var x$3 = Math.imul(x$2, radix);
@@ -10218,7 +10259,7 @@ $p.mc = (function(s, radix, overflowBarrier) {
     i = ((1 + i) | 0);
   }
   if (((java$lang$IntFloatBits$Int32Box$$value >>> 0) > (((2147483647 - sign) | 0) >>> 0))) {
-    $m_jl_Integer$().ed(s);
+    $m_jl_Integer$().ec(s);
   }
   return (((java$lang$IntFloatBits$Int32Box$$value ^ sign) - sign) | 0);
 });
@@ -10249,21 +10290,21 @@ function $isArrayOf_jl_Number(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.l)));
 }
 function $ct_jl_Throwable__T__jl_Throwable__Z__Z__($thiz, s, e, enableSuppression, writableStackTrace) {
-  $thiz.h3 = s;
+  $thiz.h9 = s;
   if (writableStackTrace) {
-    $thiz.lP();
+    $thiz.m1();
   }
   return $thiz;
 }
 class $c_jl_Throwable extends Error {
   constructor() {
     super();
-    this.h3 = null;
+    this.h9 = null;
   }
-  gJ() {
-    return this.h3;
+  gP() {
+    return this.h9;
   }
-  lP() {
+  m1() {
     var reference = ((this instanceof $c_sjs_js_JavaScriptException) ? this.x : this);
     if ((Object.prototype.toString.call(reference) !== "[object Error]")) {
       if (((Error.captureStackTrace === (void 0)) || (!(!Object.isSealed(this))))) {
@@ -10276,7 +10317,7 @@ class $c_jl_Throwable extends Error {
   }
   v() {
     var className = $objectClassName(this);
-    var message = this.gJ();
+    var message = this.gP();
     return ((message === null) ? className : ((className + ": ") + message));
   }
   O() {
@@ -10286,7 +10327,7 @@ class $c_jl_Throwable extends Error {
     return $c_O.prototype.F.call(this, that);
   }
   get "message"() {
-    var m = this.gJ();
+    var m = this.gP();
     return ((m === null) ? "" : m);
   }
   get "name"() {
@@ -10382,8 +10423,8 @@ $p.v = (function() {
 });
 /** @constructor */
 function $c_sr_DoubleRef(elem) {
-  this.cz = 0.0;
-  this.cz = elem;
+  this.cB = 0.0;
+  this.cB = elem;
 }
 $p = $c_sr_DoubleRef.prototype = new $h_O();
 $p.constructor = $c_sr_DoubleRef;
@@ -10392,7 +10433,7 @@ function $h_sr_DoubleRef() {
 }
 $h_sr_DoubleRef.prototype = $p;
 $p.v = (function() {
-  return ("" + this.cz);
+  return ("" + this.cB);
 });
 var $d_sr_DoubleRef = new $TypeData().i($c_sr_DoubleRef, "scala.runtime.DoubleRef", ({
   bx: 1,
@@ -10400,14 +10441,14 @@ var $d_sr_DoubleRef = new $TypeData().i($c_sr_DoubleRef, "scala.runtime.DoubleRe
 }));
 /** @constructor */
 function $c_s_util_hashing_MurmurHash3$() {
-  this.el = 0;
-  this.hl = 0;
-  this.kG = 0;
+  this.ek = 0;
+  this.hr = 0;
+  this.kS = 0;
   $n_s_util_hashing_MurmurHash3$ = this;
-  this.el = $f_T__hashCode__I("Seq");
-  this.hl = $f_T__hashCode__I("Map");
+  this.ek = $f_T__hashCode__I("Seq");
+  this.hr = $f_T__hashCode__I("Map");
   $f_T__hashCode__I("Set");
-  this.kG = this.np($m_sci_Nil$(), this.hl);
+  this.kS = this.nB($m_sci_Nil$(), this.hr);
 }
 $p = $c_s_util_hashing_MurmurHash3$.prototype = new $h_s_util_hashing_MurmurHash3();
 $p.constructor = $c_s_util_hashing_MurmurHash3$;
@@ -10415,8 +10456,8 @@ $p.constructor = $c_s_util_hashing_MurmurHash3$;
 function $h_s_util_hashing_MurmurHash3$() {
 }
 $h_s_util_hashing_MurmurHash3$.prototype = $p;
-$p.kt = (function(xs) {
-  return ($is_sc_IndexedSeq(xs) ? this.m5(xs, this.el) : ((xs instanceof $c_sci_List) ? this.mf(xs, this.el) : this.mz(xs, this.el)));
+$p.kD = (function(xs) {
+  return ($is_sc_IndexedSeq(xs) ? this.mh(xs, this.ek) : ((xs instanceof $c_sci_List) ? this.mr(xs, this.ek) : this.mL(xs, this.ek)));
 });
 var $d_s_util_hashing_MurmurHash3$ = new $TypeData().i($c_s_util_hashing_MurmurHash3$, "scala.util.hashing.MurmurHash3$", ({
   bI: 1,
@@ -10431,14 +10472,14 @@ function $m_s_util_hashing_MurmurHash3$() {
 }
 /** @constructor */
 function $c_Lsketchlib_utils_bloom_Bloom$$anon$1(bloomP$1, resultP$1, p$1, uBlurRadius$1, uIntensity$1) {
-  this.hJ = null;
-  this.hI = null;
-  this.hK = null;
-  this.hL = null;
-  this.hJ = p$1;
-  this.hI = bloomP$1;
-  this.hK = resultP$1;
-  this.hL = resultP$1;
+  this.hP = null;
+  this.hO = null;
+  this.hQ = null;
+  this.hR = null;
+  this.hP = p$1;
+  this.hO = bloomP$1;
+  this.hQ = resultP$1;
+  this.hR = resultP$1;
 }
 $p = $c_Lsketchlib_utils_bloom_Bloom$$anon$1.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_bloom_Bloom$$anon$1;
@@ -10446,46 +10487,46 @@ $p.constructor = $c_Lsketchlib_utils_bloom_Bloom$$anon$1;
 function $h_Lsketchlib_utils_bloom_Bloom$$anon$1() {
 }
 $h_Lsketchlib_utils_bloom_Bloom$$anon$1.prototype = $p;
-$p.mB = (function() {
-  var Painter_this = this.hJ;
-  $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, this.hI);
-  $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, this.hK);
+$p.mN = (function() {
+  var Painter_this = this.hP;
+  $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, this.hO);
+  $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, this.hQ);
 });
 var $d_Lsketchlib_utils_bloom_Bloom$$anon$1 = new $TypeData().i($c_Lsketchlib_utils_bloom_Bloom$$anon$1, "sketchlib.utils.bloom.Bloom$$anon$1", ({
   bQ: 1,
   bO: 1
 }));
 function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__rebuildLayers__V($thiz) {
-  if (($thiz.bP > 0.0)) {
-    var pairs = $m_Lsketchlib_utils_mirror_GaussianMirrorReflection$().na($thiz.hT, $thiz.fH, $thiz.dm, $thiz.fD, $thiz.fC);
-    $m_Lsketchlib_utils_mirror_GaussianMirrorReflection$().n9($thiz.fF, $thiz.hN, $thiz.hP, $thiz.hO, $thiz.fH, $thiz.ey, $thiz.hU, $thiz.hX, $thiz.hY, $thiz.fI, $thiz.fJ, $thiz.hS, pairs);
-    var layers = [$thiz.hM];
+  if (($thiz.bQ > 0.0)) {
+    var pairs = $m_Lsketchlib_utils_mirror_GaussianMirrorReflection$().nm($thiz.hZ, $thiz.fJ, $thiz.dp, $thiz.fF, $thiz.fE);
+    $m_Lsketchlib_utils_mirror_GaussianMirrorReflection$().nl($thiz.fH, $thiz.hT, $thiz.hV, $thiz.hU, $thiz.fJ, $thiz.ex, $thiz.i0, $thiz.i3, $thiz.i4, $thiz.fK, $thiz.fL, $thiz.hY, pairs);
+    var layers = [$thiz.hS];
     var i = 0;
     while ((i < (pairs << 1))) {
-      layers.push($thiz.fF[i]);
+      layers.push($thiz.fH[i]);
       i = ((1 + i) | 0);
     }
-    $thiz.dk.ef((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), layers, (void 0), (void 0), (void 0), (void 0), (void 0));
+    $thiz.dm.ee((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), layers, (void 0), (void 0), (void 0), (void 0), (void 0));
   }
 }
 function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__applySizing__V($thiz) {
-  if (($thiz.bP > 0.0)) {
-    var sigma = ((0.01 * $thiz.fD) * $thiz.dm);
-    var p$proxy2 = ($thiz.fE * sigma);
+  if (($thiz.bQ > 0.0)) {
+    var sigma = ((0.01 * $thiz.fF) * $thiz.dp);
+    var p$proxy2 = ($thiz.fG * sigma);
     var p$proxy3 = (+Math.ceil(p$proxy2));
-    var other$proxy1 = (0.5 * $thiz.dn);
+    var other$proxy1 = (0.5 * $thiz.dq);
     var mx = (+Math.min(p$proxy3, other$proxy1));
-    var $x_1 = $thiz.fE;
-    var p$proxy4 = $thiz.fC;
+    var $x_1 = $thiz.fG;
+    var p$proxy4 = $thiz.fE;
     var p$proxy5 = (($x_1 * sigma) * (+Math.max(p$proxy4, 1.0)));
     var p$proxy6 = (+Math.ceil(p$proxy5));
-    var other$proxy2 = (0.5 * $thiz.bP);
+    var other$proxy2 = (0.5 * $thiz.bQ);
     var my = (+Math.min(p$proxy6, other$proxy2));
-    var pw = $doubleToInt(($thiz.dn + (2.0 * mx)));
-    var ph = $doubleToInt(($thiz.bP + (2.0 * my)));
-    $thiz.ex.ef(pw, ph, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
-    $thiz.dk.ef(pw, ph, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
-    var BufferBinding_this = $thiz.fI;
+    var pw = $doubleToInt(($thiz.dq + (2.0 * mx)));
+    var ph = $doubleToInt(($thiz.bQ + (2.0 * my)));
+    $thiz.ew.ee(pw, ph, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+    $thiz.dm.ee(pw, ph, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+    var BufferBinding_this = $thiz.fK;
     var x = pw;
     var y = ph;
     var x$1 = 0.0;
@@ -10496,16 +10537,16 @@ function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__applySizin
     a[0] = x$1;
     a[1] = y$1;
     BufferBinding_this.q();
-    var BufferBinding_this$2 = $thiz.fJ;
-    var value$proxy11 = $thiz.dm;
+    var BufferBinding_this$2 = $thiz.fL;
+    var value$proxy11 = $thiz.dp;
     var a$1 = BufferBinding_this$2.p;
     a$1[0] = value$proxy11;
     BufferBinding_this$2.q();
-    $thiz.ev = ($thiz.dn / pw);
-    $thiz.ew = ($thiz.bP / ph);
-    var BufferBinding_this$3 = $thiz.hV;
-    var x$2 = $thiz.ev;
-    var y$2 = $thiz.ew;
+    $thiz.eu = ($thiz.dq / pw);
+    $thiz.ev = ($thiz.bQ / ph);
+    var BufferBinding_this$3 = $thiz.i1;
+    var x$2 = $thiz.eu;
+    var y$2 = $thiz.ev;
     var z = (mx / pw);
     var w = (my / ph);
     var x$3 = 0.0;
@@ -10526,81 +10567,81 @@ function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__applySizin
   }
 }
 function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__deriveRefH__V($thiz) {
-  var $x_2 = $thiz.bP;
-  var $x_1 = $thiz.eu.bC;
-  var this$1 = $thiz.eu;
-  $thiz.dm = (($x_2 * $x_1) / $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().gZ(this$1.bC, this$1.cr));
+  var $x_2 = $thiz.bQ;
+  var $x_1 = $thiz.et.bD;
+  var this$1 = $thiz.et;
+  $thiz.dp = (($x_2 * $x_1) / $m_Ltrivalibs_graphics_scene_PerspectiveCamera$().h5(this$1.bD, this$1.cr));
 }
 function $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__default$proxy1$1__Ltrivalibs_graphics_math_cpu_Mat4($thiz) {
-  var this$1 = $thiz.eu;
-  return $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), this$1.f0, $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$(), this$1.kE());
+  var this$1 = $thiz.et;
+  return $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), this$1.f0, $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$(), this$1.kQ());
 }
 /** @constructor */
 function $c_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1(mirrorPanel$1, cropPanel$1, blurPanel$1, camera$1, blurStrength$1, blurRatioVertical$1, bakeLayer$1, pairCache$2, overscan$1, uRes$3, uVisHeight$3, uCrop$1, resolutionScale$1, uBlurStrength$3, strengthScale$2, uRatioVertical$3, uStrengthOffset$3, reflMat$1, uVp$1, uInvVp$1, p$4, scaleFactor$3, blurShadeH$2, cachedScale$2, blurShadeV$2, sampler$3) {
-  this.hM = null;
-  this.fF = null;
-  this.dk = null;
-  this.fE = 0.0;
-  this.ex = null;
-  this.fI = null;
-  this.fJ = null;
-  this.hV = null;
-  this.fG = 0.0;
-  this.dl = null;
-  this.hU = null;
-  this.hT = 0.0;
-  this.hX = null;
-  this.hY = null;
-  this.hQ = null;
-  this.hZ = null;
-  this.hW = null;
-  this.ey = null;
-  this.fH = 0.0;
-  this.hN = null;
-  this.hP = null;
-  this.hO = null;
   this.hS = null;
-  this.hR = null;
-  this.eu = null;
-  this.fD = 0.0;
-  this.fC = 0.0;
-  this.dn = 0.0;
-  this.bP = 0.0;
-  this.dm = 0.0;
+  this.fH = null;
+  this.dm = null;
+  this.fG = 0.0;
+  this.ew = null;
+  this.fK = null;
+  this.fL = null;
+  this.i1 = null;
+  this.fI = 0.0;
+  this.dn = null;
+  this.i0 = null;
+  this.hZ = 0.0;
+  this.i3 = null;
+  this.i4 = null;
+  this.hW = null;
+  this.i5 = null;
+  this.i2 = null;
+  this.ex = null;
+  this.fJ = 0.0;
+  this.hT = null;
+  this.hV = null;
+  this.hU = null;
+  this.hY = null;
+  this.hX = null;
+  this.et = null;
+  this.fF = 0.0;
+  this.fE = 0.0;
+  this.dq = 0.0;
+  this.bQ = 0.0;
+  this.dp = 0.0;
+  this.eu = 0.0;
   this.ev = 0.0;
-  this.ew = 0.0;
-  this.hM = bakeLayer$1;
-  this.fF = pairCache$2;
-  this.dk = blurPanel$1;
-  this.fE = overscan$1;
-  this.ex = mirrorPanel$1;
-  this.fI = uRes$3;
-  this.fJ = uVisHeight$3;
-  this.hV = uCrop$1;
-  this.fG = resolutionScale$1;
-  this.dl = cropPanel$1;
-  this.hU = uBlurStrength$3;
-  this.hT = strengthScale$2;
-  this.hX = uRatioVertical$3;
-  this.hY = uStrengthOffset$3;
-  this.hQ = reflMat$1;
-  this.hZ = uVp$1;
-  this.hW = uInvVp$1;
-  this.ey = p$4;
-  this.fH = scaleFactor$3;
-  this.hN = blurShadeH$2;
-  this.hP = cachedScale$2;
-  this.hO = blurShadeV$2;
-  this.hS = sampler$3;
-  this.hR = ((cropPanel$1 === null) ? blurPanel$1 : cropPanel$1);
-  this.eu = camera$1;
-  this.fD = blurStrength$1;
-  this.fC = blurRatioVertical$1;
-  this.dn = 0.0;
-  this.bP = 0.0;
-  this.dm = 0.0;
+  this.hS = bakeLayer$1;
+  this.fH = pairCache$2;
+  this.dm = blurPanel$1;
+  this.fG = overscan$1;
+  this.ew = mirrorPanel$1;
+  this.fK = uRes$3;
+  this.fL = uVisHeight$3;
+  this.i1 = uCrop$1;
+  this.fI = resolutionScale$1;
+  this.dn = cropPanel$1;
+  this.i0 = uBlurStrength$3;
+  this.hZ = strengthScale$2;
+  this.i3 = uRatioVertical$3;
+  this.i4 = uStrengthOffset$3;
+  this.hW = reflMat$1;
+  this.i5 = uVp$1;
+  this.i2 = uInvVp$1;
+  this.ex = p$4;
+  this.fJ = scaleFactor$3;
+  this.hT = blurShadeH$2;
+  this.hV = cachedScale$2;
+  this.hU = blurShadeV$2;
+  this.hY = sampler$3;
+  this.hX = ((cropPanel$1 === null) ? blurPanel$1 : cropPanel$1);
+  this.et = camera$1;
+  this.fF = blurStrength$1;
+  this.fE = blurRatioVertical$1;
+  this.dq = 0.0;
+  this.bQ = 0.0;
+  this.dp = 0.0;
+  this.eu = 1.0;
   this.ev = 1.0;
-  this.ew = 1.0;
 }
 $p = $c_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1;
@@ -10608,23 +10649,23 @@ $p.constructor = $c_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1;
 function $h_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1() {
 }
 $h_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1.prototype = $p;
-$p.mV = (function(w, h) {
-  var x = $doubleToInt((w * this.fG));
+$p.n7 = (function(w, h) {
+  var x = $doubleToInt((w * this.fI));
   var sw = ((x > 1) ? x : 1);
-  var x$1 = $doubleToInt((h * this.fG));
+  var x$1 = $doubleToInt((h * this.fI));
   var sh = ((x$1 > 1) ? x$1 : 1);
-  this.dn = sw;
-  this.bP = sh;
+  this.dq = sw;
+  this.bQ = sh;
   $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__deriveRefH__V(this);
-  if ((this.dl !== null)) {
-    this.dl.ef(sw, sh, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+  if ((this.dn !== null)) {
+    this.dn.ee(sw, sh, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
   }
   $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__applySizing__V(this);
 });
-$p.mA = (function(vp) {
+$p.mM = (function(vp) {
   var cameraVP = ((vp === (void 0)) ? $p_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1__default$proxy1$1__Ltrivalibs_graphics_math_cpu_Mat4(this) : vp);
-  var m$1 = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), new $c_Ltrivalibs_graphics_math_cpu_Mat4(this.ev, 0.0, 0.0, 0.0, 0.0, this.ew, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0), $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$(), $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), cameraVP, $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$(), this.hQ));
-  var BufferBinding_this = this.hZ;
+  var m$1 = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), new $c_Ltrivalibs_graphics_math_cpu_Mat4(this.eu, 0.0, 0.0, 0.0, 0.0, this.ev, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0), $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$(), $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__matMul__O__Ltrivalibs_graphics_math_Mat4Base__O__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), cameraVP, $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$(), this.hW));
+  var BufferBinding_this = this.i5;
   var a = BufferBinding_this.p;
   a[0] = m$1.b0;
   a[1] = m$1.b1;
@@ -10643,7 +10684,7 @@ $p.mA = (function(vp) {
   a[14] = m$1.be;
   a[15] = m$1.bf;
   BufferBinding_this.q();
-  var BufferBinding_this$2 = this.hW;
+  var BufferBinding_this$2 = this.i2;
   var value$proxy14 = $f_Ltrivalibs_graphics_math_Mat4ImmutableOps__inverse__O__Ltrivalibs_graphics_math_Mat4Base__O($m_Ltrivalibs_graphics_math_cpu_Mat4$(), m$1, $m_Ltrivalibs_graphics_math_cpu_Mat4$given\uff3fMat4Mutable\uff3fMat4$());
   var a$1 = BufferBinding_this$2.p;
   a$1[0] = value$proxy14.b0;
@@ -10663,16 +10704,16 @@ $p.mA = (function(vp) {
   a$1[14] = value$proxy14.be;
   a$1[15] = value$proxy14.bf;
   BufferBinding_this$2.q();
-  if ((this.dl !== null)) {
-    var Painter_this = this.ey;
-    var c$proxy1 = this.dl;
-    $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, this.ex);
-    $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, this.dk);
+  if ((this.dn !== null)) {
+    var Painter_this = this.ex;
+    var c$proxy1 = this.dn;
+    $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, this.ew);
+    $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, this.dm);
     $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this, c$proxy1);
   } else {
-    var Painter_this$2 = this.ey;
-    $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this$2, this.ex);
-    $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this$2, this.dk);
+    var Painter_this$2 = this.ex;
+    $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this$2, this.ew);
+    $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics_painter_Panel__V(Painter_this$2, this.dm);
   }
 });
 var $d_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1 = new $TypeData().i($c_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1, "sketchlib.utils.mirror.GaussianMirrorReflection$$anon$1", ({
@@ -10681,8 +10722,8 @@ var $d_Lsketchlib_utils_mirror_GaussianMirrorReflection$$anon$1 = new $TypeData(
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_geometry_package$package$$anon$1(idx$2) {
-  this.i9 = 0;
-  this.i9 = idx$2;
+  this.ig = 0;
+  this.ig = idx$2;
 }
 $p = $c_Ltrivalibs_graphics_geometry_package$package$$anon$1.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_geometry_package$package$$anon$1;
@@ -10690,8 +10731,8 @@ $p.constructor = $c_Ltrivalibs_graphics_geometry_package$package$$anon$1;
 function $h_Ltrivalibs_graphics_geometry_package$package$$anon$1() {
 }
 $h_Ltrivalibs_graphics_geometry_package$package$$anon$1.prototype = $p;
-$p.bH = (function(t) {
-  return t.a4(this.i9);
+$p.bI = (function(t) {
+  return t.a4(this.ig);
 });
 var $d_Ltrivalibs_graphics_geometry_package$package$$anon$1 = new $TypeData().i($c_Ltrivalibs_graphics_geometry_package$package$$anon$1, "trivalibs.graphics.geometry.package$package$$anon$1", ({
   cm: 1,
@@ -10706,11 +10747,11 @@ $p.constructor = $c_Ltrivalibs_graphics_math_cpu_Mat4$;
 function $h_Ltrivalibs_graphics_math_cpu_Mat4$() {
 }
 $h_Ltrivalibs_graphics_math_cpu_Mat4$.prototype = $p;
-$p.lW = (function(t, r, s) {
-  var x = r.eE;
-  var y = r.eF;
-  var z = r.eG;
-  var w = r.eD;
+$p.m8 = (function(t, r, s) {
+  var x = r.eD;
+  var y = r.eE;
+  var z = r.eF;
+  var w = r.eC;
   var x2 = (x + x);
   var y2 = (y + y);
   var z2 = (z + z);
@@ -10758,8 +10799,8 @@ function $m_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fQuatImmutableOps\uff3fQ
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_math_cpu_Vec4$() {
-  this.ia = null;
-  this.ib = false;
+  this.ih = null;
+  this.ii = false;
 }
 $p = $c_Ltrivalibs_graphics_math_cpu_Vec4$.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_math_cpu_Vec4$;
@@ -10767,12 +10808,12 @@ $p.constructor = $c_Ltrivalibs_graphics_math_cpu_Vec4$;
 function $h_Ltrivalibs_graphics_math_cpu_Vec4$() {
 }
 $h_Ltrivalibs_graphics_math_cpu_Vec4$.prototype = $p;
-$p.kc = (function() {
-  if ((!this.ib)) {
-    this.ia = new $c_Ltrivalibs_graphics_math_cpu_Vec4$$anon$2();
-    this.ib = true;
+$p.kN = (function() {
+  if ((!this.ii)) {
+    this.ih = new $c_Ltrivalibs_graphics_math_cpu_Vec4$$anon$2();
+    this.ii = true;
   }
-  return this.ia;
+  return this.ih;
 });
 var $d_Ltrivalibs_graphics_math_cpu_Vec4$ = new $TypeData().i($c_Ltrivalibs_graphics_math_cpu_Vec4$, "trivalibs.graphics.math.cpu.Vec4$", ({
   cN: 1,
@@ -10787,8 +10828,8 @@ function $m_Ltrivalibs_graphics_math_cpu_Vec4$() {
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_math_gpu_LeftScalar$$anon$13(f$2) {
-  this.ic = null;
-  this.ic = f$2;
+  this.ij = null;
+  this.ij = f$2;
 }
 $p = $c_Ltrivalibs_graphics_math_gpu_LeftScalar$$anon$13.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_math_gpu_LeftScalar$$anon$13;
@@ -10797,7 +10838,7 @@ function $h_Ltrivalibs_graphics_math_gpu_LeftScalar$$anon$13() {
 }
 $h_Ltrivalibs_graphics_math_gpu_LeftScalar$$anon$13.prototype = $p;
 $p.a5 = (function(s) {
-  return this.ic.f(s);
+  return this.ij.f(s);
 });
 var $d_Ltrivalibs_graphics_math_gpu_LeftScalar$$anon$13 = new $TypeData().i($c_Ltrivalibs_graphics_math_gpu_LeftScalar$$anon$13, "trivalibs.graphics.math.gpu.LeftScalar$$anon$13", ({
   cR: 1,
@@ -10806,8 +10847,8 @@ var $d_Ltrivalibs_graphics_math_gpu_LeftScalar$$anon$13 = new $TypeData().i($c_L
 /** @constructor */
 function $c_Ltrivalibs_graphics_math_gpu_LetExpr(name) {
   this.a = null;
-  this.id = null;
-  this.id = name;
+  this.ik = null;
+  this.ik = name;
   $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(this, name);
 }
 $p = $c_Ltrivalibs_graphics_math_gpu_LetExpr.prototype = new $h_Ltrivalibs_graphics_math_gpu_Expr();
@@ -10818,7 +10859,7 @@ function $h_Ltrivalibs_graphics_math_gpu_LetExpr() {
 $h_Ltrivalibs_graphics_math_gpu_LetExpr.prototype = $p;
 $p.S = (function(value) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
-  return (((("  let " + this.id) + " = ") + value.a) + ";");
+  return (((("  let " + this.ik) + " = ") + value.a) + ";");
 });
 var $d_Ltrivalibs_graphics_math_gpu_LetExpr = new $TypeData().i($c_Ltrivalibs_graphics_math_gpu_LetExpr, "trivalibs.graphics.math.gpu.LetExpr", ({
   cS: 1,
@@ -10846,11 +10887,11 @@ $p.constructor = $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\u
 function $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$() {
 }
 $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fMat4ImmutableOpsG\uff3fFloatExpr\uff3fMat4Expr$.prototype = $p;
-$p.mi = (function(m, x$2, other) {
+$p.mu = (function(m, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + m.a) + " * ") + other.a) + ")"));
 });
-$p.da = (function(m, x$2, v, x$4, x$5) {
+$p.dc = (function(m, x$2, v, x$4, x$5) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + m.a) + " * ") + v.a) + ")"));
 });
@@ -10874,27 +10915,27 @@ $p.constructor = $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\u
 function $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$() {
 }
 $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumExt\uff3fFloatExpr$.prototype = $p;
-$p.d4 = (function(a) {
+$p.d6 = (function(a) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("abs(" + a.a) + ")"));
 });
-$p.k7 = (function(a) {
+$p.ki = (function(a) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("fract(" + a.a) + ")"));
 });
-$p.lL = (function(a) {
+$p.lX = (function(a) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("exp(" + a.a) + ")"));
 });
-$p.ku = (function(a) {
+$p.kF = (function(a) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("sin(" + a.a) + ")"));
 });
-$p.ca = (function(a, other) {
+$p.c9 = (function(a, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("min(" + a.a) + ", ") + other.a) + ")"));
 });
-$p.kj = (function(a, other) {
+$p.kt = (function(a, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("max(" + a.a) + ", ") + other.a) + ")"));
 });
@@ -10902,15 +10943,15 @@ $p.fa = (function(a) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("saturate(" + a.a) + ")"));
 });
-$p.k4 = (function(a) {
+$p.kf = (function(a) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("(" + a.a) + " * 0.5 + 0.5)"));
 });
-$p.gM = (function(a, b, t) {
+$p.gS = (function(a, b, t) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((((("mix(" + a.a) + ", ") + b.a) + ", ") + t.a) + ")"));
 });
-$p.bn = (function(a, edge0, edge1) {
+$p.bo = (function(a, edge0, edge1) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((((("smoothstep(" + edge0.a) + ", ") + edge1.a) + ", ") + a.a) + ")"));
 });
@@ -10938,7 +10979,7 @@ $p.L = (function(a, b) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + a.a) + " + ") + b.a) + ")"));
 });
-$p.bF = (function(a, b) {
+$p.bG = (function(a, b) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + a.a) + " - ") + b.a) + ")"));
 });
@@ -10946,25 +10987,25 @@ $p.ax = (function(a, b) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + a.a) + " * ") + b.a) + ")"));
 });
-$p.jN = (function(a, b) {
+$p.jY = (function(a, b) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + a.a) + " / ") + b.a) + ")"));
 });
-$p.h1 = (function(a) {
+$p.h7 = (function(a) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("(-" + a.a) + ")"));
 });
-$p.kP = (function(a, b) {
+$p.l1 = (function(a, b) {
   return this.L(a, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(b));
 });
-$p.bE = (function(a, b) {
-  return this.bF(a, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(b));
+$p.bF = (function(a, b) {
+  return this.bG(a, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(b));
 });
 $p.r = (function(a, b) {
   return this.ax(a, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(b));
 });
 $p.c5 = (function(a, b) {
-  return this.jN(a, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(b));
+  return this.jY(a, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(b));
 });
 var $d_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$ = new $TypeData().i($c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fNumOps\uff3fFloatExpr$, "trivalibs.graphics.math.gpu.float_expr$package$given_NumOps_FloatExpr$", ({
   d0: 1,
@@ -10994,11 +11035,11 @@ $p.P = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".y"));
 });
-$p.gE = (function(v, other) {
+$p.gK = (function(v, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("dot(" + v.a) + ", ") + other.a) + ")"));
 });
-$p.ki = (function(v) {
+$p.ks = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("length(" + v.a) + ")"));
 });
@@ -11022,27 +11063,27 @@ $p.constructor = $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\u
 function $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$() {
 }
 $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec2ImmutableOpsG\uff3fFloatExpr\uff3fVec2Expr$.prototype = $p;
-$p.kU = (function(v, x$2, other) {
+$p.l6 = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " + ") + other.a) + ")"));
 });
-$p.gV = (function(v, x$2, other) {
+$p.h1 = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " - ") + other.a) + ")"));
 });
-$p.mr = (function(v, x$2, other) {
+$p.mD = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " * ") + other.a) + ")"));
 });
-$p.mp = (function(v, x$2, scalar) {
+$p.mB = (function(v, x$2, scalar) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " * ") + scalar.a) + ")"));
 });
-$p.lB = (function(v, x$2, other) {
+$p.lN = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " / ") + other.a) + ")"));
 });
-$p.lQ = (function(v, x$2) {
+$p.m2 = (function(v, x$2) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("(" + v.a) + " * 2.0 - 1.0)"));
 });
@@ -11074,11 +11115,11 @@ $p.P = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".y"));
 });
-$p.dc = (function(v) {
+$p.de = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".z"));
 });
-$p.gE = (function(v, other) {
+$p.gK = (function(v, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("dot(" + v.a) + ", ") + other.a) + ")"));
 });
@@ -11102,11 +11143,11 @@ $p.constructor = $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\u
 function $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$() {
 }
 $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$.prototype = $p;
-$p.jP = (function(v, x$2, other) {
+$p.k0 = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " + ") + other.a) + ")"));
 });
-$p.kw = (function(v, x$2, other) {
+$p.kH = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " - ") + other.a) + ")"));
 });
@@ -11117,32 +11158,32 @@ $p.aR = (function(v, x$2, scalar) {
 $p.f6 = (function(v, x$2, scalar) {
   return this.aR(v, x$2, $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$().m().f(scalar));
 });
-$p.lA = (function(v, x$2, scalar) {
+$p.lM = (function(v, x$2, scalar) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " / ") + scalar.a) + ")"));
 });
-$p.lt = (function(v, x$2, other) {
+$p.lF = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("cross(" + v.a) + ", ") + other.a) + ")"));
 });
-$p.mw = (function(v, x$2) {
+$p.mI = (function(v, x$2) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("normalize(" + v.a) + ")"));
 });
-$p.lK = (function(v, x$2) {
+$p.lW = (function(v, x$2) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (("exp(" + v.a) + ")"));
 });
-$p.ml = (function(v, x$2, other) {
+$p.mx = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("min(" + v.a) + ", ") + other.a) + ")"));
 });
-$p.mm = (function(v, x$2, b, t) {
+$p.my = (function(v, x$2, b, t) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((((("mix(" + v.a) + ", ") + b.a) + ", ") + t.a) + ")"));
 });
-$p.gL = (function(v, x$2, b, t) {
-  return this.mm(v, x$2, $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eh(b), t);
+$p.gR = (function(v, x$2, b, t) {
+  return this.my(v, x$2, $m_Ltrivalibs_graphics_math_gpu_cpu\uff3finterop$package$().eg(b), t);
 });
 var $d_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$ = new $TypeData().i($c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec3ImmutableOpsG\uff3fFloatExpr\uff3fVec3Expr$, "trivalibs.graphics.math.gpu.float_expr$package$given_Vec3ImmutableOpsG_FloatExpr_Vec3Expr$", ({
   d4: 1,
@@ -11172,11 +11213,11 @@ $p.P = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".y"));
 });
-$p.dc = (function(v) {
+$p.de = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".z"));
 });
-$p.fo = (function(v) {
+$p.fq = (function(v) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (v.a + ".w"));
 });
@@ -11200,11 +11241,11 @@ $p.constructor = $c_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\u
 function $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$() {
 }
 $h_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4ImmutableOpsG\uff3fFloatExpr\uff3fVec4Expr$.prototype = $p;
-$p.kV = (function(v, x$2, other) {
+$p.l7 = (function(v, x$2, other) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " + ") + other.a) + ")"));
 });
-$p.mq = (function(v, x$2, scalar) {
+$p.mC = (function(v, x$2, scalar) {
   $m_Ltrivalibs_graphics_math_gpu_expr$package$();
   return $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), (((("(" + v.a) + " * ") + scalar.a) + ")"));
 });
@@ -11222,15 +11263,15 @@ function $m_Ltrivalibs_graphics_math_gpu_float\uff3fexpr$package$given\uff3fVec4
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_CanvasSurface(canvas, format) {
   this.ah = null;
-  this.fX = null;
-  this.fY = null;
-  this.fW = null;
-  this.eI = null;
+  this.g1 = null;
+  this.g2 = null;
+  this.g0 = null;
+  this.eH = null;
   this.ah = canvas;
-  this.fX = format;
-  this.fY = null;
-  this.fW = null;
-  this.eI = [];
+  this.g1 = format;
+  this.g2 = null;
+  this.g0 = null;
+  this.eH = [];
 }
 $p = $c_Ltrivalibs_graphics_painter_CanvasSurface.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_CanvasSurface;
@@ -11238,22 +11279,22 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_CanvasSurface;
 function $h_Ltrivalibs_graphics_painter_CanvasSurface() {
 }
 $h_Ltrivalibs_graphics_painter_CanvasSurface.prototype = $p;
-$p.nt = (function() {
+$p.nF = (function() {
   return (this.ah.width | 0);
 });
-$p.m4 = (function() {
+$p.mg = (function() {
   return (this.ah.height | 0);
 });
-$p.lo = (function(painter) {
+$p.lA = (function(painter) {
   var device = painter.d;
-  this.fY = device.queue;
-  var canvasContext = $m_Ltrivalibs_graphics_painter_WebGPU$().lY(this.ah);
-  var f$proxy1 = this.fX;
+  this.g2 = device.queue;
+  var canvasContext = $m_Ltrivalibs_graphics_painter_WebGPU$().ma(this.ah);
+  var f$proxy1 = this.g1;
   canvasContext.configure(({
     "device": device,
     "format": f$proxy1
   }));
-  this.fW = canvasContext;
+  this.g0 = canvasContext;
   this.ah.width = (this.ah.clientWidth | 0);
   this.ah.height = (this.ah.clientHeight | 0);
   var observer = new ResizeObserver(((entries$3) => {
@@ -11267,8 +11308,8 @@ $p.lo = (function(painter) {
         this.ah.width = w;
         this.ah.height = h;
         var k = 0;
-        while ((k < (this.eI.length | 0))) {
-          (0, this.eI[k])(w, h);
+        while ((k < (this.eH.length | 0))) {
+          (0, this.eH[k])(w, h);
           k = ((1 + k) | 0);
         }
       }
@@ -11276,14 +11317,14 @@ $p.lo = (function(painter) {
   }));
   observer.observe(this.ah);
 });
-$p.lv = (function() {
-  return this.fW.getCurrentTexture();
+$p.lH = (function() {
+  return this.g0.getCurrentTexture();
 });
-$p.mK = (function(encoder) {
-  this.fY.submit([encoder.finish()]);
+$p.mW = (function(encoder) {
+  this.g2.submit([encoder.finish()]);
 });
-$p.my = (function(cb) {
-  this.eI.push(cb);
+$p.mK = (function(cb) {
+  this.eH.push(cb);
 });
 function $isArrayOf_Ltrivalibs_graphics_painter_CanvasSurface(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.ad)));
@@ -11294,17 +11335,18 @@ var $d_Ltrivalibs_graphics_painter_CanvasSurface = new $TypeData().i($c_Ltrivali
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_Instance(shade, painter) {
-  this.im = 0;
-  this.il = null;
-  this.io = null;
-  this.g4 = null;
-  this.bW = null;
-  this.dF = null;
-  this.io = shade;
-  this.g4 = painter;
+  this.iu = 0;
+  this.it = null;
+  this.iv = null;
+  this.iw = null;
+  this.g8 = null;
+  this.bX = null;
+  this.dH = null;
+  this.iw = shade;
+  this.g8 = painter;
   $f_Ltrivalibs_graphics_painter_Bindable__$init$__V(this);
-  this.bW = [];
-  this.dF = [];
+  this.bX = [];
+  this.dH = [];
 }
 $p = $c_Ltrivalibs_graphics_painter_Instance.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_Instance;
@@ -11312,26 +11354,32 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_Instance;
 function $h_Ltrivalibs_graphics_painter_Instance() {
 }
 $h_Ltrivalibs_graphics_painter_Instance.prototype = $p;
-$p.d6 = (function() {
-  return this.im;
+$p.d8 = (function() {
+  return this.iu;
 });
 $p.f7 = (function() {
-  return this.il;
+  return this.it;
 });
-$p.ea = (function(x$1) {
-  this.im = x$1;
+$p.fj = (function() {
+  return this.iv;
+});
+$p.e9 = (function(x$1) {
+  this.iu = x$1;
 });
 $p.f8 = (function(x$1) {
-  this.il = x$1;
+  this.it = x$1;
 });
-$p.gR = (function() {
-  return this.io;
+$p.fk = (function(x$1) {
+  this.iv = x$1;
 });
-$p.c8 = (function() {
-  return this.bW;
+$p.gX = (function() {
+  return this.iw;
 });
-$p.cb = (function() {
-  return this.dF;
+$p.cv = (function() {
+  return this.bX;
+});
+$p.cx = (function() {
+  return this.dH;
 });
 var $d_Ltrivalibs_graphics_painter_Instance = new $TypeData().i($c_Ltrivalibs_graphics_painter_Instance, "trivalibs.graphics.painter.Instance", ({
   dh: 1,
@@ -11339,25 +11387,26 @@ var $d_Ltrivalibs_graphics_painter_Instance = new $TypeData().i($c_Ltrivalibs_gr
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_Layer(painter, shade) {
-  this.is = 0;
-  this.ir = null;
-  this.bY = null;
-  this.dI = null;
-  this.g5 = null;
-  this.eK = 0;
-  this.dH = 0;
+  this.iA = 0;
+  this.iz = null;
+  this.iB = null;
+  this.bZ = null;
+  this.dK = null;
+  this.g9 = null;
+  this.eJ = 0;
+  this.dJ = 0;
   this.a1 = null;
-  this.eL = null;
-  this.dG = null;
-  this.bY = painter;
-  this.dI = shade;
+  this.eK = null;
+  this.dI = null;
+  this.bZ = painter;
+  this.dK = shade;
   $f_Ltrivalibs_graphics_painter_Bindable__$init$__V(this);
-  this.g5 = null;
-  this.eK = (-1);
-  this.dH = (-1);
+  this.g9 = null;
+  this.eJ = (-1);
+  this.dJ = (-1);
   this.a1 = [];
-  this.eL = [];
-  this.dG = new $c_Ltrivalibs_graphics_painter_InstanceList(shade, painter);
+  this.eK = [];
+  this.dI = new $c_Ltrivalibs_graphics_painter_InstanceList(shade, painter);
 }
 $p = $c_Ltrivalibs_graphics_painter_Layer.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_Layer;
@@ -11365,43 +11414,48 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_Layer;
 function $h_Ltrivalibs_graphics_painter_Layer() {
 }
 $h_Ltrivalibs_graphics_painter_Layer.prototype = $p;
-$p.d6 = (function() {
-  return this.is;
+$p.d8 = (function() {
+  return this.iA;
 });
 $p.f7 = (function() {
-  return this.ir;
+  return this.iz;
 });
-$p.ea = (function(x$1) {
-  this.is = x$1;
+$p.fj = (function() {
+  return this.iB;
+});
+$p.e9 = (function(x$1) {
+  this.iA = x$1;
 });
 $p.f8 = (function(x$1) {
-  this.ir = x$1;
+  this.iz = x$1;
 });
-$p.gR = (function() {
-  return this.dI;
+$p.fk = (function(x$1) {
+  this.iB = x$1;
 });
-$p.c8 = (function() {
+$p.gX = (function() {
+  return this.dK;
+});
+$p.cv = (function() {
   return this.a1;
 });
-$p.cb = (function() {
-  return this.eL;
+$p.cx = (function() {
+  return this.eK;
 });
-$p.kk = (function() {
-  return ((this.dI.cU !== null) && (((this.eL.length | 0) === 0) || (this.eL[0] === null)));
+$p.ku = (function() {
+  return ((this.dK.dU !== null) && (((this.eK.length | 0) === 0) || (this.eK[0] === null)));
 });
-$p.mI = (function(panel) {
-  if (this.kk()) {
-    var dict$proxy1 = panel.dQ;
-    var key$proxy1 = this.dI.dV[0];
-    if ((!(!(!(!(!dict$proxy1.hasOwnProperty(key$proxy1))))))) {
-      var items = this.dG.bX;
+$p.mU = (function(panel) {
+  if (this.ku()) {
+    var key$proxy1 = this.dK.gf[0];
+    if ((!(!(!(!(!panel.eU.hasOwnProperty(key$proxy1))))))) {
+      var items = this.dI.bY;
       if (((items.length | 0) === 0)) {
         return true;
       } else {
         var any = false;
         var i = 0;
         while (((i < (items.length | 0)) && (!any))) {
-          var pbs = items[i].dF;
+          var pbs = items[i].dH;
           if ((((pbs.length | 0) === 0) || (pbs[0] === null))) {
             any = true;
           }
@@ -11416,17 +11470,17 @@ $p.mI = (function(panel) {
     return false;
   }
 });
-$p.n3 = (function(blendState, mipSource, mipTarget) {
+$p.nf = (function(blendState, mipSource, mipTarget) {
   if ((blendState !== (void 0))) {
-    this.g5 = blendState;
+    this.g9 = blendState;
   }
   if ((mipSource !== (void 0))) {
     var v = (mipSource | 0);
-    this.eK = v;
+    this.eJ = v;
   }
   if ((mipTarget !== (void 0))) {
     var v$1 = (mipTarget | 0);
-    this.dH = v$1;
+    this.dJ = v$1;
   }
   return this;
 });
@@ -11436,25 +11490,26 @@ var $d_Ltrivalibs_graphics_painter_Layer = new $TypeData().i($c_Ltrivalibs_graph
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_painter_Shape(painter, form, shade) {
-  this.iU = 0;
-  this.iT = null;
-  this.iV = null;
-  this.dW = null;
-  this.gf = null;
-  this.gd = null;
-  this.gc = null;
+  this.j4 = 0;
+  this.j3 = null;
+  this.j7 = null;
+  this.j5 = null;
+  this.dV = null;
+  this.gl = null;
+  this.gj = null;
+  this.gi = null;
   this.eZ = null;
-  this.iW = null;
-  this.ge = null;
-  this.iV = painter;
-  this.dW = form;
-  this.gf = shade;
+  this.j6 = null;
+  this.gk = null;
+  this.j5 = painter;
+  this.dV = form;
+  this.gl = shade;
   $f_Ltrivalibs_graphics_painter_Bindable__$init$__V(this);
-  this.gd = "none";
-  this.gc = null;
+  this.gj = "none";
+  this.gi = null;
   this.eZ = [];
-  this.iW = [];
-  this.ge = new $c_Ltrivalibs_graphics_painter_InstanceList(shade, painter);
+  this.j6 = [];
+  this.gk = new $c_Ltrivalibs_graphics_painter_InstanceList(shade, painter);
 }
 $p = $c_Ltrivalibs_graphics_painter_Shape.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_painter_Shape;
@@ -11462,33 +11517,39 @@ $p.constructor = $c_Ltrivalibs_graphics_painter_Shape;
 function $h_Ltrivalibs_graphics_painter_Shape() {
 }
 $h_Ltrivalibs_graphics_painter_Shape.prototype = $p;
-$p.d6 = (function() {
-  return this.iU;
+$p.d8 = (function() {
+  return this.j4;
 });
 $p.f7 = (function() {
-  return this.iT;
+  return this.j3;
 });
-$p.ea = (function(x$1) {
-  this.iU = x$1;
+$p.fj = (function() {
+  return this.j7;
+});
+$p.e9 = (function(x$1) {
+  this.j4 = x$1;
 });
 $p.f8 = (function(x$1) {
-  this.iT = x$1;
+  this.j3 = x$1;
 });
-$p.gR = (function() {
-  return this.gf;
+$p.fk = (function(x$1) {
+  this.j7 = x$1;
 });
-$p.c8 = (function() {
+$p.gX = (function() {
+  return this.gl;
+});
+$p.cv = (function() {
   return this.eZ;
 });
-$p.cb = (function() {
-  return this.iW;
+$p.cx = (function() {
+  return this.j6;
 });
-$p.n4 = (function(cullMode, blendState) {
+$p.ng = (function(cullMode, blendState) {
   if ((cullMode !== (void 0))) {
-    this.gd = cullMode;
+    this.gj = cullMode;
   }
   if ((blendState !== (void 0))) {
-    this.gc = blendState;
+    this.gi = blendState;
   }
   return this;
 });
@@ -11505,10 +11566,10 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_builtins$package$BuiltinFrontFaci
 function $h_Ltrivalibs_graphics_shader_builtins$package$BuiltinFrontFacing$given\uff3fBuiltinType\uff3fBuiltinFrontFacing$() {
 }
 $h_Ltrivalibs_graphics_shader_builtins$package$BuiltinFrontFacing$given\uff3fBuiltinType\uff3fBuiltinFrontFacing$.prototype = $p;
-$p.ej = (function() {
+$p.ei = (function() {
   return "front_facing";
 });
-$p.ek = (function() {
+$p.ej = (function() {
   return "bool";
 });
 var $d_Ltrivalibs_graphics_shader_builtins$package$BuiltinFrontFacing$given\uff3fBuiltinType\uff3fBuiltinFrontFacing$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_builtins$package$BuiltinFrontFacing$given\uff3fBuiltinType\uff3fBuiltinFrontFacing$, "trivalibs.graphics.shader.builtins$package$BuiltinFrontFacing$given_BuiltinType_BuiltinFrontFacing$", ({
@@ -11531,10 +11592,10 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_builtins$package$BuiltinInstanceI
 function $h_Ltrivalibs_graphics_shader_builtins$package$BuiltinInstanceIndex$given\uff3fBuiltinType\uff3fBuiltinInstanceIndex$() {
 }
 $h_Ltrivalibs_graphics_shader_builtins$package$BuiltinInstanceIndex$given\uff3fBuiltinType\uff3fBuiltinInstanceIndex$.prototype = $p;
-$p.ej = (function() {
+$p.ei = (function() {
   return "instance_index";
 });
-$p.ek = (function() {
+$p.ej = (function() {
   return "u32";
 });
 var $d_Ltrivalibs_graphics_shader_builtins$package$BuiltinInstanceIndex$given\uff3fBuiltinType\uff3fBuiltinInstanceIndex$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_builtins$package$BuiltinInstanceIndex$given\uff3fBuiltinType\uff3fBuiltinInstanceIndex$, "trivalibs.graphics.shader.builtins$package$BuiltinInstanceIndex$given_BuiltinType_BuiltinInstanceIndex$", ({
@@ -11557,10 +11618,10 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_builtins$package$BuiltinPosition$
 function $h_Ltrivalibs_graphics_shader_builtins$package$BuiltinPosition$given\uff3fBuiltinType\uff3fBuiltinPosition$() {
 }
 $h_Ltrivalibs_graphics_shader_builtins$package$BuiltinPosition$given\uff3fBuiltinType\uff3fBuiltinPosition$.prototype = $p;
-$p.ej = (function() {
+$p.ei = (function() {
   return "position";
 });
-$p.ek = (function() {
+$p.ej = (function() {
   return "vec4<f32>";
 });
 var $d_Ltrivalibs_graphics_shader_builtins$package$BuiltinPosition$given\uff3fBuiltinType\uff3fBuiltinPosition$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_builtins$package$BuiltinPosition$given\uff3fBuiltinType\uff3fBuiltinPosition$, "trivalibs.graphics.shader.builtins$package$BuiltinPosition$given_BuiltinType_BuiltinPosition$", ({
@@ -11583,10 +11644,10 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexInd
 function $h_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given\uff3fBuiltinType\uff3fBuiltinVertexIndex$() {
 }
 $h_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given\uff3fBuiltinType\uff3fBuiltinVertexIndex$.prototype = $p;
-$p.ej = (function() {
+$p.ei = (function() {
   return "vertex_index";
 });
-$p.ek = (function() {
+$p.ej = (function() {
   return "u32";
 });
 var $d_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given\uff3fBuiltinType\uff3fBuiltinVertexIndex$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given\uff3fBuiltinType\uff3fBuiltinVertexIndex$, "trivalibs.graphics.shader.builtins$package$BuiltinVertexIndex$given_BuiltinType_BuiltinVertexIndex$", ({
@@ -11602,8 +11663,8 @@ function $m_Ltrivalibs_graphics_shader_builtins$package$BuiltinVertexIndex$given
 }
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor(prefix) {
-  this.go = null;
-  this.go = prefix;
+  this.gu = null;
+  this.gu = prefix;
 }
 $p = $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor;
@@ -11612,7 +11673,7 @@ function $h_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor() {
 }
 $h_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor.prototype = $p;
 $p.B = (function(name) {
-  return new $c_Ltrivalibs_graphics_shader_dsl_AssignTarget(((this.go === "") ? name : ((this.go + ".") + name)));
+  return new $c_Ltrivalibs_graphics_shader_dsl_AssignTarget(((this.gu === "") ? name : ((this.gu + ".") + name)));
 });
 var $d_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor = new $TypeData().i($c_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor, "trivalibs.graphics.shader.dsl.TypedAssignAccessor", ({
   dO: 1,
@@ -11620,8 +11681,8 @@ var $d_Ltrivalibs_graphics_shader_dsl_TypedAssignAccessor = new $TypeData().i($c
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor(prefix) {
-  this.gp = null;
-  this.gp = prefix;
+  this.gv = null;
+  this.gv = prefix;
 }
 $p = $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor;
@@ -11630,7 +11691,7 @@ function $h_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor() {
 }
 $h_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor.prototype = $p;
 $p.g = (function(name) {
-  return ((this.gp === "") ? $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), name) : $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), ((this.gp + ".") + name)));
+  return ((this.gv === "") ? $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), name) : $ct_Ltrivalibs_graphics_math_gpu_Expr__T__(new $c_Ltrivalibs_graphics_math_gpu_Expr(), ((this.gv + ".") + name)));
 });
 var $d_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor = new $TypeData().i($c_Ltrivalibs_graphics_shader_dsl_TypedExprAccessor, "trivalibs.graphics.shader.dsl.TypedExprAccessor", ({
   dP: 1,
@@ -11651,10 +11712,10 @@ var $d_Ltrivalibs_graphics_shader_dsl_TypedPanelAccessor = new $TypeData().i($c_
 }));
 /** @constructor */
 function $c_Ltrivalibs_graphics_shader_dsl_VertexOut(prefix) {
-  this.j5 = null;
-  this.dZ = null;
-  this.j5 = prefix;
-  this.dZ = new $c_Ltrivalibs_graphics_shader_dsl_AssignTarget((prefix + ".position"));
+  this.jg = null;
+  this.dY = null;
+  this.jg = prefix;
+  this.dY = new $c_Ltrivalibs_graphics_shader_dsl_AssignTarget((prefix + ".position"));
 }
 $p = $c_Ltrivalibs_graphics_shader_dsl_VertexOut.prototype = new $h_O();
 $p.constructor = $c_Ltrivalibs_graphics_shader_dsl_VertexOut;
@@ -11663,7 +11724,7 @@ function $h_Ltrivalibs_graphics_shader_dsl_VertexOut() {
 }
 $h_Ltrivalibs_graphics_shader_dsl_VertexOut.prototype = $p;
 $p.B = (function(name) {
-  return new $c_Ltrivalibs_graphics_shader_dsl_AssignTarget(((this.j5 + ".") + name));
+  return new $c_Ltrivalibs_graphics_shader_dsl_AssignTarget(((this.jg + ".") + name));
 });
 var $d_Ltrivalibs_graphics_shader_dsl_VertexOut = new $TypeData().i($c_Ltrivalibs_graphics_shader_dsl_VertexOut, "trivalibs.graphics.shader.dsl.VertexOut", ({
   dS: 1,
@@ -11678,13 +11739,13 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType
 function $h_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fDepthTexture2D$() {
 }
 $h_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fDepthTexture2D$.prototype = $p;
-$p.bG = (function() {
+$p.bH = (function() {
   return false;
 });
-$p.bo = (function() {
+$p.bp = (function() {
   return "texture_depth_2d";
 });
-$p.c9 = (function() {
+$p.c8 = (function() {
   return true;
 });
 var $d_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fDepthTexture2D$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fDepthTexture2D$, "trivalibs.graphics.shader.types$package$given_WGSLType_DepthTexture2D$", ({
@@ -11707,13 +11768,13 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType
 function $h_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fSampler$() {
 }
 $h_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fSampler$.prototype = $p;
-$p.c9 = (function() {
+$p.c8 = (function() {
   return false;
 });
-$p.bo = (function() {
+$p.bp = (function() {
   return "sampler";
 });
-$p.bG = (function() {
+$p.bH = (function() {
   return true;
 });
 var $d_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fSampler$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fSampler$, "trivalibs.graphics.shader.types$package$given_WGSLType_Sampler$", ({
@@ -11736,13 +11797,13 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType
 function $h_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$() {
 }
 $h_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$.prototype = $p;
-$p.bG = (function() {
+$p.bH = (function() {
   return false;
 });
-$p.c9 = (function() {
+$p.c8 = (function() {
   return false;
 });
-$p.bo = (function() {
+$p.bp = (function() {
   return "texture_2d<f32>";
 });
 var $d_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_types$package$given\uff3fWGSLType\uff3fTexture2D$, "trivalibs.graphics.shader.types$package$given_WGSLType_Texture2D$", ({
@@ -11780,11 +11841,11 @@ function $f_s_Product3__productElement__I__O($thiz, n) {
       break;
     }
     case 1: {
-      return $thiz.bJ;
+      return $thiz.bK;
       break;
     }
     case 2: {
-      return $thiz.cg;
+      return $thiz.ce;
       break;
     }
     default: {
@@ -11799,15 +11860,15 @@ function $f_s_Product4__productElement__I__O($thiz, n) {
       break;
     }
     case 1: {
-      return $thiz.bp;
-      break;
-    }
-    case 2: {
       return $thiz.bq;
       break;
     }
-    case 3: {
+    case 2: {
       return $thiz.br;
+      break;
+    }
+    case 3: {
+      return $thiz.bs;
       break;
     }
     default: {
@@ -11816,12 +11877,12 @@ function $f_s_Product4__productElement__I__O($thiz, n) {
   }
 }
 function $f_sc_Iterator__concat__F0__sc_Iterator($thiz, xs) {
-  return new $c_sc_Iterator$ConcatIterator($thiz).ln(xs);
+  return new $c_sc_Iterator$ConcatIterator($thiz).lz(xs);
 }
 function $f_sc_Iterator__sliceIterator__I__I__sc_Iterator($thiz, from, until) {
   var lo = ((from > 0) ? from : 0);
   var rest = ((until < 0) ? (-1) : ((until <= lo) ? 0 : ((until - lo) | 0)));
-  return ((rest === 0) ? $m_sc_Iterator$().bL : new $c_sc_Iterator$SliceIterator($thiz, lo, rest));
+  return ((rest === 0) ? $m_sc_Iterator$().bM : new $c_sc_Iterator$SliceIterator($thiz, lo, rest));
 }
 function $f_sc_Iterator__sameElements__sc_IterableOnce__Z($thiz, that) {
   var those = that.ap();
@@ -11837,9 +11898,9 @@ function $f_sc_Iterator__sameElements__sc_IterableOnce__Z($thiz, that) {
 }
 /** @constructor */
 function $c_sc_Iterator$() {
-  this.bL = null;
+  this.bM = null;
   $n_sc_Iterator$ = this;
-  this.bL = new $c_sc_Iterator$$anon$19();
+  this.bM = new $c_sc_Iterator$$anon$19();
 }
 $p = $c_sc_Iterator$.prototype = new $h_O();
 $p.constructor = $c_sc_Iterator$;
@@ -11864,8 +11925,8 @@ function $isArrayOf_s_math_ScalaNumber(obj, depth) {
 }
 /** @constructor */
 function $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c(f) {
-  this.hd = null;
-  this.hd = f;
+  this.hj = null;
+  this.hj = f;
 }
 $p = $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c.prototype = new $h_sr_AbstractFunction0();
 $p.constructor = $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c;
@@ -11873,8 +11934,8 @@ $p.constructor = $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd5
 function $h_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c() {
 }
 $h_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c.prototype = $p;
-$p.e9 = (function() {
-  return (0, this.hd)();
+$p.e8 = (function() {
+  return (0, this.hj)();
 });
 var $d_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c = new $TypeData().i($c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c, "scala.runtime.AbstractFunction0.$$Lambda$07eded5776954a9c145e92c329afd52873ad179c", ({
   bl: 1,
@@ -11883,8 +11944,8 @@ var $d_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c = 
 }));
 /** @constructor */
 function $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919(f) {
-  this.he = null;
-  this.he = f;
+  this.hk = null;
+  this.hk = f;
 }
 $p = $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919.prototype = new $h_sr_AbstractFunction1();
 $p.constructor = $c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919;
@@ -11893,7 +11954,7 @@ function $h_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa9
 }
 $h_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919.prototype = $p;
 $p.f = (function(x0) {
-  return (0, this.he)(x0);
+  return (0, this.hk)(x0);
 });
 var $d_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919 = new $TypeData().i($c_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919, "scala.runtime.AbstractFunction1.$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919", ({
   bn: 1,
@@ -11902,8 +11963,8 @@ var $d_sr_AbstractFunction1_$$Lambda$7afc3dd0acc1681fb022ef921c83979087aaa919 = 
 }));
 /** @constructor */
 function $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(f) {
-  this.hf = null;
-  this.hf = f;
+  this.hl = null;
+  this.hl = f;
 }
 $p = $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8.prototype = new $h_sr_AbstractFunction2();
 $p.constructor = $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8;
@@ -11911,8 +11972,8 @@ $p.constructor = $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319a
 function $h_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8() {
 }
 $h_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8.prototype = $p;
-$p.d5 = (function(x0, x1) {
-  return (0, this.hf)(x0, x1);
+$p.d7 = (function(x0, x1) {
+  return (0, this.hl)(x0, x1);
 });
 var $d_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8 = new $TypeData().i($c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8, "scala.runtime.AbstractFunction2.$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8", ({
   bp: 1,
@@ -11921,8 +11982,8 @@ var $d_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8 = 
 }));
 /** @constructor */
 function $c_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825(f) {
-  this.hg = null;
-  this.hg = f;
+  this.hm = null;
+  this.hm = f;
 }
 $p = $c_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825.prototype = new $h_sr_AbstractFunction3();
 $p.constructor = $c_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825;
@@ -11930,8 +11991,8 @@ $p.constructor = $c_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea
 function $h_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825() {
 }
 $h_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825.prototype = $p;
-$p.l1 = (function(x0, x1, x2) {
-  return (0, this.hg)(x0, x1, x2);
+$p.ld = (function(x0, x1, x2) {
+  return (0, this.hm)(x0, x1, x2);
 });
 var $d_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825 = new $TypeData().i($c_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825, "scala.runtime.AbstractFunction3.$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825", ({
   br: 1,
@@ -11940,8 +12001,8 @@ var $d_sr_AbstractFunction3_$$Lambda$d1e06cbab540de4f9f09e7182f18ea80659b9825 = 
 }));
 /** @constructor */
 function $c_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba67480d9b00a(f) {
-  this.hh = null;
-  this.hh = f;
+  this.hn = null;
+  this.hn = f;
 }
 $p = $c_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba67480d9b00a.prototype = new $h_sr_AbstractFunction4();
 $p.constructor = $c_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba67480d9b00a;
@@ -11949,8 +12010,8 @@ $p.constructor = $c_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba6
 function $h_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba67480d9b00a() {
 }
 $h_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba67480d9b00a.prototype = $p;
-$p.l0 = (function(x0, x1, x2, x3) {
-  return (0, this.hh)(x0, x1, x2, x3);
+$p.lc = (function(x0, x1, x2, x3) {
+  return (0, this.hn)(x0, x1, x2, x3);
 });
 var $d_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba67480d9b00a = new $TypeData().i($c_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba67480d9b00a, "scala.runtime.AbstractFunction4.$$Lambda$451042f443265710aa66de6985cba67480d9b00a", ({
   bt: 1,
@@ -11959,8 +12020,8 @@ var $d_sr_AbstractFunction4_$$Lambda$451042f443265710aa66de6985cba67480d9b00a = 
 }));
 /** @constructor */
 function $c_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078(f) {
-  this.hi = null;
-  this.hi = f;
+  this.ho = null;
+  this.ho = f;
 }
 $p = $c_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078.prototype = new $h_sr_AbstractFunction5();
 $p.constructor = $c_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078;
@@ -11968,8 +12029,8 @@ $p.constructor = $c_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c20
 function $h_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078() {
 }
 $h_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078.prototype = $p;
-$p.kZ = (function(x0, x1, x2, x3, x4) {
-  return (0, this.hi)(x0, x1, x2, x3, x4);
+$p.lb = (function(x0, x1, x2, x3, x4) {
+  return (0, this.ho)(x0, x1, x2, x3, x4);
 });
 var $d_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078 = new $TypeData().i($c_sr_AbstractFunction5_$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078, "scala.runtime.AbstractFunction5.$$Lambda$e688b1adbc65539969b4b8c5192c202236fd1078", ({
   bv: 1,
@@ -11985,7 +12046,7 @@ $p.constructor = $c_sjs_js_Any$;
 function $h_sjs_js_Any$() {
 }
 $h_sjs_js_Any$.prototype = $p;
-$p.d8 = (function(f) {
+$p.da = (function(f) {
   return ((arg1$2) => f.f(arg1$2));
 });
 var $d_sjs_js_Any$ = new $TypeData().i($c_sjs_js_Any$, "scala.scalajs.js.Any$", ({
@@ -12010,7 +12071,7 @@ function $h_Ltrivalibs_graphics_math_cpu_Vec4$$anon$2() {
 }
 $h_Ltrivalibs_graphics_math_cpu_Vec4$$anon$2.prototype = $p;
 $p.f = (function(x) {
-  return new $c_Ltrivalibs_graphics_math_cpu_Vec4((+x.aS), (+x.bp), (+x.bq), (+x.br));
+  return new $c_Ltrivalibs_graphics_math_cpu_Vec4((+x.aS), (+x.bq), (+x.br), (+x.bs));
 });
 var $d_Ltrivalibs_graphics_math_cpu_Vec4$$anon$2 = new $TypeData().i($c_Ltrivalibs_graphics_math_cpu_Vec4$$anon$2, "trivalibs.graphics.math.cpu.Vec4$$anon$2", ({
   cO: 1,
@@ -12110,19 +12171,19 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\
 function $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fFloat$() {
 }
 $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fFloat$.prototype = $p;
-$p.bG = (function() {
+$p.bH = (function() {
   return false;
 });
-$p.c9 = (function() {
+$p.c8 = (function() {
   return false;
 });
-$p.bo = (function() {
+$p.bp = (function() {
   return "f32";
 });
-$p.ei = (function() {
+$p.eh = (function() {
   return "float32";
 });
-$p.eb = (function() {
+$p.ea = (function() {
   return 1;
 });
 var $d_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fFloat$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fFloat$, "trivalibs.graphics.shader.types$package$given_F32Type_Float$", ({
@@ -12146,19 +12207,19 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\
 function $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fMat4$() {
 }
 $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fMat4$.prototype = $p;
-$p.bG = (function() {
+$p.bH = (function() {
   return false;
 });
-$p.c9 = (function() {
+$p.c8 = (function() {
   return false;
 });
-$p.bo = (function() {
+$p.bp = (function() {
   return "mat4x4<f32>";
 });
-$p.ei = (function() {
+$p.eh = (function() {
   return "";
 });
-$p.eb = (function() {
+$p.ea = (function() {
   return 16;
 });
 var $d_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fMat4$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fMat4$, "trivalibs.graphics.shader.types$package$given_F32Type_Mat4$", ({
@@ -12182,19 +12243,19 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\
 function $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec2$() {
 }
 $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec2$.prototype = $p;
-$p.bG = (function() {
+$p.bH = (function() {
   return false;
 });
-$p.c9 = (function() {
+$p.c8 = (function() {
   return false;
 });
-$p.bo = (function() {
+$p.bp = (function() {
   return "vec2<f32>";
 });
-$p.ei = (function() {
+$p.eh = (function() {
   return "float32x2";
 });
-$p.eb = (function() {
+$p.ea = (function() {
   return 2;
 });
 var $d_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec2$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec2$, "trivalibs.graphics.shader.types$package$given_F32Type_Vec2$", ({
@@ -12218,19 +12279,19 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\
 function $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec3$() {
 }
 $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec3$.prototype = $p;
-$p.bG = (function() {
+$p.bH = (function() {
   return false;
 });
-$p.c9 = (function() {
+$p.c8 = (function() {
   return false;
 });
-$p.bo = (function() {
+$p.bp = (function() {
   return "vec3<f32>";
 });
-$p.ei = (function() {
+$p.eh = (function() {
   return "float32x3";
 });
-$p.eb = (function() {
+$p.ea = (function() {
   return 3;
 });
 var $d_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec3$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec3$, "trivalibs.graphics.shader.types$package$given_F32Type_Vec3$", ({
@@ -12254,19 +12315,19 @@ $p.constructor = $c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\
 function $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec4$() {
 }
 $h_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec4$.prototype = $p;
-$p.bG = (function() {
+$p.bH = (function() {
   return false;
 });
-$p.c9 = (function() {
+$p.c8 = (function() {
   return false;
 });
-$p.bo = (function() {
+$p.bp = (function() {
   return "vec4<f32>";
 });
-$p.ei = (function() {
+$p.eh = (function() {
   return "float32x4";
 });
-$p.eb = (function() {
+$p.ea = (function() {
   return 4;
 });
 var $d_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec4$ = new $TypeData().i($c_Ltrivalibs_graphics_shader_types$package$given\uff3fF32Type\uff3fVec4$, "trivalibs.graphics.shader.types$package$given_F32Type_Vec4$", ({
@@ -12333,7 +12394,7 @@ $p.v = (function() {
 $p.H = (function() {
   return this.Z.length;
 });
-$p.jV = (function(index) {
+$p.k6 = (function(index) {
   return this.Z.charCodeAt(index);
 });
 var $d_jl_StringBuilder = new $TypeData().i($c_jl_StringBuilder, "java.lang.StringBuilder", ({
@@ -12354,16 +12415,16 @@ $h_sc_AbstractIterator.prototype = $p;
 $p.aQ = (function() {
   return (-1);
 });
-$p.gA = (function(b, start, sep, end) {
+$p.gG = (function(b, start, sep, end) {
   return $f_sc_IterableOnceOps__addString__scm_StringBuilder__T__T__T__scm_StringBuilder(this, b, start, sep, end);
 });
 $p.ap = (function() {
   return this;
 });
-$p.gF = (function(n) {
-  return this.fk(n, (-1));
+$p.gL = (function(n) {
+  return this.fm(n, (-1));
 });
-$p.fk = (function(from, until) {
+$p.fm = (function(from, until) {
   return $f_sc_Iterator__sliceIterator__I__I__sc_Iterator(this, from, until);
 });
 $p.v = (function() {
@@ -12392,13 +12453,13 @@ function $c_Lsketchlib_utils_room_Beam(a, b, width, height, soffitY) {
   this.aV = null;
   this.aW = null;
   this.aA = 0.0;
-  this.bt = 0.0;
-  this.ci = 0.0;
+  this.bu = 0.0;
+  this.cg = 0.0;
   this.aV = a;
   this.aW = b;
   this.aA = width;
-  this.bt = height;
-  this.ci = soffitY;
+  this.bu = height;
+  this.cg = soffitY;
 }
 $p = $c_Lsketchlib_utils_room_Beam.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_Beam;
@@ -12415,15 +12476,15 @@ $p.O = (function() {
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.aV));
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.aW));
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.aA));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bt));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.ci));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bu));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.cg));
   return $m_sr_Statics$().X(acc, 5);
 });
 $p.F = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lsketchlib_utils_room_Beam)) {
-    if ((((this.aA === x$0.aA) && (this.bt === x$0.bt)) && (this.ci === x$0.ci))) {
+    if ((((this.aA === x$0.aA) && (this.bu === x$0.bu)) && (this.cg === x$0.cg))) {
       var x = this.aV;
       var x$2 = x$0.aV;
       var $x_1 = ((x === null) ? (x$2 === null) : (x === x$2));
@@ -12465,11 +12526,11 @@ $p.a4 = (function(n) {
       break;
     }
     case 3: {
-      return this.bt;
+      return this.bu;
       break;
     }
     case 4: {
-      return this.ci;
+      return this.cg;
       break;
     }
     default: {
@@ -12490,12 +12551,12 @@ var $d_Lsketchlib_utils_room_Beam = new $TypeData().i($c_Lsketchlib_utils_room_B
 function $c_Lsketchlib_utils_room_BeamFamily(dir, spacing, phase, width) {
   this.ag = null;
   this.aX = 0.0;
-  this.bv = 0.0;
-  this.bQ = 0.0;
+  this.bw = 0.0;
+  this.bR = 0.0;
   this.ag = dir;
   this.aX = spacing;
-  this.bv = phase;
-  this.bQ = width;
+  this.bw = phase;
+  this.bR = width;
 }
 $p = $c_Lsketchlib_utils_room_BeamFamily.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_BeamFamily;
@@ -12511,15 +12572,15 @@ $p.O = (function() {
   acc = $m_sr_Statics$().i(acc, (-649758701));
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.ag));
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.aX));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bv));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bQ));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bw));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bR));
   return $m_sr_Statics$().X(acc, 4);
 });
 $p.F = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lsketchlib_utils_room_BeamFamily)) {
-    if ((((this.aX === x$0.aX) && (this.bv === x$0.bv)) && (this.bQ === x$0.bQ))) {
+    if ((((this.aX === x$0.aX) && (this.bw === x$0.bw)) && (this.bR === x$0.bR))) {
       var x = this.ag;
       var x$2 = x$0.ag;
       return ((x === null) ? (x$2 === null) : (x === x$2));
@@ -12550,11 +12611,11 @@ $p.a4 = (function(n) {
       break;
     }
     case 2: {
-      return this.bv;
+      return this.bw;
       break;
     }
     case 3: {
-      return this.bQ;
+      return this.bR;
       break;
     }
     default: {
@@ -12575,12 +12636,12 @@ var $d_Lsketchlib_utils_room_BeamFamily = new $TypeData().i($c_Lsketchlib_utils_
 function $c_Lsketchlib_utils_room_Edge(a, b, inwardNormal, arrisAtA) {
   this.u = null;
   this.J = null;
-  this.bw = null;
-  this.cC = false;
+  this.bx = null;
+  this.cE = false;
   this.u = a;
   this.J = b;
-  this.bw = inwardNormal;
-  this.cC = arrisAtA;
+  this.bx = inwardNormal;
+  this.cE = arrisAtA;
 }
 $p = $c_Lsketchlib_utils_room_Edge.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_Edge;
@@ -12596,15 +12657,15 @@ $p.O = (function() {
   acc = $m_sr_Statics$().i(acc, 2154973);
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.u));
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.J));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.bw));
-  acc = $m_sr_Statics$().i(acc, (this.cC ? 1231 : 1237));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.bx));
+  acc = $m_sr_Statics$().i(acc, (this.cE ? 1231 : 1237));
   return $m_sr_Statics$().X(acc, 4);
 });
 $p.F = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lsketchlib_utils_room_Edge)) {
-    if ((this.cC === x$0.cC)) {
+    if ((this.cE === x$0.cE)) {
       var x = this.u;
       var x$2 = x$0.u;
       var $x_2 = ((x === null) ? (x$2 === null) : (x === x$2));
@@ -12619,8 +12680,8 @@ $p.F = (function(x$0) {
       var $x_1 = false;
     }
     if ($x_1) {
-      var x$5 = this.bw;
-      var x$6 = x$0.bw;
+      var x$5 = this.bx;
+      var x$6 = x$0.bx;
       return ((x$5 === null) ? (x$6 === null) : (x$5 === x$6));
     } else {
       return false;
@@ -12649,11 +12710,11 @@ $p.a4 = (function(n) {
       break;
     }
     case 2: {
-      return this.bw;
+      return this.bx;
       break;
     }
     case 3: {
-      return this.cC;
+      return this.cE;
       break;
     }
     default: {
@@ -12672,8 +12733,8 @@ var $d_Lsketchlib_utils_room_Edge = new $TypeData().i($c_Lsketchlib_utils_room_E
 }));
 /** @constructor */
 function $c_Lsketchlib_utils_room_Footprint(rings) {
-  this.bx = null;
-  this.bx = rings;
+  this.by = null;
+  this.by = rings;
 }
 $p = $c_Lsketchlib_utils_room_Footprint.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_Footprint;
@@ -12685,10 +12746,10 @@ $p.aq = (function() {
   return new $c_s_Product$$anon$1(this);
 });
 $p.O = (function() {
-  return $m_s_util_hashing_MurmurHash3$().ee(this, (-905123115), true);
+  return $m_s_util_hashing_MurmurHash3$().ed(this, (-905123115), true);
 });
 $p.F = (function(x$0) {
-  return ((this === x$0) || ((x$0 instanceof $c_Lsketchlib_utils_room_Footprint) && $m_sr_BoxesRunTime$().N(this.bx, x$0.bx)));
+  return ((this === x$0) || ((x$0 instanceof $c_Lsketchlib_utils_room_Footprint) && $m_sr_BoxesRunTime$().N(this.by, x$0.by)));
 });
 $p.v = (function() {
   return $m_sr_ScalaRunTime$().c6(this);
@@ -12701,7 +12762,7 @@ $p.ae = (function() {
 });
 $p.a4 = (function(n) {
   if ((n === 0)) {
-    return this.bx;
+    return this.by;
   }
   throw $ct_jl_IndexOutOfBoundsException__I__(new $c_jl_IndexOutOfBoundsException(), n);
 });
@@ -12716,22 +12777,22 @@ var $d_Lsketchlib_utils_room_Footprint = new $TypeData().i($c_Lsketchlib_utils_r
 }));
 /** @constructor */
 function $c_Lsketchlib_utils_room_Painting(wall, shape, model, shadowRect, shadowFade, shadowStrength, basePos, baseRect) {
-  this.dt = null;
+  this.dv = null;
+  this.cI = null;
+  this.du = null;
   this.cG = null;
+  this.cF = null;
+  this.cH = 0.0;
   this.ds = null;
-  this.cE = null;
-  this.cD = null;
-  this.cF = 0.0;
-  this.dq = null;
-  this.dr = null;
-  this.dt = wall;
-  this.cG = shape;
-  this.ds = model;
-  this.cE = shadowRect;
-  this.cD = shadowFade;
-  this.cF = shadowStrength;
-  this.dq = basePos;
-  this.dr = baseRect;
+  this.dt = null;
+  this.dv = wall;
+  this.cI = shape;
+  this.du = model;
+  this.cG = shadowRect;
+  this.cF = shadowFade;
+  this.cH = shadowStrength;
+  this.ds = basePos;
+  this.dt = baseRect;
 }
 $p = $c_Lsketchlib_utils_room_Painting.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_Painting;
@@ -12745,65 +12806,65 @@ $p.aq = (function() {
 $p.O = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().i(acc, 990625508);
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.dt));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.dv));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cI));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.du));
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cG));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cF));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.cH));
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.ds));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cE));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cD));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.cF));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.dq));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.dr));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.dt));
   return $m_sr_Statics$().X(acc, 8);
 });
 $p.F = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lsketchlib_utils_room_Painting)) {
-    if ((this.cF === x$0.cF)) {
-      var x = this.dt;
-      var x$2 = x$0.dt;
+    if ((this.cH === x$0.cH)) {
+      var x = this.dv;
+      var x$2 = x$0.dv;
       var $x_6 = ((x === null) ? (x$2 === null) : x.F(x$2));
     } else {
       var $x_6 = false;
     }
     if ($x_6) {
-      var x$3 = this.cG;
-      var x$4 = x$0.cG;
+      var x$3 = this.cI;
+      var x$4 = x$0.cI;
       var $x_5 = ((x$3 === null) ? (x$4 === null) : (x$3 === x$4));
     } else {
       var $x_5 = false;
     }
     if ($x_5) {
-      var x$5 = this.ds;
-      var x$6 = x$0.ds;
+      var x$5 = this.du;
+      var x$6 = x$0.du;
       var $x_4 = ((x$5 === null) ? (x$6 === null) : (x$5 === x$6));
     } else {
       var $x_4 = false;
     }
     if ($x_4) {
-      var x$7 = this.cE;
-      var x$8 = x$0.cE;
+      var x$7 = this.cG;
+      var x$8 = x$0.cG;
       var $x_3 = ((x$7 === null) ? (x$8 === null) : (x$7 === x$8));
     } else {
       var $x_3 = false;
     }
     if ($x_3) {
-      var x$9 = this.cD;
-      var x$10 = x$0.cD;
+      var x$9 = this.cF;
+      var x$10 = x$0.cF;
       var $x_2 = ((x$9 === null) ? (x$10 === null) : (x$9 === x$10));
     } else {
       var $x_2 = false;
     }
     if ($x_2) {
-      var x$11 = this.dq;
-      var x$12 = x$0.dq;
+      var x$11 = this.ds;
+      var x$12 = x$0.ds;
       var $x_1 = ((x$11 === null) ? (x$12 === null) : (x$11 === x$12));
     } else {
       var $x_1 = false;
     }
     if ($x_1) {
-      var x$13 = this.dr;
-      var x$14 = x$0.dr;
+      var x$13 = this.dt;
+      var x$14 = x$0.dt;
       return ((x$13 === null) ? (x$14 === null) : (x$13 === x$14));
     } else {
       return false;
@@ -12824,35 +12885,35 @@ $p.ae = (function() {
 $p.a4 = (function(n) {
   switch (n) {
     case 0: {
-      return this.dt;
+      return this.dv;
       break;
     }
     case 1: {
-      return this.cG;
+      return this.cI;
       break;
     }
     case 2: {
-      return this.ds;
+      return this.du;
       break;
     }
     case 3: {
-      return this.cE;
+      return this.cG;
       break;
     }
     case 4: {
-      return this.cD;
-      break;
-    }
-    case 5: {
       return this.cF;
       break;
     }
+    case 5: {
+      return this.cH;
+      break;
+    }
     case 6: {
-      return this.dq;
+      return this.ds;
       break;
     }
     case 7: {
-      return this.dr;
+      return this.dt;
       break;
     }
     default: {
@@ -12871,16 +12932,16 @@ var $d_Lsketchlib_utils_room_Painting = new $TypeData().i($c_Lsketchlib_utils_ro
 }));
 /** @constructor */
 function $c_Lsketchlib_utils_room_PaintingSpec(width, height, depth, image, sideStretch) {
+  this.bT = 0.0;
   this.bS = 0.0;
-  this.bR = 0.0;
-  this.by = 0.0;
-  this.cH = null;
-  this.cj = 0.0;
-  this.bS = width;
-  this.bR = height;
-  this.by = depth;
-  this.cH = image;
-  this.cj = sideStretch;
+  this.bz = 0.0;
+  this.cJ = null;
+  this.ch = 0.0;
+  this.bT = width;
+  this.bS = height;
+  this.bz = depth;
+  this.cJ = image;
+  this.ch = sideStretch;
 }
 $p = $c_Lsketchlib_utils_room_PaintingSpec.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_PaintingSpec;
@@ -12894,20 +12955,20 @@ $p.aq = (function() {
 $p.O = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().i(acc, 1068570815);
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bT));
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bS));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bR));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.by));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cH));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.cj));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.bz));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cJ));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.ch));
   return $m_sr_Statics$().X(acc, 5);
 });
 $p.F = (function(x$0) {
   if ((this === x$0)) {
     return true;
   } else if ((x$0 instanceof $c_Lsketchlib_utils_room_PaintingSpec)) {
-    if (((((this.bS === x$0.bS) && (this.bR === x$0.bR)) && (this.by === x$0.by)) && (this.cj === x$0.cj))) {
-      var x = this.cH;
-      var x$2 = x$0.cH;
+    if (((((this.bT === x$0.bT) && (this.bS === x$0.bS)) && (this.bz === x$0.bz)) && (this.ch === x$0.ch))) {
+      var x = this.cJ;
+      var x$2 = x$0.cJ;
       return ((x === null) ? (x$2 === null) : (x === x$2));
     } else {
       return false;
@@ -12928,23 +12989,23 @@ $p.ae = (function() {
 $p.a4 = (function(n) {
   switch (n) {
     case 0: {
-      return this.bS;
+      return this.bT;
       break;
     }
     case 1: {
-      return this.bR;
+      return this.bS;
       break;
     }
     case 2: {
-      return this.by;
+      return this.bz;
       break;
     }
     case 3: {
-      return this.cH;
+      return this.cJ;
       break;
     }
     case 4: {
-      return this.cj;
+      return this.ch;
       break;
     }
     default: {
@@ -12964,11 +13025,11 @@ var $d_Lsketchlib_utils_room_PaintingSpec = new $TypeData().i($c_Lsketchlib_util
 /** @constructor */
 function $c_Lsketchlib_utils_room_Ring(points, facing, height) {
   this.aD = null;
-  this.cI = 0.0;
-  this.cJ = 0.0;
+  this.cK = 0.0;
+  this.cL = 0.0;
   this.aD = points;
-  this.cI = facing;
-  this.cJ = height;
+  this.cK = facing;
+  this.cL = height;
 }
 $p = $c_Lsketchlib_utils_room_Ring.prototype = new $h_O();
 $p.constructor = $c_Lsketchlib_utils_room_Ring;
@@ -12983,12 +13044,12 @@ $p.O = (function() {
   var acc = (-889275714);
   acc = $m_sr_Statics$().i(acc, 2547280);
   acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.aD));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cI));
-  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.cJ));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().t(this.cK));
+  acc = $m_sr_Statics$().i(acc, $m_sr_Statics$().ac(this.cL));
   return $m_sr_Statics$().X(acc, 3);
 });
 $p.F = (function(x$0) {
-  return ((this === x$0) || ((x$0 instanceof $c_Lsketchlib_utils_room_Ring) && (((this.cJ === x$0.cJ) && $m_sr_BoxesRunTime$().N(this.aD, x$0.aD)) && (this.cI === x$0.cI))));
+  return ((this === x$0) || ((x$0 instanceof $c_Lsketchlib_utils_room_Ring) && (((this.cL === x$0.cL) && $m_sr_BoxesRunTime$().N(this.aD, x$0.aD)) && (this.cK === x$0.cK))));
 });
 $p.v = (function() {
   return $m_sr_ScalaRunTime$().c6(this);
@@ -13006,11 +13067,11 @@ $p.a4 = (function(n) {
       break;
     }
     case 1: {
-      return this.cI;
+      return this.cK;
       break;
     }
     case 2: {
-      return this.cJ;
+      return this.cL;
       break;
     }
     default: {
@@ -13150,17 +13211,17 @@ $p.constructor = $c_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fVec4Mutable\uff
 function $h_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fVec4Mutable\uff3fQuat$() {
 }
 $h_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fVec4Mutable\uff3fQuat$.prototype = $p;
-$p.cd = (function(v) {
-  return v.eE;
-});
-$p.ce = (function(v) {
-  return v.eF;
-});
-$p.cf = (function(v) {
-  return v.eG;
+$p.cb = (function(v) {
+  return v.eD;
 });
 $p.cc = (function(v) {
-  return v.eD;
+  return v.eE;
+});
+$p.cd = (function(v) {
+  return v.eF;
+});
+$p.ca = (function(v) {
+  return v.eC;
 });
 var $d_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fVec4Mutable\uff3fQuat$ = new $TypeData().i($c_Ltrivalibs_graphics_math_cpu_Quat$given\uff3fVec4Mutable\uff3fQuat$, "trivalibs.graphics.math.cpu.Quat$given_Vec4Mutable_Quat$", ({
   cI: 1,
@@ -13298,15 +13359,15 @@ var $d_ju_NoSuchElementException = new $TypeData().i($c_ju_NoSuchElementExceptio
 }));
 /** @constructor */
 function $c_s_Product$$anon$1(outer) {
-  this.dd = 0;
-  this.h6 = 0;
-  this.h5 = null;
+  this.df = 0;
+  this.hc = 0;
+  this.hb = null;
   if ((outer === null)) {
     throw $ct_jl_NullPointerException__(new $c_jl_NullPointerException());
   }
-  this.h5 = outer;
-  this.dd = 0;
-  this.h6 = outer.ad();
+  this.hb = outer;
+  this.df = 0;
+  this.hc = outer.ad();
 }
 $p = $c_s_Product$$anon$1.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_s_Product$$anon$1;
@@ -13315,11 +13376,11 @@ function $h_s_Product$$anon$1() {
 }
 $h_s_Product$$anon$1.prototype = $p;
 $p.G = (function() {
-  return (this.dd < this.h6);
+  return (this.df < this.hc);
 });
 $p.A = (function() {
-  var result = this.h5.a4(this.dd);
-  this.dd = ((1 + this.dd) | 0);
+  var result = this.hb.a4(this.df);
+  this.df = ((1 + this.df) | 0);
   return result;
 });
 var $d_s_Product$$anon$1 = new $TypeData().i($c_s_Product$$anon$1, "scala.Product$$anon$1", ({
@@ -13330,14 +13391,14 @@ var $d_s_Product$$anon$1 = new $TypeData().i($c_s_Product$$anon$1, "scala.Produc
   o: 1
 }));
 function $ct_T2__O__O__($thiz, _1, _2) {
-  $thiz.fr = _1;
-  $thiz.fs = _2;
+  $thiz.ft = _1;
+  $thiz.fu = _2;
   return $thiz;
 }
 /** @constructor */
 function $c_T2() {
-  this.fr = null;
-  this.fs = null;
+  this.ft = null;
+  this.fu = null;
 }
 $p = $c_T2.prototype = new $h_O();
 $p.constructor = $c_T2;
@@ -13352,10 +13413,10 @@ $p.a4 = (function(n) {
   return $f_s_Product2__productElement__I__O(this, n);
 });
 $p.T = (function() {
-  return this.fr;
+  return this.ft;
 });
 $p.W = (function() {
-  return this.fs;
+  return this.fu;
 });
 $p.v = (function() {
   return (((("(" + this.T()) + ",") + this.W()) + ")");
@@ -13367,7 +13428,7 @@ $p.aq = (function() {
   return new $c_sr_ScalaRunTime$$anon$1(this);
 });
 $p.O = (function() {
-  return $m_s_util_hashing_MurmurHash3$().ee(this, (-116390334), true);
+  return $m_s_util_hashing_MurmurHash3$().ed(this, (-116390334), true);
 });
 $p.F = (function(x$1) {
   return ((this === x$1) || ((x$1 instanceof $c_T2) && ($m_sr_BoxesRunTime$().N(this.T(), x$1.T()) && $m_sr_BoxesRunTime$().N(this.W(), x$1.W()))));
@@ -13385,11 +13446,11 @@ var $d_T2 = new $TypeData().i($c_T2, "scala.Tuple2", ({
 /** @constructor */
 function $c_T3(_1, _2, _3) {
   this.ay = null;
-  this.bJ = null;
-  this.cg = null;
+  this.bK = null;
+  this.ce = null;
   this.ay = _1;
-  this.bJ = _2;
-  this.cg = _3;
+  this.bK = _2;
+  this.ce = _3;
 }
 $p = $c_T3.prototype = new $h_O();
 $p.constructor = $c_T3;
@@ -13407,16 +13468,16 @@ $p.a4 = (function(n) {
   return $f_s_Product3__productElement__I__O(this, n);
 });
 $p.O = (function() {
-  return $m_s_util_hashing_MurmurHash3$().ee(this, (-192629203), true);
+  return $m_s_util_hashing_MurmurHash3$().ed(this, (-192629203), true);
 });
 $p.F = (function(x$0) {
-  return ((this === x$0) || ((x$0 instanceof $c_T3) && (($m_sr_BoxesRunTime$().N(this.ay, x$0.ay) && $m_sr_BoxesRunTime$().N(this.bJ, x$0.bJ)) && $m_sr_BoxesRunTime$().N(this.cg, x$0.cg))));
+  return ((this === x$0) || ((x$0 instanceof $c_T3) && (($m_sr_BoxesRunTime$().N(this.ay, x$0.ay) && $m_sr_BoxesRunTime$().N(this.bK, x$0.bK)) && $m_sr_BoxesRunTime$().N(this.ce, x$0.ce))));
 });
 $p.ae = (function() {
   return "Tuple3";
 });
 $p.v = (function() {
-  return (((((("(" + this.ay) + ",") + this.bJ) + ",") + this.cg) + ")");
+  return (((((("(" + this.ay) + ",") + this.bK) + ",") + this.ce) + ")");
 });
 function $isArrayOf_T3(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.P)));
@@ -13431,13 +13492,13 @@ var $d_T3 = new $TypeData().i($c_T3, "scala.Tuple3", ({
 /** @constructor */
 function $c_T4(_1, _2, _3, _4) {
   this.aS = null;
-  this.bp = null;
   this.bq = null;
   this.br = null;
+  this.bs = null;
   this.aS = _1;
-  this.bp = _2;
-  this.bq = _3;
-  this.br = _4;
+  this.bq = _2;
+  this.br = _3;
+  this.bs = _4;
 }
 $p = $c_T4.prototype = new $h_O();
 $p.constructor = $c_T4;
@@ -13455,16 +13516,16 @@ $p.a4 = (function(n) {
   return $f_s_Product4__productElement__I__O(this, n);
 });
 $p.O = (function() {
-  return $m_s_util_hashing_MurmurHash3$().ee(this, (-1542739752), true);
+  return $m_s_util_hashing_MurmurHash3$().ed(this, (-1542739752), true);
 });
 $p.F = (function(x$0) {
-  return ((this === x$0) || ((x$0 instanceof $c_T4) && ((($m_sr_BoxesRunTime$().N(this.aS, x$0.aS) && $m_sr_BoxesRunTime$().N(this.bp, x$0.bp)) && $m_sr_BoxesRunTime$().N(this.bq, x$0.bq)) && $m_sr_BoxesRunTime$().N(this.br, x$0.br))));
+  return ((this === x$0) || ((x$0 instanceof $c_T4) && ((($m_sr_BoxesRunTime$().N(this.aS, x$0.aS) && $m_sr_BoxesRunTime$().N(this.bq, x$0.bq)) && $m_sr_BoxesRunTime$().N(this.br, x$0.br)) && $m_sr_BoxesRunTime$().N(this.bs, x$0.bs))));
 });
 $p.ae = (function() {
   return "Tuple4";
 });
 $p.v = (function() {
-  return (((((((("(" + this.aS) + ",") + this.bp) + ",") + this.bq) + ",") + this.br) + ")");
+  return (((((((("(" + this.aS) + ",") + this.bq) + ",") + this.br) + ",") + this.bs) + ")");
 });
 function $isArrayOf_T4(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.Q)));
@@ -13477,7 +13538,7 @@ var $d_T4 = new $TypeData().i($c_T4, "scala.Tuple4", ({
   a: 1
 }));
 function $f_sc_Iterable__toString__T($thiz) {
-  return $f_sc_IterableOnceOps__mkString__T__T__T__T($thiz, ($thiz.gD() + "("), ", ", ")");
+  return $f_sc_IterableOnceOps__mkString__T__T__T__T($thiz, ($thiz.gJ() + "("), ", ", ")");
 }
 /** @constructor */
 function $c_sc_Iterator$$anon$19() {
@@ -13491,16 +13552,16 @@ $h_sc_Iterator$$anon$19.prototype = $p;
 $p.G = (function() {
   return false;
 });
-$p.mt = (function() {
+$p.mF = (function() {
   throw new $c_ju_NoSuchElementException("next on empty iterator");
 });
 $p.aQ = (function() {
   return 0;
 });
 $p.A = (function() {
-  this.mt();
+  this.mF();
 });
-$p.fk = (function(from, until) {
+$p.fm = (function(from, until) {
   return this;
 });
 var $d_sc_Iterator$$anon$19 = new $TypeData().i($c_sc_Iterator$$anon$19, "scala.collection.Iterator$$anon$19", ({
@@ -13515,7 +13576,7 @@ function $p_sc_Iterator$ConcatIterator__merge$1__V($thiz) {
     if (($thiz.af instanceof $c_sc_Iterator$ConcatIterator)) {
       var c = $thiz.af;
       $thiz.af = c.af;
-      $thiz.bM = c.bM;
+      $thiz.bN = c.bN;
       if ((c.au !== null)) {
         if (($thiz.at === null)) {
           $thiz.at = c.at;
@@ -13524,7 +13585,7 @@ function $p_sc_Iterator$ConcatIterator__merge$1__V($thiz) {
         if ((x$proxy10 === null)) {
           $m_sr_Scala3RunTime$().fi();
         }
-        x$proxy10.de = $thiz.au;
+        x$proxy10.dg = $thiz.au;
         $thiz.au = c.au;
       }
     } else {
@@ -13539,23 +13600,23 @@ function $p_sc_Iterator$ConcatIterator__advance$1__Z($thiz) {
       $thiz.at = null;
       return false;
     } else {
-      $thiz.af = $thiz.au.m3();
+      $thiz.af = $thiz.au.mf();
       if (($thiz.at === $thiz.au)) {
         var x$proxy12 = $thiz.at;
         if ((x$proxy12 === null)) {
           $m_sr_Scala3RunTime$().fi();
         }
-        $thiz.at = x$proxy12.de;
+        $thiz.at = x$proxy12.dg;
       }
-      $thiz.au = $thiz.au.de;
+      $thiz.au = $thiz.au.dg;
       $p_sc_Iterator$ConcatIterator__merge$1__V($thiz);
-      if ($thiz.bM) {
+      if ($thiz.bN) {
         return true;
       } else {
         if ((!(($thiz.af !== null) && $thiz.af.G()))) {
           continue;
         }
-        $thiz.bM = true;
+        $thiz.bN = true;
         return true;
       }
     }
@@ -13566,11 +13627,11 @@ function $c_sc_Iterator$ConcatIterator(from) {
   this.af = null;
   this.au = null;
   this.at = null;
-  this.bM = false;
+  this.bN = false;
   this.af = from;
   this.au = null;
   this.at = null;
-  this.bM = false;
+  this.bN = false;
 }
 $p = $c_sc_Iterator$ConcatIterator.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sc_Iterator$ConcatIterator;
@@ -13579,11 +13640,11 @@ function $h_sc_Iterator$ConcatIterator() {
 }
 $h_sc_Iterator$ConcatIterator.prototype = $p;
 $p.G = (function() {
-  if (this.bM) {
+  if (this.bN) {
     return true;
   } else if ((this.af !== null)) {
     if (this.af.G()) {
-      this.bM = true;
+      this.bN = true;
       return true;
     } else {
       return $p_sc_Iterator$ConcatIterator__advance$1__Z(this);
@@ -13594,17 +13655,17 @@ $p.G = (function() {
 });
 $p.A = (function() {
   if (this.G()) {
-    this.bM = false;
+    this.bN = false;
     var x$proxy13 = this.af;
     if ((x$proxy13 === null)) {
       $m_sr_Scala3RunTime$().fi();
     }
     return x$proxy13.A();
   } else {
-    return $m_sc_Iterator$().bL.A();
+    return $m_sc_Iterator$().bM.A();
   }
 });
-$p.ln = (function(that) {
+$p.lz = (function(that) {
   var c = new $c_sc_Iterator$ConcatIteratorCell(that, null);
   if ((this.au === null)) {
     this.au = c;
@@ -13614,11 +13675,11 @@ $p.ln = (function(that) {
     if ((x$proxy14 === null)) {
       $m_sr_Scala3RunTime$().fi();
     }
-    x$proxy14.de = c;
+    x$proxy14.dg = c;
     this.at = c;
   }
   if ((this.af === null)) {
-    this.af = $m_sc_Iterator$().bL;
+    this.af = $m_sc_Iterator$().bM;
   }
   return this;
 });
@@ -13633,12 +13694,12 @@ var $d_sc_Iterator$ConcatIterator = new $TypeData().i($c_sc_Iterator$ConcatItera
   o: 1
 }));
 function $p_sc_Iterator$SliceIterator__skip__V($thiz) {
-  while (($thiz.bs > 0)) {
-    if ($thiz.bN.G()) {
-      $thiz.bN.A();
-      $thiz.bs = (($thiz.bs - 1) | 0);
+  while (($thiz.bt > 0)) {
+    if ($thiz.bO.G()) {
+      $thiz.bO.A();
+      $thiz.bt = (($thiz.bt - 1) | 0);
     } else {
-      $thiz.bs = 0;
+      $thiz.bt = 0;
     }
   }
 }
@@ -13652,12 +13713,12 @@ function $p_sc_Iterator$SliceIterator__adjustedBound$1__I__I($thiz, lo$1) {
 }
 /** @constructor */
 function $c_sc_Iterator$SliceIterator(underlying, start, limit) {
-  this.bN = null;
+  this.bO = null;
   this.al = 0;
-  this.bs = 0;
-  this.bN = underlying;
+  this.bt = 0;
+  this.bO = underlying;
   this.al = limit;
-  this.bs = start;
+  this.bt = start;
 }
 $p = $c_sc_Iterator$SliceIterator.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sc_Iterator$SliceIterator;
@@ -13666,11 +13727,11 @@ function $h_sc_Iterator$SliceIterator() {
 }
 $h_sc_Iterator$SliceIterator.prototype = $p;
 $p.aQ = (function() {
-  var size = this.bN.aQ();
+  var size = this.bO.aQ();
   if ((size < 0)) {
     return (-1);
   } else {
-    var that = ((size - this.bs) | 0);
+    var that = ((size - this.bt) | 0);
     var dropSize = ((that < 0) ? 0 : that);
     if ((this.al < 0)) {
       return dropSize;
@@ -13682,18 +13743,18 @@ $p.aQ = (function() {
 });
 $p.G = (function() {
   $p_sc_Iterator$SliceIterator__skip__V(this);
-  return ((this.al !== 0) && this.bN.G());
+  return ((this.al !== 0) && this.bO.G());
 });
 $p.A = (function() {
   $p_sc_Iterator$SliceIterator__skip__V(this);
   if ((this.al > 0)) {
     this.al = ((this.al - 1) | 0);
-    return this.bN.A();
+    return this.bO.A();
   } else {
-    return ((this.al < 0) ? this.bN.A() : $m_sc_Iterator$().bL.A());
+    return ((this.al < 0) ? this.bO.A() : $m_sc_Iterator$().bM.A());
   }
 });
-$p.fk = (function(from, until) {
+$p.fm = (function(from, until) {
   var lo = ((from > 0) ? from : 0);
   if ((until < 0)) {
     var rest = $p_sc_Iterator$SliceIterator__adjustedBound$1__I__I(this, lo);
@@ -13706,15 +13767,15 @@ $p.fk = (function(from, until) {
     var that = ((until - lo) | 0);
     var rest = ((x < that) ? x : that);
   }
-  var sum = ((this.bs + lo) | 0);
+  var sum = ((this.bt + lo) | 0);
   if ((rest === 0)) {
-    return $m_sc_Iterator$().bL;
+    return $m_sc_Iterator$().bM;
   } else if ((sum < 0)) {
-    this.bs = 2147483647;
+    this.bt = 2147483647;
     this.al = 0;
-    return $f_sc_Iterator__concat__F0__sc_Iterator(this, new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => new $c_sc_Iterator$SliceIterator(this.bN, ((sum - 2147483647) | 0), rest))));
+    return $f_sc_Iterator__concat__F0__sc_Iterator(this, new $c_sr_AbstractFunction0_$$Lambda$07eded5776954a9c145e92c329afd52873ad179c((() => new $c_sc_Iterator$SliceIterator(this.bO, ((sum - 2147483647) | 0), rest))));
   } else {
-    this.bs = sum;
+    this.bt = sum;
     this.al = rest;
     return this;
   }
@@ -13730,11 +13791,11 @@ function $f_sc_LinearSeqOps__apply__I__O($thiz, n) {
   if ((n < 0)) {
     throw $ct_jl_IndexOutOfBoundsException__T__(new $c_jl_IndexOutOfBoundsException(), ("" + n));
   }
-  var skipped = $thiz.lF(n);
+  var skipped = $thiz.lR(n);
   if (skipped.Y()) {
     throw $ct_jl_IndexOutOfBoundsException__T__(new $c_jl_IndexOutOfBoundsException(), ("" + n));
   }
-  return skipped.gK();
+  return skipped.gQ();
 }
 function $f_sc_LinearSeqOps__sameElements__sc_IterableOnce__Z($thiz, that) {
   return ($is_sc_LinearSeq(that) ? $p_sc_LinearSeqOps__linearSeqEq$1__sc_LinearSeq__sc_LinearSeq__Z($thiz, $thiz, that) : $f_sc_SeqOps__sameElements__sc_IterableOnce__Z($thiz, that));
@@ -13746,9 +13807,9 @@ function $p_sc_LinearSeqOps__linearSeqEq$1__sc_LinearSeq__sc_LinearSeq__Z($thiz,
     if ((a$tailLocal1 === b$tailLocal1)) {
       return true;
     } else {
-      if ((((!a$tailLocal1.Y()) && (!b$tailLocal1.Y())) && $m_sr_BoxesRunTime$().N(a$tailLocal1.gK(), b$tailLocal1.gK()))) {
-        var a$tailLocal1$tmp1 = a$tailLocal1.gW();
-        var b$tailLocal1$tmp1 = b$tailLocal1.gW();
+      if ((((!a$tailLocal1.Y()) && (!b$tailLocal1.Y())) && $m_sr_BoxesRunTime$().N(a$tailLocal1.gQ(), b$tailLocal1.gQ()))) {
+        var a$tailLocal1$tmp1 = a$tailLocal1.h2();
+        var b$tailLocal1$tmp1 = b$tailLocal1.h2();
         a$tailLocal1 = a$tailLocal1$tmp1;
         b$tailLocal1 = b$tailLocal1$tmp1;
         continue;
@@ -13759,12 +13820,12 @@ function $p_sc_LinearSeqOps__linearSeqEq$1__sc_LinearSeq__sc_LinearSeq__Z($thiz,
 }
 /** @constructor */
 function $c_sr_ScalaRunTime$$anon$1(x$1) {
-  this.hk = null;
-  this.dg = 0;
-  this.hj = 0;
-  this.hk = x$1;
-  this.dg = 0;
-  this.hj = x$1.ad();
+  this.hq = null;
+  this.di = 0;
+  this.hp = 0;
+  this.hq = x$1;
+  this.di = 0;
+  this.hp = x$1.ad();
 }
 $p = $c_sr_ScalaRunTime$$anon$1.prototype = new $h_sc_AbstractIterator();
 $p.constructor = $c_sr_ScalaRunTime$$anon$1;
@@ -13773,11 +13834,11 @@ function $h_sr_ScalaRunTime$$anon$1() {
 }
 $h_sr_ScalaRunTime$$anon$1.prototype = $p;
 $p.G = (function() {
-  return (this.dg < this.hj);
+  return (this.di < this.hp);
 });
 $p.A = (function() {
-  var result = this.hk.a4(this.dg);
-  this.dg = ((1 + this.dg) | 0);
+  var result = this.hq.a4(this.di);
+  this.di = ((1 + this.di) | 0);
   return result;
 });
 var $d_sr_ScalaRunTime$$anon$1 = new $TypeData().i($c_sr_ScalaRunTime$$anon$1, "scala.runtime.ScalaRunTime$$anon$1", ({
@@ -13877,7 +13938,7 @@ function $f_jl_Long__hashCode__I($thiz, $thizhi) {
   return ($thiz ^ $thizhi);
 }
 function $f_jl_Long__toString__T($thiz, $thizhi) {
-  return $m_RTLong$().kA($thiz, $thizhi);
+  return $m_RTLong$().kL($thiz, $thizhi);
 }
 function $isArrayOf_jl_Long(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.M)));
@@ -13918,7 +13979,7 @@ function $f_T__equals__O__Z($thiz, that) {
   return ($thiz === that);
 }
 function $f_T__indexOf__I__I($thiz, ch) {
-  var str = $m_jl_Character$().nl(ch);
+  var str = $m_jl_Character$().nx(ch);
   return ($thiz.indexOf(str) | 0);
 }
 function $f_T__toString__T($thiz) {
@@ -13941,22 +14002,22 @@ $p.constructor = $c_sc_AbstractIterable;
 function $h_sc_AbstractIterable() {
 }
 $h_sc_AbstractIterable.prototype = $p;
-$p.gA = (function(b, start, sep, end) {
+$p.gG = (function(b, start, sep, end) {
   return $f_sc_IterableOnceOps__addString__scm_StringBuilder__T__T__T__scm_StringBuilder(this, b, start, sep, end);
 });
-$p.gD = (function() {
-  return this.fl();
+$p.gJ = (function() {
+  return this.fn();
 });
 function $p_sc_IndexedSeqView$IndexedSeqViewIterator__formatRange$1__I__I($thiz, value) {
   return ((value < 0) ? 0 : ((value > $thiz.az) ? $thiz.az : value));
 }
 /** @constructor */
 function $c_sc_IndexedSeqView$IndexedSeqViewIterator(self) {
-  this.h9 = null;
-  this.bK = 0;
+  this.hf = null;
+  this.bL = 0;
   this.az = 0;
-  this.h9 = self;
-  this.bK = 0;
+  this.hf = self;
+  this.bL = 0;
   this.az = self.H();
 }
 $p = $c_sc_IndexedSeqView$IndexedSeqViewIterator.prototype = new $h_sc_AbstractIterator();
@@ -13973,28 +14034,28 @@ $p.G = (function() {
 });
 $p.A = (function() {
   if ((this.az > 0)) {
-    var r = this.h9.ao(this.bK);
-    this.bK = ((1 + this.bK) | 0);
+    var r = this.hf.ao(this.bL);
+    this.bL = ((1 + this.bL) | 0);
     this.az = ((this.az - 1) | 0);
     return r;
   } else {
-    return $m_sc_Iterator$().bL.A();
+    return $m_sc_Iterator$().bM.A();
   }
 });
-$p.gF = (function(n) {
+$p.gL = (function(n) {
   if ((n > 0)) {
-    this.bK = ((this.bK + n) | 0);
+    this.bL = ((this.bL + n) | 0);
     var b = ((this.az - n) | 0);
     this.az = ((b < 0) ? 0 : b);
   }
   return this;
 });
-$p.fk = (function(from, until) {
+$p.fm = (function(from, until) {
   var formatFrom = $p_sc_IndexedSeqView$IndexedSeqViewIterator__formatRange$1__I__I(this, from);
   var formatUntil = $p_sc_IndexedSeqView$IndexedSeqViewIterator__formatRange$1__I__I(this, until);
   var b = ((formatUntil - formatFrom) | 0);
   this.az = ((b < 0) ? 0 : b);
-  this.bK = ((this.bK + formatFrom) | 0);
+  this.bL = ((this.bL + formatFrom) | 0);
   return this;
 });
 var $d_sc_IndexedSeqView$IndexedSeqViewIterator = new $TypeData().i($c_sc_IndexedSeqView$IndexedSeqViewIterator, "scala.collection.IndexedSeqView$IndexedSeqViewIterator", ({
@@ -14007,12 +14068,12 @@ var $d_sc_IndexedSeqView$IndexedSeqViewIterator = new $TypeData().i($c_sc_Indexe
 }));
 /** @constructor */
 function $c_T2$mcDD$sp(_1$mcD$sp, _2$mcD$sp) {
-  this.fr = null;
-  this.fs = null;
-  this.h7 = 0.0;
-  this.h8 = 0.0;
-  this.h7 = _1$mcD$sp;
-  this.h8 = _2$mcD$sp;
+  this.ft = null;
+  this.fu = null;
+  this.hd = 0.0;
+  this.he = 0.0;
+  this.hd = _1$mcD$sp;
+  this.he = _2$mcD$sp;
   $ct_T2__O__O__(this, null, null);
 }
 $p = $c_T2$mcDD$sp.prototype = new $h_T2();
@@ -14022,10 +14083,10 @@ function $h_T2$mcDD$sp() {
 }
 $h_T2$mcDD$sp.prototype = $p;
 $p.W = (function() {
-  return this.h8;
+  return this.he;
 });
 $p.T = (function() {
-  return this.h7;
+  return this.hd;
 });
 var $d_T2$mcDD$sp = new $TypeData().i($c_T2$mcDD$sp, "scala.Tuple2$mcDD$sp", ({
   aJ: 1,
@@ -14037,7 +14098,7 @@ var $d_T2$mcDD$sp = new $TypeData().i($c_T2$mcDD$sp, "scala.Tuple2$mcDD$sp", ({
   aG: 1
 }));
 function $f_sc_View__toString__T($thiz) {
-  return ($thiz.fl() + "(<not computed>)");
+  return ($thiz.fn() + "(<not computed>)");
 }
 class $c_sjs_js_JavaScriptException extends $c_jl_RuntimeException {
   constructor(exception) {
@@ -14046,7 +14107,7 @@ class $c_sjs_js_JavaScriptException extends $c_jl_RuntimeException {
     this.x = exception;
     $ct_jl_Throwable__T__jl_Throwable__Z__Z__(this, null, null, true, true);
   }
-  gJ() {
+  gP() {
     return $dp_toString__T(this.x);
   }
   ae() {
@@ -14056,13 +14117,13 @@ class $c_sjs_js_JavaScriptException extends $c_jl_RuntimeException {
     return 1;
   }
   a4(x$1) {
-    return ((x$1 === 0) ? this.x : $m_sr_Statics$().ma(x$1));
+    return ((x$1 === 0) ? this.x : $m_sr_Statics$().mm(x$1));
   }
   aq() {
     return new $c_sr_ScalaRunTime$$anon$1(this);
   }
   O() {
-    return $m_s_util_hashing_MurmurHash3$().ee(this, 1744042595, true);
+    return $m_s_util_hashing_MurmurHash3$().ed(this, 1744042595, true);
   }
   F(x$1) {
     return ((this === x$1) || ((x$1 instanceof $c_sjs_js_JavaScriptException) && $m_sr_BoxesRunTime$().N(this.x, x$1.x)));
@@ -14088,7 +14149,7 @@ function $p_sc_StrictOptimizedLinearSeqOps__loop$2__I__sc_LinearSeq__sc_LinearSe
       return s$tailLocal1;
     } else {
       var n$tailLocal1$tmp1 = ((n$tailLocal1 - 1) | 0);
-      var s$tailLocal1$tmp1 = s$tailLocal1.gW();
+      var s$tailLocal1$tmp1 = s$tailLocal1.h2();
       n$tailLocal1 = n$tailLocal1$tmp1;
       s$tailLocal1 = s$tailLocal1$tmp1;
     }
@@ -14111,8 +14172,8 @@ function $f_sc_Seq__equals__O__Z($thiz, o) {
     return true;
   } else {
     if ($is_sc_Seq(o)) {
-      if (o.jU($thiz)) {
-        return $thiz.gP(o);
+      if (o.k5($thiz)) {
+        return $thiz.gV(o);
       }
     }
     return false;
@@ -14133,17 +14194,17 @@ $p.constructor = $c_sc_AbstractSeq;
 function $h_sc_AbstractSeq() {
 }
 $h_sc_AbstractSeq.prototype = $p;
-$p.gP = (function(that) {
+$p.gV = (function(that) {
   return $f_sc_SeqOps__sameElements__sc_IterableOnce__Z(this, that);
 });
-$p.jU = (function(that) {
+$p.k5 = (function(that) {
   return true;
 });
 $p.F = (function(o) {
   return $f_sc_Seq__equals__O__Z(this, o);
 });
 $p.O = (function() {
-  return $m_s_util_hashing_MurmurHash3$().kt(this);
+  return $m_s_util_hashing_MurmurHash3$().kD(this);
 });
 $p.v = (function() {
   return $f_sc_Iterable__toString__T(this);
@@ -14170,12 +14231,12 @@ function $isArrayOf_sc_LinearSeq(obj, depth) {
   return (!(!(((obj && obj.$classData) && (obj.$classData.D === depth)) && obj.$classData.B.n.F)));
 }
 function $ct_sc_SeqView$Id__sc_SeqOps__($thiz, underlying) {
-  $thiz.df = underlying;
+  $thiz.dh = underlying;
   return $thiz;
 }
 /** @constructor */
 function $c_sc_SeqView$Id() {
-  this.df = null;
+  this.dh = null;
 }
 $p = $c_sc_SeqView$Id.prototype = new $h_sc_AbstractSeqView();
 $p.constructor = $c_sc_SeqView$Id;
@@ -14184,17 +14245,17 @@ function $h_sc_SeqView$Id() {
 }
 $h_sc_SeqView$Id.prototype = $p;
 $p.ao = (function(idx) {
-  return this.df.ao(idx);
+  return this.dh.ao(idx);
 });
 $p.H = (function() {
-  return this.df.H();
+  return this.dh.H();
 });
 $p.Y = (function() {
-  return this.df.Y();
+  return this.dh.Y();
 });
 /** @constructor */
 function $c_sc_IndexedSeqView$Id(underlying) {
-  this.df = null;
+  this.dh = null;
   $ct_sc_SeqView$Id__sc_SeqOps__(this, underlying);
 }
 $p = $c_sc_IndexedSeqView$Id.prototype = new $h_sc_SeqView$Id();
@@ -14213,7 +14274,7 @@ $p.aQ = (function() {
 $p.ap = (function() {
   return new $c_sc_IndexedSeqView$IndexedSeqViewIterator(this);
 });
-$p.fl = (function() {
+$p.fn = (function() {
   return "IndexedSeqView";
 });
 var $d_sc_IndexedSeqView$Id = new $TypeData().i($c_sc_IndexedSeqView$Id, "scala.collection.IndexedSeqView$Id", ({
@@ -14255,8 +14316,8 @@ function $f_sci_IndexedSeq__sameElements__sc_IterableOnce__Z($thiz, o) {
       var equal = (length === o.H());
       if (equal) {
         var index = 0;
-        var a = $thiz.jS();
-        var b = o.jS();
+        var a = $thiz.k3();
+        var b = o.k3();
         var preferredLength = ((a < b) ? a : b);
         var hi = (length >> 31);
         var hi$1 = (preferredLength >> 31);
@@ -14272,8 +14333,8 @@ function $f_sci_IndexedSeq__sameElements__sc_IterableOnce__Z($thiz, o) {
           index = ((1 + index) | 0);
         }
         if (((index < length) && equal)) {
-          var thisIt = $thiz.ap().gF(index);
-          var thatIt = o.ap().gF(index);
+          var thisIt = $thiz.ap().gL(index);
+          var thatIt = o.ap().gL(index);
           while ((equal && thisIt.G())) {
             equal = $m_sr_BoxesRunTime$().N(thisIt.A(), thatIt.A());
           }
@@ -14302,8 +14363,8 @@ function $h_scm_AbstractSeq() {
 $h_scm_AbstractSeq.prototype = $p;
 /** @constructor */
 function $c_sjsr_WrappedVarArgs(array) {
-  this.ft = null;
-  this.ft = array;
+  this.fv = null;
+  this.fv = array;
 }
 $p = $c_sjsr_WrappedVarArgs.prototype = new $h_O();
 $p.constructor = $c_sjsr_WrappedVarArgs;
@@ -14311,14 +14372,14 @@ $p.constructor = $c_sjsr_WrappedVarArgs;
 function $h_sjsr_WrappedVarArgs() {
 }
 $h_sjsr_WrappedVarArgs.prototype = $p;
-$p.jU = (function(that) {
+$p.k5 = (function(that) {
   return $f_sci_IndexedSeq__canEqual__O__Z(this, that);
 });
-$p.gP = (function(o) {
+$p.gV = (function(o) {
   return $f_sci_IndexedSeq__sameElements__sc_IterableOnce__Z(this, o);
 });
-$p.jS = (function() {
-  return $m_sci_IndexedSeqDefaults$().hc;
+$p.k3 = (function() {
+  return $m_sci_IndexedSeqDefaults$().hi;
 });
 $p.ap = (function() {
   return new $c_sc_IndexedSeqView$IndexedSeqViewIterator(new $c_sc_IndexedSeqView$Id(this));
@@ -14334,7 +14395,7 @@ $p.F = (function(o) {
   return $f_sc_Seq__equals__O__Z(this, o);
 });
 $p.O = (function() {
-  return $m_s_util_hashing_MurmurHash3$().kt(this);
+  return $m_s_util_hashing_MurmurHash3$().kD(this);
 });
 $p.v = (function() {
   return $f_sc_Iterable__toString__T(this);
@@ -14342,19 +14403,19 @@ $p.v = (function() {
 $p.Y = (function() {
   return $f_sc_SeqOps__isEmpty__Z(this);
 });
-$p.k5 = (function(f) {
+$p.kg = (function(f) {
   $f_sc_IterableOnceOps__foreach__F1__V(this, f);
 });
-$p.gA = (function(b, start, sep, end) {
+$p.gG = (function(b, start, sep, end) {
   return $f_sc_IterableOnceOps__addString__scm_StringBuilder__T__T__T__scm_StringBuilder(this, b, start, sep, end);
 });
 $p.H = (function() {
-  return (this.ft.length | 0);
+  return (this.fv.length | 0);
 });
 $p.ao = (function(idx) {
-  return this.ft[idx];
+  return this.fv[idx];
 });
-$p.gD = (function() {
+$p.gJ = (function() {
   return "WrappedVarArgs";
 });
 $p.f = (function(v1) {
@@ -14392,7 +14453,7 @@ function $p_sci_List__loop$2__I__I__sci_List__I($thiz, len$1, i, xs) {
       return ((!xs$tailLocal1.Y()) | 0);
     } else {
       if ((!xs$tailLocal1.Y())) {
-        xs$tailLocal1.eg();
+        xs$tailLocal1.ef();
       }
       return (-1);
     }
@@ -14411,7 +14472,7 @@ function $p_sci_List__listEq$1__sci_List__sci_List__Z($thiz, a, b) {
         a$tailLocal1.fe();
       }
       if (false) {
-        a$tailLocal1.eg();
+        a$tailLocal1.ef();
       }
       return (aEmpty && bEmpty);
     }
@@ -14429,20 +14490,20 @@ $h_sci_List.prototype = $p;
 $p.ao = (function(n) {
   return $f_sc_LinearSeqOps__apply__I__O(this, n);
 });
-$p.gP = (function(that) {
+$p.gV = (function(that) {
   return $f_sc_LinearSeqOps__sameElements__sc_IterableOnce__Z(this, that);
 });
-$p.fl = (function() {
+$p.fn = (function() {
   return "LinearSeq";
 });
 $p.Y = (function() {
   return (this === $m_sci_Nil$());
 });
-$p.k5 = (function(f) {
+$p.kg = (function(f) {
   var these = this;
   while ((!these.Y())) {
     f.f(these.fe());
-    these.eg();
+    these.ef();
   }
 });
 $p.H = (function() {
@@ -14450,20 +14511,20 @@ $p.H = (function() {
   var len = 0;
   while ((!these.Y())) {
     len = ((1 + len) | 0);
-    these.eg();
+    these.ef();
   }
   return len;
 });
 $p.ff = (function(len) {
   return ((len < 0) ? 1 : $p_sci_List__loop$2__I__I__sci_List__I(this, len, 0, this));
 });
-$p.gD = (function() {
+$p.gJ = (function() {
   return "List";
 });
 $p.F = (function(o) {
   return ((o instanceof $c_sci_List) ? $p_sci_List__listEq$1__sci_List__sci_List__Z(this, this, o) : $f_sc_Seq__equals__O__Z(this, o));
 });
-$p.lF = (function(n) {
+$p.lR = (function(n) {
   return $p_sc_StrictOptimizedLinearSeqOps__loop$2__I__sc_LinearSeq__sc_LinearSeq(this, n, this);
 });
 $p.f = (function(v1) {
@@ -14499,20 +14560,20 @@ $p.a4 = (function(n) {
 $p.fe = (function() {
   throw new $c_ju_NoSuchElementException("head of empty list");
 });
-$p.eg = (function() {
+$p.ef = (function() {
   throw new $c_jl_UnsupportedOperationException("tail of empty list");
 });
 $p.aQ = (function() {
   return 0;
 });
 $p.ap = (function() {
-  return $m_sc_Iterator$().bL;
+  return $m_sc_Iterator$().bM;
 });
-$p.gK = (function() {
+$p.gQ = (function() {
   this.fe();
 });
-$p.gW = (function() {
-  this.eg();
+$p.h2 = (function() {
+  this.ef();
 });
 var $d_sci_Nil$ = new $TypeData().i($c_sci_Nil$, "scala.collection.immutable.Nil$", ({
   b6: 1,
@@ -14577,7 +14638,7 @@ $p.ff = (function(len) {
   var x = this.aT.H();
   return ((x === len) ? 0 : ((x < len) ? (-1) : 1));
 });
-$p.fl = (function() {
+$p.fn = (function() {
   return "IndexedSeq";
 });
 $p.H = (function() {
@@ -14593,11 +14654,11 @@ $p.Y = (function() {
   return (this.aT.H() === 0);
 });
 $p.ao = (function(i) {
-  return $bC(this.aT.jV(i));
+  return $bC(this.aT.k6(i));
 });
 $p.f = (function(v1) {
   var i = (v1 | 0);
-  return $bC(this.aT.jV(i));
+  return $bC(this.aT.k6(i));
 });
 var $d_scm_StringBuilder = new $TypeData().i($c_scm_StringBuilder, "scala.collection.mutable.StringBuilder", ({
   bi: 1,
@@ -14631,6 +14692,6 @@ var $d_scm_StringBuilder = new $TypeData().i($c_scm_StringBuilder, "scala.collec
   a: 1
 }));
 let $e_sketch = (function(arg) {
-  $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().mX(arg);
+  $m_Lsketches_templates_rooms_gridcanvases_GridCanvases$package$().n9(arg);
 });
 export { $e_sketch as sketch };

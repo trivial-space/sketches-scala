@@ -336,9 +336,9 @@ object GaussianMirrorReflection:
       shapes = shapes,
       multisample = true,
     )
-    // Panel-level VP under the runtime field name. `panel.bind` needs a literal
-    // name, so write the public runtime-bindings dict directly.
-    mirrorPanel.runtimeBindings.set(vpName, uVp)
+    // Panel-level VP under the runtime field name; `panel.bind` needs a literal
+    // name.
+    mirrorPanel.setRuntimeBinding(vpName, uVp)
 
     // ----- bake distance into alpha ---------------------------------------
     // Identical in spirit to Approach A's bake (and proven correct there by the

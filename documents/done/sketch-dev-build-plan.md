@@ -17,10 +17,11 @@ session (§6).
 
 ## Companion documents
 
-- `trivalibs/documents/runtime-performance-plan.md` — the second block of work
-  taken over from the same research (inline math ops, F32 buffers, lean output).
-  It uses the per-class dev build from this plan as its inspection tool, which
-  is why this plan went first. What it inherits from here is in its §2.0.
+- `trivalibs/documents/done/runtime-performance-plan.md` — the second block of
+  work taken over from the same research (inline math ops, F32 buffers, lean
+  output). It uses the per-class dev build from this plan as its inspection
+  tool, which is why this plan went first. What it inherits from here is in its
+  §2.0.
 - [repo-reorg-plan.md](repo-reorg-plan.md) — how `scripts/sketch.ts` and the
   isolated per-sketch inputs came about.
 - [../cloud-dev-environment-plan.md](../cloud-dev-environment-plan.md) — the
@@ -350,7 +351,7 @@ edit loop") and the trivalibs `write-sketch` skill, and phase 3 confirmed the
 numbers on the host. Decided 2026-11-30: documented as an **optional technique,
 applied when a sketch's rebuilds actually hurt** — not a default, and no
 pre-emptive splitting of existing sketches. The library work of
-`trivalibs/documents/runtime-performance-plan.md` (phase 9 there: cheaper
+`trivalibs/documents/done/runtime-performance-plan.md` (phase 9 there: cheaper
 `shade` / `layerShade` / `bind`) may shrink the need further.
 
 ---
@@ -526,11 +527,11 @@ jar cache contract and the cloud agent loop — moved to
 - Concurrent jar builds (a watch plus `sketches --stale`): each process builds
   to its own `.building-<pid>.jar` and renames it to the key; verified with two
   parallel builds, one valid jar left.
-- Consequence for `trivalibs/documents/runtime-performance-plan.md`: its §2.1
-  findings and phase 0's link check come from links where trivalibs was compiled
-  together with the consumer. Part of the given dispatch seen there can be this
-  compile-order artifact rather than library design; measure on jar-compiled
-  output, which is now what ships. Recorded there in §2.0.
+- Consequence for `trivalibs/documents/done/runtime-performance-plan.md`: its
+  §2.1 findings and phase 0's link check come from links where trivalibs was
+  compiled together with the consumer. Part of the given dispatch seen there can
+  be this compile-order artifact rather than library design; measure on
+  jar-compiled output, which is now what ships. Recorded there in §2.0.
 
 ### Phases 5 and 6 — dropped (2026-11-30)
 
@@ -538,7 +539,7 @@ jar cache contract and the cloud agent loop — moved to
   sketch into files is documented in `CLAUDE.md` as an option applied when a
   sketch's rebuilds hurt; whoever does it then needs no plan for it. The cost of
   the painter calls themselves is library work, in
-  `trivalibs/documents/runtime-performance-plan.md` (phase 9 there).
+  `trivalibs/documents/done/runtime-performance-plan.md` (phase 9 there).
 - **Phase 6, source maps in the dev lane** (`--js-emit-source-maps` behind a
   flag): skipped. The per-class output is readable as it is.
 
