@@ -12,8 +12,7 @@ import trivalibs.utils.numbers.NumExt.given
 // and no configuration surface: a sketch that wants something else here
 // constructs `Arr[Ring]` or `Arr[Edge]` itself and everything downstream still
 // works. That property is the point of this module — see
-// `documents/grid-ceiling-rooms-plan.md`, _Granularity matters more than
-// layering_.
+// `documents/rooms/design-rationale.md`, _Templates + a thin function library_.
 //
 // NOTHING HERE MAKES A LOOK DECISION, which is exactly why it is shared. Tints,
 // noise fields, fade widths, the grime line and the raster's shading stay in

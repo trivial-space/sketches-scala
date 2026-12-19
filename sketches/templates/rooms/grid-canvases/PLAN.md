@@ -9,10 +9,11 @@ It enables one situation: **a walkable exhibition room** — a floor plan, an
 ambient-baked shell, a grid ceiling with a recessed light, camera confinement,
 and walls that accept hung pieces.
 
-The full design rationale is `documents/grid-ceiling-rooms-plan.md`; the build
-order and its visual checkpoints are
-`documents/room-templates-implementation.md`. This file carries the part a
-reader of _this sketch_ needs.
+The design rationale and every available building block are in
+`documents/rooms/`; the original plan and build record are
+`documents/feature-plans/grid-ceiling-rooms-plan.md` and
+`documents/feature-plans/room-templates-implementation.md`. This file carries
+the part a reader of _this sketch_ needs.
 
 ## Where the code is
 
@@ -101,8 +102,9 @@ wall-UV conversion (with `v` running down) is exactly the bit worth not
 re-deriving.
 
 Six things are load-bearing and easy to undo by accident while tuning. Each has
-its reasoning beside the code; `documents/room-templates-implementation.md` has
-the full account of how each was found.
+its reasoning beside the code;
+`documents/feature-plans/room-templates-implementation.md` has the full account
+of how each was found.
 
 | Do not undo                              | What comes back                                                      |
 | ---------------------------------------- | -------------------------------------------------------------------- |

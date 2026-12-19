@@ -203,7 +203,7 @@ parts nobody wants to re-read or re-derive.
   (different structure, an extra effect) becomes a **new template kept
   alongside**, not a flag on an existing one, and existing templates keep
   working. `sketches/base-triangle/` is the trivial one; a room-template family
-  is being built deliberately (see `documents/grid-ceiling-rooms-plan.md`).
+  is being built deliberately (see `documents/rooms/`).
 
 - **Everything else** — regular sketches, experiments, tests — does **not**.
   This is most of `sketches/`, including `rooms/canvases/`. See
@@ -378,6 +378,17 @@ explored, and exploring them is the work. Keep them local to the sketch and copy
 them into the next one; a local copy is free to diverge, a shared one quietly
 becomes the house style before anyone decided it should be.
 
+## Documents
+
+- `documents/feature-plans/` — one plan per milestone. Moved to
+  `feature-plans/done/` when finished; archived plans are not updated.
+- `documents/rooms/` — **living guide** to the room family: rationale, every
+  building block (shared API in `src/` and copy-and-adjust template code), open
+  work. Update it in the same change whenever a room util, a room template or a
+  load-bearing decision changes. Add a sibling folder when another area needs a
+  living guide.
+- `documents/old-sketches/` — reference material from the Rust predecessor.
+
 ## Using trivalibs
 
 Sketches import from the `trivalibs.*` namespace:
@@ -427,8 +438,8 @@ with `x == null` / `x != null` (see `trivalibs/CLAUDE.md`, "No `Option`").
 - the same one-statement-per-line rule applies to WGSL bodies in shader strings
   (`WgslFn.raw` bodies, `ShaderDef` bodies, etc.). Each statement gets its own
   line — no collapsing pairs of statements onto a single line.
-- when working with typeclasses, use [T: Typeclass] notation instead of
-  [T](using Typeclass[T]) where possible
+- when working with typeclasses, use [T: Typeclass] notation instead of [T](using
+  Typeclass[T]) where possible
 - Floating point math goes through trivalibs' NumExt extensions, never `Math.*`
   / `math.*` / `js.Math.*`: `x.sin` instead of `math.sin(x)`, `x.round` instead
   of `Math.round(x)`, `a.max(b)` instead of `Math.max(a, b)`. NumExt picks the

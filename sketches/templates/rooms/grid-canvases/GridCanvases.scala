@@ -71,7 +71,7 @@ import scala.scalajs.js.annotation.JSExportTopLevel
 // the floor, and it is dirt, not light.
 //
 // See PLAN.md for the longer why and the list of things that are load-bearing,
-// and `documents/grid-ceiling-rooms-plan.md` for the full design rationale.
+// and `documents/rooms/` for the design rationale and all building blocks.
 // ---------------------------------------------------------------------------
 
 // ===========================================================================

@@ -68,10 +68,9 @@ This is all work in progress: the template structure, the APIs and consistent
 usage patterns are still taking shape, and changes are to be expected. Some
 patterns get extracted into shared functions in `src/` along the way — like the
 floor plan geometry or contact grime — while others are meant to stay explicit
-in the templates, to be copied into your own spaces. Design and progress are
-recorded in [grid-ceiling-rooms-plan.md](documents/grid-ceiling-rooms-plan.md)
-and
-[room-templates-implementation.md](documents/room-templates-implementation.md).
+in the templates, to be copied into your own spaces. The living guide —
+rationale, every available building block, open work — is in
+[documents/rooms/](documents/rooms/README.md).
 
 ## Contents
 
@@ -91,7 +90,8 @@ page at [sketches/index.html](sketches/index.html).
 Shared building blocks used by several sketches live in `src/` (namespace
 `sketchlib.*`): painter-level utilities like bloom, mirror reflections, texture
 baking and room geometry (`src/utils/`), and reusable shader-DSL blocks
-(`src/shaders/`). Longer design notes and plans are in `documents/`.
+(`src/shaders/`). Living guides are in `documents/` (currently `rooms/`),
+feature plans in `documents/feature-plans/`.
 
 ## Contributing & reuse
 
@@ -339,7 +339,7 @@ for the library-side notes.
 │       └── main.js               # scala-cli output (in git, for deployment)
 ├── src/                # shared sketch utilities (sketchlib.*)
 ├── test/               # munit tests for src/
-├── documents/          # plans and design notes
+├── documents/          # living guides (rooms/), feature-plans/ (done/ archived)
 └── trivalibs/          # submodule — the library, its examples and tests
 ```
 
