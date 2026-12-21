@@ -293,11 +293,11 @@ val BeamTopGlow = 0.7
   * `AmbienceTexScale`; only the section needs resolving.
   *
   * **KNOWN CEILING, not guarded.** The atlas is one row per beam, so its height
-  * is `beams.length × round(beamBandWorld × BeamCrossTexScale)` and it runs
+  * is `beams.length × round(atlas.bandWorld × BeamCrossTexScale)` and it runs
   * into the GPU's `maxTextureDimension2D` — 8192 on essentially everything. At
   * the values here that is a row of 95 texels and a limit of ~86 beams, which
   * this room reaches at a `GridSpacing` of about 0.19 m. Raising `StripHeight`
-  * lowers the beam count it breaks at, since `beamBandWorld` grows with it.
+  * lowers the beam count it breaks at, since `atlas.bandWorld` grows with it.
   *
   * It is left unclamped on purpose: clamping would silently trade the
   * resolution this constant exists to provide for a coarser atlas, and quietly

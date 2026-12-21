@@ -68,11 +68,11 @@ coefficients are snapped as well, which is a third condition to keep in your
 head and one that breaks silently for a wall at an angle.
 
 A **normal-driven offset into the same volume**,
-`tilingFbm3(warp(wp) * k + normal * OrientSlice)`, survives it unconditionally:
-shifting a periodic field leaves it periodic. Each orientation gets an unrelated
-slice, which is all the term was ever asking for. `OrientSlice` is deliberately
-not a whole number of periods, or opposite faces of the wall would land on the
-same slice.
+`(warp(wp) * k + normal * OrientSlice).extendedFbmValue(tilingPeriod = …)`,
+survives it unconditionally: shifting a periodic field leaves it periodic. Each
+orientation gets an unrelated slice, which is all the term was ever asking for.
+`OrientSlice` is deliberately not a whole number of periods, or opposite faces
+of the wall would land on the same slice.
 
 #### A tile may only carry what is PERIODIC
 

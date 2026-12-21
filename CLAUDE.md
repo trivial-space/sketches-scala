@@ -205,6 +205,23 @@ parts nobody wants to re-read or re-derive.
   working. `sketches/base-triangle/` is the trivial one; a room-template family
   is being built deliberately (see `documents/rooms/`).
 
+  **Templates are the most up-to-date starting point for new sketches, and are
+  kept so.** Whenever code is extracted to `src/`, every template that carried
+  it migrates to the shared version in the same change — no template keeps a
+  private copy of something `src/` now provides. Findings from sketches and
+  experiments (as `rooms/columns` produced for the rooms) flow back into the
+  templates once they generalize. **A sketch, once copied and worked on, stands
+  on its own**: whether it adopts later utils is decided case by case while
+  working on it. Templates carry as few curatorial decisions as possible —
+  placeholders that prove each affordance, not content to imitate.
+
+  **Variants are welcome where approaches genuinely trade off** — several valid
+  ways with different costs that suit different sketches. Each lives in a
+  template (a new one, or kept in an existing one) whose `PLAN.md` names the
+  tradeoff and the alternative. But consistency is the goal: no more than one
+  way per tradeoff, and never a second way to reach the same result for the same
+  cost.
+
 - **Everything else** — regular sketches, experiments, tests — does **not**.
   This is most of `sketches/`, including `rooms/canvases/`. See
   [Comments in sketches](#comments-in-sketches-structure-never-explanation)
@@ -383,10 +400,12 @@ becomes the house style before anyone decided it should be.
 - `documents/feature-plans/` — one plan per milestone. Moved to
   `feature-plans/done/` when finished; archived plans are not updated.
 - `documents/rooms/` — **living guide** to the room family: rationale, every
-  building block (shared API in `src/` and copy-and-adjust template code), open
-  work. Update it in the same change whenever a room util, a room template or a
-  load-bearing decision changes. Add a sibling folder when another area needs a
-  living guide.
+  building block (shared API in `src/` and copy-and-adjust template code),
+  pitfalls, and the single list of open work. Update it in the same change
+  whenever a room util, a room template or a load-bearing decision changes, and
+  keep `src/` scaladoc and template comments consistent with it — a disagreement
+  is a bug. Every gap found goes into `open-work.md`. Add a sibling folder when
+  another area needs a living guide.
 - `documents/old-sketches/` — reference material from the Rust predecessor.
 
 ## Using trivalibs

@@ -9,10 +9,9 @@ Two kinds of block:
   shader fields, tints, the raster shading, the light shader. Listed here with
   where to find the canonical copy.
 
-Rule for adding a block: it goes to `src/` only if it carries no look decision
-_and_ removes real bulk or fiddliness — a deliberate decision, never done in
-passing (`CLAUDE.md`, _Don't extract unasked_). Otherwise it is a template
-block.
+Which kind a block is, and how it moves between them, is set out in
+`design-rationale.md`, _How the room family grows_. When a block is extracted
+its row moves from the template section to the shared one, in the same change.
 
 ---
 
@@ -159,9 +158,9 @@ val atlas = BeamAtlas(beams, ceilBnd)
 | `shadowMask(uv, rect, fade, dropMul, botFadeMul)`                   | the shadow shape, for composing into a bake of your own                               |
 | `spec.form(p)`                                                      | the box geometry alone, for a piece shade of your own                                 |
 
-Static and animated pieces are one type. A wall binds **a `Panel`, whatever
-produced it** — switching from bare bake to composite is a change at the
-producer only.
+Static and animated pieces are one type. Frames are planned as part of this kit
+(`open-work.md`, _Canvas frames_). A wall binds **a `Panel`, whatever produced
+it** — switching from bare bake to composite is a change at the producer only.
 
 ```scala
 val hanging = Hanging(p, ShadowFadeWorld, ShadowStrength, ShadowDropMul, ShadowBotFadeMul)
@@ -191,7 +190,11 @@ for tiles).
 ## Template blocks — copy and adjust
 
 Not shared, by design: each carries a look decision. The canonical copy is
-listed; copies in sibling templates are deliberately allowed to diverge.
+listed. **Copied into a sketch, a block is meant to diverge** — re-tuned and
+reworked there freely; that is the intended use. Between templates, copies
+differ in their values but keep the same technique. A few blocks still live only
+in a room sketch (`rooms/columns`); they are listed with it as canonical copy
+until a template adopts them.
 
 ### Room shape and derived bounds
 
@@ -224,8 +227,8 @@ listed; copies in sibling templates are deliberately allowed to diverge.
 | beam bake: band order use, `ArrisSoften`, `crossing`, `atWall`, `BeamTopGlow`, side tint | `grid-canvases`  | read its PLAN's "Do not undo" table before editing                   |
 | per-family soffit stagger (`FamilyYStagger`)                                             | `grid-canvases`  | stops coplanar soffits z-fighting                                    |
 | junction darkening (`JunctionRadius`, `JunctionDarken`)                                  | `hex-partitions` | the only occlusion in the family; fraction of the gap to soffit tint |
-| light shader: metric sine undulation                                                     | `grid-canvases`  | swappable block; meters because blob size must not stretch           |
-| light shader: pools on the beam lattice                                                  | `l-room`         | metric layout for non-rectangular plans                              |
+| light shader: metric sine undulation                                                     | `grid-canvases`  | placeholder emission; shows the slot and the four constraints        |
+| light shader: pools on the beam lattice                                                  | `l-room`         | placeholder emission; shows metric layout on a non-rectangular plan  |
 | floor shade with mirror composite                                                        | `grid-canvases`  | `base·(1−mix) + refl·mix`; material and reflection share one budget  |
 | horizon fade + environment emitter (`fadeToEnv`, `EnvColor`)                             | `open-space`     | far plane derived from `FadeEnd`                                     |
 
@@ -235,7 +238,12 @@ listed; copies in sibling templates are deliberately allowed to diverge.
 | --------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sideFade` / `wallEdge` with `edgeInfo` + `tangent` vertex attributes | `rooms/columns` | arris radius scaled by the hidden neighbor's visibility; 90° faces only, vertical arrises only. Planned for `src/`: `../feature-plans/view-dependent-arris-plan.md` |
 
-### Curation (always rewritten)
+The baked alternative — `edgeFade` with a fixed `Fades.arris` in the wall bake —
+is in every template today and stays in `grid-canvases` as the cheaper variant
+(`design-rationale.md`, _Edge fades_).
 
-`curate`, `PieceColors`, `flatPanel` in each template exist only to prove the
-affordance. Delete them and write your own; never imitate them as a layout.
+### Curation placeholders (always replaced)
+
+`curate`, `PieceColors`, `flatPanel` and the light shaders in each template
+exist only to prove an affordance. Delete them and write your own; never imitate
+them as a layout.

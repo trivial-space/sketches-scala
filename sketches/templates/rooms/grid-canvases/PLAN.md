@@ -9,11 +9,9 @@ It enables one situation: **a walkable exhibition room** — a floor plan, an
 ambient-baked shell, a grid ceiling with a recessed light, camera confinement,
 and walls that accept hung pieces.
 
-The design rationale and every available building block are in
-`documents/rooms/`; the original plan and build record are
-`documents/feature-plans/grid-ceiling-rooms-plan.md` and
-`documents/feature-plans/room-templates-implementation.md`. This file carries
-the part a reader of _this sketch_ needs.
+The design rationale, every available building block and the known pitfalls are
+in `documents/rooms/`. This file carries the part a reader of _this sketch_
+needs.
 
 ## Where the code is
 
@@ -30,6 +28,7 @@ the part a reader of _this sketch_ needs.
 | `Beam` / `BeamFamily`, `familyBeams`, `BeamAtlas` | `ArrisSoften`, `crossing`, `atWall` widths |
 | `edgeSetDist` / `cornerDist` / `edgeFade`         | the shadow falloff's four numbers          |
 | `PaintingSpec` / `Painting` / `Hanging`           | what hangs, where, and how dim its shadow  |
+| `grimeExp` (`sketchlib.shaders.room`)             | the grime line's noise fields and numbers  |
 
 Geometry and behavior are shared because they are either right or wrong. Taste
 is not, so it stays duplicated between templates — a room re-tunes it, and a
@@ -102,9 +101,8 @@ wall-UV conversion (with `v` running down) is exactly the bit worth not
 re-deriving.
 
 Six things are load-bearing and easy to undo by accident while tuning. Each has
-its reasoning beside the code;
-`documents/feature-plans/room-templates-implementation.md` has the full account
-of how each was found.
+its reasoning beside the code; `documents/rooms/pitfalls.md` lists them with the
+symptom each one produces.
 
 | Do not undo                              | What comes back                                                      |
 | ---------------------------------------- | -------------------------------------------------------------------- |
@@ -115,12 +113,13 @@ of how each was found.
 | `crossing` / `atWall`                    | bright lines across every junction, a light slot along every wall    |
 | `Bloom`'s asymptotic shoulder            | a flat glare plateau whose outline is a hard aliased edge            |
 
-The **band order** one is the subtle one, and template C will meet it again:
-`Quad.fromDimensions` derives `v` from `-(n × tangent)`, so the two side faces —
-having opposite normals — run opposite ways in `v`. The row is laid out as the
-cross-section in order (`sideA top → arris → soffit → arris → sideB top`) so
-every atlas adjacency is a real geometric adjacency. A triangular raster has
-three side orientations and needs the same argument redone, not copied.
+The **band order** one is the subtle one: `Quad.fromDimensions` derives `v` from
+`-(n × tangent)`, so the two side faces — having opposite normals — run opposite
+ways in `v`. The row is laid out as the cross-section in order
+(`sideA top → arris → soffit → arris → sideB top`) so every atlas adjacency is a
+real geometric adjacency. `BeamAtlas` owns this layout, and the argument is
+angle-independent (`perp × dir = +Y` at any beam angle), so a triangular raster
+inherits it unchanged.
 
 ## What the room is made of
 

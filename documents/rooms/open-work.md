@@ -1,37 +1,61 @@
 # Rooms — open work
 
-What the room plans in `../feature-plans/` still leave open, as of 2026-12-19,
-grouped by what it takes to close. Remove an entry when it is done; add one when
-a plan or template records a new gap.
+Everything known to be missing, stale or deliberately deferred in the room
+family. **This is the single list** — the archived plans are not; when a gap is
+found in code, a template or a plan, it goes here. Remove an entry when it is
+done.
 
-Sources: `grid-ceiling-rooms-plan.md` (_Deferred and open_, Part 6),
-`room-templates-implementation.md` (STATUS, _Open items_), the template
-`PLAN.md`s and `sketches/rooms/columns/PLAN.md`.
-
-## Planned next
+## Planned
 
 - **View-dependent arris fade in the shared code** —
   `../feature-plans/view-dependent-arris-plan.md`. Moves `columns`' mechanism
-  into `src/utils/room/`, generalizes it to any face angle, and replaces the
-  templates' baked texel-floor compromise. Also supersedes the open item "arris
-  fades in `l-room` / `hex-partitions` set by argument, not by looking".
+  into `src/utils/room/`, generalizes it to any face angle, and migrates the
+  templates to it; `grid-canvases` keeps the baked arris to show that option.
+- **Rework `rooms/canvases` on the shared utils, as a finished, curated sketch
+  for deployment** — an exhibition, not an example: it brings curation and space
+  together, with every piece animated. It is also the acceptance test for the
+  extraction: a flat halo-strip ceiling with no raster and no coffer proves the
+  utils are not fitted to grid rooms. It carries the `hang(u, v)` →
+  `centerFromLeft` / `centerHeight` rename. Its own `PLAN.md` predates the room
+  templates; its remaining-work list is superseded by this page. Needs its own
+  feature plan.
+- **Animated hangs in a template.** The technical side of animating a piece —
+  `Painting.moveBy`, re-compositing the wall per frame, with and without a frame
+  — is shown by a template (an existing one or a new one), not by `canvases`.
+  Today every template hangs static pieces.
+- **Canvas frames, as a shared building block in `Hanging`.** The idea was first
+  noted in `sketches/rooms/canvases/PLAN.md`, before the room templates existed:
+  an optional `FrameSpec` — four thin bars plus a back plane in the frame color
+  — and a framed canvas omits its own back face, which the frame's back covers
+  (no coplanar z-fighting). Belongs in the shared kit rather than per sketch
+  because it is mechanism tied to what `Hanging` already owns:
 
-## Needs the author's eye
+  - **One piece, one pose.** Frame and canvas share the piece's `model` binding,
+    so `Painting.moveBy` carries both and static / animated stay one case.
+  - **The shadow is the frame's.** The shadow rect covers the frame's outer
+    extent and its stand-off depth, not the canvas's.
+  - **`hang`'s positions mean the framed piece's center**, and `PaintingSpec`
+    sizes stay the canvas's; the frame adds outward.
+  - **The frame's look is curation**: whether a piece is framed, profile widths
+    and depth, color or material. The stage provides the geometry and the
+    attachment; as with the piece shade, a sketch wanting a richer frame
+    material supplies its own shade from the frame's form.
 
-- **Tuning passes for B, C and open-space.** None has had a pass like
-  grid-canvases' A7. `l-room`: light pool spacing / radius / floor.
-  `hex-partitions`: `HexRadius`, partition placement. `open-space`: wall
-  proportions, `TileWorld`, fade distances, `BloomIntensity`, fields and tints.
-- **Two checks the build plan asked for, not recorded as done:** hand-building
-  an `Arr[Beam]` inline in a template as the "replace one step" acceptance test
-  (step X), and `l-room`'s UV negative control for the light pools (step B5).
+  Open before building: whether the frame is part of `PaintingSpec`
+  (`frame: Maybe[FrameSpec]`) or a separate `hanging.frame(painting, spec)`;
+  flat color vs. a sampled panel; whether the bars want the room's ambience
+  noise so they do not read as flat plastic. **First built as an independent
+  enhancement of one of the templates**, which then shows it in its curation
+  block, and `building-blocks.md` gains the row. Framed animated pieces belong
+  to the animated-hangs template above. Whether `canvases` uses frames is its
+  own curatorial choice.
 
-## The extraction's acceptance test
+## Extraction candidates (propose, decide, then migrate every template)
 
-- **Rewrite `rooms/canvases` on the shared utils, pixel for pixel.** Its flat
-  halo-strip ceiling, no raster, no coffer, is what proves the utils are not
-  over-fitted to grid rooms. Carries the `hang(u, v)` → `centerFromLeft` /
-  `centerHeight` rename and the first animated pieces on `Painting.moveBy`.
+| Candidate                                   | Where it is duplicated                           | Note                                                                                        |
+| ------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `form(Arr[Quad[RoomVertex]])` → `Form`      | all four templates, `columns`                    | identical wrapper around `toBufferedGeometry`; tiny, so only if it earns its place          |
+| `texSize` + a `maxTextureDimension2D` check | all four templates; `columns` has `checkTexSize` | two pitfalls are silent oversize textures; a shared size helper that warns would catch both |
 
 ## Gaps in the shared code (each waits for a room that needs it)
 
@@ -41,11 +65,10 @@ Sources: `grid-ceiling-rooms-plan.md` (_Deferred and open_, Part 6),
 | `bottomY` on `wallsFrom`              | anything not standing on `y = 0` — tables, raised walls                                                  |
 | beam ends get no edge fade            | not observed (perimeter beams cover every end); the shared atlas cannot recover each beam's far end      |
 | `BeamAtlas` supports one beam profile | a raster mixing profiles needs its own layout                                                            |
-| `Footprint` → `FloorPlan` rename      | deferred at extraction, never done; purely mechanical                                                    |
+| `Footprint` → `FloorPlan` rename      | deferred at extraction, never done; purely mechanical, touches every template                            |
 | column placement generator            | `columns` places its rings locally; extract if a second colonnade appears                                |
-| snap alignment (face vs. centerline)  | templates snap wall to beam face, `columns` to centerline; both are template code today                  |
+| snap alignment (face vs. centerline)  | templates snap the wall to the beam face, `columns` to its centerline; both are template code today      |
 | hung pieces do not fade with distance | `open-space`: `Hanging` owns the piece shade; a copy wanting it builds its own shade from `spec.form`    |
-| stale header in `Raster.scala`        | says the face/atlas layout is "deliberately NOT here"; `BeamAtlas` has since moved in                    |
 
 ## Library (trivalibs / `src/utils`)
 
@@ -60,33 +83,27 @@ Sources: `grid-ceiling-rooms-plan.md` (_Deferred and open_, Part 6),
 ## Rendering questions not fully understood
 
 - **Background strip near the wall/ceiling line.** Reported equally on X and Z,
-  which the model behind the derived `LightOverhang` does not predict. If it
-  reappears, the mechanism is something else — investigate, don't widen.
+  which the model behind the derived `LightOverhang` does not predict. Not seen
+  since the overhang was derived; if it reappears, the mechanism is something
+  else — investigate, don't widen.
 - **The coffer has no reveal at the plan boundary.** A steep sightline near a
-  wall sees the light plane over the perimeter beam. Read as correct today;
-  first suspect if a bright band at the wall top is reported.
+  wall sees the light plane over the perimeter beam. Read as correct; first
+  suspect if a bright band at the wall top is reported.
 - **`CeilTint` is both the soffit tint and the atlas clear color.** Keep them in
   step when either moves.
 
-## Designed for, not built — build only when a room asks
+## Designed for, not built — build when a room asks
 
-| Feature                                    | State of the design                                                                                                             |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| wall / floor **artwork input**             | seam settled (second input to a sketch-written shade, own resolution); no template shows it                                     |
-| floor material + perturbed reflection      | screen-space offset inside the floor shade; no library change; no template shows it                                             |
-| **ambience module stack**                  | dimmed walls + prebaked spots at hang positions, ordered before shadows; `Hanging.composite` is the existing two-entry instance |
-| prebaked **AO** module                     | same edge field applied to brightness, own radius; off by default                                                               |
-| **open room with a sky**                   | consumer-supplied background pass; mirror must render it too; `open-space` has only a flat environment color                    |
-| beam shadows under a directional sun       | a real directional shadow, built deliberately — never the vertical projection                                                   |
-| U / T / O / H plans                        | `clipLine` split path covered only by tests; an O-shape is an `Outward` full-height inner ring                                  |
-| floor darkening under a floating partition | shadow-shaped term on `edgeSetDist(partitionEdges)` — only if one reads as floating                                             |
-| perimeter spacing ≠ field spacing          | openings near walls shrink by a beam width; untested whether it matters                                                         |
-| pedestals / tables seen from above         | arris plan, phase 2                                                                                                             |
-| array uniforms / storage buffers           | declined; revival conditions in `grid-ceiling-rooms-plan.md` Part 5                                                             |
-
-## Housekeeping
-
-Once this page is accepted as carrying their remainder,
-`grid-ceiling-rooms-plan.md` and `room-templates-implementation.md` can move to
-`../feature-plans/done/`: their open items are listed here, and their rationale
-is summarized in `design-rationale.md`.
+| Feature                                    | State of the design                                                                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| wall / floor **artwork input**             | seam settled (second input to a sketch-written shade, own resolution); no template shows it — `columns` paints into walls        |
+| floor material + perturbed reflection      | screen-space offset inside the floor shade; no library change; `columns` has floor slabs                                         |
+| **ambience module stack**                  | dimmed walls + prebaked spots per piece, ordered before shadows (`design-rationale.md`); `Hanging.composite` is the 2-entry case |
+| prebaked **AO** module                     | same edge field applied to brightness, own radius; off by default                                                                |
+| **open room with a sky**                   | consumer-supplied background pass; mirror must render it too; `open-space` has only a flat environment color                     |
+| beam shadows under a directional sun       | a real directional shadow, built deliberately — never a vertical projection                                                      |
+| U / T / O / H plans                        | `clipLine` split path covered only by tests; an O-shape is an `Outward` full-height inner ring                                   |
+| floor darkening under a floating partition | shadow-shaped term on `edgeSetDist(partitionEdges)` — only if one reads as floating                                              |
+| perimeter spacing ≠ field spacing          | openings near walls shrink by a beam width; untested whether it matters                                                          |
+| pedestals / tables seen from above         | arris plan, phase 2                                                                                                              |
+| array uniforms / storage buffers           | declined; revival conditions in `design-rationale.md`, _Library decisions_                                                       |

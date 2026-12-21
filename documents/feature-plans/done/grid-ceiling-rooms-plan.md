@@ -1,5 +1,11 @@
 # Grid-ceiling rooms on a general floor-plan footprint
 
+**Status: archived 2026-12-21, superseded by `documents/rooms/`.** This is where
+the stage/curation split and the template + function-library shape were worked
+out over many rounds. Its current rationale, building blocks and open work now
+live in the rooms guide; this document is kept as the record of how they were
+reached and is not updated.
+
 ## Context
 
 `sketches/rooms/canvases/` established the look we want for an art space: baked

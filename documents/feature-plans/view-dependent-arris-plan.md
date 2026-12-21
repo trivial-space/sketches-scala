@@ -1,6 +1,7 @@
 # View-dependent arris fade — from `rooms/columns` into the shared room code
 
-**Status: plan, 2026-12-19. Nothing built beyond the `columns` original.**
+**Status: plan, 2026-12-19; decisions settled 2026-12-21. Nothing built beyond
+the `columns` original.**
 
 ## Context
 
@@ -46,9 +47,9 @@ everything is taller.
 ## Goal
 
 1. **Phase 1 — build it.** Move the mechanism into `sketchlib.utils.room`,
-   generalized to any face angle, and adopt it in the templates and `columns`.
-   Vertical arrises only, plus the top rim as an arris whose neighbor is the
-   (never visible) top face.
+   generalized to any face angle, and migrate `columns` and every template but
+   `grid-canvases` to it, in place (see _Decisions_). Vertical arrises only,
+   plus the top rim as an arris whose neighbor is the (never visible) top face.
 2. **Phase 2 — designed for, not built.** Things seen from above: pedestals,
    plinths, tables. Record what they need so phase 1's API does not preclude it.
 
@@ -146,7 +147,9 @@ Per-vertex rather than shape uniforms because `columns` draws several faces per
 shape (unwrapped strips); a strip builder there calls the same vertex
 constructor. A template with one shape per wall loses nothing.
 
-**3. Shader emitters — `Fields.scala`, or a new `Arris.scala`.**
+**3. Shader emitters — a new `Arris.scala`.** Not `Fields.scala`: those are
+build-time `min` chains meant for bakes, these run per fragment every frame — a
+different cost class, and the file header says which.
 
 ```scala
 def neighborVisibility(toEye: Vec3Expr, neighborNormal: Vec3Expr, band: Double): FloatExpr
@@ -158,9 +161,16 @@ def wallEdgeFade(
 ): FloatExpr                               // [0,1], same contract as edgeFade
 ```
 
-- **Corners keep a fixed radius, no view term.** The view term would evaluate
-  near 1 there anyway (the eye is on the room side of both planes); skipping it
-  saves the work and keeps corner and arris maxima independent knobs.
+- **Only convex edges get the view term; concave corners keep a fixed radius, by
+  intent.** Seen from inside, a concave corner shows both faces from everywhere
+  that matters — and even standing close to one wall, where the other face is
+  technically out of view, the fade belongs to the edge and is wanted. So the
+  view term is not an optimization skipped where it would be ≈1; it is applied
+  only where it is right. Convex edges in rooms today: every corner of a
+  free-standing wall or column, an O-shape's inner box, and the L's one
+  protruding corner. A room with only concave corners (box, hexagon) needs no
+  view-dependent treatment at all — which is also why `grid-canvases` is the
+  natural keeper of the baked variant.
 - **The top rim is the same function with neighbor `+Y`**, gated by `topIsRim`.
   It replaces the `topFade` uniform and answers the same not-derivable question
   (a full-height wall continues into a beam; a partition has a rim). Under the
@@ -189,17 +199,18 @@ horizontal, so their visibility is identical in the reflection; the rim term is
 
 Each ends in something to look at.
 
-| #   | Step                                                                                            | Check                                                                                      |
-| --- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| 1   | `Edge` neighbor fields, `wallSidesFrom`, `SidedVertex`, `sidedQuad` + tests                     | `bun run test`; all sketches using `room` still compile, pixel-identical                   |
-| 2   | Emitters                                                                                        | compile; WGSL structure tests                                                              |
-| 3   | **`columns` on the shared code** — delete its `Face`/`edgeInfo`/`tangent`/`sideFade`/`wallEdge` | visually identical to before: it is the reference implementation                           |
-| 4   | `open-space`: wall bake split, wall shade evaluates the fade                                    | every edge of its wall is an arris — the worst case; walk around a corner, fade opens      |
-| 5   | `l-room`, `hex-partitions`, then `grid-canvases`                                                | protruding corner / partition ends: hard from one side, soft across; box corners unchanged |
-| 6   | Re-tune `Fades.arris`, `VisBand` per template; update template PLANs and `../rooms/`            | the 0.03 texel-floor reasoning removed everywhere it is stated                             |
+| #   | Step                                                                                                                               | Check                                                                                       |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 1   | `Edge` neighbor fields, `wallSidesFrom`, `SidedVertex`, `sidedQuad` + tests                                                        | `bun run test`; all sketches using `room` still compile, pixel-identical                    |
+| 2   | Emitters                                                                                                                           | compile; WGSL structure tests                                                               |
+| 3   | **`columns` on the shared code** — delete its `Face`/`edgeInfo`/`tangent`/`sideFade`/`wallEdge`                                    | visually identical to before: it is the reference implementation                            |
+| 4   | `open-space`: wall bake split, wall shade evaluates the fade                                                                       | every edge of its wall is an arris — the worst case; walk around a corner, fade opens       |
+| 5   | `l-room`, then `hex-partitions` (drops its `topFade` uniform)                                                                      | protruding corner / partition ends: hard from one side, soft across; room corners unchanged |
+| 6   | `grid-canvases` stays baked; its `PLAN.md` says so and points to `l-room` for the sided walls                                      | its "add a partition" row names both options                                                |
+| 7   | Docs in the same change: `../rooms/building-blocks.md` (block moves to shared), `design-rationale.md` (edge fades), template PLANs | 0.03 texel-floor reasoning kept only where the baked arris remains                          |
 
-`grid-canvases` has no arris (a box), but it is the template people copy and add
-a partition to — so it should carry the mechanism, not the baked compromise.
+Steps 3–5 each re-tune `Fades.arris` and `VisBand` for that room by eye — freed
+from the texel floor, the old values are no reference.
 
 ### What it deliberately ignores
 
@@ -244,10 +255,18 @@ Phase 1's API shape is what keeps this open: neighbor normals are explicit
 `Vec3`-able values rather than `±tangent`, and the rim already goes through the
 same `neighborVisibility`.
 
-## Open questions
+## Decisions
 
-- **Upgrade the templates in place, or add a variant template?** Templates are
-  additive by rule. This plan treats the baked arris as a known compromise being
-  fixed, not as a variant worth keeping — the fix changes no situation the
-  templates enable. Confirm before step 4.
-- **Location**: extend `Fields.scala`, or a new `Arris.scala` beside it?
+- **Templates are migrated in place**, not forked into new templates: they
+  follow every extracted util (`../rooms/design-rationale.md`, _How the room
+  family grows_). `columns` migrates too, but by choice, not by rule — it is
+  where the mechanism comes from, and its step 3 is the acceptance test for the
+  extraction.
+- **Two variants remain, because they genuinely trade off**: baked (fully baked
+  wall, pass-through shade, no eye uniform or vertex attributes — cheapest,
+  compromised at arrises) and view-dependent (runtime fade, correct at arrises).
+  No third way. **`grid-canvases` carries the baked variant**: a box has no
+  arris, so it loses nothing to the compromise and the simpler pipeline is the
+  right one there. Its `PLAN.md` names the tradeoff and points to `l-room` for
+  the other.
+- **Emitters go in a new `Arris.scala`**, see above.

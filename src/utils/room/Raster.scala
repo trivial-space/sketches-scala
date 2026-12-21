@@ -22,11 +22,10 @@ import trivalibs.utils.numbers.NumExt.given
 // the face layout, the atlas bake, the shading. Nothing below this module asks
 // where a beam came from.
 //
-// The FACE and ATLAS layout is deliberately NOT here. Sizing the atlas row,
-// ordering the bands across the cross-section and choosing which faces to build
-// are entangled with how the beams are shaded, and that is a look decision that
-// stays in the sketch. See the templates' beam-face block, which carries the
-// reasoning about band order.
+// The FACE and ATLAS layout is here too (`BeamAtlas`), together with the
+// expressions that read it back, because the two are one fact and drifted apart
+// when written separately. What reads those distances — tints, the soffit/side
+// blend, crossing treatment — is a look decision and stays in the sketch.
 // ---------------------------------------------------------------------------
 
 /** One beam: an oriented segment in the grid plane. `soffitY` is its underside

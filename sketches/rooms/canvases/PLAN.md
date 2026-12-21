@@ -195,6 +195,12 @@ one thing we keep for eventual reuse.)
 
 ## Remaining work
 
+Superseded by `documents/rooms/open-work.md`: this sketch is to be reworked on
+the shared room utils as a finished, curated exhibition with every piece
+animated. Frames, and the technique of animated hangs, are shown by room
+templates instead. The list below is kept as written before the templates
+existed.
+
 The multi-painting and animation/live-shadow goals are **done** (see status
 below). What's left:
 

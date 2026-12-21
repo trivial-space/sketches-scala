@@ -1,5 +1,9 @@
 # Room templates — step-by-step implementation
 
+**Status: done and archived 2026-12-21.** Templates A, B and C are built and
+visually accepted. Remaining items moved to `documents/rooms/open-work.md`; the
+artifacts recorded below are summarized in `documents/rooms/pitfalls.md`.
+
 Implementation sequencing for the first three room templates, derived from
 `grid-ceiling-rooms-plan.md`. That document is the _why_; this one is the order
 of work, and every step ends in something you can look at in the browser.
@@ -549,6 +553,7 @@ to migrate:
    1-arg form, `apply` left uniform-free, binding at **shape** level so it is
    typechecked, surfaced through `prepare`. Roadmap Part 5.1 settles the
    direction; the ergonomics were settled here:
+
    - **`prepare` returns a named tuple `(panel, shape)`.** No new type; bind on
      `.shape`, paint the `.panel`. A wrapper re-declaring `bind` was rejected
      because `Bindable.bind` is `inline` with **eight arity overloads** doing
