@@ -292,6 +292,5 @@ enclosure:
   what such a visitor can see is built: no tops on tall things, nothing outside
   the walls. This keeps the geometry simple. The price: looking down on objects
   needs extra work.
-- **Everything has its real size, in meters.** A larger room gets more wall, not
-  larger material: noise, dirt and edges keep their size. That is what makes a
-  monumental room feel monumental.
+- **Everything is measured in meters.** This is purely a convention: the code is
+  easier to read, and everyone has the same picture of the space it describes.

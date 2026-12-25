@@ -28,10 +28,17 @@ done.
   contemporary to large historic ones. The look stays in the sketch; the plan
   collects options for traditional frames made with noise. Whether `canvases`
   uses frames is its own curatorial choice.
-- **Broaden the usage guide.** It should be enough to build a room without
-  reading a template from top to bottom; today the template blocks are only
-  table rows. Explanations that repeat across the templates' inline comments
-  move into `usage-guide.md`, and the templates refer to it.
+- **Shorten the template comments.** `usage-guide.md` now explains the blocks
+  the templates are made of. Inline comments that repeat it become a reference
+  to the guide; what is specific to one template stays. Changes the comment rule
+  for templates in `CLAUDE.md` in the same step.
+
+- **Tuned values in the template plans.** The `PLAN.md` files still repeat
+  tunable values and numbers computed from them. Replace them with ranges, as
+  the comments in the code do.
+- **`LightWaveAmount`** (`grid-canvases`, `hex-partitions`) leaves the range its
+  comment describes at both ends: the valleys fall below the bloom threshold,
+  the peaks can make the floor glow. Look at it and keep or lower it.
 
 ## Extraction candidates (propose, decide, then migrate every template)
 
@@ -55,9 +62,10 @@ done.
 
 ## Library (trivalibs / `src/utils`)
 
-- **No anisotropic filtering** — `Painter.sampler` has no `maxAnisotropy`. First
-  thing to reach for on a grazing-angle artifact (beam atlas, open-space ground,
-  high-resolution wall artwork). Additive trivalibs change.
+- **Anisotropic filtering in the templates** —
+  `p.samplerLinear(maxAnisotropy = …)` exists and `columns` uses it; the
+  templates still use the plain sampler. Candidates: beam atlas, `open-space`
+  ground.
 - **`toneKnee` sits below the brightest room surface** (beam tops at 1.0 vs.
   knee 0.9, ~9 % compression). The lever with room in it is `toneWhite`, not the
   knee.

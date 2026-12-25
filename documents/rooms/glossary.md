@@ -71,7 +71,7 @@ side walls; the light plane simply reaches past the room's outline, so its edge
 stays out of sight. "Coffer light" is the light coming from up there.
 
 **In code:** `CofferDepth`, the height of that space. More in
-[usage-guide.md](usage-guide.md), _Ceiling raster_.
+[usage-guide.md](usage-guide.md), _Beam grid with a light plane_.
 
 ## soffit
 

@@ -231,5 +231,5 @@ and stays out of the way. As always, it is the block you are meant to replace.
 ## Conventions
 
 Unchanged from `grid-canvases`: meters throughout, `u`/`v`/`uv` strictly
-normalized texture coordinates, no ambient occlusion anywhere (pending the
-question above), no curation in the room.
+normalized texture coordinates, no ambient occlusion apart from the junction
+darkening above, no curation in the room.

@@ -18,8 +18,10 @@ How features move between `src/`, templates, room sketches and experiments — a
 which of them must follow — is `design-rationale.md`, _How the room family
 grows_. This folder follows in the same change, never as a follow-up:
 
-- **A block moves to `src/`** → `usage-guide.md` moves its row from the template
-  section to the shared one.
+- **A block moves to `src/`** → `usage-guide.md`: its chapter uses the shared
+  version, and its row in _API overview_ moves from the template table to the
+  shared ones.
+- **Code shown in the guide changes** → the snippet changes with it.
 - **Anything finds a mechanism, a pitfall or a gap** → the matching page here.
 - **A gap is found or closed** → `open-work.md`.
 - **A doc comment in `src/` and a page here disagree** → that is a bug; fix
@@ -38,9 +40,9 @@ grows_. This folder follows in the same change, never as a follow-up:
 | `sketches/experiments/grid-ceiling`       | experiment               | where the coffer light and beam raster were first tried                                   |
 | `sketches/experiments/gradients`          | experiment               | gradient canvases on a free-standing wall, on the shared utils                            |
 
-Read order for a newcomer: `design-rationale.md`, then
-`sketches/templates/rooms/grid-canvases/PLAN.md`, then `usage-guide.md` as a
-reference.
+Start with `usage-guide.md` and the template closest to your idea.
+`design-rationale.md` gives the background and matters most when the library
+itself changes.
 
 ## History
 

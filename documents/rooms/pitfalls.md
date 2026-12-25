@@ -18,7 +18,7 @@ reasoning for each fix also sits beside the code it protects.
 | the raster vanishes after a grid tweak; console full of errors                | atlas taller than `maxTextureDimension2D` (8192). WebGPU does not throw — the texture is invalid and nothing draws. Deliberately unclamped; reduce beam count or `BeamCrossTexScale`, or split the atlas per family                                                  |
 | junction darkening twice as strong as tuned                                   | in a 60° raster at equal spacing and phase **every junction is a triple point**, scoring 2 on the family count, never 1                                                                                                                                              |
 | beam side faces reading inside out after darkening                            | a side darkened to the soffit's tint. Bound junction darkening as a fraction of the gap to the soffit brightness, so it cannot reach it                                                                                                                              |
-| beam tops render mid-gray despite a near-white tint                           | `roomNoise` averages ~0.84; the tint is unreachable without lifting the ambience too (`BeamTopGlow`)                                                                                                                                                                 |
+| beam tops render mid-gray despite a near-white tint                           | `roomNoise` only darkens; the tint is unreachable without lifting the ambience too (`BeamTopGlow`)                                                                                                                                                                   |
 
 ## Light, bloom, tonemap
 
@@ -63,6 +63,6 @@ reasoning for each fix also sits beside the code it protects.
   field with no content at that frequency. Artwork gets its own panel.
 - **Clamping atlas or bake sizes silently** — trades away the resolution the
   constant exists for; a loud failure while tuning is better.
-- **No anisotropic filtering exists yet** — at grazing incidence no amount of
-  resolution helps. First thing to reach for if a grazing-angle artifact
-  returns.
+- **Raising resolution against blur at a grazing angle** — it does not help
+  there. Use anisotropic filtering: `p.samplerLinear(maxAnisotropy = 16)`, as in
+  `columns`.

@@ -259,11 +259,12 @@ same side of it; `l-room` has one, `hex-partitions` has eight.
   view and the mirror shows only undersides. Flying in dev mode reveals it, the
   way noclip reveals a level's backstage. That is expected, not a defect —
   author for the locked eye plane.
-- **No anisotropic filtering.** `Painter.sampler` exposes no `maxAnisotropy`, so
-  the ground at grazing incidence picks its mip from the along-view derivative
-  and goes soft earlier than it should. The distance fade hides it here; it is
-  the first thing to reach for if the ground ever reads as blurry close in, and
-  it would be an additive trivalibs change.
+- **No anisotropic filtering here.** The ground's sampler does not set
+  `maxAnisotropy`, so at grazing incidence it picks its mip from the along-view
+  derivative and goes soft earlier than it should. The distance fade hides it;
+  it is the first thing to reach for if the ground ever reads as blurry close
+  in: `p.samplerLinear(maxAnisotropy = 16, addressMode = AddressMode.Repeat)`,
+  as in `rooms/columns`.
 - **Neither the fields nor the tints have had a real tuning pass.** The wall's
   proportions, `TileWorld`, the fade distances and `BloomIntensity` were set by
   reasoning about the mechanism, not by looking.

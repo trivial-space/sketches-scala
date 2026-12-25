@@ -196,6 +196,13 @@ parts nobody wants to re-read or re-derive.
   effect was left out — where an editor will hit them. The longer "why" goes in
   a sibling `PLAN.md`. Say so in the file header too.
 
+  **A comment never repeats a tunable value, or a number computed from one** —
+  the next small tweak makes it wrong. It documents the range instead: which
+  scale of values makes sense, and what happens when the value leaves it at
+  either end. Where a limit depends on other constants, name them or give the
+  formula, not the result. Fixed numbers are fine where nothing tunes them: a
+  platform limit, `0` = off, `1` = full.
+
   They work like `trivalibs/examples/` one scale up: an example exercises a
   single library feature, a template enables a whole **situation** and shows the
   relevant features in idiomatic interconnection, each with an account of what
@@ -271,8 +278,9 @@ So, in every sketch that is not a template:
 - **Tunables may carry one brief line.** A constant that drives a critical
   property of the sketch can say what turning it changes, what it is measured
   in, or what range is meaningful — that is knowledge the reader cannot derive
-  from `val WidthMax = 1.0 / 4.0`. Keep it to a line or two, and only for
-  constants that are actually knobs. Implementation code gets no such licence.
+  from `val WidthMax = 1.0 / 4.0`. Never repeat the current value, or a number
+  computed from it. Keep it to a line or two, and only for constants that are
+  actually knobs. Implementation code gets no such licence.
 - **Implementation and logic carry no prose at all.** Encode it in names
   instead: descriptive `val`s for intermediate values, and a named function
   wherever a sketch-specific algorithm or behavior would otherwise want

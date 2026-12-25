@@ -143,7 +143,6 @@ val StripHeight = 0.32
   * `3 · √3 · HexRadius / GridSpacing` beams plus six perimeter ones, and the
   * atlas is one row per beam — see `BeamCrossTexScale` for the ceiling that
   * runs into and what it looks like when it does (the raster simply vanishes).
-  * At the values here that is about 60 beams against a limit near 86.
   */
 val HexRadius = 5.5
 
@@ -166,9 +165,9 @@ val FamilyYStagger = 0.0006
   * out, which is the same quantity by intent: both are "how gradually does an
   * arris stop being an arris".
   *
-  * Bounded by the beam, not by taste: the soffit is `StripWidth` = 0.10 m
-  * across, so beyond ~0.05 the blend swallows the soffit entirely and the beams
-  * lose their dark underside.
+  * Bounded by the beam, not by taste: beyond half of `StripWidth` the blends of
+  * both arrises meet, swallow the soffit entirely, and the beams lose their
+  * dark underside.
   */
 val ArrisSoften = 0.02
 
@@ -228,12 +227,12 @@ val JunctionRadius = 0.28
   * is a discipline you have to remember; expressed this way it is arithmetic,
   * and it tracks automatically if `CeilTint` or `WallTintLow` are re-tuned.
   *
-  * The gap it is a fraction OF is small — `1 - CeilTint/WallTintLow` is about
-  * 10 % — so at `0.5` a junction loses roughly 5 % of its brightness. That is
-  * the right order: this stands in for a solid-angle difference, not a cast
-  * shadow, and the room's whole look rests on near-uniform brightness with
-  * slight variation. Past ~0.7 the raster starts reading as dirty rather than
-  * as deep.
+  * The gap it is a fraction OF is `1 - CeilTint/WallTintLow`, so the effect
+  * scales with how far those two tints are apart. A junction should lose only a
+  * few percent of its brightness: this stands in for a solid-angle difference,
+  * not a cast shadow, and the room's whole look rests on near-uniform
+  * brightness with slight variation. Towards `1` the raster starts reading as
+  * dirty rather than as deep; close to `0` the wedges look flat.
   */
 val JunctionDarken = 0.5
 
@@ -267,13 +266,13 @@ val RoomSpan = HexRadius * 3.0.sqrt
 // consumer gets the behavior it should by filtering the same ring list.
 //
 //   floor grime + noise fade   floorBoundary     wraps all four faces
-//   camera confinement         floorBoundary     0.5 m clearance, walk around
+//   camera confinement         floorBoundary     `WallClearance`, walk around
 //   walls + hanging            every ring        both faces hangable
 //   raster clipping            ceilingBoundary   the grid runs straight over
 //   wall tint + noise fade     its own topY      fades against ITS open rim
 //
 // NO TOP CAP, and none is needed: `y` is locked to `EyeHeight`, so the top of
-// anything taller than 1.7 m is never in view, and the floor mirror reflects to
+// anything taller than that is never in view, and the floor mirror reflects to
 // below the floor and sees undersides. Flying in dev mode shows the open tops
 // the way noclip shows a level's backstage — expected, not a defect. A
 // partition SHORTER than eye height is a different case and does need its top.
@@ -292,10 +291,10 @@ val PartitionThickness = 0.25
   * parallel to one of the hexagon's wall pairs, which reads as deliberate
   * rather than as furniture dropped at an angle.
   *
-  * **Leave room to walk.** A visitor needs `WallClearance` from each face plus
-  * their own width, so a partition wants at least ~1.5 m of clear floor around
-  * it — the camera does not get stuck, it simply cannot reach the gap, which
-  * looks like an invisible wall.
+  * **Leave room to walk.** A visitor keeps `WallClearance` from both sides of a
+  * gap, so the clear floor around a partition has to be wider than twice that,
+  * with some to spare to walk comfortably. In a narrower gap the camera does
+  * not get stuck, it simply cannot enter, which looks like an invisible wall.
   */
 val Partitions = Arr(
   (center = Vec2(-1.9, -1.6), dir = Vec2(1.0, 0.0), length = 3.6),
@@ -335,10 +334,12 @@ val TopFadeDepth = 0.6
 
 // ---- The coffer: a luminous plane recessed behind the raster ---------------
 //
-// The parallax the room is built around is plain perspective, no trick: at 1.7 m
-// eye height a 1.0 m coffer gives eye-to-soffit 3.55 m vs eye-to-light 4.80 m,
-// so the light plane moves ~26 % slower than the raster under camera
-// translation. `CofferDepth` is the knob for how pronounced that reads.
+// The parallax the room is built around is plain perspective, no trick: the
+// light plane is further from the eye than the soffits, so it moves slower than
+// the raster under camera translation. `CofferDepth` is the knob for how
+// pronounced that reads. What counts is its size relative to the distance from
+// eye to soffit: a small fraction of it and the light looks painted onto the
+// ceiling; the same depth reads weaker in a higher room.
 val CofferDepth = 1.0
 
 /** The luminous plane's height. */
@@ -366,12 +367,14 @@ val LightY = CeilY + CofferDepth
   */
 val LightOverhang =
   (LightY - WallTopY) * (RoomSpan - WallClearance)
-    / (WallTopY - EyeHeight) * 1.05 // 5 % margin off the exact tangent
+    / (WallTopY - EyeHeight) * 1.05 // small margin off the exact tangent
 
 /** Baked texels per world meter for the AMBIENCE field only. It is smooth,
-  * low-frequency noise, so this is deliberately cheap — a 6.5 m wall bakes to
-  * ~312 px. A wall or floor carrying its own artwork gets its own, much higher
-  * resolution as a separate panel; do NOT raise this to sharpen artwork.
+  * low-frequency noise, so this is deliberately cheap. Its floor is set by the
+  * narrowest things baked with it, `Fades.arris` and the grime line: once they
+  * span less than about two texels they alias into a hard seam. A wall or floor
+  * carrying its own artwork gets its own, much higher resolution as a separate
+  * panel; do NOT raise this to sharpen artwork.
   */
 val AmbienceTexScale = 64.0
 
@@ -408,7 +411,9 @@ val Fades: EdgeFades = (
 /** How far the SAME term is faded across a beam's cross-section, which the
   * atlas measures for itself rather than from the plan. Its own constant
   * because the beam is a different scale of object: `Fades.arris` is a rounding
-  * on a wall metres across, while a beam's side face is 0.32 m tall.
+  * on a wall meters across, while a beam's side face is only `StripHeight`
+  * tall. Near half of `StripHeight` the fades from both edges meet and the side
+  * faces lose their own noise.
   */
 val BeamEdgeFade = 0.08
 
@@ -427,23 +432,24 @@ val WallTintHigh = Vec3(0.88, 0.88, 0.87)
   * "the beams are painted a lighter color" is not — which is why this is a
   * gradient rather than a flat tint one step above the wall.
   *
-  * **Capped at 1.0 by the bloom threshold, not by taste.** With `BeamTopGlow`
-  * at 1.0 the ambience reaches 1.0 at the top of a side, so this tint IS the
-  * rendered value there. Any channel above 1.0 puts the tops of the beams over
-  * the scene panel's threshold and they start to glare as if they were
-  * emitters. The slight warm tilt follows `LightColor`.
+  * **Capped by the bloom threshold, not by taste.** The higher `BeamTopGlow`,
+  * the closer the rendered top of a side gets to this tint, and at full glow it
+  * IS the rendered value. A channel above the threshold puts the tops of the
+  * beams over it and they start to glare as if they were emitters. The slight
+  * warm tilt follows `LightColor`.
   */
 val BeamSideTopTint = Vec3(1.0, 0.99, 0.97)
 
 /** How much of the ambience field's darkening is lifted off a beam's side face
-  * by the time it reaches the ceiling line. 1.0 removes it entirely.
+  * by the time it reaches the ceiling line. `0` leaves the field as it is, `1`
+  * removes it entirely.
   *
   * Without this the tint above cannot be reached, and the reason is arithmetic
-  * rather than aesthetic: `roomNoise` is `lerp(0.68, 1.0, …)` over a normalized
-  * FBM that sits near the middle of its range, so it AVERAGES about 0.84 and
-  * seldom clears 0.93. Multiplying by it, an almost-white tint renders as
-  * mid-grey — which against a light plane at 2.0 reads as a much bigger
-  * contrast step than intended.
+  * rather than aesthetic: `roomNoise` only ever darkens, and its FBM sits near
+  * the middle of its range, so on AVERAGE it lands about halfway between its
+  * darkest value and untouched. Multiplying by it, an almost-white tint renders
+  * as mid-gray — which against the light plane reads as a much bigger contrast
+  * step than intended. The darker the field may get, the more of this it takes.
   *
   * It is also the right shape physically: the ambience field stands in for
   * soft, indirect variation, and a surface this close to a large source is lit
@@ -457,18 +463,18 @@ val BeamTopGlow = 0.7
   *
   * The beam atlas is the one bake with real STRUCTURE in it rather than smooth
   * noise: the band boundaries are the arrises, and the soffit is only
-  * `StripWidth` = 0.10 m wide. At the ambience scale that band is ~5 texels, so
-  * a single texel of bilinear bleed from the bright side bands is a fifth of
-  * the soffit's width — which is what shows as a light line down every beam.
-  * Along the RUN the content really is low-frequency, so that axis keeps
-  * `AmbienceTexScale`; only the section needs resolving.
+  * `StripWidth` wide. At the ambience scale that band is only a few texels, so
+  * a single texel of bilinear bleed from the bright side bands is a visible
+  * share of the soffit's width — a light line down every beam. Along the RUN
+  * the content really is low-frequency, so that axis keeps `AmbienceTexScale`;
+  * only the section needs resolving.
   *
   * **KNOWN CEILING, not guarded.** The atlas is one row per beam, so its height
   * is `beams.length × round(atlas.bandWorld × BeamCrossTexScale)` and it runs
-  * into the GPU's `maxTextureDimension2D` — 8192 on essentially everything. At
-  * the values here that is a row of 95 texels and a limit of ~86 beams, which
-  * this room reaches at a `GridSpacing` of about 0.19 m. Raising `StripHeight`
-  * lowers the beam count it breaks at, since `atlas.bandWorld` grows with it.
+  * into the GPU's `maxTextureDimension2D` — 8192 on essentially everything. A
+  * bigger room or a smaller `GridSpacing` adds beams; raising this constant,
+  * `StripHeight` or `StripWidth` makes every row taller and so lowers the beam
+  * count it breaks at.
   *
   * It is left unclamped on purpose: clamping would silently trade the
   * resolution this constant exists to provide for a coarser atlas, and quietly
@@ -514,15 +520,15 @@ val BeamCrossTexScale = 128.0
   * a partition or an L's notch arrives.
   *
   * The noise features run roughly half a meter, so the field barely changes
-  * across the band and effectively varies only ALONG the junction. That is
-  * what is wanted, and it is why this needs no per-edge tangent to work at any
-  * wall angle.
+  * across the band and effectively varies only ALONG the junction. That is what
+  * is wanted, and it is why this needs no per-edge tangent to work at any wall
+  * angle.
   *
   * **Bounded by the bake resolution, not by taste.** Floor and walls bake at
-  * `AmbienceTexScale` = 64 texels per meter, 1.56 cm per texel: a creep much
-  * beyond ~0.02 m has nothing to land on, and noise finer than this will crawl
-  * rather than resolve. Fine speckle wants a separate, higher-resolution grime
-  * input — not a raised ambience scale.
+  * `AmbienceTexScale`: a `width` or `creepAmount` below about one texel has
+  * nothing to land on, and noise finer than that will crawl rather than
+  * resolve. Fine speckle wants a separate, higher-resolution grime input — not
+  * a raised ambience scale.
   */
 def grime(dist: FloatExpr, wp: Vec3Expr): FloatExpr =
   // The falloff shape is shared (`grimeExp`, or `grimeSmooth` for a band); the
@@ -576,7 +582,12 @@ def roomNoise(
     (((scaledWp * 0.10)
       .simplexFbm(octaves = 3, lacunarity = 3.6, gain = 0.12, seed = 120.0) +
       (scaledWp.cross(normal) * 0.15)
-        .simplexFbm(octaves = 3, lacunarity = 2.1, gain = 0.25, seed = 70.0) * normalWeight * edge)
+        .simplexFbm(
+          octaves = 3,
+          lacunarity = 2.1,
+          gain = 0.25,
+          seed = 70.0,
+        ) * normalWeight * edge)
       / (1.0 + normalWeight)).fit1101,
   )
 
@@ -611,18 +622,22 @@ val ShadowBotFadeMul = 2.7 // how much broader the lower falloff is
 // cover the overhang, so a shallow ray never finds an unlit edge; and express
 // structure in WORLD METERS, not the plane's UV, if the plan is not a rectangle
 // (see below).
-/** HDR emission, above the bloom threshold of 1.0.
+/** HDR emission. It has a usable RANGE, bounded on both sides by the bloom
+  * `threshold` rather than by taste:
   *
-  * **This value is capped by the MIRROR, not by taste.** The floor composites
-  * `base·(1−mix) + reflection·mix`, and at the light plane's height
-  * `mix = 0.6 · reflStrength = 0.15`. With the floor's brightest base around
-  * 0.80 that leaves `1.0 − 0.80·0.85 = 0.32` of headroom, so anything above
-  * `0.32 / 0.15 ≈ 2.1` pushes the REFLECTION over the threshold and the floor
-  * blooms as a second light source instead of reading as a soft blur.
+  * * **At or below the threshold** nothing glows, and the plane reads as a pale
+  * painted ceiling. * **Too far above it, the FLOOR glows too.** The floor
+  * composites `base·(1−mix) + reflection·mix`; once that sum crosses the
+  * threshold the reflection blooms as a second light source instead of reading
+  * as a soft blur. The limit is `(threshold − base·(1−mix)) / mix`, with `base`
+  * the brightest floor and `mix` the floor shade's value at this height. A
+  * brighter floor or a higher `reflStrength` lowers it.
   *
-  * `canvases`' 8.0 does not transfer: there it lit thin halo strips covering a
-  * few percent of the ceiling, here it lights the whole plane. Same number,
-  * vastly more above-threshold area.
+  * Whatever the shader below multiplies this with has to stay in the range too.
+  *
+  * Emissions do not transfer between light shapes: thin strips covering a few
+  * percent of the ceiling can be several times brighter than a plane filling
+  * all of it, because far less area is above the threshold.
   *
   * To make the glow stronger or weaker, move `Bloom(intensity)` below — that
   * knob is free. This one is not.
@@ -640,7 +655,17 @@ val LightColor = Vec3(2.0, 1.9, 1.7)
 val LightWaveMetersX = 5.0 // period along X
 val LightWaveMetersZ = 3.7 // along Z — deliberately not a multiple of X, so the
 // two never line up into a visible grid
-val LightWaveAmount = 0.52 // ±12 % on strength; stays well above threshold
+/** Strength of the undulation, as a fraction of `LightColor`: the emission
+  * swings between `LightColor · (1 − amount)` and `LightColor · (1 + amount)`.
+  * `0` is a flat plane.
+  *
+  * Both ends should stay inside the range described at `LightColor`. Too large,
+  * and the valleys drop below the bloom threshold, so the glow breaks up into
+  * separate patches; the peaks pass the upper limit, so the floor starts to
+  * glow underneath them. Past `1` the valleys turn negative. The closer
+  * `LightColor` sits to one of its limits, the less room there is here.
+  */
+val LightWaveAmount = 0.52
 
 // ===========================================================================
 // STRUCTURAL — the floor plan and everything derived from it.
@@ -841,10 +866,12 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
       // overlapping volumes — but their SOFFITS are coplanar there, and a depth
       // buffer cannot resolve coplanar faces: they z-fight. So separate them.
       //
-      // 0.6 mm is ~0.2 px at eye distance, far below what is visible, while
-      // being ~80× the depth buffer's resolution at that range (~7.5 µm at
-      // 3.5 m with near = 0.1, far = 100). The lowest family wins at every
-      // crossing, consistently.
+      // `FamilyYStagger` has to sit between two limits: well above the depth
+      // buffer's resolution at the distance of the raster, or the crossings
+      // flicker again, and well below a pixel, or the step becomes visible.
+      // Depth resolution gets coarser with the SQUARE of the distance and with
+      // a smaller `near`, so a much larger room needs a larger stagger. The
+      // lowest family wins at every crossing, consistently.
       //
       // WHICH family wins is invisible: the bake shades a crossing identically
       // from either side (see `crossing` there). Do not read this as choosing a
@@ -965,27 +992,10 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
     // the whole integration story. The beams read as sitting in the ceiling
     // because they are lit like the ceiling and share its noise field.
     //
-    // NO JUNCTION DARKENING — SHIPPED THAT WAY, BUT THIS IS THE ONE TEMPLATE
-    // WHERE THE QUESTION IS GENUINELY OPEN.
-    //
-    // `grid-canvases` rules it out with an argument about geometry, not taste:
-    // a 90° wedge admits most of the hemisphere, so under a large diffuse
-    // source above the grid the light reaches into all of it near-equally, and
-    // adding occlusion produces the game-engine look this room avoids.
-    //
-    // **That argument does not carry here.** Three families at 60° meet in far
-    // sharper wedges, and at a TRIPLE POINT three of them meet at once —
-    // materially less open sky than a square crossing has. So the answer is not
-    // inherited from A; it is decided in this template by looking up at a triple
-    // point and asking whether the wedges read implausibly flat.
-    //
-    // They are shipped flat. If yours do not: add the term HERE, in this
-    // sketch's beam bake, with its own constant beside `ArrisSoften` above.
-    // `crossing` below already computes exactly the quantity it would key on —
-    // `overlap` reaches 3 at a triple point and 2 at a plain crossing — so this
-    // is a few lines and needs no accommodation in the shared code whatever.
-    // Do not reach for `Fades` or `BeamEdgeFade`, which round edges off rather
-    // than absorb light.
+    // JUNCTIONS DARKEN HERE, deliberately, unlike in `grid-canvases`: the wedges
+    // of this raster are much sharper and would read as flat without it. See
+    // _Junction darkening_ in TUNABLES for why and how much; the term itself is
+    // at the end of this bake, on the side faces only.
     //
     // Two things vary across the beam, and neither is an edge effect. Both are
     // driven by one value, `soffitness` below — read that first.
@@ -1010,8 +1020,8 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
     // every beam shorter than the longest. Linear filtering and mip generation
     // pull those back into the faces that DO cover their texels, so at black
     // they bleed out as dark seams along beam edges, worst where a band is only
-    // a few texels thick — a soffit here is ~5. Clearing to the material makes
-    // the bleed material-colored, and therefore invisible.
+    // a few texels thick. Clearing to the material makes the bleed
+    // material-colored, and therefore invisible.
     val beamTex = TextureBaker.bake(
       p,
       beamForm,
@@ -1033,13 +1043,13 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
         * **This blend used to be an accident.** The tint was a hard step
         * (`normal.y.abs`) between two adjacent atlas bands, and what softened
         * it was bilinear filtering bleeding the bright side band into the dark
-        * soffit — a soffit is only ~5 texels wide, magnified to ~30 screen px,
-        * so one texel of bleed read as a bright line down every beam. That
-        * looked good and was worth keeping, but it was uncontrollable: its
-        * width was set by texel size, view distance and mip level, so it
-        * breathed as you walked. Drawn explicitly it is stable, tunable, and —
-        * because the tint is now continuous across the band boundary — there is
-        * no step left for the filter to bleed in the first place.
+        * soffit — a soffit is only a few texels wide and heavily magnified, so
+        * one texel of bleed read as a bright line down every beam. That looked
+        * good and was worth keeping, but it was uncontrollable: its width was
+        * set by texel size, view distance and mip level, so it breathed as you
+        * walked. Drawn explicitly it is stable, tunable, and — because the tint
+        * is now continuous across the band boundary — there is no step left for
+        * the filter to bleed in the first place.
         *
         * `ArrisSoften` is the room's number, which is why the atlas hands out a
         * DISTANCE and the blend is drawn here: how softly an arris reads is a
@@ -1109,10 +1119,10 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
         *
         * It also double-counts a transition that is already handled from the
         * other side: the wall's own bake fades `WallTintLow` → `WallTintHigh`
-        * (0.97 → 0.88) over `TopFadeDepth` on its way up, so the wall arrives
-        * at `WallTopY` already within 0.02 of `CeilTint`. The two surfaces meet
-        * near-continuously on their own; the beam lightening back up to meet
-        * the wall undoes that.
+        * over `TopFadeDepth` on its way up, so the wall arrives at `WallTopY`
+        * already close to `CeilTint`. The two surfaces meet near-continuously
+        * on their own; the beam lightening back up to meet the wall undoes
+        * that.
         *
         * Keyed on distance to the plan boundary rather than on "is this the
         * outermost beam", for the same reason `facesOutOfPlan` is: it holds
@@ -1206,7 +1216,7 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
       val sideTint = vec3(WallTintLow).lerp(BeamSideTopTint, sideLift)
       val tint = sideTint.lerp(CeilTint, s)
 
-      // The ambience DARKENS — it averages ~0.84 — so the tint above is not the
+      // The ambience only ever DARKENS, so the tint above is not the
       // rendered color unless the darkening is lifted with it. Lift it by the
       // same `sideLift`, so a side face arrives at the ceiling line as its tint
       // and nothing less. Zero on the soffit, which keeps its full ambience.
@@ -1248,9 +1258,9 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
       *
       * `topY` is a per-bake uniform rather than a constant closed over by the
       * shade, and THIS is the room where that pays: the hexagon's walls stop at
-      * `WallTopY` and the partitions at 2.5 m. Without it each height would
-      * need a specialized shade and its own WGSL compile, to express what is
-      * properly a uniform buffer write.
+      * `WallTopY` and the partitions at their own height. Without it each
+      * height would need a specialized shade and its own WGSL compile, to
+      * express what is properly a uniform buffer write.
       *
       * `topY` cannot be applied afterwards by the runtime shader, either: it
       * changes the distance field itself, which is the entire thing the bake
@@ -1283,7 +1293,7 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
       // The gradient is a broad settling of tone approaching the CEILING — it
       // depicts proximity to the ceiling and nothing about the wall carrying
       // it. So it is anchored in absolute room coordinates, and a partition
-      // stopping at 2.5 m simply never reaches the zone and stays at
+      // ending below the zone simply never reaches it and stays at
       // `WallTintLow` all the way up. Anchoring it to the wall's own top
       // instead gives a short partition its own private ceiling-settling at its
       // rim, which reads as a shadow that nothing casts.
@@ -1575,9 +1585,9 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
     // the light shader is — it is the geometry doing the gating.
     //
     // `intensity` is the free knob for how strong the glare reads. `LightColor`
-    // is NOT: it is capped by the floor re-bloom check (see above). Raised from
-    // `canvases`' 0.002 because the emitter dropped from 8.0 to 2.0, cutting
-    // the above-threshold excess from 7.0 to 1.0 — tune it by eye from here.
+    // is NOT: it is capped by the floor re-bloom check (see above). The value
+    // only fits this emitter: a brighter or larger glowing area needs less, a
+    // dimmer or smaller one more, so tune it again by eye when either changes.
     val bloom = Bloom(
       p,
       scenePanel,
@@ -1587,10 +1597,12 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
       mipLevels = 5,
       // Soft-clip the HDR before display. Without it the beam silhouettes
       // against the light plane read as a staircase no matter how many MSAA
-      // samples are taken: a hard clamp at 1.0 sends every edge sample above
-      // ~26 % coverage to pure white, collapsing 4 of MSAA's 5 gradations. The
-      // knee sits just above the room's own brightest surface, so nothing in
-      // the room shifts; only the emitter and its edges are compressed.
+      // samples are taken: a hard clamp turns an edge pixel pure white as soon
+      // as a small part of it shows the emitter, and the brighter the emitter,
+      // the fewer of MSAA's gradations survive. The knee belongs just above the
+      // room's own brightest surface: lower, and the room's materials are
+      // compressed with it; at 1.0 the shoulder is off and the staircase is
+      // back.
       toneKnee = 0.9,
       toneWhite = 1.5,
     )
@@ -1629,8 +1641,9 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
       // This is a geometry decision as much as a camera one — with `y` fixed,
       // nothing above eye height is ever seen from below, and the floor mirror
       // only shows undersides. So AUTHOR FOR THE LOCKED EYE PLANE: a partition
-      // taller than 1.7 m needs no top cap. Flying in dev will reveal those
-      // gaps, the way noclip reveals a level's backstage. That is expected.
+      // taller than `EyeHeight` needs no top cap. Flying in dev will reveal
+      // those gaps, the way noclip reveals a level's backstage. That is
+      // expected.
       cam.pos = floorBnd.confine(
         cam.pos,
         margin = WallClearance,

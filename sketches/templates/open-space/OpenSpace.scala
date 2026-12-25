@@ -122,8 +122,8 @@ val FadeEnd = 150.0
   *
   *   1. the scene's CLEAR COLOR — what is behind everything,
   *   2. what the ground FADES INTO with distance,
-  *   3. an EMITTER: it is above the bloom threshold of 1.0, so the empty
-  *      background blooms.
+  *   3. an EMITTER: it is above the bloom threshold, so the empty background
+  *      blooms.
   *
   * The room templates put their emitter in the ceiling and let the room catch
   * its light. Here there is no ceiling and the emitter is the whole environment
@@ -132,13 +132,15 @@ val FadeEnd = 150.0
   * makes a plain white space feel infinite rather than empty.
   *
   * **The tint is only visible through the bloom.** Tone-mapped for display (see
-  * `Bloom`'s shoulder) 1.05 and 1.14 land within a hundredth of each other, so
-  * the background itself reads as flat near-white however it is tinted. What
-  * survives is the HALO: bloom carries the color out over the darker things in
-  * front of it, so the tint shows up as a colored bleed around the wall's
-  * silhouette and nowhere else. Push the channels apart to make that halo more
-  * obviously colored; keep every channel just above 1.0 or the background stops
-  * blooming and the effect goes with it.
+  * `Bloom`'s shoulder) channels above the threshold land almost on the same
+  * value, so the background itself reads as flat near-white however it is
+  * tinted. What survives is the HALO: bloom carries the color out over the
+  * darker things in front of it, so the tint shows up as a colored bleed around
+  * the wall's silhouette and nowhere else. Push the channels apart to make that
+  * halo more obviously colored. Keep every channel just above the threshold:
+  * below it the background stops blooming and the effect goes with it, far
+  * above it the reflection pushes the ground over the threshold too (see
+  * `ReflStrength`).
   */
 val EnvColor = Vec3(1.05, 1.04, 1.14)
 
@@ -147,10 +149,9 @@ val EnvColor = Vec3(1.05, 1.04, 1.14)
   * DERIVED, not eyeballed: past `FadeEnd` the ground has already reached
   * `EnvColor` exactly, and clipping a surface away shows the clear color, which
   * IS `EnvColor`. So the two are pixel-identical out there and the far plane
-  * can sit just past the fade instead of 570 m out at the plate's diagonal,
-  * which is a straight gain in depth precision. Move it with `FadeEnd`, never
-  * below it — a far plane inside the fade cuts a visible hard circle in the
-  * ground.
+  * can sit just past the fade instead of out at the plate's diagonal, which is
+  * a straight gain in depth precision. Move it with `FadeEnd`, never below it —
+  * a far plane inside the fade cuts a visible hard circle in the ground.
   */
 val FarPlane = FadeEnd * 1.3
 
@@ -170,8 +171,8 @@ val WallHeight = 4.5
 // EVERY surface samples ONE periodic 3D field at world position, so the ground
 // and the wall are slices of the same volume and agree wherever they meet.
 //
-// The plate is 400 m across and cannot be baked; it repeats one `TileWorld`
-// square of that field. The wall is 12 m and bakes its own unique patch of it —
+// The plate is far too large to be baked; it repeats one `TileWorld` square of
+// that field. The wall is small and bakes its own unique patch of it —
 // TILING IS A RESPONSE TO SIZE, NOT A STYLE, and mixing the two costs nothing
 // because both read the same function of world position.
 //
@@ -182,10 +183,11 @@ val WallHeight = 4.5
 // Y may shear into X or Z. `warp` below is written to that last rule; read it
 // before changing it.
 
-/** The shared world period. Bigger ⇒ less obvious repetition and a bigger bake.
-  * At 32 m and 48 texels/m the tile is 1536², and about a dozen periods span
-  * the plate — of which the fade and the mip chain hide all but the nearest two
-  * or three.
+/** The shared world period. Bigger ⇒ less obvious repetition and a bigger bake:
+  * `TileWorld · GroundTexScale` texels per side, which has to stay below the
+  * GPU's 8192. Smaller than about `FadeStart`, several repetitions lie in the
+  * sharp part of the ground and the pattern shows; beyond it the fade and the
+  * mip chain hide them.
   */
 val TileWorld = 32.0
 
@@ -194,9 +196,9 @@ val TileWorld = 32.0
   * Its floor is set by the GRIME LINE, not by the ambience: the ambience is
   * smooth enough for anything, but the wall computes the grime fields
   * analytically while the ground reads them out of this tile, and the two have
-  * to agree along a shared 6 cm band. At 48 that is a texel every 2 cm against
-  * fields whose features run about a meter, so the interpolated and the exact
-  * value differ by far less than the band is wide.
+  * to agree along the band they share at the foot of the wall. That holds while
+  * a texel is much smaller than the features of those fields; with texels close
+  * to the feature size, the line on the ground no longer matches the wall's.
   */
 val GroundTexScale = 48.0
 
@@ -211,18 +213,20 @@ val AmbienceTexScale = 64.0
   *
   * The scale MOVES so that the tiling stays exact — that is the trade, and it
   * is why these are derived rather than authored. Ask for the feature size you
-  * want and read what you got; at `TileWorld = 32` a wanted 0.10 lands on
-  * 0.09375, which is a 6 % error in something set by eye anyway.
+  * want and read what you got. With many periods per tile the shift is
+  * negligible for something set by eye; with only a few it becomes noticeable,
+  * and below one period the scale stops following what you ask for.
   */
 def snapScale(wanted: Double): (scale: Double, period: Int) =
   val period = (TileWorld * wanted).round.toInt.max(1)
   (scale = period.toDouble / TileWorld, period = period)
 
-/** The `tilingPeriod` of a field that tiles in X and Z and runs free in Y —
-  * the zero component leaves Y unwrapped, so walls standing on the ground read
-  * the same continuous volume.
+/** The `tilingPeriod` of a field that tiles in X and Z and runs free in Y — the
+  * zero component leaves Y unwrapped, so walls standing on the ground read the
+  * same continuous volume.
   */
-def xzPeriod(period: Int): Vec3Expr = vec3(period.toDouble, 0.0, period.toDouble)
+def xzPeriod(period: Int): Vec3Expr =
+  vec3(period.toDouble, 0.0, period.toDouble)
 
 /** The broad, low-frequency field: the one that gives the space its tone. */
 val WorldField = snapScale(0.10)
@@ -244,7 +248,7 @@ val PatchField = snapScale(2.07)
   * coefficient of exactly 1, because the field's period is expressed in those
   * axes: scaling Z by 0.8 on its way in, as the room templates do, would mean
   * the tile no longer holds a whole number of periods along Z and the plate
-  * would seam every 32 m. Y is free — the volume does not tile vertically —
+  * would seam at every tile. Y is free — the volume does not tile vertically —
   * which is why all the anisotropy is bought there.
   *
   * The Y terms also vanish at `y = 0`, so the wall and the ground read exactly
@@ -328,8 +332,8 @@ def ambience(world: FloatExpr, orient: FloatExpr, edge: FloatExpr): FloatExpr =
   * ground rather than in front of it. Every OTHER edge it has — the four
   * vertical corners and the top rim — turns away from the viewer, is seen one
   * face at a time against a silhouette, and wants a rounding rather than a
-  * blend. At the room templates' 0.08 the same fade reads there as a broad soft
-  * band running down the corner, which is the defect this splits apart.
+  * blend. With the width of a room corner the same fade reads there as a broad
+  * soft band running down the corner, which is the defect this splits apart.
   *
   * The `corner` radius is unused here — this plan has no vertex whose faces
   * wrap toward the viewer — and is left at the room templates' value so the
@@ -365,12 +369,20 @@ val Fades: EdgeFades = (
   */
 def creepField(xz: Vec2Expr): FloatExpr =
   (vec3(xz.x, 0.0, xz.y) * CreepField.scale)
-    .extendedFbmValue(octaves = 3, tilingPeriod = xzPeriod(CreepField.period), seed = 41.0)
+    .extendedFbmValue(
+      octaves = 3,
+      tilingPeriod = xzPeriod(CreepField.period),
+      seed = 41.0,
+    )
     .fit1101
 
 def patchField(xz: Vec2Expr): FloatExpr =
   (vec3(xz.x, 0.0, xz.y) * PatchField.scale)
-    .extendedFbmValue(octaves = 3, tilingPeriod = xzPeriod(PatchField.period), seed = 9.0)
+    .extendedFbmValue(
+      octaves = 3,
+      tilingPeriod = xzPeriod(PatchField.period),
+      seed = 9.0,
+    )
     .fit1101
 
 /** The dirt collecting where the wall meets the ground, given a distance to the
@@ -378,9 +390,9 @@ def patchField(xz: Vec2Expr): FloatExpr =
   * and it is grime, not light — which is why it belongs only at the ground line
   * and generalizes to no other edge.
   *
-  * `dist` is measured differently by each caller — the ground's distance to
-  * the wall's footprint, the wall's height above the ground — because the
-  * junction is the same line reached from two directions.
+  * `dist` is measured differently by each caller — the ground's distance to the
+  * wall's footprint, the wall's height above the ground — because the junction
+  * is the same line reached from two directions.
   *
   * It is also the only contact cue the wall has. Standing on a mirror under an
   * even sky, an object with no contact darkening floats; if this wall ever
@@ -439,9 +451,10 @@ val WallTint = Vec3(0.92, 0.92, 0.91)
   *
   * **Capped by the bloom threshold, not by taste.** The ground composites
   * `base·(1−mix) + reflection·mix`, and where nothing is reflected the
-  * reflection is `EnvColor`, above 1.0. At a base of 0.82 and this mix the
-  * result is about 0.87, comfortably under — but raise this much further and
-  * the GROUND crosses the threshold and blooms as a second sky.
+  * reflection is `EnvColor`, itself above the threshold. The higher this is,
+  * the closer the ground gets to `EnvColor`, until it crosses the threshold and
+  * blooms as a second sky. A brighter ground tint or `EnvColor` brings that
+  * point closer. Towards `0` the ground turns matte and loses the sky.
   */
 val ReflStrength = 0.3
 
@@ -461,9 +474,9 @@ val ShadowBotFadeMul = 2.7 // how much broader the lower falloff is
   *
   * Far larger than a room's, and the reason is in `Bloom`'s threshold pass: it
   * passes the bright pixel THROUGH rather than passing its excess, so what gets
-  * blurred here is the whole `EnvColor`, ~1.05, over the whole background. A
-  * room's emitter is a small bright patch; this one is everything, so a
-  * fraction this size still reads.
+  * blurred here is the whole `EnvColor` over the whole background. A room's
+  * emitter is a small bright patch; this one is everything, so a fraction this
+  * size still reads.
   *
   * This is the free knob for how much the space glows. `EnvColor` is not — it
   * is capped by the ground re-bloom check above.
@@ -836,8 +849,8 @@ def openSpaceWall(canvas: HTMLCanvasElement): Unit =
             // `(x, −z) / TileWorld` rather than `(x / T, 1 − z / T)` because
             // the two are equal modulo 1, which is all a Repeat sampler reads.
             //
-            // The UV runs to ±6 across the plate. That is the whole tiling
-            // mechanism — there is nothing else to it.
+            // The coordinate runs far past [0,1] across the plate. That is the
+            // whole tiling mechanism — there is nothing else to it.
             f := ctx.textures.tile(
               vec2(wp.x, -wp.z) * (1.0 / TileWorld),
               ctx.bindings.tileSamp,
