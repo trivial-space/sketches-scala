@@ -23,32 +23,15 @@ done.
   `Painting.moveBy`, re-compositing the wall per frame, with and without a frame
   — is shown by a template (an existing one or a new one), not by `canvases`.
   Today every template hangs static pieces.
-- **Canvas frames, as a shared building block in `Hanging`.** The idea was first
-  noted in `sketches/rooms/canvases/PLAN.md`, before the room templates existed:
-  an optional `FrameSpec` — four thin bars plus a back plane in the frame color
-  — and a framed canvas omits its own back face, which the frame's back covers
-  (no coplanar z-fighting). Belongs in the shared kit rather than per sketch
-  because it is mechanism tied to what `Hanging` already owns:
-
-  - **One piece, one pose.** Frame and canvas share the piece's `model` binding,
-    so `Painting.moveBy` carries both and static / animated stay one case.
-  - **The shadow is the frame's.** The shadow rect covers the frame's outer
-    extent and its stand-off depth, not the canvas's.
-  - **`hang`'s positions mean the framed piece's center**, and `PaintingSpec`
-    sizes stay the canvas's; the frame adds outward.
-  - **The frame's look is curation**: whether a piece is framed, profile widths
-    and depth, color or material. The stage provides the geometry and the
-    attachment; as with the piece shade, a sketch wanting a richer frame
-    material supplies its own shade from the frame's form.
-
-  Open before building: whether the frame is part of `PaintingSpec`
-  (`frame: Maybe[FrameSpec]`) or a separate `hanging.frame(painting, spec)`;
-  flat color vs. a sampled panel; whether the bars want the room's ambience
-  noise so they do not read as flat plastic. **First built as an independent
-  enhancement of one of the templates**, which then shows it in its curation
-  block, and `building-blocks.md` gains the row. Framed animated pieces belong
-  to the animated-hangs template above. Whether `canvases` uses frames is its
-  own curatorial choice.
+- **Canvas sides and frames** — `../feature-plans/canvas-frames-plan.md`. A
+  toolkit in `Hanging`: soft canvas edges, and frames ranging from slim
+  contemporary to large historic ones. The look stays in the sketch; the plan
+  collects options for traditional frames made with noise. Whether `canvases`
+  uses frames is its own curatorial choice.
+- **Broaden the usage guide.** It should be enough to build a room without
+  reading a template from top to bottom; today the template blocks are only
+  table rows. Explanations that repeat across the templates' inline comments
+  move into `usage-guide.md`, and the templates refer to it.
 
 ## Extraction candidates (propose, decide, then migrate every template)
 
@@ -98,12 +81,13 @@ done.
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
 | wall / floor **artwork input**             | seam settled (second input to a sketch-written shade, own resolution); no template shows it — `columns` paints into walls        |
 | floor material + perturbed reflection      | screen-space offset inside the floor shade; no library change; `columns` has floor slabs                                         |
-| **ambience module stack**                  | dimmed walls + prebaked spots per piece, ordered before shadows (`design-rationale.md`); `Hanging.composite` is the 2-entry case |
+| **ambience module stack**                  | dimmed walls + prebaked spots per piece, spot/shadow blend is a look choice (`design-rationale.md`); `Hanging.composite` has 2   |
 | prebaked **AO** module                     | same edge field applied to brightness, own radius; off by default                                                                |
-| **open room with a sky**                   | consumer-supplied background pass; mirror must render it too; `open-space` has only a flat environment color                     |
+| **screen-space effects**                   | position, normal, distance and artwork mask per pixel, plus geometry conventions: `../feature-plans/room-surface-pass-plan.md`   |
+| **open room with a sky**                   | background pass from the sketch (inverse view-projection per fragment); mirroring it is optional; `open-space` has a flat color  |
 | beam shadows under a directional sun       | a real directional shadow, built deliberately — never a vertical projection                                                      |
 | U / T / O / H plans                        | `clipLine` split path covered only by tests; an O-shape is an `Outward` full-height inner ring                                   |
 | floor darkening under a floating partition | shadow-shaped term on `edgeSetDist(partitionEdges)` — only if one reads as floating                                              |
 | perimeter spacing ≠ field spacing          | openings near walls shrink by a beam width; untested whether it matters                                                          |
 | pedestals / tables seen from above         | arris plan, phase 2                                                                                                              |
-| array uniforms / storage buffers           | declined; revival conditions in `design-rationale.md`, _Library decisions_                                                       |
+| array uniforms / storage buffers           | declined; revisit for a plan that changes at runtime, or a bake with variable-length input (e.g. shadows of scattered furniture) |

@@ -1,4 +1,8 @@
-# Room building blocks
+# Room usage guide
+
+How to build a room with what is here: which options exist, how they work and
+how they are meant to be used. Why the library is shaped this way is
+`design-rationale.md`; every parameter of a shared name is in its doc comment.
 
 Two kinds of block:
 
@@ -28,6 +32,28 @@ Arr[Ring] ──► Footprint ──► floorBoundary ──► wallsFrom ──
 
 Every arrow is a free function over plain data; any stage can be replaced by
 hand-built data and everything downstream still works.
+
+## Conventions
+
+- **Meters throughout.** Eye height 1.7 m (locked; free vertical is a dev-only
+  tool), wall clearance 0.5 m.
+- **`u` / `v` / `uv` are normalized `[0,1]` texture coordinates only.** Meters
+  get names saying what they measure from (`centerFromLeft`, `centerHeight`).
+- **Winding is free, point order is not.** `Facing` is an absolute claim about
+  which side the room is on; `Boundary` cancels winding with the shoelace sign.
+  Point order fixes edge order and therefore wall index.
+- **Things standing in the room are `Outward` rings.** Partition, column,
+  plinth, an O-shape's inner box: one concept, filtered two ways —
+  `floorBoundary` (grime, confinement, walls) and `ceilingBoundary` (raster).
+- **No top caps on anything taller than the eye.** Flying in dev mode shows open
+  tops, which is expected.
+- **Floor and light plane are bounding-box quads.** Every ring edge carries an
+  opaque wall, so the part outside the plan is never visible, and nothing needs
+  triangulation.
+- **Bake small surfaces uniquely, tile huge ones.** A huge ground repeats a
+  periodic noise volume (`open-space`). Mixing both in one scene costs nothing.
+- **At monumental scale** (`columns`), lower the texel density and split bakes
+  into several textures. Keep noise feature size, grime and fades in meters.
 
 ---
 
@@ -113,8 +139,22 @@ is the light plane's overhang.
 
 Each unrolls over the CPU-known edges into a `min` chain, so it belongs in a
 **bake**, not in a per-frame shade (columns' ~250-edge plan is where that stops
-being acceptable). `arris` has a texel floor when baked: ~2 texels, 0.03 m at 64
-texels/m.
+being acceptable).
+
+The kinds of edge in `EdgeFades`:
+
+| Kind     | Where                                          | Baked radius                                             |
+| -------- | ---------------------------------------------- | -------------------------------------------------------- |
+| `plane`  | floor ↔ wall junction                          | wide, one number for both sides                          |
+| `top`    | a surface's top rim, not derivable from a ring | wide where a plane continues above, tight at an open rim |
+| `corner` | vertical edge whose faces wrap toward the room | wide                                                     |
+| `arris`  | vertical edge whose faces turn away            | tight, down to its texel floor                           |
+
+The texel floor is ~2 texels, 0.03 m at 64 texels/m; below it the seam returns.
+
+`corner` vs. `arris` comes from the ring itself (`Edge.arrisAtA`), no per-wall
+flag. A baked radius cannot react to the viewpoint, so at open rims and arrises
+it is a compromise; see _Edges, view-dependent_ below.
 
 ```scala
 TextureBaker.bake(p, floorForm, w, h): (wp, normal, _) =>
@@ -146,6 +186,29 @@ for i <- 0 until families.length do
 val atlas = BeamAtlas(beams, ceilBnd)
 ```
 
+How the templates stack raster and light plane:
+
+```
+y = LightY   = CeilY + CofferDepth   luminous plane, HDR, faces down, overhangs the plan
+y = CeilY                            raster top
+y = WallTopY = CeilY − StripHeight   beams; at a wall the perimeter beam's outer face IS the wall plane
+y = 0                                the wall proper, pieces hang here
+```
+
+- **Walls stop at `WallTopY`.** Above it the perimeter beam continues the plane;
+  `WallTopY` is the wall's `topY` for shading and hanging.
+- **Derive the room from the grid, not the grid from the room.** Axis-aligned
+  plans snap each wall flush with the outer face of the nearest beam, so every
+  wall gets a perimeter beam for free and the light openings are inset by one
+  beam width all round. Plans that cannot snap (a hexagon) use `perimeterBeams`.
+- **Parallax is plain perspective.** The light plane is further away, so it lags
+  the raster as you walk (~26 % at `CofferDepth = 1.0`, eye 1.7 m).
+- **Bloom needs no view-direction gate.** The raster hides the light plane until
+  you look up through the gaps.
+- **No reveal walls.** The coffer is open at the sides; the light plane
+  overhangs the plan by a derived margin (`LightOverhang`) so no reachable
+  sightline sees past it.
+
 ### Hanging — `Hanging.scala`
 
 | Name                                                                | Use                                                                                   |
@@ -159,8 +222,9 @@ val atlas = BeamAtlas(beams, ceilBnd)
 | `spec.form(p)`                                                      | the box geometry alone, for a piece shade of your own                                 |
 
 Static and animated pieces are one type. Frames are planned as part of this kit
-(`open-work.md`, _Canvas frames_). A wall binds **a `Panel`, whatever produced
-it** — switching from bare bake to composite is a change at the producer only.
+(`../feature-plans/canvas-frames-plan.md`). A wall binds **a `Panel`, whatever
+produced it** — switching from bare bake to composite is a change at the
+producer only.
 
 ```scala
 val hanging = Hanging(p, ShadowFadeWorld, ShadowStrength, ShadowDropMul, ShadowBotFadeMul)
@@ -231,6 +295,27 @@ until a template adopts them.
 | light shader: pools on the beam lattice                                                  | `l-room`         | placeholder emission; shows metric layout on a non-rectangular plan  |
 | floor shade with mirror composite                                                        | `grid-canvases`  | `base·(1−mix) + refl·mix`; material and reflection share one budget  |
 | horizon fade + environment emitter (`fadeToEnv`, `EnvColor`)                             | `open-space`     | far plane derived from `FadeEnd`                                     |
+
+The stage owns the light plane's position, extent, orientation and HDR format;
+the light shader is the exhibition's. Four constraints any such shader must
+meet:
+
+1. **Above the bloom threshold where it should bloom.**
+2. **The mirrored copy must stay below threshold after the reflection mix**, or
+   the floor re-blooms. At `reflStrength = 0.25` and a floor near 0.8 that caps
+   the emitter at about 2.1 — far tighter than it looks, and checked per light
+   shader. Make glare stronger with bloom `intensity`, not the light value.
+3. **Cover the overhang** — no fading to black before the plane's own edge.
+4. **Anchor anything that reads as "the field ends here" to the plan boundary**
+   (`edgeSetDist`), never to the bounding-box UV.
+
+**UV vs. meters is about intent.** UV says "N features across the plane" (the
+count survives a resize); meters say "a feature every 1.2 m" (the spacing
+survives). On a non-rectangular plan only meters are perceptible, because the
+bounding box is not a room (`l-room`'s light pools on the beam lattice).
+
+A light plane painted to look like sky still parallaxes; a real sky at infinite
+distance does not. Pick by the motion you want.
 
 ### Edges, view-dependent
 

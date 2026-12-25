@@ -175,8 +175,8 @@ def wallEdgeFade(
   It replaces the `topFade` uniform and answers the same not-derivable question
   (a full-height wall continues into a beam; a partition has a rim). Under the
   locked eye the rim's visibility is 0, so its radius goes to 0 — which is
-  `columns`' "side ↔ top: always 0" and correct today. It is also the first
-  half of phase 2 for free.
+  `columns`' "side ↔ top: always 0" and correct today. It is also the first half
+  of phase 2 for free.
 - Guard the zero radius (`max(r, ε)`), as `columns` does.
 - `VisBand` is a tunable and stays in the sketch, passed in.
 
@@ -199,15 +199,15 @@ horizontal, so their visibility is identical in the reflection; the rim term is
 
 Each ends in something to look at.
 
-| #   | Step                                                                                                                               | Check                                                                                       |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 1   | `Edge` neighbor fields, `wallSidesFrom`, `SidedVertex`, `sidedQuad` + tests                                                        | `bun run test`; all sketches using `room` still compile, pixel-identical                    |
-| 2   | Emitters                                                                                                                           | compile; WGSL structure tests                                                               |
-| 3   | **`columns` on the shared code** — delete its `Face`/`edgeInfo`/`tangent`/`sideFade`/`wallEdge`                                    | visually identical to before: it is the reference implementation                            |
-| 4   | `open-space`: wall bake split, wall shade evaluates the fade                                                                       | every edge of its wall is an arris — the worst case; walk around a corner, fade opens       |
-| 5   | `l-room`, then `hex-partitions` (drops its `topFade` uniform)                                                                      | protruding corner / partition ends: hard from one side, soft across; room corners unchanged |
-| 6   | `grid-canvases` stays baked; its `PLAN.md` says so and points to `l-room` for the sided walls                                      | its "add a partition" row names both options                                                |
-| 7   | Docs in the same change: `../rooms/building-blocks.md` (block moves to shared), `design-rationale.md` (edge fades), template PLANs | 0.03 texel-floor reasoning kept only where the baked arris remains                          |
+| #   | Step                                                                                                                           | Check                                                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| 1   | `Edge` neighbor fields, `wallSidesFrom`, `SidedVertex`, `sidedQuad` + tests                                                    | `bun run test`; all sketches using `room` still compile, pixel-identical                    |
+| 2   | Emitters                                                                                                                       | compile; WGSL structure tests                                                               |
+| 3   | **`columns` on the shared code** — delete its `Face`/`edgeInfo`/`tangent`/`sideFade`/`wallEdge`                                | visually identical to before: it is the reference implementation                            |
+| 4   | `open-space`: wall bake split, wall shade evaluates the fade                                                                   | every edge of its wall is an arris — the worst case; walk around a corner, fade opens       |
+| 5   | `l-room`, then `hex-partitions` (drops its `topFade` uniform)                                                                  | protruding corner / partition ends: hard from one side, soft across; room corners unchanged |
+| 6   | `grid-canvases` stays baked; its `PLAN.md` says so and points to `l-room` for the sided walls                                  | its "add a partition" row names both options                                                |
+| 7   | Docs in the same change: `../rooms/usage-guide.md` (block moves to shared), `design-rationale.md` (edge fades), template PLANs | 0.03 texel-floor reasoning kept only where the baked arris remains                          |
 
 Steps 3–5 each re-tune `Fades.arris` and `VisBand` for that room by eye — freed
 from the texel floor, the old values are no reference.

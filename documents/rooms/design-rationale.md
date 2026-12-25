@@ -13,8 +13,10 @@ dimensions, tints, light, against the content's palette, aspect and density.
 What is fixed is the **vocabulary** (the noise field, the edge treatment, the
 coffer/raster construction, the grime line), never its values.
 
-Consequence: every exhibition-tunable lives in **one demarcated block at the
-head of the sketch**, and nothing tunable hides further down.
+Consequence: the values an exhibition re-tunes **belong to the sketch, never to
+shared `src/` code**, so one room can change without touching another. Gathering
+them in one or several marked blocks keeps re-tuning quick; how a sketch is
+structured beyond that is its author's choice.
 
 ## Stage vs. curation
 
@@ -70,14 +72,23 @@ artwork texture is a third input. Two floor-specific facts:
 ### Ambience as a stack of modules
 
 A surface's ambience is an **ordered stack of independent contributions**; which
-ones are in it is the room's choice. `Hanging.composite` is the existing
-two-entry instance (base copy, then one multiplicative shadow per piece). The
-motivating extension — dim walls with a prebaked spot per hung piece — would
-stack as: base noise + tint (write) → tint gradient (multiply) → **spot per
-piece** (add) → grime (multiply) → **shadow per piece** (multiply). **Order is
-load-bearing**: the spot precedes the shadow, because the piece occludes the
-light the spot depicts. Placement still comes from curation; the stage owns the
-mechanism. Artwork does not go in the stack (one resolution, one schedule).
+ones are in it, in what order and how they blend is the room's choice.
+`Hanging.composite` is the existing two-entry instance (base copy, then one
+multiplicative shadow per piece). The motivating extension is dim walls with a
+prebaked spot of light per hung piece.
+
+**How spot and shadow combine is a look decision**, judged in the assembled
+exhibition. The options differ visibly:
+
+- **Spot, then multiplied shadow**: the shadow darkens by the same _proportion_
+  everywhere, so in absolute terms it is brighter on a spotlit wall.
+- **Spot, then blend toward a fixed dark tone**: the shadow core is equally dark
+  whether the piece is lit or not. Closest to a real contact shadow, where the
+  piece blocks the spot entirely.
+- **Shadow, then added spot**: the light washes the shadow out.
+
+Placement still comes from curation; the stage owns the mechanism. Artwork does
+not go in the stack (one resolution, one schedule).
 
 ## How the room family grows
 
@@ -175,9 +186,7 @@ what you do.**
 | 4b. Coffer     | the overhanging HDR light plane                                        | yes, independently of 4a |
 
 The grid ceiling is optional, not the room's definition: a flat ceiling, a vault
-or an open sky take layers 1–3 and write their own ceiling. Reworking
-`rooms/canvases` (flat halo-strip ceiling) on the shared code is the acceptance
-test for this — see `open-work.md`.
+or an open sky take layers 1–3 and write their own ceiling.
 
 ## Imitation, not simulation
 
@@ -219,144 +228,70 @@ game engine, not as realism.
 
 ## Edge fades: kinds of edge, not one radius
 
-The normal-varied noise term fades out at every geometry edge so the edge reads
-uniform across both faces — corners look slightly rounded. **It is a fade, not a
-darkening.** The radius depends on the kind of edge:
+Each face has its own noise, so two faces meeting at an edge would show a hard
+seam. Near the edge the noise therefore fades to a value both faces share, and
+the edge looks slightly rounded. **It is a fade, not a darkening.**
 
-| Kind     | Where                                             | Wants                                              |
-| -------- | ------------------------------------------------- | -------------------------------------------------- |
-| `plane`  | floor ↔ wall junction                            | wide blend, one number for both sides              |
-| `top`    | a surface's top rim — not derivable from the ring | wide where a plane continues, tight at an open rim |
-| `corner` | vertical edge whose faces wrap toward the room    | wide blend: both faces are seen meeting            |
-| `arris`  | vertical edge whose faces turn away               | tight rounding: one face seen at a time            |
+How wide it should be depends on what the viewer sees:
 
-`corner` vs `arris` is derived from the ring itself (`Edge.arrisAtA`, one dot
-product per vertex) — no per-wall flag.
+- **Inside corners**, and floor against wall: both faces are practically always
+  in view, so a wide, soft blend that never changes.
+- **Outer edges** — an arris, or the open top of a partition: often only one of
+  the two faces is in view. While the other is hidden there should be no blend,
+  because it would show as a soft band along a surface that simply ends. Once
+  both are in view, a tight rounding.
 
-**Only the arris (convex) needs any special treatment.** A concave corner is
-always faded at its fixed radius, even when standing so close to one wall that
-the other face is out of view — the fade belongs to the edge. A room with only
-concave corners (a box, a hexagon) needs nothing beyond that. Arrises appear on
-free-standing walls and columns, an O-shape's inner box, and an L's protruding
-corner.
-
-The arris has two treatments:
-
-- **Baked, fixed radius** (all templates today): set at the bake's texel floor
-  (~0.03 m at 64 texels/m) — the tightest value that still hides the seam. A
-  compromise: right from one side, too tight seen across the edge.
-- **View-dependent** (`rooms/columns`): the radius scales with how visible the
-  hidden neighbor face is, so the blend appears only where both faces are
-  actually seen. Evaluated per fragment, so the bake stores both ends of the
-  edge factor. Planned for the shared code and every template except
-  `grid-canvases`, which keeps the baked variant:
-  `../feature-plans/view-dependent-arris-plan.md`.
+The ideal fade at an outer edge therefore depends on the viewpoint. A fixed
+radius is the cheaper compromise, and loses nothing in a room without outer
+edges. Both variants, their costs and their current state are in
+`usage-guide.md`.
 
 ## The ceiling: a raster over a coffer
 
-```
-y = LightY   = CeilY + CofferDepth   luminous plane, HDR, faces down, overhangs the plan
-y = CeilY                            raster top
-y = WallTopY = CeilY − StripHeight   beams; at a wall the perimeter beam's outer face IS the wall plane
-y = 0                                the wall proper, pieces hang here
-```
+A grid of beams with a large, soft light source above it is found in many real
+art spaces, as a source of indirect, ambient exhibition light. It is one valid
+option for building an exhibition space here, not a requirement (see _Layers_),
+and it suits a virtual exhibition well:
 
-- **Parallax is plain perspective.** The light plane is further away, so it lags
-  the raster as you walk (~26 % at `CofferDepth = 1.0`, eye 1.7 m). You see the
-  light — and get bloom — only when you look up through the gaps. Bloom needs no
-  view-direction gate; the raster occluding the plane is the gate.
-- **Walls stop at `WallTopY`.** Above it the perimeter beam continues the plane;
-  `WallTopY` is the wall's `topY` for shading and hanging.
-- **Derive the room from the grid, not the grid from the room.** Axis-aligned
-  plans snap each wall flush with the outer face of the nearest beam, so every
-  wall gets a perimeter beam for free and the light openings are inset by one
-  beam width all round. Plans that cannot snap (a hexagon) generate perimeter
-  beams explicitly (`perimeterBeams`, inset by half a width).
-- **The raster is a flat list of beam segments**, not two axis grids — a
-  triangular raster is just three families, and anything else is another
-  producer into the same `Arr[Beam]`.
-- **No reveal walls.** The coffer is open at the sides; the light plane
-  overhangs the plan by a derived margin so no reachable sightline sees past it.
+- **It supports the illusion of space.** Ceiling and floor carry enough visual
+  detail to mark the room's geometry. The light above the beams shifts against
+  them as you walk, which makes the depth visible.
+- **It is familiar.** The room is recognized as an art space at first glance.
+- **It makes the imitated ambience plausible.** The noise-based shading imitates
+  soft light from everywhere, and this ceiling gives that light a believable
+  source.
+- **It leaves the walls to the art.** The detail stays decent and sits above and
+  below. The walls remain mostly clean and free, which emphasizes the pieces.
 
-### The light plane is curation
+**What the light plane emits is curation**: halo strips, bulbs behind diffuse
+glass, a sky-like field, a color cast. The stage provides the plane, the
+exhibition its shader.
 
-The stage owns the plane's position, extent, orientation and HDR format; **what
-it emits is a shader the exhibition supplies** — halo strips, bulbs behind
-diffuse glass, a sky-like field, a color cast. Four technical constraints any
-such shader must meet:
-
-1. **Above the bloom threshold where it should bloom.**
-2. **The mirrored copy must stay below threshold after the reflection mix**, or
-   the floor re-blooms. At `reflStrength = 0.25` and a floor near 0.8 that caps
-   the emitter at about 2.1 — far tighter than it looks, and checked per light
-   shader. Make glare stronger with bloom `intensity`, not the light value.
-3. **Cover the overhang** — no fading to black before the plane's own edge.
-4. **Anchor anything that reads as "the field ends here" to the plan boundary**
-   (`edgeSetDist`), never to the bounding-box UV.
-
-**UV vs. meters is about intent.** UV says "N features across the plane" (the
-count survives a resize); meters say "a feature every 1.2 m" (the spacing
-survives). On a non-rectangular plan only meters are perceptible, because the
-bounding box is not a room (`l-room`'s light pools on the beam lattice).
-
-A light plane painted to look like sky still parallaxes; a real sky at infinite
-distance does not. Pick by the motion you want.
+How the ceiling is constructed, and the technical limits a light shader has to
+respect, are in `usage-guide.md`.
 
 ### Open rooms and the sky
 
-Taking the raster (4a) without the coffer (4b), or no ceiling at all, opens the
-room. The sky itself is user space; the stage must only not assume enclosure:
+A room does not have to be closed. Beams without a light plane above them, or no
+ceiling at all, open it to the outside. The stage only must not assume
+enclosure:
 
-- **The background is visible**, so the consumer supplies a background pass
-  (infinite distance needs the inverse view-projection per fragment).
-- **The mirror needs the same background**, or it reflects flat clear color
-  exactly where the sky belongs.
+- **The sky belongs to the exhibition.** It is visible behind everything, and
+  the sketch decides what it is: a flat color, a gradient, a painted sky.
+- **Reflecting the sky is optional, a look decision.** The reflection mainly
+  connects space and artworks with the ground; a uniform color in the distance
+  can be enough. A mirrored sky needs the background in the mirror pass too.
+- **Walls are lit evenly under a uniform sky.** The brightness gradient from top
+  to bottom belongs to rooms lit from the ceiling and is left out here.
 
-`open-space` is the enclosure-free template so far, with a flat environment
-color as clear color, fade target and emitter. Under a uniform sky a wall gets
-**no** vertical tint gradient — there is no height-dependent exposure to depict.
+`open-space` is the template for this, with one flat color all around.
 
-## Library decisions
+## Built for a visitor at eye height
 
-- **Per-bake uniforms on `TextureBaker`: yes.** The question is whether a
-  parameter participates in the cached computation (`topY` changes the distance
-  field) or is applied to its result. The deciding argument is pipeline count:
-  without uniforms every distinct per-surface scalar is its own compiled shade.
-  Scalars and vectors that vary per surface become uniforms; geometry does not.
-  Bind at **shape** level (`prepare(...).shape.bind`) — only that path is
-  typechecked.
-- **Edge sets are unrolled, not array uniforms.** The footprint is fixed at
-  build time, so the unrolled `min` chain constant-folds every term, has no `N`
-  cap and runs once in a bake. Revisit only if a footprint must change at
-  runtime (morphing rooms, live-edited plans).
-- **No storage buffers.** Nothing needs variable-length per-fragment data.
-  Revisit for a bake with genuinely per-instance variable-length input
-  (scattered furniture casting into a lightmap) — and design for that case.
-- **General shape:** a collection that seems to be implied (hundreds of raster
-  crossings, N plan edges) usually has structure that collapses it — uniform
-  spacing, build-time constancy. Check for the collapse before adding a general
-  mechanism.
-
-## Geometry conventions
-
-- **Meters throughout.** Eye height 1.7 m (locked; free vertical is a dev-only
-  tool), wall clearance 0.5 m.
-- **`u` / `v` / `uv` are normalized `[0,1]` texture coordinates only.** Meters
-  get names saying what they measure from (`centerFromLeft`, `centerHeight`).
-- **Winding is free, point order is not.** `Facing` is an absolute claim about
-  which side the room is on; `Boundary` cancels winding with the shoelace sign.
-  Point order fixes edge order and therefore wall index.
-- **Things standing in the room are `Outward` rings.** Partition, column,
-  plinth, an O-shape's inner box: one concept, filtered two ways —
-  `floorBoundary` (grime, confinement, walls) and `ceilingBoundary` (raster).
-- **Author for the locked eye plane.** No top caps on anything taller than 1.7
-  m; flying in dev mode shows open tops, which is expected.
-- **The region outside the plan is never visible.** Floor and light plane are
-  bounding-box quads; every ring edge carries an opaque wall. No triangulation
-  anywhere.
-- **Tiling is a response to size, not a style.** Small surfaces bake uniquely; a
-  huge ground repeats a periodic noise volume (`open-space`). Mixing both in one
-  scene costs nothing.
-- **Scale changes texture budgets, not material.** At monumental scale
-  (`columns`) texel densities drop and bakes partition into several textures;
-  material detail (noise feature size, grime, fades) stays absolute in meters.
+- **A room is seen by someone walking through it**, at a fixed eye height. Only
+  what such a visitor can see is built: no tops on tall things, nothing outside
+  the walls. This keeps the geometry simple. The price: looking down on objects
+  needs extra work.
+- **Everything has its real size, in meters.** A larger room gets more wall, not
+  larger material: noise, dirt and edges keep their size. That is what makes a
+  monumental room feel monumental.

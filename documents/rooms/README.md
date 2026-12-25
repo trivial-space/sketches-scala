@@ -4,12 +4,13 @@ What exists for building walkable art rooms, and why it is shaped the way it is.
 **This folder is kept current** — unlike `../feature-plans/`, whose documents
 record one milestone each and are archived when done.
 
-| Page                                       | What it answers                                                      |
-| ------------------------------------------ | -------------------------------------------------------------------- |
-| [design-rationale.md](design-rationale.md) | why stage vs. curation, why templates + free functions, house rules  |
-| [building-blocks.md](building-blocks.md)   | every block: shared API in `src/`, and copy-and-adjust template code |
-| [pitfalls.md](pitfalls.md)                 | artifacts met so far, symptom → cause                                |
-| [open-work.md](open-work.md)               | the single list of what is missing, stale or deferred                |
+| Page                                       | What it answers                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------------- |
+| [design-rationale.md](design-rationale.md) | context, principles and tradeoffs — read when evolving the library itself |
+| [usage-guide.md](usage-guide.md)           | what options exist, how they work, how to use them — read when building   |
+| [pitfalls.md](pitfalls.md)                 | artifacts met so far, symptom → cause                                     |
+| [open-work.md](open-work.md)               | the single list of what is missing, stale or deferred                     |
+| [glossary.md](glossary.md)                 | architecture and construction words, in plain English                     |
 
 ## Keeping it in sync
 
@@ -17,8 +18,8 @@ How features move between `src/`, templates, room sketches and experiments — a
 which of them must follow — is `design-rationale.md`, _How the room family
 grows_. This folder follows in the same change, never as a follow-up:
 
-- **A block moves to `src/`** → `building-blocks.md` moves its row from the
-  template section to the shared one.
+- **A block moves to `src/`** → `usage-guide.md` moves its row from the template
+  section to the shared one.
 - **Anything finds a mechanism, a pitfall or a gap** → the matching page here.
 - **A gap is found or closed** → `open-work.md`.
 - **A doc comment in `src/` and a page here disagree** → that is a bug; fix
@@ -38,7 +39,7 @@ grows_. This folder follows in the same change, never as a follow-up:
 | `sketches/experiments/gradients`          | experiment               | gradient canvases on a free-standing wall, on the shared utils                            |
 
 Read order for a newcomer: `design-rationale.md`, then
-`sketches/templates/rooms/grid-canvases/PLAN.md`, then `building-blocks.md` as a
+`sketches/templates/rooms/grid-canvases/PLAN.md`, then `usage-guide.md` as a
 reference.
 
 ## History

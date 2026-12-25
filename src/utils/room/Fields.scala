@@ -11,7 +11,8 @@ import trivalibs.graphics.shader.{*, given}
 // Each unrolls over the CPU-known ring data into a `min` chain, so every
 // `a`/`b`/`dot(e,e)` constant-folds. These only ever run inside a bake, where
 // that is free — which is why the edge set stays a build-time constant rather
-// than becoming an array uniform.
+// than becoming an array uniform or a storage buffer. Revisit only if a plan has
+// to change at runtime.
 //
 // Each takes an explicit BOUNDARY rather than reaching for the whole
 // footprint: not every surface is bounded by every ring, and passing the set in

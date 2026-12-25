@@ -399,13 +399,13 @@ becomes the house style before anyone decided it should be.
 
 - `documents/feature-plans/` — one plan per milestone. Moved to
   `feature-plans/done/` when finished; archived plans are not updated.
-- `documents/rooms/` — **living guide** to the room family: rationale, every
-  building block (shared API in `src/` and copy-and-adjust template code),
-  pitfalls, and the single list of open work. Update it in the same change
-  whenever a room util, a room template or a load-bearing decision changes, and
-  keep `src/` scaladoc and template comments consistent with it — a disagreement
-  is a bug. Every gap found goes into `open-work.md`. Add a sibling folder when
-  another area needs a living guide.
+- `documents/rooms/` — **living guide** to the room family: design rationale
+  (principles, for evolving the library), usage guide (shared API in `src/` and
+  copy-and-adjust template code), pitfalls, and the single list of open work.
+  Update it in the same change whenever a room util, a room template or a
+  load-bearing decision changes, and keep `src/` scaladoc and template comments
+  consistent with it — a disagreement is a bug. Every gap found goes into
+  `open-work.md`. Add a sibling folder when another area needs a living guide.
 - `documents/old-sketches/` — reference material from the Rust predecessor.
 
 ## Using trivalibs
@@ -457,8 +457,8 @@ with `x == null` / `x != null` (see `trivalibs/CLAUDE.md`, "No `Option`").
 - the same one-statement-per-line rule applies to WGSL bodies in shader strings
   (`WgslFn.raw` bodies, `ShaderDef` bodies, etc.). Each statement gets its own
   line — no collapsing pairs of statements onto a single line.
-- when working with typeclasses, use [T: Typeclass] notation instead of [T](using
-  Typeclass[T]) where possible
+- when working with typeclasses, use [T: Typeclass] notation instead of
+  [T](using Typeclass[T]) where possible
 - Floating point math goes through trivalibs' NumExt extensions, never `Math.*`
   / `math.*` / `js.Math.*`: `x.sin` instead of `math.sin(x)`, `x.round` instead
   of `Math.round(x)`, `a.max(b)` instead of `Math.max(a, b)`. NumExt picks the
