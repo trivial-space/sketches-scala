@@ -1,0 +1,200 @@
+# Passages between rooms
+
+**Status: plan, 2026-12-26. Nothing built.** Builds on `geometry-core-plan.md`,
+which comes first. The core ideas were tried in a throwaway prototype, see _What
+the prototype showed_.
+
+## Goal
+
+Two or more rooms are connected by openings in their walls. A passage has two
+side walls, a flat ceiling, usually lower than the rooms, and a floor. It can be
+as thin as a door frame or as long as a tunnel.
+
+## The idea
+
+- **A wall stays one wall.** It keeps its size, its `uv`, its texture and its
+  hung pieces. Only the faces that are drawn change: its quad is divided at the
+  edges of the opening, and the piece in the opening is left out.
+- **The side walls of a passage are ordinary `Wall`s.** They take grime, noise
+  and hung art like any other wall.
+- **Rooms stay separate.** Each keeps its own ring, height, ceiling and
+  materials. Only what crosses the doorway sees them together: walking, and the
+  dirt line on the floor.
+
+```
+┌────┬───────┬────┐
+│    │       │    │   the quad is divided at every edge of the opening;
+├────┼───────┼────┤   five pieces are drawn, the opening is left out
+│    │       │    │
+│    │  out  │    │
+└────┴───────┴────┘
+```
+
+## Usage
+
+```scala
+val hall = Ring(…, Facing.Inward, 4.0)
+val cabinet = Ring(…, Facing.Inward, 3.4)
+
+val door = passageBetween(
+  from = hallWall,
+  to = cabinetWall,
+  centerFromLeft = 3.0,
+  width = 1.6,
+  height = 2.6,
+)
+
+// one walkable outline over everything
+val floorBnd = Boundary.joined(
+  Arr(hall.boundary, cabinet.boundary),
+  Arr(door),
+)
+
+val faces = hallWall.quadsAround(Arr(door.a)) // instead of Arr(hallWall.quad)
+door.sides                                    // two Walls
+door.ring                                     // outline, for its floor and ceiling
+```
+
+| New                                                       | What it is                                                                 |
+| --------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `Opening(wall, fromLeft, width, height)`                  | a rectangle in a wall, standing on the floor, in meters                    |
+| `Passage(a, b)`                                           | two openings facing each other; `sides`, `ring`                            |
+| `passageBetween(from, to, centerFromLeft, width, height)` | the usual way to make one: runs straight out of `from` until it meets `to` |
+| `Boundary.joined(parts, passages)`                        | the edges of all parts, opened at the passages, plus the passages' sides   |
+| `wall.quadsAround(openings)`                              | the wall's faces without the openings                                      |
+| `openingDist(wp, opening)`                                | for shaders: meters to the edge of the opening, along the wall             |
+
+- **Flat walls, right angles.** The two walls are flat and face each other, and
+  the passage meets both at a right angle. So its outline is always a rectangle,
+  and both openings have the same size. The rooms themselves can have any angle
+  and stand rotated in the plan.
+- **Several openings per wall** work the same way.
+- **A door in a partition** is the same thing: both openings belong to the two
+  long sides of one `Outward` ring.
+- **Errors are thrown while building**, for example if the two walls do not face
+  each other, or the passage misses the second wall or is higher than it. Wrong
+  geometry would be hard to find.
+
+`Boundary.joined` relies on two things from the core plan: edges run from left
+to right, so opening an outline is simply connecting ends, and a wall knows its
+edge.
+
+## New quad operations in the core
+
+They go to `src/geometry/`, know nothing about walls, and follow the rules of
+the core plan.
+
+| Operation             | Does                                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `quad.at(u, v)`       | the vertex at a position inside the quad                                                     |
+| `quad.gridAt(us, vs)` | divides it at the given positions into a trivalibs `Grid`. `subdivideH` / `V` are the case ½ |
+| `quad.cutOut(rects)`  | the pieces without the given `uv` rectangles                                                 |
+| outline to triangles  | fills a 2D outline exactly, see _Floors_                                                     |
+
+`cutOut` divides along the full width and height. That gives a few more pieces
+than necessary, but every piece shares its corners with its neighbors, so no
+background can show through between them. A ray tracer never has to know about
+holes: what is left are flat quads.
+
+**Vertices with several fields** (`position`, `uv`, …) need a `Lerp` to be cut.
+trivalibs has one for vectors only. The core derives it for any named tuple
+whose fields have one, the way `Position` is already derived. It is for building
+geometry, not for per-frame code.
+
+## How each part of a room sees a passage
+
+| Part                      | Uses                                                                                |
+| ------------------------- | ----------------------------------------------------------------------------------- |
+| walking (`confine`)       | the joined boundary; no change in the function                                      |
+| floor dirt, noise fade    | the joined boundary: the line turns into the passage by itself                      |
+| wall bake                 | the room's own boundary, times a fade around the opening from `openingDist`         |
+| side walls of the passage | the joined boundary, with the passage height as top                                 |
+| passage ceiling           | the boundary of `door.ring`: it meets a side wall or an open edge on all four sides |
+| room ceiling, beams       | the room's own boundary. An opening ends below the ceiling, so nothing changes      |
+| hung art and shadows      | unchanged, the wall's texture still covers the whole wall                           |
+
+- **Bake the whole wall, draw the cut one.** Both use the same `uv`. If the cut
+  faces are baked too, the empty area of the texture bleeds into the edge of the
+  opening as a thin line.
+- **The edges of an opening are outer edges** (`Fades.arris`). The joined
+  boundary classifies the vertical ones correctly without extra code. The room
+  wall must not use those corners, though: they would also fade the wall above
+  the opening. That is why it uses `openingDist`.
+- **Minimum width.** The visitor keeps `WallClearance` to both sides, so a
+  narrower passage than twice that cannot be entered. The same rule as for
+  partitions.
+
+### Floors: when a rectangle is not enough
+
+A floor is one rectangle around the plan, and the walls hide what is too much.
+With several rooms this only works while the rectangles do not overlap. Next to
+an L-shaped or hexagonal room, the hidden part of its floor can lie in the
+passage or in the next room, where the two floors flicker.
+
+So floors and flat ceilings get the exact shape of the room: the outline is
+divided into triangles. Their `uv` still comes from the surrounding rectangle,
+so bakes and texture sizes do not change. Rectangular rooms do not need it.
+
+### The light plane reaches into the neighbor
+
+The light plane above a beam grid is larger than its room (`LightOverhang`). In
+a single room nobody sees that. With a neighbor it can lie above or inside the
+other room.
+
+| Situation                                       | Solution                                                                          |
+| ----------------------------------------------- | --------------------------------------------------------------------------------- |
+| both rooms have the same ceiling                | one light plane over both                                                         |
+| the neighbor has a flat ceiling below the light | nothing to do, its ceiling hides the plane                                        |
+| anything else                                   | walls from the beams up to the light plane, which then ends at the room's outline |
+
+The last one uses `Wall` with a `bottomY`. It also changes the look: near a wall
+you see that upper wall instead of light. It is an option for the room that
+needs it, not a new default.
+
+## Not included
+
+- **Anything curved.** Curved walls, most likely free-standing ones first, and
+  rounded passages get their own plan.
+- **Passages at an angle**, or between walls that are not parallel.
+- **Windows.** The cut already works at any height, but what lies behind has to
+  be built, and the plan does not know about it.
+- **Different floor heights**, steps and ramps: the floor is one mirror plane at
+  `y = 0`.
+
+## What the prototype showed
+
+Two rooms of different size and height, wound in opposite directions, with a
+passage 1.2 m long, plus a partition with a door:
+
+- The joined boundary is a valid outline: every corner starts exactly one edge.
+  The four corners of the openings are recognized as outer edges.
+- `confine` works unchanged. Walking through is smooth, also at an angle, and in
+  a passage barely wider than twice the clearance. A narrower one stops the
+  visitor without shaking.
+- The partition with a door needed no extra code.
+- No gaps between faces, checked against a bright background color.
+- Noise and dirt line continue through the passage.
+- The derived `Lerp` for vertices works.
+
+The images were rendered headless with trivalibs' `PixelImage` target. Not
+tried: rooms rotated in the plan, beam grids, the mirror, triangulated floors,
+and how it looks in motion.
+
+## Steps
+
+| #   | Step                                                                                                                                                                 | Check                                                                                                                             |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Core: `at`, `gridAt`, `cutOut`, `Lerp` for vertices                                                                                                                  | unit tests: areas add up, shared corners, `uv` correct, several openings                                                          |
+| 2   | `Opening`, `Passage`, `Boundary.joined`, `quadsAround`, `openingDist`                                                                                                | unit tests: rotated rooms, walls that do not face each other throw, door in a partition, three rooms in a circle, walking through |
+| 3   | New template `templates/rooms/connected-rooms`: a room with beam grid, one with a flat ceiling, a tunnel with a piece in it, a partition with a thin door            | walk through; look at the opening's edges and through the beams near the neighbor                                                 |
+| 4   | Core: outline to triangles, for floors and flat ceilings; the template's second room becomes an L-shape                                                              | its floor does not flicker next to the passage                                                                                    |
+| 5   | Docs: `usage-guide.md` (a chapter on passages, _API overview_), `design-rationale.md` ("no triangulation"), `../glossary.md` (passage, jamb, lintel), `open-work.md` | snippets of the guide compile                                                                                                     |
+
+## Relation to other plans
+
+- **`geometry-core-plan.md`** comes first. Which parts of the core move to
+  trivalibs is decided after this plan has used them.
+- **`view-dependent-arris-plan.md`**: an opening adds outer edges in the middle
+  of a wall, which that plan does not cover yet. Their neighbor is the passage's
+  side wall.
+- **`room-surface-pass-plan.md`**, **`canvas-frames-plan.md`**: no conflict.

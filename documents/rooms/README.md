@@ -4,13 +4,16 @@ What exists for building walkable art rooms, and why it is shaped the way it is.
 **This folder is kept current** — unlike `../feature-plans/`, whose documents
 record one milestone each and are archived when done.
 
+**Work in progress.** The rooms library is early exploration: breaking changes
+to names, functions and looks are expected.
+
 | Page                                       | What it answers                                                           |
 | ------------------------------------------ | ------------------------------------------------------------------------- |
 | [design-rationale.md](design-rationale.md) | context, principles and tradeoffs — read when evolving the library itself |
 | [usage-guide.md](usage-guide.md)           | what options exist, how they work, how to use them — read when building   |
 | [pitfalls.md](pitfalls.md)                 | artifacts met so far, symptom → cause                                     |
 | [open-work.md](open-work.md)               | the single list of what is missing, stale or deferred                     |
-| [glossary.md](glossary.md)                 | architecture and construction words, in plain English                     |
+| [../glossary.md](../glossary.md)           | unfamiliar words in plain English, for the whole repo                     |
 
 ## Keeping it in sync
 

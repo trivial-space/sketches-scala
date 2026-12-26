@@ -4,7 +4,12 @@ How to build a virtual art space with what is in this repo: which options exist,
 how they work and how they are meant to be used. It describes only what exists
 in code today. What is missing or planned is in `open-work.md`; why things are
 shaped the way they are is in `design-rationale.md`; unfamiliar words are in
-`glossary.md`.
+`../glossary.md`.
+
+**Work in progress: expect breaking changes.** Shared names and functions can
+change at any time, and so can the look they produce. The templates and this
+guide are updated in the same change. Your own sketch is not: it may need
+adjusting the next time you build it. Its built `main.js` keeps working.
 
 Chapter 1 is a complete small room. Chapters 2 to 8 each take one part of it and
 show the options. Chapter 9 lists every shared name.

@@ -1,8 +1,9 @@
 # Glossary
 
-Architecture and construction words used in these documents and in the code, in
-plain English with a German translation. Alphabetical. Each entry gives the
-general meaning first, then what the word means in this project.
+Words that were unclear at some point, in the documents or the code of this repo
+and of `trivalibs`, in plain English with a German translation. Most come from
+architecture and construction. Alphabetical. Each entry gives the general
+meaning first, then what the word means here.
 
 ## arris
 
@@ -28,8 +29,8 @@ too, along their lower edges, where side and underside meet. In the edge fades,
 gets a much tighter fade, because often only one of its two faces is in view.
 
 **In code:** `Edge.arrisAtA`, `Fades.arris`, `ArrisSoften`. More in
-[design-rationale.md](design-rationale.md), _Edge fades: kinds of edge, not one
-radius_.
+[design-rationale.md](rooms/design-rationale.md), _Edge fades: kinds of edge,
+not one radius_.
 
 ## beam
 
@@ -45,7 +46,7 @@ three. A _perimeter beam_ runs along a wall, its outer face flush with the wall
 plane. The underside of a beam is its [soffit](#soffit).
 
 **In code:** `Beam`, `familyBeams`, `perimeterBeams`, `BeamAtlas`. More in
-[usage-guide.md](usage-guide.md).
+[usage-guide.md](rooms/usage-guide.md).
 
 ## coffer
 
@@ -71,7 +72,33 @@ side walls; the light plane simply reaches past the room's outline, so its edge
 stays out of sight. "Coffer light" is the light coming from up there.
 
 **In code:** `CofferDepth`, the height of that space. More in
-[usage-guide.md](usage-guide.md), _Beam grid with a light plane_.
+[usage-guide.md](rooms/usage-guide.md), _Beam grid with a light plane_.
+
+## hatch
+
+Also _hatching_. German: **Schraffur**, schraffieren.
+
+Filling a shape with evenly spaced parallel lines, as in a pencil drawing or a
+technical plan. Two layers in different directions are a _cross-hatch_ (German:
+Kreuzschraffur).
+
+```
+ ┌───────────────┐
+ │ │ │ │ │ │ │ │ │
+ │ │ │ │ ┌───────┘
+ │ │ │ │ │
+ └───────┘
+```
+
+In a building, a _hatch_ is something else: a small door in a floor, wall or
+roof (German: Luke).
+
+**Here:** always the drawing meaning. The lines are cut off at the outline of
+the shape. A family of parallel ceiling [beams](#beam) is a hatch of the floor
+plan, with a beam along each line.
+
+**In code:** `hatchLines`, planned in
+[geometry-core-plan.md](feature-plans/geometry-core-plan.md).
 
 ## soffit
 

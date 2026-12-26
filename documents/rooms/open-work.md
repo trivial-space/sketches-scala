@@ -7,6 +7,13 @@ done.
 
 ## Planned
 
+- **A shared geometry core** — `../feature-plans/geometry-core-plan.md`. Plain
+  geometry moves from the room code to `src/geometry/`, on top of trivalibs'
+  types. What belongs there and what stays is settled while reviewing the usage
+  guide. Comes before the passages and the arris plan.
+- **Passages between rooms** — `../feature-plans/room-passages-plan.md`.
+  Openings in walls, connected by a door frame or tunnel. Builds on the geometry
+  core.
 - **View-dependent arris fade in the shared code** —
   `../feature-plans/view-dependent-arris-plan.md`. Moves `columns`' mechanism
   into `src/utils/room/`, generalizes it to any face angle, and migrates the
@@ -51,8 +58,9 @@ done.
 
 | Gap                                   | Trigger / note                                                                                           |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| faces that point the wrong way        | floors, ceilings, three sides of a hung piece; hidden by the cull modes. Part of the geometry core plan  |
 | `boundsCeiling` flag on `Ring`        | a full-height column that must not clip the raster. `columns` works around it with an explicit clip rect |
-| `bottomY` on `wallsFrom`              | anything not standing on `y = 0` — tables, raised walls                                                  |
+| `bottomY` on `wallsFrom`              | anything not standing on `y = 0` — tables, raised walls; part of the geometry core plan                  |
 | beam ends get no edge fade            | not observed (perimeter beams cover every end); the shared atlas cannot recover each beam's far end      |
 | `BeamAtlas` supports one beam profile | a raster mixing profiles needs its own layout                                                            |
 | `Footprint` → `FloorPlan` rename      | deferred at extraction, never done; purely mechanical, touches every template                            |
@@ -85,17 +93,18 @@ done.
 
 ## Designed for, not built — build when a room asks
 
-| Feature                                    | State of the design                                                                                                              |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| wall / floor **artwork input**             | seam settled (second input to a sketch-written shade, own resolution); no template shows it — `columns` paints into walls        |
-| floor material + perturbed reflection      | screen-space offset inside the floor shade; no library change; `columns` has floor slabs                                         |
-| **ambience module stack**                  | dimmed walls + prebaked spots per piece, spot/shadow blend is a look choice (`design-rationale.md`); `Hanging.composite` has 2   |
-| prebaked **AO** module                     | same edge field applied to brightness, own radius; off by default                                                                |
-| **screen-space effects**                   | position, normal, distance and artwork mask per pixel, plus geometry conventions: `../feature-plans/room-surface-pass-plan.md`   |
-| **open room with a sky**                   | background pass from the sketch (inverse view-projection per fragment); mirroring it is optional; `open-space` has a flat color  |
-| beam shadows under a directional sun       | a real directional shadow, built deliberately — never a vertical projection                                                      |
-| U / T / O / H plans                        | `clipLine` split path covered only by tests; an O-shape is an `Outward` full-height inner ring                                   |
-| floor darkening under a floating partition | shadow-shaped term on `edgeSetDist(partitionEdges)` — only if one reads as floating                                              |
-| perimeter spacing ≠ field spacing          | openings near walls shrink by a beam width; untested whether it matters                                                          |
-| pedestals / tables seen from above         | arris plan, phase 2                                                                                                              |
-| array uniforms / storage buffers           | declined; revisit for a plan that changes at runtime, or a bake with variable-length input (e.g. shadows of scattered furniture) |
+| Feature                                    | State of the design                                                                                                                   |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| wall / floor **artwork input**             | seam settled (second input to a sketch-written shade, own resolution); no template shows it — `columns` paints into walls             |
+| floor material + perturbed reflection      | screen-space offset inside the floor shade; no library change; `columns` has floor slabs                                              |
+| **ambience module stack**                  | dimmed walls + prebaked spots per piece, spot/shadow blend is a look choice (`design-rationale.md`); `Hanging.composite` has 2        |
+| prebaked **AO** module                     | same edge field applied to brightness, own radius; off by default                                                                     |
+| **screen-space effects**                   | position, normal, distance and artwork mask per pixel, plus geometry conventions: `../feature-plans/room-surface-pass-plan.md`        |
+| **open room with a sky**                   | background pass from the sketch (inverse view-projection per fragment); mirroring it is optional; `open-space` has a flat color       |
+| beam shadows under a directional sun       | a real directional shadow, built deliberately — never a vertical projection                                                           |
+| U / T / O / H plans                        | `clipLine` split path covered only by tests; an O-shape is an `Outward` full-height inner ring                                        |
+| curved walls                               | free-standing ones most likely first, then room walls and rounded passages; needs its own plan. Edges, walls and quads are flat today |
+| floor darkening under a floating partition | shadow-shaped term on `edgeSetDist(partitionEdges)` — only if one reads as floating                                                   |
+| perimeter spacing ≠ field spacing          | openings near walls shrink by a beam width; untested whether it matters                                                               |
+| pedestals / tables seen from above         | arris plan, phase 2                                                                                                                   |
+| array uniforms / storage buffers           | declined; revisit for a plan that changes at runtime, or a bake with variable-length input (e.g. shadows of scattered furniture)      |

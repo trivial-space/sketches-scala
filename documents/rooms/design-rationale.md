@@ -5,6 +5,10 @@ page stands alone; the archived plan
 `../feature-plans/done/grid-ceiling-rooms-plan.md` is only the record of how
 they were reached.
 
+The library is work in progress, and breaking changes are expected. A correct
+geometric model comes before keeping an API or a look: a mistake in the model is
+fixed where it is, not worked around.
+
 ## A stage for many exhibitions
 
 The rooms are not one scene. They are a **stage** for many exhibitions, each

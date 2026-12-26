@@ -414,6 +414,11 @@ becomes the house style before anyone decided it should be.
   load-bearing decision changes, and keep `src/` scaladoc and template comments
   consistent with it — a disagreement is a bug. Every gap found goes into
   `open-work.md`. Add a sibling folder when another area needs a living guide.
+  The rooms library is work in progress: breaking changes are fine, and a
+  correct geometric model comes before keeping an API or a look.
+- `documents/glossary.md` — words that were unclear to the author, for this repo
+  and `trivalibs`, in plain English with a German translation. When a word turns
+  out to be unclear, add it there in the format of the existing entries.
 - `documents/old-sketches/` — reference material from the Rust predecessor.
 
 ## Using trivalibs

@@ -3,6 +3,11 @@
 **Status: plan, 2026-12-19; decisions settled 2026-12-21. Nothing built beyond
 the `columns` original.**
 
+**Build `geometry-core-plan.md`, step 3, first.** There an edge always runs left
+to right and a wall knows its edge, so the `WallSides` list below is no longer
+needed. Openings (`room-passages-plan.md`) also add outer edges in the middle of
+a wall, which this plan does not cover yet.
+
 ## Context
 
 Every room fades the normal-varied noise term at geometry edges, with one radius
