@@ -100,6 +100,67 @@ plan, with a beam along each line.
 **In code:** `hatchLines`, planned in
 [geometry-core-plan.md](feature-plans/geometry-core-plan.md).
 
+## notch
+
+German: **Einkerbung**, Kerbe; for a missing corner also _Aussparung_.
+
+A piece cut out of the edge or corner of something, like the V cut into a stick
+or the missing corner of an L-shape.
+
+```
+ L-shaped room         column in a wall
+
+ ┌───────────┐         ┌───────────────┐
+ │           │         │               │
+ │     ┌─────┘         │     room      │
+ │     │ notch         │     ┌───┐     │
+ └─────┘               └─────┘   └─────┘
+                             notch
+```
+
+**Here:** a place where the outline of a floor plan steps into the room, so the
+room loses that area. It is made with extra points in the outer ring, not with a
+second ring. The corners of a notch that protrude into the room are
+[arrises](#arris).
+
+**In code:** no name of its own. Examples: the ring in `l-room`, and
+`perimeterRing` in `rooms/columns`. More in
+[usage-guide.md](rooms/usage-guide.md), _Shapes_.
+
+## pilaster
+
+German: **Pilaster**, Wandpfeiler.
+
+A flat, rectangular column that is part of a wall and stands out from it only a
+little. It looks like a support but is often only decoration. A round column
+that is partly sunk into the wall is a _half column_ or _engaged column_
+(German: Halbsäule).
+
+**Here:** the half of a square column that stands out of the outer wall. In the
+plan it is a [notch](#notch) in the outer ring, so its front and its two sides
+are ordinary walls.
+
+**In code:** `perimeterRing` in `rooms/columns`.
+
+## plinth
+
+German: **Sockel**, Podest.
+
+A solid, usually box-shaped base that something stands on: a statue, a vase, a
+column. In a gallery it is the white box under a sculpture.
+
+A _pedestal_ (German: Postament, Sockel) is close, and for art the two words are
+often used for the same thing. In classical architecture they differ: the
+pedestal is the whole support under a column or statue, often with a molded base
+and top, and the plinth is only the plain square slab at the very bottom.
+
+**Here:** a low block that stands free in the room. In the plan it is an
+`Outward` ring, like a partition, only lower and more compact. No sketch has one
+yet. One that is lower than the eye would also need a top face, because the
+visitor looks down on it.
+
+**In code:** no name of its own; `Ring.rect` with a small `height`.
+
 ## soffit
 
 German: **Untersicht**, Unterseite.
