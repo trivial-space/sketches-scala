@@ -684,10 +684,11 @@ you see a gap.
 **Step 1: make the grid fit the walls.** The beam along each wall should touch
 it. Two ways:
 
-- _Walls parallel to the beams:_ adjust the room to the grid. `snapHalfExtent`
-  (`grid-canvases`) does it for a centered box, `snapWall` (`l-room`) for a
-  single wall. `inwardSign` is `1.0` if the room is on the side of larger
-  coordinates, `-1.0` otherwise. Change the wanted size, not the result.
+- _The room follows the grid._ Possible where every wall is parallel to a beam
+  direction. `snapHalfExtent` (`grid-canvases`) does it for a centered box,
+  `snapWall` (`l-room`) for a single wall. `inwardSign` is `1.0` if the room is
+  on the side of larger coordinates, `-1.0` otherwise. Change the wanted size,
+  not the result.
 
   ```scala
   def snapHalfExtent(wanted: Double): Double =
@@ -701,8 +702,8 @@ it. Two ways:
     k * GridSpacing - inwardSign * StripWidth / 2.0
   ```
 
-- _Any other plan:_ keep the plan and add one beam along every wall with
-  `perimeterBeams` (`hex-partitions`).
+- _The room keeps its size_ and gets one beam along every wall with
+  `perimeterBeams` (`hex-partitions`). This works for any plan.
 
 **Step 2: create the beams.** A `BeamFamily` is a set of parallel beams:
 direction, spacing, offset, width. Two families make a square grid:
@@ -754,8 +755,7 @@ val beamTex = TextureBaker.bake(
     val dist =
       (((offset - f.phase) / f.spacing + 0.5).fract - 0.5).abs * f.spacing
     1.0 - dist.smoothstep(f.width / 2.0, f.width / 2.0 + ArrisSoften)
-  val crossing =
-    (insideFamily(families(0)) + insideFamily(families(1)) - 1.0).clamp01
+  val crossing = (families.map(insideFamily).reduce(_ + _) - 1.0).clamp01
   val atWall = 1.0 - edgeSetDist(wp.xz, ceilBnd).smoothstep(0.0, StripWidth)
   val s = soffitness + (nearSoffit - soffitness) * crossing.max(atWall)
 
@@ -948,6 +948,8 @@ frame call `mirror.paint(vp)` before the scene (chapter 7).
   makes the material weaker. A detailed floor and a strong mirror compete.
 - **Shapes that are reflected** use `CullMode.None` and leave `vp` unbound. The
   scene panel and the mirror each supply their own.
+- **Nothing that is reflected may reach below the floor.** That part would
+  appear above the floor in the reflection and cover other things.
 - **Sample the result by screen position** (`fragCoord / res`), because it has a
   lower resolution than the screen.
 - `MirrorReflection` is an older variant that blurs in steps instead of
@@ -1167,7 +1169,7 @@ val bloom = Bloom(
 | ------------ | ------ | ------------ | ------------------------------------------------------------------ |
 | `intensity`  | 0.0035 | 0.004        | strength of the glow; the first thing to change                    |
 | `threshold`  | 1.0    | 1.0          | brightness from which something glows; keep all materials below it |
-| `blurRadius` | 3.0    | 0.6          | width of the glow                                                  |
+| `blurRadius` | 3.0    | 0.6          | width of the glow, in pixels: on 4K it looks half as wide as on HD |
 | `toneKnee`   | 0.9    | 0.94         | brightness from which colors are compressed; 1.0 switches it off   |
 | `toneWhite`  | 1.5    | 1.2          | how slowly bright values approach white                            |
 

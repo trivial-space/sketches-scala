@@ -3,7 +3,7 @@
 **This is a template.** It is meant to be opened cold, read, copied and tuned —
 not maintained as a finished scene.
 
-It is `grid-canvases` with a plan that **cannot snap to the lattice** and with
+It is `grid-canvases` with a plan that **does not snap to the lattice** and with
 **rings the room is outside of**. Read `../grid-canvases/PLAN.md` first: it
 carries the account of the room, the raster, the coffer light, the hang and
 everything load-bearing about them, and all of it applies here unchanged.
@@ -11,18 +11,20 @@ everything load-bearing about them, and all of it applies here unchanged.
 Two independent features land in one template because each is small. They share
 nothing but this file.
 
-## 1. A plan that cannot snap
+## 1. A plan that keeps its size
 
-Every axis-aligned room derives itself **from** the lattice: beam centerlines at
-`k · GridSpacing`, each wall plane flush with the outer face of the nearest
-beam, and the beam against each wall then _is_ the perimeter beam. No generator,
-no special-cased geometry, and light openings inset by one beam width at every
-wall rather than dying into a corner.
+`grid-canvases` and `l-room` derive the room **from** the lattice: beam
+centerlines at `k · GridSpacing`, each wall plane flush with the outer face of
+the nearest beam, and the beam against each wall then _is_ the perimeter beam.
+No generator, no special-cased geometry, and light openings inset by one beam
+width at every wall rather than dying into a corner.
 
-**A hexagon cannot do that.** Its six walls sit on three axes; each beam family
-is parallel to exactly one opposite pair, so no single lattice offset can put a
-beam face on all six planes at once. The plan is authored directly in meters and
-the perimeter is generated:
+**This room deliberately does not do that**, to show the other way: the plan is
+authored in meters and keeps its size, and the perimeter is generated. Nothing
+about this is specific to the hexagon. A rectangular room can do the same, and
+this hexagon could snap: each wall is parallel to one beam family, so a slightly
+different radius would put a beam against all six. A plan with a wall parallel
+to no family has only this way.
 
 ```scala
 perimeterBeams(ceilBnd, StripWidth, StripHeight, soffitY)

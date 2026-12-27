@@ -17,7 +17,7 @@ as thin as a door frame or as long as a tunnel.
   edges of the opening, and the piece in the opening is left out.
 - **The side walls of a passage are ordinary `Wall`s.** They take grime, noise
   and hung art like any other wall.
-- **Rooms stay separate.** Each keeps its own ring, height, ceiling and
+- **Rooms stay separate.** Each keeps its own plan, height, ceiling and
   materials. Only what crosses the doorway sees them together: walking, and the
   dirt line on the floor.
 
@@ -33,8 +33,8 @@ as thin as a door frame or as long as a tunnel.
 ## Usage
 
 ```scala
-val hall = Ring(…, Facing.Inward, 4.0)
-val cabinet = Ring(…, Facing.Inward, 3.4)
+val hall = Room(…, height = 4.0)
+val cabinet = Room(…, height = 3.4)
 
 val door = passageBetween(
   from = hallWall,
@@ -44,25 +44,22 @@ val door = passageBetween(
   height = 2.6,
 )
 
-// one walkable outline over everything
-val floorBnd = Boundary.joined(
-  Arr(hall.boundary, cabinet.boundary),
-  Arr(door),
-)
+// one walkable plan over everything
+val walkable = joined(Arr(hall.walkable, cabinet.walkable), Arr(door))
 
 val faces = hallWall.quadsAround(Arr(door.a)) // instead of Arr(hallWall.quad)
 door.sides                                    // two Walls
-door.ring                                     // outline, for its floor and ceiling
+door.outline                                  // outline, for its floor and ceiling
 ```
 
-| New                                                       | What it is                                                                 |
-| --------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `Opening(wall, fromLeft, width, height)`                  | a rectangle in a wall, standing on the floor, in meters                    |
-| `Passage(a, b)`                                           | two openings facing each other; `sides`, `ring`                            |
-| `passageBetween(from, to, centerFromLeft, width, height)` | the usual way to make one: runs straight out of `from` until it meets `to` |
-| `Boundary.joined(parts, passages)`                        | the edges of all parts, opened at the passages, plus the passages' sides   |
-| `wall.quadsAround(openings)`                              | the wall's faces without the openings                                      |
-| `openingDist(wp, opening)`                                | for shaders: meters to the edge of the opening, along the wall             |
+| New                                                       | What it is                                                                                       |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `Opening(wall, fromLeft, width, height)`                  | a rectangle in a wall, standing on the floor, in meters                                          |
+| `Passage(a, b)`                                           | two openings facing each other; `sides`, `outline`                                               |
+| `passageBetween(from, to, centerFromLeft, width, height)` | the usual way to make one: runs straight out of `from` until it meets `to`                       |
+| `joined(plans, passages)`                                 | one plan: the outlines of all parts, opened at the passages and connected by the passages' sides |
+| `wall.quadsAround(openings)`                              | the wall's faces without the openings                                                            |
+| `openingDist(wp, opening)`                                | for shaders: meters to the edge of the opening, along the wall                                   |
 
 - **Flat walls, right angles.** The two walls are flat and face each other, and
   the passage meets both at a right angle. So its outline is always a rectangle,
@@ -70,19 +67,19 @@ door.ring                                     // outline, for its floor and ceil
   and stand rotated in the plan.
 - **Several openings per wall** work the same way.
 - **A door in a partition** is the same thing: both openings belong to the two
-  long sides of one `Outward` ring.
+  long sides of one outline.
 - **Errors are thrown while building**, for example if the two walls do not face
   each other, or the passage misses the second wall or is higher than it. Wrong
   geometry would be hard to find.
 
-`Boundary.joined` relies on two things from the core plan: edges run from left
-to right, so opening an outline is simply connecting ends, and a wall knows its
-edge.
+`joined` relies on two things from the core plan: edges run from left to right,
+so opening an outline is simply connecting ends, and a wall knows its edge.
 
 ## New quad operations in the core
 
-They go to `src/geometry/`, know nothing about walls, and follow the rules of
-the core plan.
+They go to trivalibs' geometry, know nothing about walls, and follow the rules
+of the core plan. **To revisit:** a wall with a door is a list of regions there,
+`Arr[Region]`, which may replace `cutOut`.
 
 | Operation             | Does                                                                                         |
 | --------------------- | -------------------------------------------------------------------------------------------- |
@@ -105,21 +102,21 @@ geometry, not for per-frame code.
 
 | Part                      | Uses                                                                                |
 | ------------------------- | ----------------------------------------------------------------------------------- |
-| walking (`confine`)       | the joined boundary; no change in the function                                      |
-| floor dirt, noise fade    | the joined boundary: the line turns into the passage by itself                      |
-| wall bake                 | the room's own boundary, times a fade around the opening from `openingDist`         |
-| side walls of the passage | the joined boundary, with the passage height as top                                 |
-| passage ceiling           | the boundary of `door.ring`: it meets a side wall or an open edge on all four sides |
-| room ceiling, beams       | the room's own boundary. An opening ends below the ceiling, so nothing changes      |
+| walking (`keepInside`)    | the joined plan; no change in the function                                          |
+| floor dirt, noise fade    | the joined plan: the line turns into the passage by itself                          |
+| wall bake                 | the room's own plan, times a fade around the opening from `openingDist`             |
+| side walls of the passage | the joined plan, with the passage height as top                                     |
+| passage ceiling           | the edges of `door.outline`: it meets a side wall or an open edge on all four sides |
+| room ceiling, beams       | the room's own plan. An opening ends below the ceiling, so nothing changes          |
 | hung art and shadows      | unchanged, the wall's texture still covers the whole wall                           |
 
 - **Bake the whole wall, draw the cut one.** Both use the same `uv`. If the cut
   faces are baked too, the empty area of the texture bleeds into the edge of the
   opening as a thin line.
-- **The edges of an opening are outer edges** (`Fades.arris`). The joined
-  boundary classifies the vertical ones correctly without extra code. The room
-  wall must not use those corners, though: they would also fade the wall above
-  the opening. That is why it uses `openingDist`.
+- **The edges of an opening are outer edges** (`Fades.arris`). The joined plan
+  classifies the vertical ones correctly without extra code. The room wall must
+  not use those corners, though: they would also fade the wall above the
+  opening. That is why it uses `openingDist`.
 - **Minimum width.** The visitor keeps `WallClearance` to both sides, so a
   narrower passage than twice that cannot be entered. The same rule as for
   partitions.
@@ -166,8 +163,8 @@ needs it, not a new default.
 Two rooms of different size and height, wound in opposite directions, with a
 passage 1.2 m long, plus a partition with a door:
 
-- The joined boundary is a valid outline: every corner starts exactly one edge.
-  The four corners of the openings are recognized as outer edges.
+- The joined plan has a valid outline: every corner starts exactly one edge. The
+  four corners of the openings are recognized as outer edges.
 - `confine` works unchanged. Walking through is smooth, also at an angle, and in
   a passage barely wider than twice the clearance. A narrower one stops the
   visitor without shaking.
@@ -185,15 +182,14 @@ and how it looks in motion.
 | #   | Step                                                                                                                                                                                                          | Check                                                                                                                             |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Core: `at`, `gridAt`, `cutOut`, `Lerp` for vertices                                                                                                                                                           | unit tests: areas add up, shared corners, `uv` correct, several openings                                                          |
-| 2   | `Opening`, `Passage`, `Boundary.joined`, `quadsAround`, `openingDist`                                                                                                                                         | unit tests: rotated rooms, walls that do not face each other throw, door in a partition, three rooms in a circle, walking through |
+| 2   | `Opening`, `Passage`, `joined`, `quadsAround`, `openingDist`                                                                                                                                                  | unit tests: rotated rooms, walls that do not face each other throw, door in a partition, three rooms in a circle, walking through |
 | 3   | New template `templates/rooms/connected-rooms`: a room with beam grid, one with a flat ceiling, a tunnel with a piece in it, a partition with a thin door                                                     | walk through; look at the opening's edges and through the beams near the neighbor                                                 |
 | 4   | Core: outline to triangles, for floors and flat ceilings; the template's second room becomes an L-shape                                                                                                       | its floor does not flicker next to the passage                                                                                    |
 | 5   | Docs: `geometry.md` (the new quad operations), `usage-guide.md` (a chapter on passages, _API overview_), `design-rationale.md` ("no triangulation"), `../glossary.md` (passage, jamb, lintel), `open-work.md` | snippets of the guide compile                                                                                                     |
 
 ## Relation to other plans
 
-- **`geometry-core-plan.md`** comes first. Which parts of the core move to
-  trivalibs is decided after this plan has used them.
+- **`geometry-core-plan.md`** comes first.
 - **`view-dependent-arris-plan.md`**: an opening adds outer edges in the middle
   of a wall, which that plan does not cover yet. Their neighbor is the passage's
   side wall.

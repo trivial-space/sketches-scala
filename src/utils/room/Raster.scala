@@ -14,8 +14,9 @@ import trivalibs.utils.numbers.NumExt.given
 // A FLAT LIST OF BEAM SEGMENTS, not a pair of axis-aligned grids. That is the
 // structural choice everything else rests on: a hexagonal room wants a
 // TRIANGULAR raster — three families each parallel to one opposite wall pair —
-// and a non-snappable plan additionally wants an explicit perimeter beam along
-// each wall. Both are just another producer pushing into the same `Arr[Beam]`.
+// and a plan not snapped to it additionally wants an explicit perimeter beam
+// along each wall. Both are just another producer pushing into the same
+// `Arr[Beam]`.
 //
 // Which is also why `Arr[Beam]` is the seam. A room with a raster no generator
 // here describes builds its own array inline and keeps every downstream step —
@@ -101,12 +102,11 @@ def familyBeams(
 /** One beam along every boundary edge, inset so its OUTER FACE is flush with
   * the wall plane.
   *
-  * The fallback where snapping does not apply. An axis-aligned plan gets its
-  * perimeter beams for free by deriving the room from the lattice — each wall
-  * plane flush with the outer face of the nearest field beam — and needs none
-  * of this. A hexagon cannot do that, because its walls are not parallel to any
-  * two of the three beam families at once, so the perimeter has to be
-  * generated.
+  * For a plan that keeps its size instead of snapping to the lattice. A
+  * snapped plan gets its perimeter beams for free — each wall plane is flush
+  * with the outer face of the nearest field beam — and needs none of this.
+  * Snapping needs every wall parallel to one of the families; this works for
+  * any plan.
   *
   * **The inset is what makes the shading work unchanged.** With the beam's
   * centerline on the boundary, half its soffit would hang outside the plan and

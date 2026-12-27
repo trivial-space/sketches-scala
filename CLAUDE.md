@@ -388,7 +388,8 @@ sketches**, so they follow the same **bundle-size discipline as the trivalibs
 library** (see `trivalibs/CLAUDE.md`): prefer `Arr`/`Dict`/`Maybe`/`Opt` and
 native JS over the Scala stdlib, `while` over `for`-comprehensions, and avoid
 `enum`/`Option`/collection traits in any runtime path. Keep them lightweight and
-performant.
+performant. The same design default applies too: plain data types, with type
+class instances and extensions (`trivalibs/CLAUDE.md`, "Conventions").
 
 ### Don't extract unasked
 

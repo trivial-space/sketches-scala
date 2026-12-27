@@ -87,8 +87,8 @@ their winding.
 | `eye`   | panel    | camera position; the name the arris fade and `open-space` already use     |
 | `model` | shape    | only for movable things; **the same binding object** as the scene shape's |
 
-Sharing the `model` binding is what keeps animated pieces correct:
-`Painting.moveBy` writes it once and both passes follow.
+Sharing the `model` binding is what keeps animated pieces correct: it is set
+once and both passes follow.
 
 ### What each part of a room writes
 
@@ -96,7 +96,7 @@ Sharing the `model` binding is what keeps animated pieces correct:
 | ----------------------------- | ------------------ | ------------------------------------------------ | -------------------------------------------------------- |
 | wall, floor, beams, partition | derived            | 0                                                | none                                                     |
 | light plane                   | zero               | 0                                                | none                                                     |
-| hung canvas                   | derived            | alpha of its image at `uv`                       | `Painting` exposes its `form` and `image`                |
+| hung canvas                   | derived            | alpha of its image at `uv`                       | none: the sketch has its form and image                  |
 | canvas sides                  | derived            | fades from artwork to room with `behindFront`    | the planned canvas geometry, see below                   |
 | frame                         | derived            | 0: it is part of the room                        | own form and shape, sharing the canvas's `model` binding |
 | artwork on a wall or floor    | derived            | alpha of the artwork texture, 0 outside its rect | the sketch writes this shade, see below                  |
@@ -132,11 +132,9 @@ than a pixel.
 ### Needed in trivalibs
 
 1. **Derivatives (`dpdx`, `dpdy`) in the shader DSL.** Missing today.
-2. **One shade for forms with different attributes.** A shade's vertex layout
-   comes from its attribute type, so a shade that reads only `position` cannot
-   simply draw a form that also holds `uv`: the stride would be wrong. Either
-   the shared shade is built once per vertex type (`inline`, generic), or the
-   layout takes its stride from the form. Step 1 decides.
+2. **One shade for forms with different attributes**, see
+   `form-attributes-plan.md`. Today a shade that reads only `position` cannot
+   draw a form that also holds `uv`.
 
 ## Where it sits in the frame
 
@@ -154,9 +152,9 @@ glow of its old brightness. Bloom takes the effect's result as its `scene`.
   effects hide this, a hard one-pixel outline would not.
 - **Reflections are floor.** A canvas mirrored in the floor has the floor's
   position and `artwork = 0`.
-- **Double darkening.** `Hanging` already bakes a shadow around each piece, and
-  `hex-partitions` darkens beam junctions. With an occlusion effect on top, a
-  room has to weaken one of the two.
+- **Double darkening.** `gallery.art` already bakes a shadow around each piece,
+  and `hex-partitions` darkens beam junctions. With an occlusion effect on top,
+  a room has to weaken one of the two.
 - **Canvas gaps and sides are already dark** from their side shading. The effect
   has to be weak there, or it darkens them again.
 - **Only what is on screen.** Something just outside the frame occludes nothing,
@@ -168,7 +166,7 @@ glow of its old brightness. Bloom takes the effect's result as its `scene`.
 
 | #   | Step                                                                                        | Check                                                                                              |
 | --- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 1   | trivalibs: derivatives, and the vertex layout question                                      | tests; one shade draws two forms with different attributes                                         |
+| 1   | `form-attributes-plan.md`, and derivatives in trivalibs                                     | tests; one shade draws two forms with different attributes                                         |
 | 2   | `SurfacePass` and a test sketch: walls, beams, light plane, one still and one moving canvas | debug view per channel: flat normals, zero on the light plane, mask follows the canvas; frame time |
 | 3   | A simple background darkening in the test sketch                                            | canvas edges darken the wall, not the canvas; no false edges on a floor seen at a low angle        |
 | 4   | Wall artwork with alpha, as in `columns`                                                    | mask matches the paint, soft edges included                                                        |

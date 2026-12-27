@@ -71,7 +71,9 @@ artwork texture is a third input. Two floor-specific facts:
   of the material. A strong floor artwork and a mirror-forward room are
   alternatives more than a combination.
 - **A normal-perturbed reflection costs no library change**: offset the
-  screen-space reflection sample inside the floor shade. Keep offsets small.
+  reflection sample inside the floor shade, by an amount that grows with the
+  distance in the mirror's alpha. A fixed offset tears the reflection where a
+  wall meets the floor.
 
 ### Ambience as a stack of modules
 

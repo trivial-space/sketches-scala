@@ -85,8 +85,9 @@ object Bloom:
     *   p.show(bloom.resultPanel)
     * }}}
     *
-    * No resize handling is needed — the panels auto-scale to the canvas and the
-    * blur is resolution-free.
+    * No resize handling is needed — the panels auto-scale to the canvas. The
+    * width of the glow is measured in pixels, so on a canvas with more pixels it
+    * covers a smaller share of the image.
     *
     * @param p
     *   The painter that owns the GPU device and frame loop.

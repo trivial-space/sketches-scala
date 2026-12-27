@@ -24,17 +24,17 @@ import scala.scalajs.js.annotation.JSExportTopLevel
 // OUTCOME and should be lean and sparsely commented, with the explanatory
 // weight left behind here.
 //
-// THIS IS `grid-canvases` WITH A PLAN THAT CANNOT SNAP AND THINGS STANDING IN
+// THIS IS `grid-canvases` WITH A PLAN THAT DOES NOT SNAP AND THINGS STANDING IN
 // IT. Read that one first — it carries the full account of the room, the
 // raster, the coffer and the hang. Two independent features land here, and they
 // happen to share a template because each is small:
 //
-//   1. **A plan that cannot snap to the lattice.** A hexagon's walls are not
-//      parallel to any two beam families at once, so the trick every
-//      axis-aligned room uses — derive the room FROM the grid and get a
-//      perimeter beam against each wall for free — is unavailable. The plan is
-//      authored directly in meters, and `perimeterBeams` generates explicitly
-//      what snapping would have given. That is the whole cost of an odd plan.
+//   1. **A plan that keeps its size.** The other rooms derive the room FROM the
+//      grid and get a perimeter beam against each wall for free. This one
+//      deliberately does not: the plan is authored in meters, and
+//      `perimeterBeams` generates explicitly what snapping would have given.
+//      That works for any plan, a rectangular one included, and is the only
+//      way for a wall that is parallel to no beam family.
 //
 //   2. **Rings the room is OUTSIDE of.** A free-standing partition is an
 //      `Outward` ring that stops below the ceiling. It is not a new concept and
@@ -50,8 +50,8 @@ import scala.scalajs.js.annotation.JSExportTopLevel
 // the family that darkens an edge for a reason that is about light.
 //
 // WHERE TO TOUCH
-//   room shape ....... `hexagon` in `main`. Authored in METERS — there is no
-//                      snapping here and there cannot be.
+//   room shape ....... `hexagon` in `main`. Authored in METERS — nothing
+//                      snaps it to the grid.
 //   room size ........ `HexRadius`. Watch the atlas ceiling noted on
 //                      `BeamCrossTexScale`: beam count grows as the square.
 //   partitions ....... `Partitions` in TUNABLES. Add, move, remove; nothing
@@ -116,18 +116,17 @@ import scala.scalajs.js.annotation.JSExportTopLevel
 
 // ---- The ceiling beam lattice, and the room derived from it ----------------
 //
-// THIS PLAN CANNOT SNAP, and that is the premise of the template.
+// THIS PLAN DOES NOT SNAP, by choice: the template shows the other way.
 //
-// An axis-aligned room derives itself FROM the lattice: beam centerlines sit at
+// A snapped room derives itself FROM the lattice: beam centerlines sit at
 // k·GridSpacing, each wall plane lands flush with the outer face of the nearest
 // beam, and the beam against each wall then IS the perimeter beam — no extra
 // generator, no special-cased geometry, and light openings inset by one beam
 // width at every wall rather than dying into a corner.
 //
-// A hexagon's six walls are not parallel to any two of the three beam families
-// at once, so no single lattice offset can put a beam face on every wall plane.
-// The plan is therefore authored in METERS and `perimeterBeams` generates
-// explicitly what snapping would have given. Everything downstream — the inset
+// Here the plan is authored in METERS, keeps its size, and `perimeterBeams`
+// generates explicitly what snapping would have given. (This hexagon could snap
+// too: each wall is parallel to one beam family.) Everything downstream — the inset
 // openings, the culled outward faces, the `atWall` term — is unchanged, because
 // the generator insets each beam by half a strip so its soffit spans the same
 // `0 … StripWidth` from the wall that a snapped one does.
@@ -780,9 +779,7 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
     // correspondence is the whole reason a hexagon wants a triangular raster
     // rather than the square one every axis-aligned room uses.
     //
-    // Authored in meters. There is no snapping here and there cannot be: no
-    // single lattice offset can put a beam face on all six wall planes, since
-    // each family is parallel to only one pair of them.
+    // Authored in meters, and not snapped to the grid.
     val hexPoints = Arr[Vec2]()
     for i <- 0 until 6 do
       val a = i.toDouble / 6.0 * Tau
@@ -849,9 +846,9 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
     // new code: same generator, same clip, same atlas, same bake.
     //
     // `phase = 0` puts one centerline of each family through the origin, so the
-    // pattern is symmetric about the room's center. It cannot also put a beam
-    // face on a wall plane — no offset can, for all six at once — which is what
-    // the perimeter generator below is for.
+    // pattern is symmetric about the room's center. The room keeps its size, so
+    // no beam of the grid lands against a wall — which is what the perimeter
+    // generator below is for.
     val families = Arr[BeamFamily]()
     for i <- 0 until 3 do
       val a = i.toDouble / 3.0 * Tau / 2.0 // 0°, 60°, 120°
@@ -891,10 +888,8 @@ def roomsHexPartitions(canvas: HTMLCanvasElement): Unit =
         j += 1
 
     // THE PERIMETER, GENERATED — one beam along every wall, inset so its outer
-    // face is flush with the wall plane. This is the generator the roadmap
-    // defers precisely until a plan that cannot snap needs it, and it is
-    // ANOTHER PRODUCER INTO THE SAME `Arr[Beam]`, not a second kind of thing:
-    // everything downstream — the face layout, the culled outward side, the
+    // face is flush with the wall plane. This is ANOTHER PRODUCER INTO THE SAME
+    // `Arr[Beam]`, not a second kind of thing: everything downstream — the face layout, the culled outward side, the
     // atlas row, the bake — treats these exactly like field beams.
     //
     // Its own stagger step, for the same reason the families have theirs: a

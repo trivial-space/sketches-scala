@@ -12,7 +12,7 @@ import trivalibs.utils.js.*
 import trivalibs.utils.numbers.NumExt.given
 
 /** Blurred planar mirror reflection with a **per-pixel Gaussian** blur radius
-  * (e.g. a glossy floor). Approach B — see `design-plan.md`.
+  * (e.g. a glossy floor).
   *
   * Same idea as [[MirrorReflection]]: `shapes` are rendered a second time from
   * a camera reflected across a mirror `plane`, and a bake pass reconstructs
@@ -24,9 +24,8 @@ import trivalibs.utils.numbers.NumExt.given
   * each pass reads the per-pixel distance from alpha and scales its own step
   * size by it. The blur radius is therefore a *continuous* function of distance
   * — there is no pyramid, no LOD, and no mip content to interpolate between,
-  * which is what makes this immune to the artifact class that parked Approach A
-  * (the defect there was created by the tent downsample chain itself; see
-  * `design-plan.md` § Milestone A1).
+  * which is what makes this immune to the artifacts that the downsample chain
+  * causes there.
   *
   * Alpha rides through the same kernel as color, so the distance mask softens
   * in lockstep with the reflection and a blurred silhouette is never
@@ -100,7 +99,7 @@ trait GaussianMirrorReflection:
     * than a pixel count, it keeps the same perceived blur relative to the
     * objects in the scene on any display; and being σ, the same value gives the
     * same spread in [[sketchlib.utils.mirror.MirrorReflection]]. The useful
-    * band is roughly `1`–`5`. The vertical spread is this times
+    * band is roughly `1`–`10`. The vertical spread is this times
     * [[setBlurRatioVertical]]. Changing it re-derives the pass count, so a
     * larger value genuinely reaches further rather than clipping.
     */
@@ -341,9 +340,8 @@ object GaussianMirrorReflection:
     mirrorPanel.setRuntimeBinding(vpName, uVp)
 
     // ----- bake distance into alpha ---------------------------------------
-    // Identical in spirit to Approach A's bake (and proven correct there by the
-    // A1 bisection): reconstruct world position from the reflected depth buffer
-    // and write the normalized signed plane distance into alpha next to color.
+    // The same idea as in `MirrorReflection`: reconstruct world position from the
+    // reflected depth buffer and write the normalized signed plane distance into alpha next to color.
     type BakeU = (invVp: Mat4)
     type BakeP = (col: FragmentPanel, depth: FragmentDepthPanel)
     val bakeShade = p.layerShade[BakeU, BakeP]: program =>
@@ -368,7 +366,7 @@ object GaussianMirrorReflection:
         )
 
     // ----- separable Gaussian pass ----------------------------------------
-    // The core of Approach B. Each pass reads the *current* per-pixel distance
+    // The core of this util. Each pass reads the *current* per-pixel distance
     // from alpha and scales its own step by it, so the blur radius varies
     // continuously across the image instead of snapping to a pyramid level.
     // `Blur.gaussian9` has no diameter parameter — the step magnitude rides in
