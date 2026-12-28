@@ -9,7 +9,8 @@ done.
 
 - **A geometry library in trivalibs** —
   `../feature-plans/geometry-core-plan.md`. Plain geometry moves from the room
-  code to trivalibs, as one polygon family for 2D and 3D. Comes first.
+  code to trivalibs, as one polygon family. Only what the gallery library uses;
+  its section _Later_ lists the rest. Comes first.
 - **One form for many shades** — `../feature-plans/form-attributes-plan.md`. A
   shade takes the vertex attributes it needs by name, and the compiler checks
   that the form has them. A change to the painter, before the shading part of
@@ -83,9 +84,9 @@ done.
 
 | Gap                                   | Trigger / note                                                                                           |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| faces that point the wrong way        | floors, ceilings, three sides of a hung piece; hidden by the cull modes. Part of the geometry core plan  |
+| faces that point the wrong way        | floors, ceilings, three sides of a hung piece; hidden by the cull modes. Part of the gallery plan        |
 | `boundsCeiling` flag on `Ring`        | a full-height column that must not clip the raster. `columns` works around it with an explicit clip rect |
-| `bottomY` on `wallsFrom`              | anything not standing on `y = 0` — tables, raised walls; part of the geometry core plan                  |
+| `bottomY` on `wallsFrom`              | anything not standing on `y = 0` — tables, raised walls; part of the gallery plan                        |
 | beam ends get no edge fade            | not observed (perimeter beams cover every end); the shared atlas cannot recover each beam's far end      |
 | `BeamAtlas` supports one beam profile | a raster mixing profiles needs one atlas per profile, with the planned `SurfaceAtlas` too                |
 | `Footprint` → `FloorPlan` rename      | deferred at extraction, never done; purely mechanical, touches every template                            |

@@ -53,11 +53,11 @@ val hexagon = Polygon.regular(center = Vec2(0.0, 0.0), radius = 5.5, corners = 6
 
 val room = Room(plan = hexagon, height = 5.18)
   .withBlock(
-    Quad.bar(from = Vec2(-3.7, -1.6), to = Vec2(-0.1, -1.6), thickness = 0.25),
+    Quad.rectAlong(from = Vec2(-3.7, -1.6), to = Vec2(-0.1, -1.6), thickness = 0.25),
     height = 2.5,
   )
   .withBlock(
-    Quad.bar(from = Vec2(0.1, 1.6), to = Vec2(3.7, 1.6), thickness = 0.25),
+    Quad.rectAlong(from = Vec2(0.1, 1.6), to = Vec2(3.7, 1.6), thickness = 0.25),
     height = 2.5,
   )
 
@@ -148,7 +148,10 @@ wallsOf(Arr(partition.outline.outside), bottomY = 0.0, topY = 2.5)
 ```
 
 - `room.walls` and `block.walls` use this. The edges of a region face it, so
-  every wall looks at the visitor and runs from left to right.
+  every wall looks at the visitor.
+- **A wall runs from left to right**, seen by the visitor: `edge.a` is left.
+  That is decided here and not in the geometry, because it follows from how a
+  plan lies in the room, with x to the right and its y along +Z.
 - **The index of a wall follows the points as written**, never their direction.
   `room.walls` lists the regions one after the other, `room.wallsByRegion` keeps
   them apart. In an O-shaped room, facing walls have the same index:
@@ -204,7 +207,7 @@ physics it does. In the new packages every face looks to its visible side.
 ### Without a room
 
 ```scala
-val partition = Block(Quad.bar(from = …, to = …, thickness = 0.2), height = 3.0)
+val partition = Block(Quad.rectAlong(from = …, to = …, thickness = 0.2), height = 3.0)
 partition.walls
 partition.keepOutside(cam.pos, margin = WallClearance)
 
@@ -731,7 +734,7 @@ size of the frame. Nothing here needs to know about it. See
 functions move here, the painting stays in the sketch:
 
 - `rectUv(pos, min, max)`: from meters on the wall to the `uv` of a rectangle on
-  it, given by two corners like `bounds` and `Quad.rectFromCorners`.
+  it, given by two corners like `bounds`.
 - `insideUnit(uv)`: 1 inside, 0 outside. Without it the border of the texture
   smears over the wall.
 
@@ -784,6 +787,13 @@ working, and tests can compare old and new code directly.
 | `transpose` in the shader DSL, `panel.width`, `panel.height` | hung pieces and their shadows                                           |
 | `repeating(wantedScale, tileSize)`                           | materials that repeat without a seam                                    |
 | `screenUv(clip)`                                             | the mirror                                                              |
+
+**Wall numbers change where a builder replaces written points** (step 5).
+`Quad.rectFromCenter` starts at the wall with the smallest x, `grid-canvases`
+today at the one with the smallest z. So its wall 0 is today's wall 3, and
+`curate(wall, i)` has to follow. Written outlines (`l-room`) and
+`Polygon.regular` (`hex-partitions`) keep their numbers. The two partitions of
+`hex-partitions` are checked as well.
 
 ### `l-room` gets a core
 
