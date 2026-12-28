@@ -28,8 +28,9 @@ needs is described and built there. Everything else that came up is listed
 roughly in _Later_. What is built now follows the rules here completely, so the
 later parts can be added without changing it.
 
-One exception, decided in the review: `region.invert`. It completes the type and
-costs almost nothing.
+Exceptions, decided in the review, because they complete the types and cost
+almost nothing: `region.invert`, `region.map`, and turning a face with `flip`,
+`flipVertical` and `startAt`.
 
 ### Goals beyond this plan
 
@@ -64,17 +65,18 @@ step, the guide stays, so every later addition starts from there. Only what
 helps to decide about something new is a guideline. How the existing types work
 is not: that is in the first part and in the doc comments.
 
-| Guideline                                                                                                                                                                                                                                  | From                                  |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
-| the goals, and what the library is not: no painter, no room words                                                                                                                                                                          | _Goal_, _Where it lives_              |
-| few primitives, everything else is composed of them                                                                                                                                                                                        | _What is built now_                   |
-| an operation belongs to the type that knows enough to answer it, without a shortcut on another one. What depends on a side is on a region, not on a polygon                                                                                | _What is built now_, _Regions_        |
-| an operation asks a vertex only for what it needs: nothing, a 2D or a 3D position. All other fields are kept                                                                                                                               | _The vertex decides what is possible_ |
-| an operation returns the most specific type that is still true; a shared name means the same in 2D and 3D                                                                                                                                  | _Rules for names and results_         |
-| a builder names its anchor, has no defaults for position and size, and states which vertex is where                                                                                                                                        | _Goal_, _Building_                    |
-| everything with a face in 3D follows one rule for its front; in 2D the order of the points never decides a side                                                                                                                            | _The order of the points_             |
-| geometry collects vectors instead of using them up, so every new function decides on which side of the line it is: `@noinline` around everything that builds geometry, `@inline` for small arithmetic, numbers instead of vectors in loops | _Helping the linker_                  |
-| a model stays plain data that can be drawn, traced and used for physics; one name, one body per side                                                                                                                                       | _Keeping the other uses possible_     |
+| Guideline                                                                                                                                                                                                                                   | From                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| the goals, and what the library is not: no painter, no room words                                                                                                                                                                           | _Goal_, _Where it lives_              |
+| both ways of thinking are supported: the intuitive one, with operations named after what one would do with a real shape (`flipVertical`), and the precise one, by index (`startAt(2)`). The intuitive ones are composed of the precise ones | _Turning a face_                      |
+| few primitives, everything else is composed of them                                                                                                                                                                                         | _What is built now_                   |
+| an operation belongs to the type that knows enough to answer it, without a shortcut on another one. What depends on a side is on a region, not on a polygon                                                                                 | _What is built now_, _Regions_        |
+| an operation asks a vertex only for what it needs: nothing, a 2D or a 3D position. All other fields are kept                                                                                                                                | _The vertex decides what is possible_ |
+| an operation returns the most specific type that is still true; a shared name means the same in 2D and 3D                                                                                                                                   | _Rules for names and results_         |
+| a builder names its anchor, has no defaults for position and size, and states which vertex is where                                                                                                                                         | _Goal_, _Building_                    |
+| everything with a face in 3D follows one rule for its front; in 2D the order of the points never decides a side                                                                                                                             | _The order of the points_             |
+| geometry collects vectors instead of using them up, so every new function decides on which side of the line it is: `@noinline` around everything that builds geometry, `@inline` for small arithmetic, numbers instead of vectors in loops  | _Helping the linker_                  |
+| a model stays plain data that can be drawn, traced and used for physics; one name, one body per side                                                                                                                                        | _Keeping the other uses possible_     |
 
 They move over as rules with their reasons, without measurements or references
 to plans. The rest of this plan goes elsewhere:
@@ -104,6 +106,24 @@ library, and update it in the same change.
 `T` is the vertex, as in `Quad` today: a vector, or a named tuple with more
 fields.
 
+The example of each type below shows all operations this plan builds for it.
+
+### `Segment`: a line between two points
+
+```scala
+val segment = Segment(a, b)
+
+segment.a         // the vertices, of any type
+segment.b
+segment.length    // the rest needs a 2D position
+segment.direction // from a to b, with length 1
+segment.normal    // points to the left of the way from a to b, with length 1
+segment.at(0.5)   // the point in the middle; 0 is a, 1 is b
+
+v.perp            // new on Vec2: turned 90° to the left, (-y, x)
+v.cross(w)        // positive if w points to the left of v
+```
+
 ### A polygon and its array
 
 ```scala
@@ -113,9 +133,22 @@ opaque type Quad[T] <: Polygon[T] = Arr[T]
 val outline = Polygon(points) // an existing Arr[Vec2]
 outline(2)                    // the vertex at index 2
 outline.map(f)                // a Polygon again; a Quad stays a Quad
+outline.startAt(1)            // the same outline, vertex 1 is the new vertex 0
 outline.vertices              // the Arr, with everything an array can do
 outline.vertices.length
+
+// with a 2D position
+outline.inside                // the region inside
+outline.outside               // the region around it
+outline.bounds                // (min, max), the rectangle around it
+
+// with a 3D position
+face.flip                     // turned around, the back is the front now
+quad.flipVertical             // turned around, top and bottom swap
 ```
+
+What `Triangle` and `Quad` can do today stays: `quad.tl`, `normal`,
+`splitByPlane`, `toBufferedGeometry`, ….
 
 - **Today `Quad` and `Triangle` are visible as arrays.** Then the array's own
   `map` and `length` win over the ones of a polygon, and `quad.push` compiles.
@@ -135,14 +168,14 @@ outline.vertices.length
 
 **Primitives**
 
-| On            | Operations                                                                |
-| ------------- | ------------------------------------------------------------------------- |
-| `Segment`, 2D | `length`, `direction`, `normal`, `at(t)`                                  |
-| `Polygon`     | `polygon(i)`, `vertices`, `map`; in 2D also `inside`, `outside`, `bounds` |
-| `Region`      | `invert`, `edges`, `isOuterCorner(i)`, `contains`, `closest`, `clipLine`  |
-| `Arr[Region]` | `contains`, `closest`, `clipLine`, `bounds`                               |
-| `Frame`       | `at`, `coordsOf`, `normal`                                                |
-| `Vec2`        | `perp`, `cross`                                                           |
+| On            | Operations                                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Segment`, 2D | `length`, `direction`, `normal`, `at(t)`                                                                   |
+| `Polygon`     | `polygon(i)`, `vertices`, `map`, `startAt(i)`; in 2D also `inside`, `outside`, `bounds`; in 3D also `flip` |
+| `Region`      | `invert`, `map`, `edges`, `isOuterCorner(i)`, `contains`, `closest`, `clipLine`                            |
+| `Arr[Region]` | `contains`, `closest`, `clipLine`, `bounds`                                                                |
+| `Frame`       | `at`, `coordsOf`, `normal`                                                                                 |
+| `Vec2`        | `perp`, `cross`                                                                                            |
 
 **Composed from them**
 
@@ -150,6 +183,7 @@ outline.vertices.length
 | ----------------------------------- | -------------------------------------- | ----------------------- |
 | `keepInside(p, margin)`             | `contains`, `closest`                  | `Region`, `Arr[Region]` |
 | `hatchLines(dir, spacing, through)` | `clipLine` for a set of parallel lines | `Region`, `Arr[Region]` |
+| `flipVertical`                      | `flip`, `startAt(2)`                   | `Quad`, 3D              |
 
 **No short forms on a polygon.** It is only an outline and has no side. `inside`
 and `outside` make a region of it, and everything that depends on the side is
@@ -177,8 +211,8 @@ kept in a `val`.
 
 ### The vertex decides what is possible
 
-`polygon(i)`, `vertices` and `map` work with any vertex. Everything else needs a
-position:
+`polygon(i)`, `vertices`, `map` and `startAt` work with any vertex. Everything
+else needs a position:
 
 ```scala
 trait Pos2d[T]:
@@ -256,6 +290,11 @@ A frame has unit axes at a right angle, so lengths stay in meters. It is plain
 data, three vectors. The library offers no ready-made ones: which axes a floor
 has is decided in the gallery.
 
+`at` takes only a `Vec2`. Fields are added in the same step:
+`outline.map(p => (position = frame.at(p), uv = …))`. Taking any `Pos2d` and
+returning a `Vec3` would silently drop the other fields; how it could keep them
+is in _Later_.
+
 ### The order of the points
 
 **In 2D it means nothing.** A polygon is a closed path. It has no clockwise or
@@ -282,36 +321,77 @@ there one of them has to be the front. One rule for all of trivalibs:
   looks along `frame.normal` if its points run counterclockwise in the frame.
   The builders above do. For any other outline that is left to a region, see
   `region.faces(frame)` in `room-passages-plan.md`.
-- **Mirroring in 3D turns the front around**, because the order stays.
+- **Mirroring in 3D turns the front around**, because the order stays. `flip`
+  turns it back.
+
+**Turning a face.** Handled like a sheet of paper:
+
+```scala
+quad.flip         // turned like a page: the back is the front now, top stays top
+quad.flipVertical // turned over the top edge: top and bottom swap
+quad.startAt(1)   // the same face and front, vertex 1 is the new vertex 0
+grid.quads.map(_.flip) // a whole surface, seen from the other side
+```
+
+| Operation      | Old vertices | Front  | On                             |
+| -------------- | ------------ | ------ | ------------------------------ |
+| `flip`         | `3, 2, 1, 0` | turned | every polygon in 3D            |
+| `flipVertical` | `1, 0, 3, 2` | turned | `Quad` in 3D                   |
+| `startAt(1)`   | `1, 2, 3, 0` | stays  | every polygon, with any vertex |
+| `startAt(-1)`  | `3, 0, 1, 2` | stays  | the same                       |
+
+- **The corners keep their meaning.** After `flip` and `flipVertical`, `tl` is
+  the top left corner as seen from the new front.
+- **`flipVertical` exists only on a `Quad`**, because only a quad has a top and
+  a bottom.
+- **`startAt` is not called `rotate`:** in the math types and in `Transform`
+  that turns something in space.
+- **There is no `flip` in 2D**, because there is no front. The other side of an
+  outline is `region.invert`.
+- **All fields move with their vertex.** So a texture is mirrored after a flip,
+  as if seen through glass. To make it readable, `uv` is changed with `map`. A
+  `normal` stored as a field is not turned either.
+- **A quad that is not flat may change its shape.** It is drawn as two triangles
+  that meet between vertex 0 and 2. `flip`, `flipVertical` and `startAt(1)` move
+  that line to the other two corners. `flip.startAt(3)` keeps it, which matters
+  for the back of a terrain.
+- **The index of the edges changes**, so a region is built afterwards.
 
 **Where trivalibs stands.** The rule exists, but only as a comment in
 `polygon.scala`. `Triangle`, `Quad`, `Box`, `sphereMesh`, `splitByPlane`,
 `Plane.fromPoints` and the painter follow it. This does not, or not clearly:
 
-| Today                                                                                                                       | Change                                                                                                                  |
-| --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `Mesh.map` copies the stored normals, also if the function turns the faces. A quad turned from +z to +x keeps the normal +z | it does not copy them; they are calculated again when needed                                                            |
-| `Mesh.addFace(face, normal)` accepts any normal, also one that contradicts the points                                       | the doc comment says that it has to be the one of the front                                                             |
-| `Grid.ccwQuads` and `cwQuads` promise a front, but it depends on how the grid was filled                                    | only `quads`. Its doc comment says: seen from the front, columns run to the right and rows down. Nothing uses `cwQuads` |
-| the doc comments of `Quad` and `Triangle` speak of a front for any vertex                                                   | only for a 3D position; in 2D they name the corners                                                                     |
-| `normalOf` in `line2d.scala` points to the right, `segment.normal` to the left                                              | written as `-dir.perp`, with a name that says "right"; the result stays the same                                        |
+| Today                                                                                                                       | Change                                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Mesh.map` copies the stored normals, also if the function turns the faces. A quad turned from +z to +x keeps the normal +z | it does not copy them; they are calculated again when needed                                                                                                                                          |
+| `Mesh.addFace(face, normal)` and `addFaces(faces, normal)` accept any normal, also one that contradicts the points          | stays as it is, a shortcut that saves the calculation if the normal is already known. The doc comment adds: it has to be the normal of the front, for `addFaces` of every face, and it is not checked |
+| `Grid.ccwQuads` and `cwQuads` promise a front, but it depends on how the grid was filled                                    | only `quads`. Its doc comment says: seen from the front, columns run to the right and rows down. The other side is `grid.quads.map(_.flip)`; `cwQuads` was `flip.startAt(3)`, and nothing uses it     |
+| the doc comments of `Quad` and `Triangle` speak of a front for any vertex                                                   | only for a 3D position; in 2D they name the corners                                                                                                                                                   |
+| `normalOf` in `line2d.scala` points to the right, `segment.normal` to the left                                              | written as `-dir.perp`, with a name that says "right"; the result stays the same                                                                                                                      |
 
 ### Regions: one side of an outline
 
 ```scala
 class Region[T](
-    val outline: Polygon[T],
-    val side: Side,             // Side.Inside, Side.Outside
-    val edges: Arr[Segment[T]], // built by Region(outline, side), facing the region
+    val outline: Polygon[T], // the polygon itself, not a copy
+    val side: Side,          // Side.Inside, Side.Outside
+    // walking along the outline, the region is on the left
+    private[geometry] val onLeft: Boolean,
 )
 
 val room = outline.inside     // short for Region(outline, Side.Inside)
 val aroundCore = core.outside // everything around the core
 
 aroundCore.contains(p)                 // true around the core, false in it
+aroundCore.closest(p)                  // nearest point on the outline, and its distance
 aroundCore.keepInside(p, margin = 0.5) // stays around the core
 aroundCore.edges                       // all face away from the core
+aroundCore.isOuterCorner(0)            // true: the core's corner sticks out
 aroundCore.invert                      // the core itself, the same as core.inside
+aroundCore.map(_ + offset)             // everything around the moved core
+
+room.clipLine(through, dir)            // the parts of a line that lie in the room
+room.hatchLines(dir, spacing, through) // the same for many parallel lines
 ```
 
 - **Everything a region offers refers to its side.**
@@ -319,13 +399,23 @@ aroundCore.invert                      // the core itself, the same as core.insi
   points in either order, also after mirroring. Where a region is needed, a
   plain polygon does not compile.
 - **The facing is decided once**, when the region is built:
-  `Region(outline, side)` looks at the order of the points and stores the
-  finished `edges`. There is no flag for the order. `isOuterCorner(i)` needs
-  none either: the corner is an outer one if the next point lies behind the edge
-  before it. `invert` builds the edges of the other side.
-- **An outline is not changed in place once it has a region.** Reversing or
-  mirroring its points, or adding one, would make the stored edges wrong. `map`
-  returns a new outline, and that gets a new region.
+  `Region(outline, side)` walks the outline once to see how its points run, and
+  remembers only whether the region is on the left of that path. This is
+  internal, from the outside there is only `side`. `invert` changes both without
+  walking again.
+- **`edges` builds the segments when it is called**, with `a` and `b` swapped if
+  the region is on the right. That happens while building walls. `isOuterCorner`
+  uses the same information.
+- **What runs every frame creates no segments.** `contains` and `closest` read
+  the points directly and do not need the facing. `keepInside` needs it only for
+  a point outside the region or exactly on an edge: it is moved along the normal
+  of the nearest edge.
+- **Nothing has to be kept in sync if points are moved in place**, because the
+  region refers to the outline. Only reversing or mirroring it in place would
+  make the region wrong; `map` is the way to do that.
+- **`region.map(f)` is `Region(outline.map(f), side)`.** The side stays, and the
+  new outline is walked again, so a mirrored region is right too. A whole plan
+  is moved with `plan.map(_.map(_ + offset))`. The result needs a 2D position.
 - **The points are never reordered.** Edge `i` always runs between point `i` and
   the next one, exactly as written. So walls and the art on them can be
   addressed by index. If a room and its core are written in the same order, wall
@@ -339,11 +429,17 @@ aroundCore.invert                      // the core itself, the same as core.insi
   `region.invert.keepInside(p, margin)`, without going back to the polygon.
 - **What is left and right is not decided here.** It depends on the side from
   which one looks at the plane. The gallery decides it for walls.
-- **`isOuterCorner(i)`**: at point `i`, the region reaches around the corner by
-  more than half a turn. It is asked per region, because only there the
-  neighbors of an edge are known. For the same reason a list has no `edges`.
+- **`region.isOuterCorner(i)`** tells whether the corner at point `i` sticks out
+  into the region, like the corner of a column. There the region covers more
+  than 180° around the point. A rectangular room has none, an L-shaped one has
+  one, and around a rectangular core all four are outer corners. For the
+  inverted region it is the other way round. The gallery needs it because such
+  corners fade differently from the corners of a room.
+- **It is asked per region**, because only there the neighbors of an edge are
+  known. For the same reason a list has no `edges`.
 - **Flat only.** In space there is no inside without a side to look from.
-  `Region(…)` needs a `Pos2d`. An outline moves to 3D as a polygon, with `map`.
+  `Region(…)` needs a `Pos2d`. An outline moves to 3D as a polygon:
+  `region.outline.map(frame.at)`.
 
 **This keeps what was decided for the room code**
 (`done/grid-ceiling-rooms-plan.md`, _CPU side_;
@@ -369,6 +465,13 @@ in common:** a point belongs to it if every region contains it.
 val plan = Arr(outline.inside, core.outside) // in the room and not in the core
 val walkable = plan.concat(Arr(partition.outside))
 val open = Arr(columnA.outside, columnB.outside) // open space with two columns
+
+plan.contains(p)                       // in every region
+plan.closest(p)                        // nearest point on any outline, and its distance
+plan.keepInside(p, margin = 0.5)       // in the room and away from the core
+plan.clipLine(through, dir)            // the parts of a line that lie in the plan
+plan.hatchLines(dir, spacing, through) // the same for many parallel lines
+plan.bounds                            // (min, max) of the room
 ```
 
 - **The outlines have no restrictions.** They may touch, overlap, cross, or
@@ -472,18 +575,43 @@ not part of this plan.
 Roughly noted, not designed. Each is built when something needs it, in the plan
 that needs it.
 
-| Addition                                                                                                | What is known already                                                                                                                                                               | Waits for                         |
-| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| a polygon divided into triangles, faces of a region in a frame, `Lerp` for vertices with several fields | in `room-passages-plan.md`. Until then a polygon with more than 4 points cannot go into a `Form`                                                                                    | passages                          |
-| `flip` and `normal` for any polygon in 3D, `edges` for any polygon                                      | `flip` and `normal` follow _The order of the points_. There is no `flip` in 2D, `region.invert` is the other side there. `edges` of a polygon only follow the path and face nothing | faces that are not built in place |
-| operations for 2D and 3D: center, perimeter, 3D `bounds`                                                | one body per dimension; a `transparent inline` extension picks one, as in `graphics/lib`. "Center" has to say of what: the points or the area                                       | a model that needs them           |
-| nearest point on a surface in 3D                                                                        | not the same as `closest` on an outline, so it needs its own name                                                                                                                   | physics                           |
-| `signedDist(p)` for regions, on the CPU and in shaders                                                  | positive inside, like `Plane.signedDist` on the front side; for a list the smallest value. Then `edgeDist` and `signedEdgeDist` move here                                           | a second use besides the gallery  |
-| an exact `keepInside` for sharp corners                                                                 | only calculated where the two passes were not enough, so the usual case costs the same                                                                                              | such a corner, or physics         |
-| 2D builders with a vertex function (`uv`), like the 3D ones                                             | then also one naming scheme for both                                                                                                                                                | flat drawings                     |
-| `rectFromDiagonal(min, max)`                                                                            |                                                                                                                                                                                     | a use                             |
-| `clean`: without repeated points and points on a straight side                                          | never called automatically                                                                                                                                                          | generated or imported outlines    |
-| the methods of `Plane` as extensions                                                                    | to follow the conventions                                                                                                                                                           | the next change to `Plane`        |
+| Addition                                                                                                | What is known already                                                                                                                         | Waits for                                |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| a polygon divided into triangles, faces of a region in a frame, `Lerp` for vertices with several fields | in `room-passages-plan.md`. Until then a polygon with more than 4 points cannot go into a `Form`                                              | passages                                 |
+| `normal` for any polygon in 3D, `edges` for any polygon                                                 | `normal` follows _The order of the points_. `edges` of a polygon only follow the path and face nothing                                        | faces that are not built in place        |
+| operations for 2D and 3D: center, perimeter, 3D `bounds`                                                | one body per dimension; a `transparent inline` extension picks one, as in `graphics/lib`. "Center" has to say of what: the points or the area | a model that needs them                  |
+| nearest point on a surface in 3D                                                                        | not the same as `closest` on an outline, so it needs its own name                                                                             | physics                                  |
+| `signedDist(p)` for regions, on the CPU and in shaders                                                  | positive inside, like `Plane.signedDist` on the front side; for a list the smallest value. Then `edgeDist` and `signedEdgeDist` move here     | a second use besides the gallery         |
+| an exact `keepInside` for sharp corners                                                                 | only calculated where the two passes were not enough, so the usual case costs the same                                                        | such a corner, or physics                |
+| 2D builders with a vertex function (`uv`), like the 3D ones                                             | then also one naming scheme for both                                                                                                          | flat drawings                            |
+| `rectFromDiagonal(min, max)`                                                                            |                                                                                                                                               | a use                                    |
+| `clean`: without repeated points and points on a straight side                                          | never called automatically                                                                                                                    | generated or imported outlines           |
+| the methods of `Plane` as extensions                                                                    | to follow the conventions                                                                                                                     | the next change to `Plane`               |
+| `frame.at` for any 2D vertex, keeping its other fields                                                  | see below                                                                                                                                     | outlines whose vertices have more fields |
+
+**`frame.at` for any 2D vertex.** The type class knows the 3D version of its
+vertex, so `quad.map(frame.at)` turns a `Quad[(position: Vec2, uv: Vec2)]` into
+a `Quad[(position: Vec3, uv: Vec2)]`:
+
+```scala
+trait Pos2d[T]:
+  type In3d // the same vertex with a 3D position
+  extension (t: T)
+    def pos: Vec2
+    def withPos(p: Vec3): In3d
+
+def at[T](v: T)(using t: Pos2d[T]): t.In3d
+```
+
+- **A prototype works**, with a type class of its own next to `Pos2d`: the
+  result type is inferred, also in generic code, and names and order of the
+  fields stay. A 3D vertex or one without a position does not compile.
+- **`In3d` has to be a type member.** As a second type parameter, `Pos2d[T, R]`,
+  it is inferred as `Nothing` in `quad.map(frame.at)`.
+- **It copies the tuple of every vertex**, with one case per number of fields.
+  Fine for building geometry, not for per-frame code. More fields than there are
+  cases must not compile.
+- **It breaks nothing:** `frame.at(Vec2)` still returns a `Vec3`.
 
 ---
 
@@ -506,11 +634,11 @@ rollbacks.
 So one question decides for every function here: **is the result kept, or used
 up at once?**
 
-| Kind of function                                                | Annotation  | Which ones                                                                                            |
-| --------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| builds something that is kept                                   | `@noinline` | the builders, `map`, `inside`, `outside`, `invert`, `bounds`, `clipLine`, `hatchLines`                |
-| small arithmetic, result used at once, or only a change of type | `@inline`   | `Polygon(points)`, `vertices`, `polygon(i)`, `perp`, `cross`, `frame.at`, the operations of `Segment` |
-| loops over many elements                                        | `@noinline` | `closest`, `contains`, `keepInside`. One call costs little, a copy at every call site is only size    |
+| Kind of function                                                | Annotation  | Which ones                                                                                                                |
+| --------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| builds something that is kept                                   | `@noinline` | the builders, `map`, `flip`, `flipVertical`, `startAt`, `inside`, `outside`, `invert`, `bounds`, `clipLine`, `hatchLines` |
+| small arithmetic, result used at once, or only a change of type | `@inline`   | `Polygon(points)`, `vertices`, `polygon(i)`, `perp`, `cross`, `frame.at`, the operations of `Segment`                     |
+| loops over many elements                                        | `@noinline` | `closest`, `contains`, `keepInside`. One call costs little, a copy at every call site is only size                        |
 
 - **The boundary goes around the whole builder**, not only around the innermost
   `Quad(…)`. Otherwise its arithmetic is still copied into the caller.
@@ -634,12 +762,12 @@ Only trivalibs changes here. No sketch is touched, and all of them still compile
 after every step. The room code follows in `gallery-api-plan.md`, whose _Steps_
 give the order across all plans.
 
-| #   | Step                                                                                                                                | Check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `Pos2d`, `Pos3d`, everything in _What is built now_, `docs/guide/geometry.md` with both parts. First the cost of reading a position | unit tests, also for what must not compile; plans with outlines that touch, cross and stick out; the tests of `test/room/` for rings, corners, `confine` and `clipLine` carried over; the position of every vertex of every builder; the index of every edge for both orders of the points; `invert`: contains exactly the other points, same edge index, opposite normals; in a `full` link with `smallestmodules`, wrapping and `vertices` leave nothing, builders stay calls and loops create no objects per round |
-| 2   | _Face lists without a `Mesh`_: the function, its docs and example                                                                   | the same data as through a `Mesh`, for quads, triangles and both mixed; `bun run check` and `bun run test`                                                                                                                                                                                                                                                                                                                                                                                                            |
-| 3   | _The order of the points_: the changes in its table, the rule in `geometry.md`, the example and guides use `grid.quads`             | one test per builder and per function that returns faces: `normal` points to the front, for `Box` and `sphereMesh` outwards; `Mesh.map` with a turned face; all examples look the same with `CullMode.Back`                                                                                                                                                                                                                                                                                                           |
-| 4   | Docs: `geometry.md` complete, one line in `trivalibs/CLAUDE.md`                                                                     | snippets compile; everything in the two tables of _Living documentation_ is where it belongs, so nothing is lost when this plan is archived                                                                                                                                                                                                                                                                                                                                                                           |
+| #   | Step                                                                                                                                                          | Check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `Pos2d`, `Pos3d`, everything in _What is built now_ except turning a face, `docs/guide/geometry.md` with both parts. First the cost of reading a position     | unit tests, also for what must not compile; plans with outlines that touch, cross and stick out; the tests of `test/room/` for rings, corners, `confine` and `clipLine` carried over; the position of every vertex of every builder; the index of every edge for both orders of the points; `invert`: contains exactly the other points, same edge index, opposite normals; `region.map` moved, turned and mirrored: keeps the side, edges face the region, to 3D it does not compile; in a `full` link with `smallestmodules`, wrapping and `vertices` leave nothing, builders stay calls and loops create no objects per round |
+| 2   | _Face lists without a `Mesh`_: the function, its docs and example                                                                                             | the same data as through a `Mesh`, for quads, triangles and both mixed; `bun run check` and `bun run test`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 3   | _The order of the points_: the changes in its table, `flip`, `flipVertical` and `startAt`, the rule in `geometry.md`, the example and guides use `grid.quads` | one test per builder and per function that returns faces: `normal` points to the front, for `Box` and `sphereMesh` outwards; `Mesh.map` with a turned face; the vertices and the front after `flip`, `flipVertical` and `startAt`, also with a negative index; `flip` twice gives the same face; all examples look the same with `CullMode.Back`                                                                                                                                                                                                                                                                                 |
+| 4   | Docs: `geometry.md` complete, one line in `trivalibs/CLAUDE.md`                                                                                               | snippets compile; everything in the two tables of _Living documentation_ is where it belongs, so nothing is lost when this plan is archived                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ## Relation to other plans
 
