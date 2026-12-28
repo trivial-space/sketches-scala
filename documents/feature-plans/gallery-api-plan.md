@@ -633,6 +633,25 @@ edgeFade(uv, edges, visibility) // = edgeFade(uv, edges / visibility)
 
 A sketch decides this per wall. `view-dependent-arris-plan.md` has the details.
 
+### Keeping traced light and physics possible
+
+Nothing here is built now.
+
+- **Traced light fits into the same bake.** `TextureBaker` already gives a
+  shader the position and normal of every texel, and that is where a light ray
+  would start. So traced light could later replace or multiply the noise,
+  without touching the rest of a room.
+- **So `uv` covers every surface once.** Then each point of a wall has its own
+  texel, and the light can be stored where the ambience is baked today.
+- **A whole room can be written into a shader** as constant data, for a loop
+  that traces rays through its faces. WebGPU accepts a constant array of 200
+  structs with four vectors each, read by a loop index; the speed on a real GPU
+  is not measured. The shader DSL has loops, but no custom structs and no
+  constant arrays yet.
+- **Rooms are built only as far as a visitor can see.** Partitions and beams are
+  open at the top. Light traced from above would fall into them, and for physics
+  they are no solid bodies.
+
 ### Checked
 
 - **Numbers**, 4,000 points per wall: a box, a hexagon with two partitions and

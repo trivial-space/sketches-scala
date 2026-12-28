@@ -37,9 +37,8 @@ almost nothing: `region.invert`, `region.map`, and turning a face with `flip`,
 1. **Seamless integration with the painter.** What the library builds goes into
    a `Form` without conversion, with any vertex type.
 2. **One model for several uses:** building meshes, tracing rays, and physics,
-   such as collisions.
-3. **Distant: the same concepts in shaders.** See _Keeping the other uses
-   possible_.
+   such as collisions. See _One geometry for all uses_.
+3. **Distant: the same concepts in shaders.** See _One name on both sides_.
 
 ## Where it lives
 
@@ -76,7 +75,7 @@ is not: that is in the first part and in the doc comments.
 | a builder names its anchor, has no defaults for position and size, and states which vertex is where                                                                                                                                         | _Goal_, _Building_                    |
 | everything with a face in 3D follows one rule for its front; in 2D the order of the points never decides a side                                                                                                                             | _The order of the points_             |
 | geometry collects vectors instead of using them up, so every new function decides on which side of the line it is: `@noinline` around everything that builds geometry, `@inline` for small arithmetic, numbers instead of vectors in loops  | _Helping the linker_                  |
-| a model stays plain data that can be drawn, traced and used for physics; one name, one body per side                                                                                                                                        | _Keeping the other uses possible_     |
+| the same geometry serves drawing, ray tracing and physics, so it stays plain data; a function that also exists in shaders has one name and one body per side                                                                                | _One geometry for all uses_           |
 
 They move over as rules with their reasons, without measurements or references
 to plans. The rest of this plan goes elsewhere:
@@ -673,46 +672,14 @@ the copy; then no operation may change the vector it reads.
 
 ---
 
-## Keeping the other uses possible
+## One geometry for all uses
 
-Nothing here is built now. These rules keep it open:
+> The same geometry can be drawn, traced by rays and used for physics. It is
+> built once, and no use needs a model of its own.
 
-| Rule                                                        | Why                                                                      |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------ |
-| The model is a list of faces, before it becomes a `Form`    | drawing and tracing both start from it                                   |
-| Every polygon can be divided into triangles and quads       | they have a fixed size, and are simple to intersect                      |
-| Every type is plain data: numbers and vectors, no functions | it can be written into a buffer or into shader code                      |
-| Normals point to the visible side                           | light depends on it                                                      |
-| Operations work on any vertex type with a position          | the same model can carry `uv` for drawing, or only positions for tracing |
-| Queries that may run every frame create few or no objects   | physics and tracing ask many times per frame                             |
-| `uv` covers a surface once                                  | traced light can be stored where the ambience is baked today             |
-
-`TextureBaker` already gives a shader the position and normal of every texel.
-That is where a light ray would start. So traced light could later replace or
-multiply the noise in the same bake, without touching the rest of a room.
-
-One thing to know: rooms are built only as far as a visitor can see. Partitions
-and beams are open at the top. Light traced from above would fall into them, and
-for physics they are no solid bodies.
-
-### A static model inside a shader
-
-The use case to keep open: a room is modeled on the CPU, then written into a
-shader as constant data, and a ray tracing loop runs over its faces.
-
-```wgsl
-struct Face { origin: vec3f, right: vec3f, up: vec3f, normal: vec3f }
-const faces = array<Face, 200>(…);
-```
-
-- **The model needs no change for this.** `map` reduces a vertex to the fields
-  the shader needs. `Triangle`, `Quad` and `Frame` have a fixed size and fit a
-  struct. `Polygon` has not, so it is divided first.
-- **WebGPU accepts it:** a struct like this in a constant array of 200, read by
-  a loop index, passes validation. Its speed on a real GPU is not measured.
-- **What is missing is in the shader DSL**, which is work in progress itself: it
-  has loops, but no custom structs and no constant arrays yet. Adding them is
-  not part of this plan.
+So the model is a list of faces made of plain data, numbers and vectors. It
+becomes a render buffer or the input of a ray tracer only at the end, and
+nothing on the way depends on which of them it will be.
 
 ### One name on both sides
 
@@ -720,8 +687,12 @@ const faces = array<Face, 200>(…);
   numbers. But a shader expression is text, and every reuse of a value repeats
   its text. The shared distance to a segment came out about twelve times as long
   as the hand-written one.
-- **Vector operators are not shared.** Only the basics are (`x`, `y`, `dot`,
-  `length`); the CPU vectors do not implement the shared operator trait.
+- **Vector operators exist on both sides, with the same names**, but each side
+  has its own. A call like `a + b * t` reads the same for `Vec2` and `Vec2Expr`.
+  A function that is generic over both can only use what is in `Vec2BaseG`: `x`,
+  `y`, `dot`, `length`, `distance`. The operators come from separate traits:
+  `Vec2ImmutableOps` and `Vec2MutableOps` for the CPU vectors,
+  `Vec2ImmutableOpsG` for the shader vectors.
 
 So the library follows trivalibs' noise: **one name, one body per side, and a
 test for both.** `signedDist` will be the first case.
