@@ -31,7 +31,7 @@ of a sketch should read like a description of the space.
 
 **Types only hold data, operations are extensions** (`trivalibs/CLAUDE.md`,
 _Conventions_). The exceptions own a pipeline and live in `utils.bake`:
-`TextureBaker` and `LayeredPanels`.
+`TextureBaker` and `Compositor`.
 
 - **Plain classes, no case classes.** In a release build of `hex-partitions`,
   turning the eight case classes of the room code into plain ones saves 25 of
@@ -53,11 +53,11 @@ val hexagon = Polygon.regular(center = Vec2(0.0, 0.0), radius = 5.5, corners = 6
 
 val room = Room(plan = hexagon, height = 5.18)
   .withBlock(
-    Quad.rectAlong(from = Vec2(-3.7, -1.6), to = Vec2(-0.1, -1.6), thickness = 0.25),
+    Quad.rectFromCenterLine(start = Vec2(-3.7, -1.6), end = Vec2(-0.1, -1.6), width = 0.25),
     height = 2.5,
   )
   .withBlock(
-    Quad.rectAlong(from = Vec2(0.1, 1.6), to = Vec2(3.7, 1.6), thickness = 0.25),
+    Quad.rectFromCenterLine(start = Vec2(0.1, 1.6), end = Vec2(3.7, 1.6), width = 0.25),
     height = 2.5,
   )
 
@@ -82,15 +82,24 @@ This is the space of `hex-partitions`, without its beams.
 Nothing else: no material, no beams, no art, no camera. `withBlock` returns a
 new room and leaves the old one as it is.
 
-**Plain polygons are enough for most rooms.** `Room(polygon, height)` calls
-`inside` itself, and a block always counts as `outside`. A plan with a hole is
-written as a list of regions:
+**A room takes a polygon, a region or a list of regions.** The type decides what
+happens:
 
 ```scala
-Room(plan = Arr(outline.inside, core.outside), height = 5.5)
+Room(hexagon, height = 5.18)                              // a polygon: its inside
+Room(outline.inside, height = 5.5)                        // a finished region
+Room(Arr(outline.inside, core.outside), height = 5.5)     // with a hole
 ```
 
-A list without an `inside` region stops with an error.
+- **The polygon is a shortcut on purpose.** The geometry library has none,
+  because a polygon has no side. A room does: it is always the space inside its
+  outline. In the same way, a block always counts as `outside`.
+- **A room always has walls around it.** So a plan without an `inside` region
+  stops with an error, a single `outside` region too. Open space is never a
+  room, see _Without a room_.
+- **Three overloads, not one function that looks at the value.** In JS a polygon
+  and a list are both arrays, so only the compiler can tell them apart. For the
+  same reason the overloads need a `@targetName`.
 
 **`height` ends where the ceiling begins.** With a flat ceiling that is the
 ceiling, with beams it is their underside. Today the walls of a beam room end
@@ -207,7 +216,7 @@ physics it does. In the new packages every face looks to its visible side.
 ### Without a room
 
 ```scala
-val partition = Block(Quad.rectAlong(from = …, to = …, thickness = 0.2), height = 3.0)
+val partition = Block(Quad.rectFromCenterLine(start = …, end = …, width = 0.2), height = 3.0)
 partition.walls
 partition.keepOutside(cam.pos, margin = WallClearance)
 
@@ -225,10 +234,11 @@ of the geometry. A `Surface` or `Wall` can be built at any height.
 
 ### Walking
 
-`keepInside` and `keepOutside` come from the geometry library. The versions here
-take a room or a block and a camera position, and leave its height alone. Today
-they also set the eye height, which is only needed because the camera controller
-can fly. The controller decides that instead, with a new parameter in trivalibs:
+`room.keepInside` and `block.keepOutside` both use the geometry's `keepInside`:
+a room with its plan, a block with `outline.outside`. The versions here take a
+camera position and leave its height alone. Today they also set the eye height,
+which is only needed because the camera controller can fly. The controller
+decides that instead, with a new parameter in trivalibs:
 
 ```scala
 val controller =
@@ -660,7 +670,7 @@ val shadowShade = defaultShadowShade(
   p,
   ShadowFade(sides = 0.10, top = 0.07, bottom = 0.27, drop = 0.025),
 )
-val layered = LayeredPanels(p)
+val composite = Compositor(p)
 
 // 1. what hangs where, in meters
 val piece = Piece(
@@ -684,19 +694,19 @@ val shadows = p
 shadows.instances.add("model" := model, "size" := piece.size, "strength" := 0.4)
 
 // 4. on top of the baked wall
-val wallTex = layered(ambience, Arr(shadows))
+val wallTex = composite(ambience, Arr(shadows))
 ```
 
-| New                           | Package      | What it is                                                                                      |
-| ----------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
-| `Piece`                       | `art`        | wall, size, depth and position; the position can be changed                                     |
-| `piece.pose`                  | `art`        | the `Mat4` that places it in front of its wall                                                  |
-| `piece.faces`                 | `art`        | the box as a list of faces, the image wrapped around the sides (`sideStretch`)                  |
-| `piece.form(p)`               | `art`        | the `Form` of these faces                                                                       |
-| `defaultPieceShade(p)`        | `art`        | an ordinary `Shade` that shows a texture, bound as `samp` and `tex`, moved by `model`           |
-| `defaultShadowShade(p, fade)` | `art`        | an ordinary layer shade that darkens; `shadowMask` is its shader function                       |
-| `surface.uvToWorld`           | `space`      | the `Mat4` from the `uv` of a surface to the room                                               |
-| `LayeredPanels(p)`            | `utils.bake` | `layered(base, layers)`: a new panel with a copy of `base` and any layers on top, rendered once |
+| New                           | Package      | What it is                                                                                        |
+| ----------------------------- | ------------ | ------------------------------------------------------------------------------------------------- |
+| `Piece`                       | `art`        | wall, size, depth and position; the position can be changed                                       |
+| `piece.pose`                  | `art`        | the `Mat4` that places it in front of its wall                                                    |
+| `piece.faces`                 | `art`        | the box as a list of faces, the image wrapped around the sides (`sideStretch`)                    |
+| `piece.form(p)`               | `art`        | the `Form` of these faces                                                                         |
+| `defaultPieceShade(p)`        | `art`        | an ordinary `Shade` that shows a texture, bound as `samp` and `tex`, moved by `model`             |
+| `defaultShadowShade(p, fade)` | `art`        | an ordinary layer shade that darkens; `shadowMask` is its shader function                         |
+| `surface.uvToWorld`           | `space`      | the `Mat4` from the `uv` of a surface to the room                                                 |
+| `Compositor(p)`               | `utils.bake` | `composite(base, layers)`: a new panel with a copy of `base` and any layers on top, rendered once |
 
 - **Piece and shadow read the same `model`**, so they cannot drift apart. The
   shadow shade calculates where a texel of the wall lies relative to the piece.
@@ -717,7 +727,7 @@ val wallTex = layered(ambience, Arr(shadows))
 - **All values of `ShadowFade` are in meters.** Today the upper edge is
   calculated with the wrong scale and depends on the shape of the wall: 8 cm on
   a 6.6 m wall, 5 cm on a 10 m wall, 10 cm intended. It gets a value of its own.
-- **`layered` takes any layers.** Light spots on a dimmed wall are planned
+- **`composite` takes any layers.** Light spots on a dimmed wall are planned
   (`../rooms/open-work.md`, _ambience module stack_). `base` has a fixed size,
   as every bake has.
 - **A wall without pieces** uses its ambience directly.
@@ -754,7 +764,7 @@ Stays in the sketch, there is no layout function. This is curating.
 ### Checked
 
 - **Compiled** against the real library, with stand-ins for `Wall`, `transpose`
-  and `LayeredPanels`: all four steps and moving a piece. Not `piece.faces` and
+  and `Compositor`: all four steps and moving a piece. Not `piece.faces` and
   `rectUv`.
 - **Numbers:** with the upper edge as it is today, the new shadow is the same at
   400,000 random points, on walls in any direction.
@@ -771,7 +781,7 @@ working, and tests can compare old and new code directly.
 | 1   | trivalibs: all of `geometry-core-plan.md`                                                                                                                                       | see there                                                                                                                                                             |
 | 2   | trivalibs: steps 1 to 3 of `form-attributes-plan.md`, and the small additions below                                                                                             | see there; the additions have tests; after `panelFormat`, a look at every sketch                                                                                      |
 | 3   | `gallery.space` with tests                                                                                                                                                      | the five rooms of the table above: the same walls, beams and walking as `utils/room`, apart from the corrections; every face looks into the room, no `uv` is mirrored |
-| 4   | `gallery.shading`, `gallery.art`; `bake`, `bakeWith` and the size check in `TextureBaker`; `LayeredPanels`                                                                      | tests for everything without a GPU; the snippets of this plan compile; a small sketch in `sketches/tests/` for `SurfaceAtlas`                                         |
+| 4   | `gallery.shading`, `gallery.art`; `bake`, `bakeWith` and the size check in `TextureBaker`; `Compositor`                                                                         | tests for everything without a GPU; the snippets of this plan compile; a small sketch in `sketches/tests/` for `SurfaceAtlas`                                         |
 | 5   | The sketches, one at a time: `grid-canvases`, `l-room`, `hex-partitions`, `open-space`, `gradients`, `columns`                                                                  | each looks the same as before, apart from the noise on floors and ceilings and the shadow edge above hung pieces                                                      |
 | 6   | `l-room` gets a core, see below                                                                                                                                                 | walk around it; look at its corners, the split beams and the dirt line                                                                                                |
 | 7   | `utils/room` and the old functions of `TextureBaker` are removed; the remaining `Mesh(faces)` in `canvases`, `base`, `grid-ceiling`, `texture-bake` and `PillarsPng.node.scala` | all sketches compile; the to-do in trivalibs is completed                                                                                                             |

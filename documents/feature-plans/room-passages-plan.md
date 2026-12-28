@@ -45,7 +45,7 @@ val door = passageBetween(
 )
 
 // one walkable plan over everything
-val walkable = joined(Arr(hall.walkable, cabinet.walkable), Arr(door))
+val walkable = join(Arr(hall.walkable, cabinet.walkable), Arr(door))
 
 val faces = hallWall.quadsAround(Arr(door.a)) // instead of Arr(hallWall.quad)
 door.sides                                    // two Walls
@@ -57,7 +57,7 @@ door.outline                                  // outline, for its floor and ceil
 | `Opening(wall, fromLeft, width, height)`                  | a rectangle in a wall, standing on the floor, in meters                                          |
 | `Passage(a, b)`                                           | two openings facing each other; `sides`, `outline`                                               |
 | `passageBetween(from, to, centerFromLeft, width, height)` | the usual way to make one: runs straight out of `from` until it meets `to`                       |
-| `joined(plans, passages)`                                 | one plan: the outlines of all parts, opened at the passages and connected by the passages' sides |
+| `join(plans, passages)`                                   | one plan: the outlines of all parts, opened at the passages and connected by the passages' sides |
 | `wall.quadsAround(openings)`                              | the wall's faces without the openings                                                            |
 | `openingDist(wp, opening)`                                | for shaders: meters to the edge of the opening, along the wall                                   |
 
@@ -72,8 +72,8 @@ door.outline                                  // outline, for its floor and ceil
   each other, or the passage misses the second wall or is higher than it. Wrong
   geometry would be hard to find.
 
-`joined` relies on two things from the core plan: edges run from left to right,
-so opening an outline is simply connecting ends, and a wall knows its edge.
+`join` relies on two things from the core plan: edges run from left to right, so
+opening an outline is simply connecting ends, and a wall knows its edge.
 
 ## New quad operations in the core
 
@@ -89,10 +89,10 @@ of the core plan. **To revisit:** a wall with a door is a list of regions there,
 | outline to triangles  | fills a 2D outline exactly, see _Floors_                                                     |
 | `region.faces(frame)` | the triangles of a region in space, always facing the front of the frame                     |
 
-**Why `region.faces` and not `outline.mapVertices(frame.at)`:** the front of a
-mapped polygon depends on the order of its points, so a floor could face down. A
-region knows its side, whichever way the points run. With a core in the plan,
-the hole first has to be connected to the outline.
+**Why `region.faces` and not `outline.map(frame.at)`:** the front of a mapped
+polygon depends on the order of its points, so a floor could face down. A region
+knows its side, whichever way the points run. With a core in the plan, the hole
+first has to be connected to the outline.
 
 `cutOut` divides along the full width and height. That gives a few more pieces
 than necessary, but every piece shares its corners with its neighbors, so no
@@ -188,7 +188,7 @@ and how it looks in motion.
 | #   | Step                                                                                                                                                                                                          | Check                                                                                                                             |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Core: `at`, `gridAt`, `cutOut`, `Lerp` for vertices                                                                                                                                                           | unit tests: areas add up, shared corners, `uv` correct, several openings                                                          |
-| 2   | `Opening`, `Passage`, `joined`, `quadsAround`, `openingDist`                                                                                                                                                  | unit tests: rotated rooms, walls that do not face each other throw, door in a partition, three rooms in a circle, walking through |
+| 2   | `Opening`, `Passage`, `join`, `quadsAround`, `openingDist`                                                                                                                                                    | unit tests: rotated rooms, walls that do not face each other throw, door in a partition, three rooms in a circle, walking through |
 | 3   | New template `templates/rooms/connected-rooms`: a room with beam grid, one with a flat ceiling, a tunnel with a piece in it, a partition with a thin door                                                     | walk through; look at the opening's edges and through the beams near the neighbor                                                 |
 | 4   | Core: outline to triangles, `region.faces`, for floors and flat ceilings; the template's second room becomes an L-shape                                                                                       | its floor does not flicker next to the passage                                                                                    |
 | 5   | Docs: `geometry.md` (the new quad operations), `usage-guide.md` (a chapter on passages, _API overview_), `design-rationale.md` ("no triangulation"), `../glossary.md` (passage, jamb, lintel), `open-work.md` | snippets of the guide compile                                                                                                     |
