@@ -1,9 +1,11 @@
 # A gallery library on top of the geometry
 
-**Status: plan, 2026-12-27. Steps 1 and 2 are done.** Decided: the three
-packages and everything in them. Names are looked at again once there is a
-working implementation in use. Builds on the geometry library in trivalibs,
-which is done: `../../trivalibs/docs/guide/geometry.md`, plan in
+**Status: plan, 2026-12-27, adapted to the finished work in trivalibs
+2026-12-30. Steps 1 and 2 are done.** Decided: the three packages and everything
+in them. Names are looked at again once there is a working implementation in
+use. What an older version of this plan wanted instead is kept in short notes,
+_Earlier idea_. Builds on the geometry library in trivalibs, which is done:
+`../../trivalibs/docs/guide/geometry.md`, plan in
 `../../trivalibs/documents/done/geometry-core-plan.md`.
 
 ## Goal
@@ -147,7 +149,9 @@ wall.surface                                        // everything flat ends up a
 wall.pointAt(fromLeft = 1.2, heightAboveFloor = 1.55)
 
 surface.texSize(texelsPerMeter = 64.0)              // replaces eight copies
-surface.faces                                       // goes into a Form
+surface.faces                                       // flat, in meters from the lower left corner
+surface.inSpace                                     // the same faces with position and uv
+surface.inSpace(v => WallVertex(v.position, v.uv, edges)) // or with own vertices
 ```
 
 **Walls are made from whole regions**, because a wall knows its neighbors, and a
@@ -192,12 +196,24 @@ wallsOf(Arr(partition.outline.outside), bottomY = 0.0, topY = 2.5)
 - **On the floor**, right is +X and up is −Z, so `v` runs along +Z. On the
   ceiling, right is +X and up is +Z. Both follow from the front looking into the
   room.
+- **`faces` stay flat until the end:** `Quad[Vec2]` and `Triangle[Vec2]`, in
+  meters on the surface. `inSpace` places them with `frame.at` and calculates
+  the `uv` from the place on the surface. So a face is cut in meters, a new
+  corner needs no interpolation, and neighbors share their corners exactly.
+- **`inSpace` takes a function for own vertices**, a named tuple or a class
+  (trivalibs' `geometry.md`, _Named tuple or class_). Values per wall, such as
+  `edges`, go onto the vertices that way, without a second form.
 - **`faces` can be less or more than one rectangle.** A door leaves out a part,
-  an exact floor consists of triangles. `frame`, `size` and `uv` stay the same,
-  so a bake does not change.
+  an exact floor consists of several faces. `frame`, `size` and `uv` stay the
+  same, so a bake does not change.
 - **`room.floor` and `room.ceiling` are the rectangle around the plan**, as
   today; the walls hide what is too much. Exact ones come with
-  `room-passages-plan.md`, which needs them.
+  `room-passages-plan.md`, which needs them. For plans with right angles,
+  `toRects` (step 3a) already makes them, also with a core.
+
+_Earlier idea:_ `faces` were finished faces in space, and their vertex type was
+left open. Every later cut would have had to interpolate all fields, and own
+fields would have meant building the faces again.
 
 ### Every face looks into the room
 
@@ -344,7 +360,11 @@ This is a comparison on paper, not a prototype.
 
 ### Checked
 
-With numbers only, nothing is compiled:
+**Compiled and run**, with a stand-in for `Surface`: `inSpace` with and without
+own vertices. The floor of an L with a core, from `toRects`, has the exact area,
+faces up, and its `uv` covers the surrounding rectangle once.
+
+With numbers only:
 
 - `snapTo` gives the same walls as today for 20,000 boxes and 20,000 L-shapes,
   the L in both directions. A hexagon can snap too: 5.77 m instead of 5.50 m,
@@ -431,13 +451,26 @@ val floorTex = floorBaker.bake(floorForm, room.floor.texSize(TexelsPerMeter))
 | `wall.edgeScale(Fades)`      | the `Vec4` for it: length ÷ fade width, for left, right, bottom, top                                     |
 | `EdgeFadeBaker`              | a `TextureBaker` whose shader gets `edge` directly                                                       |
 | `defaultSurfaceShade(p)`     | an ordinary `Shade` that only shows a texture, bound as `samp` and `tex`; `vp` comes from the panel      |
-| `surface.form(p)`            | the `Form` of a surface; here and not in `space`, which does not know the painter                        |
+| `surface.form(p)`            | the `Form` of `surface.inSpace` with its normals; here and not in `space`, which knows no painter        |
 | `edgeDist(xz, plan)`         | meters to the nearest edge of a plan; today's `edgeSetDist`                                              |
 | `signedEdgeDist(xz, plan)`   | the same, negative outside the plan; for a baked distance, see below                                     |
 | `grimeExp`, `grimeSmooth`    | move here from `shaders.room`                                                                            |
 | `baker.bake(form, size)`     | in `TextureBaker`, for a baker without uniforms: renders and returns the panel; replaces `baker(…)`      |
 | `baker.bakeWith(form, size)` | in `TextureBaker`, for a baker with uniforms: prepares, lets the sketch bind, renders, returns the panel |
 
+- **A form with own vertices is written out**, with the functions of trivalibs.
+  `surface.form(p)` cannot take a vertex function, because a function for any
+  vertex type does not compile there. The bake accepts this form as well, it
+  ignores further fields:
+
+  ```scala
+  p.form(geometry = facesToBufferedGeometryWithNormal(
+    wall.surface.inSpace(v => WallVertex(v.position, v.uv, wall.edgeScale(Fades))),
+  ))
+  ```
+
+- **A bake is 8-bit by default** and cuts off everything above 1. What glows,
+  such as the light plane, is baked with `format = TextureFormat.Rgba16Float`.
 - **One value per side instead of a fixed set of uniforms.** `edgeFade` only
   needs length ÷ fade width. So it needs a single `Vec4`, and the sketch decides
   what the uniform is called and what else it binds.
@@ -460,6 +493,8 @@ val floorTex = floorBaker.bake(floorForm, room.floor.texSize(TexelsPerMeter))
   every bake has it.
 - **`edgeFade` needs a `uv` that covers the wall once.** `columns` puts several
   walls into one texture; `SurfaceAtlas` gives them a second one, `surfaceUv`.
+- **`edgeDist` works for every list of regions**, not only for plans. On a wall,
+  in meters, it gives the distance to a door (`room-passages-plan.md`).
 
 ### What to replace for what
 
@@ -481,7 +516,8 @@ their own.
 
 **A flat ceiling needs nothing new:** `room.ceiling`, `TextureBaker` and
 `edgeDist` to the plan. Glowing strips are part of its shader. The same goes for
-the light plane, whatever it shows; both use `defaultSurfaceShade`.
+the light plane, whatever it shows; both use `defaultSurfaceShade`. If they
+glow, the bake needs a float format, see above.
 
 **All beams share one texture**, a `SurfaceAtlas` (next section). What it looks
 like stays in the sketch:
@@ -543,23 +579,42 @@ beam these are side, underside and side, for `columns` several walls in a row.
 val beamAtlas =
   SurfaceAtlas(beamStrips(beams, room.plan), texelsPerMeter = Vec2(64.0, 128.0))
 val wallAtlas =
-  SurfaceAtlas(wallStrips(room.walls, Fades), texelsPerMeter = Vec2(16.0, 16.0))
+  SurfaceAtlas(wallStrips(room.walls), texelsPerMeter = Vec2(16.0, 16.0))
 
 val beamForm = beamAtlas.form(p) // the same form for the bake and the scene
+
+// with own values on the vertices
+class WallVertex(
+    val position: Vec3,
+    val uv: Vec2,
+    val surfaceUv: Vec2,
+    val edges: Vec4,
+)
+val wallForm = p.form(geometry = facesToBufferedGeometryWithNormal(
+  wallAtlas.inSpace((wall, v) =>
+    WallVertex(v.position, v.uv, v.surfaceUv, wall.edgeScale(Fades)),
+  ),
+))
 ```
 
 - **A strip is a list of surfaces that touch each other.** They stay neighbors
   in the texture, so there is no seam at their common edge.
 - **`uv` is the place in the texture**, so bakes and `defaultSurfaceShade` work
   unchanged. Every vertex also has `surfaceUv`, which covers each surface once.
-- **Walls also carry `edges` on every vertex**, the same `Vec4` as
-  `wall.edgeScale(Fades)`; that is why `wallStrips` takes the fades. A shade
-  then calls `edgeFade(surfaceUv, edges)`. Beams have no `edges`, their fade
-  comes from `beamFromEdge`.
+- **`inSpace` takes a function for own vertices**, as for a `Surface`. It also
+  gets what the strip was made of, here the wall. So a shade can call
+  `edgeFade(surfaceUv, edges)`, and the values of `view-dependent-arris-plan.md`
+  are two more fields. Beams need none, their fade comes from `beamFromEdge`.
+
+  _Earlier idea:_ `wallStrips(walls, Fades)` put `edges` on every vertex by
+  itself. That made walls and beams two cases inside the atlas, and every
+  further value would have changed the library.
+
 - **`atlas.across(uv)`**: meters across the strip. All strips of an atlas have
   the same width.
-- **`atlas.form(p, surfaces)`** makes a form of only some surfaces. `columns`
-  needs it: walls with a painting are drawn one by one.
+- **Only some surfaces** can go into a form, chosen by a second parameter of
+  `form` and `inSpace`. `columns` needs it: walls with a painting are drawn one
+  by one.
 - **Several strips fit in one row.** `BeamAtlas` uses a row per beam, and above
   8192 texels the grid disappears:
 
@@ -580,8 +635,9 @@ but only for a regular grid of columns.
 
 **A baked distance works for any plan** and stays sharp at a low resolution,
 because a distance changes evenly. It needs `signedEdgeDist(xz, plan)`, negative
-behind a wall; the rest is an ordinary bake into a float texture. At 16 texels
-per meter, 99 % of the points near a wall are off by less than 2 mm, and at the
+behind a wall; the rest is an ordinary bake into a float texture. One channel is
+enough (`TextureFormat.R16Float`), a quarter of the default. At 16 texels per
+meter, 99 % of the points near a wall are off by less than 2 mm, and at the
 corners of columns by less than 13 mm. The fades of `columns` are 30 cm wide.
 
 ### Open spaces
@@ -673,8 +729,10 @@ Nothing here is built now.
   open and at a joint; in the short transition between them it differs by up to
   0.1.
 - **Atlas and baked distance:** the sizes and errors are calculated. A shade
-  with `surfaceUv` and `edges` compiles, and so does `repeating`. The atlas
-  itself has no prototype yet.
+  with `surfaceUv` and `edges` compiles, and so does `repeating`. Vertices from
+  a function, for a surface and for an atlas of walls, compile with stand-ins:
+  the same form goes into a `TextureBaker` and into two shades that read
+  different fields. How the strips are packed has no prototype yet.
 - **Not rendered yet.**
 
 ---
@@ -727,7 +785,7 @@ val wallTex = composite(ambience, Arr(shadows))
 | `Piece`                       | `art`        | wall, size, depth and position; the position can be changed                                       |
 | `piece.pose`                  | `art`        | the `Mat4` that places it in front of its wall                                                    |
 | `piece.faces`                 | `art`        | the box as a list of faces, the image wrapped around the sides (`sideStretch`)                    |
-| `piece.form(p)`               | `art`        | the `Form` of these faces                                                                         |
+| `piece.form(p)`               | `art`        | the `Form` of these faces: `position`, `uv` and `normal`                                          |
 | `defaultPieceShade(p)`        | `art`        | an ordinary `Shade` that shows a texture, bound as `samp` and `tex`, moved by `model`             |
 | `defaultShadowShade(p, fade)` | `art`        | an ordinary layer shade that darkens; `shadowMask` is its shader function                         |
 | `surface.uvToWorld`           | `space`      | the `Mat4` from the `uv` of a surface to the room                                                 |
@@ -747,6 +805,12 @@ val wallTex = composite(ambience, Arr(shadows))
   p.paint(wallTex) // the noise is not calculated again
   ```
 
+- **A piece has a `normal`**, although the default shade does not read it. Side
+  shading (`canvas-frames-plan.md`) and the surface pass
+  (`room-surface-pass-plan.md`) use it.
+- **`Compositor` renders into an 8-bit panel by default**, with a parameter
+  `format`. Panels are float otherwise, which would double the memory of every
+  wall with art. Too much texture memory crashes mobile devices.
 - **`strength` is set per piece.** Next to a light piece the same shadow looks
   stronger than next to a dark one.
 - **All values of `ShadowFade` are in meters.** Today the upper edge is
@@ -806,6 +870,7 @@ working, and tests can compare old and new code directly.
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | **Done.** trivalibs: all of `geometry-core-plan.md`                                                                                                                             | see there                                                                                                                                                             |
 | 2   | **Done.** trivalibs: steps 1 to 3 of `form-attributes-plan.md`, and the small additions below                                                                                   | see there; the additions have tests; after `panelFormat`, a look at every sketch                                                                                      |
+| 3a  | trivalibs: `toRects` for regions, see below                                                                                                                                     | areas, shared corners, a wall with several openings, an L with a core, errors; `geometry.md` in the same change                                                       |
 | 3   | `gallery.space` with tests                                                                                                                                                      | the five rooms of the table above: the same walls, beams and walking as `utils/room`, apart from the corrections; every face looks into the room, no `uv` is mirrored |
 | 4   | `gallery.shading`, `gallery.art`; `bake`, `bakeWith` and the size check in `TextureBaker`; `Compositor`                                                                         | tests for everything without a GPU; the snippets of this plan compile; a small sketch in `sketches/tests/` for `SurfaceAtlas`                                         |
 | 5   | The sketches, one at a time: `grid-canvases`, `l-room`, `hex-partitions`, `open-space`, `gradients`, `columns`                                                                  | each looks the same as before, apart from the noise on floors and ceilings and the shadow edge above hung pieces                                                      |
@@ -822,6 +887,27 @@ working, and tests can compare old and new code directly.
 | `fly` in the camera controller                               | walking without changing the height        |
 | `transpose` in the shader DSL, `panel.width`, `panel.height` | hung pieces and their shadows              |
 | `screenUv(clip)`                                             | the mirror                                 |
+
+**Regions as rectangles** (step 3a). A flat drawing with right angles is divided
+at every corner into the rectangles that lie in it:
+
+```scala
+val wall = Quad.rectFromCenter(center = Vec2(3.0, 2.0), size = Vec2(6.0, 4.0))
+val door = Quad.rectFromCenter(center = Vec2(1.7, 1.3), size = Vec2(1.6, 2.6))
+
+Arr(wall.inside, door.outside).toRects // Arr[Quad[Vec2]], everything but the door
+```
+
+- **It cuts openings into walls and makes exact floors**, with one operation. It
+  knows nothing about either, so it belongs to trivalibs' geometry.
+- **Every edge has to run along x or y.** Anything else is an error, as is a
+  list without an end. A wall always fits, because it is drawn on its own
+  `frame`. Slanted plans need triangles, see `room-passages-plan.md`.
+- **Neighbors share their corners exactly**, so no background shows through. The
+  price is a few more faces than necessary.
+- A prototype of ten lines, made of `Grid` and `plan.contains`: a wall with a
+  door and a window gives 16 faces, an L with a core 14, both with the exact
+  area.
 
 **Wall numbers change where a builder replaces written points** (step 5).
 `Quad.rectFromCenter` starts at the wall with the smallest x, `grid-canvases`
@@ -890,3 +976,5 @@ promise, because it only holds data and every part can be built without it.
   its piece.
 - **`view-dependent-arris-plan.md`** comes after step 5: the same `edgeFade`
   with a visibility per side. Its data per wall end belongs to `Wall`.
+- **`room-surface-pass-plan.md`** comes after step 5: it reads the `normal` that
+  every form here has.

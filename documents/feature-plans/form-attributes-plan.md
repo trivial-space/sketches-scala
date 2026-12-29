@@ -129,13 +129,13 @@ today.
 
 ## Steps
 
-| #   | Step                                                                                                                                               | Check                                                                                                                                                              |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | trivalibs: `Form[A]`, `Shade[A, U, P]`, matching by name, the check in `p.shape`                                                                   | tests: layouts and offsets, everything that must not compile; a headless test that draws one form with two shades; two forms with the same layout share a pipeline |
-| 2   | trivalibs: an example, one form drawn by two shades with different attributes; `sketch-authoring-guide.md` and `shader-dsl-guide.md`               | the example runs; snippets compile                                                                                                                                 |
-| 3   | All sketches and `src/` compile again, first only with the new types                                                                               | the same images; bundle size of `hex-partitions` before and after                                                                                                  |
-| 4   | Shades list only what they read: scene and floor shades of the rooms without `normal`, `columns` with one vertex type. The bake keeps `BakeVertex` | the same images                                                                                                                                                    |
-| 5   | `../rooms/usage-guide.md`: which attributes a wall needs                                                                                           | snippets compile                                                                                                                                                   |
+| #   | Step                                                                                                                                                                                                              | Check                                                                                                                                                              |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | trivalibs: `Form[A]`, `Shade[A, U, P]`, matching by name, the check in `p.shape`                                                                                                                                  | tests: layouts and offsets, everything that must not compile; a headless test that draws one form with two shades; two forms with the same layout share a pipeline |
+| 2   | trivalibs: an example, one form drawn by two shades with different attributes; `sketch-authoring-guide.md` and `shader-dsl-guide.md`                                                                              | the example runs; snippets compile                                                                                                                                 |
+| 3   | All sketches and `src/` compile again, first only with the new types                                                                                                                                              | the same images; bundle size of `hex-partitions` before and after                                                                                                  |
+| 4   | Shades list only what they read: scene and floor shades of the rooms without `normal`, `columns` with one vertex type: a class, from `SurfaceAtlas.inSpace` in `gallery-api-plan.md`. The bake keeps `BakeVertex` | the same images                                                                                                                                                    |
+| 5   | `../rooms/usage-guide.md`: which attributes a wall needs                                                                                                                                                          | snippets compile                                                                                                                                                   |
 
 ## Relation to other plans
 
@@ -144,6 +144,7 @@ today.
 - **`view-dependent-arris-plan.md`**: with several walls in one shape, the
   values per side are further attributes on the same form.
 - **`room-surface-pass-plan.md`**: answers its question about the vertex layout.
+  The `normal` that baking needs now serves that pass too.
 - **`canvas-frames-plan.md`**: one form per frame for the scene and for that
   pass.
 - **`vertex-lerp-plan.md`** (done, in `trivalibs/documents/done/`): a vertex can

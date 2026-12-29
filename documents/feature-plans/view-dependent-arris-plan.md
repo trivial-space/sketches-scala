@@ -156,9 +156,11 @@ ctx.out.color := vec4(
 
 - **The values can come from uniforms or from the vertices.** With one shape per
   wall they are uniforms. `columns` draws several faces per shape (unwrapped
-  strips), so it puts them on the vertices, together with a second `uv` that
-  runs from 0 to 1 per face. The bake ignores them (`form-attributes-plan.md`),
-  and the functions do not notice the difference.
+  strips), so it puts them on the vertices, as fields of a class: the function
+  of `SurfaceAtlas.inSpace` gets the wall and reads `outerSides` and `neighbors`
+  from it (`gallery-api-plan.md`). `surfaceUv` runs from 0 to 1 per face. The
+  bake ignores these fields, and the shader functions do not notice the
+  difference.
 - **`edgeVisibility` has to be a real WGSL function.** As a plain expression its
   whole code ends up in the shader four times, once per side.
 - **Only outer edges get the view term; inside corners keep a fixed width, by
@@ -228,6 +230,8 @@ the grime line and the beams already handle them. What they add:
 1. **A top cap.** The first horizontal surface in the family not spanning the
    bounding box. Rect rings get a quad; restrict to convex rings and fan them —
    there is still no triangulation anywhere, and none should be added for this.
+   An outline with right angles, such as an L, gets its cap from `toRects`
+   (`gallery-api-plan.md`, step 3a).
 2. **The side faces' rim** — already in phase 1: as the eye rises above the top,
    `dot(toEye, +Y) > 0` and the rim fade opens. Nothing new.
 3. **The cap's own edges.** Every cap edge is an arris whose neighbor is the

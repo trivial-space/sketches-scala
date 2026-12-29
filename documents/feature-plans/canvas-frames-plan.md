@@ -1,6 +1,7 @@
 # Canvas sides and frames
 
-**Status: plan, 2026-12-25. Nothing built.**
+**Status: plan, 2026-12-25; vertices adapted to trivalibs 2026-12-30. Nothing
+built.**
 
 First noted in `sketches/rooms/canvases/PLAN.md`; this plan replaces that note
 and the entry in `../rooms/open-work.md`.
@@ -84,13 +85,25 @@ All measured on the piece itself, lengths in meters:
 | Attribute     | On            | Meaning                                                                                                     |
 | ------------- | ------------- | ----------------------------------------------------------------------------------------------------------- |
 | `behindFront` | canvas, frame | depth behind the canvas front; 0 on the front, **negative** where a frame stands out                        |
-| `facingUp`    | canvas, frame | which way the face looks: 1 up, 0 sideways, −1 down                                                         |
+| `normal`      | canvas, frame | which way the face looks, calculated from the face                                                          |
 | `inGap`       | canvas, frame | 1 for sides inside the gap, 0 for sides open to the room                                                    |
 | `along`       | frame         | position along the frame side, 0 at its middle                                                              |
 | `across`      | frame         | distance across the profile, following its faces from the inside out                                        |
 | `halfLength`  | frame         | half the length of this side, at the same `across`; `halfLength − abs(along)` is the distance to the corner |
 
 A shade lists only the ones it reads (`form-attributes-plan.md`).
+
+- **How far a face looks up is `normal.y`:** 1 up, 0 sideways, −1 down, sloped
+  faces in between. Rotated with the `model` it is also right for a crooked
+  piece. The surface pass reads the same normal.
+
+  _Earlier idea:_ an attribute of its own, `facingUp`, with the same values.
+
+- **The vertices are classes**, one for the canvas and one for the frame: many
+  fields, built in several places (trivalibs' `geometry.md`, _Named tuple or
+  class_). `facesToBufferedGeometryWithNormal` adds the normal.
+- **A picture frame is not called `Frame` in code.** That name belongs to the
+  coordinates of trivalibs' geometry.
 
 Meters, not normalized coordinates. The faces are trapezoids because of the cut
 corners, and normalized coordinates would be distorted on them. Meters also keep
@@ -106,7 +119,7 @@ It returns a brightness factor that any canvas or frame shade multiplies in.
 | Step           | Effect                                                                                                          | Reads                        |
 | -------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | **depth**      | darker the deeper behind the front                                                                              | `behindFront`                |
-| **direction**  | faces looking down are darker, faces looking up lighter, left and right in between                              | `facingUp`                   |
+| **direction**  | faces looking down are darker, faces looking up lighter, left and right in between                              | `normal.y`                   |
 | **top corner** | on the left and right inner faces of a frame, a small triangle fading from the dark top to the side's own color | depth, distance from the top |
 
 ```
@@ -241,12 +254,12 @@ B  soft sides ───┘
 A  slim frame ──────→ D  data for rich materials
 ```
 
-| Stage                    | Needs | Adds                                                                                                                       | Enough for                                |
-| ------------------------ | ----- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| **A Slim frame**         | –     | profile run around the canvas, attachment and shadow, a plain color material; frame sits directly on the canvas edge       | contemporary works, static or animated    |
-| **B Soft sides**         | –     | `behindFront` and `facingUp`, side shading for sides open to the room: canvas sides, and a frame's outer sides if A exists | unframed canvases, slim frames with depth |
-| **C Gap and overlap**    | A, B  | `inGap` and the shading inside the gap, the top corner triangle, the back plane, the small shadow on an overlapped canvas  | shadow gaps, frames that stand out        |
-| **D Data for materials** | A     | `along`, `across`, `halfLength`; baking an unrolled frame                                                                  | textured and traditional frames           |
+| Stage                    | Needs | Adds                                                                                                                      | Enough for                                |
+| ------------------------ | ----- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| **A Slim frame**         | –     | profile run around the canvas, attachment and shadow, a plain color material; frame sits directly on the canvas edge      | contemporary works, static or animated    |
+| **B Soft sides**         | –     | `behindFront`, side shading for sides open to the room: canvas sides, and a frame's outer sides if A exists               | unframed canvases, slim frames with depth |
+| **C Gap and overlap**    | A, B  | `inGap` and the shading inside the gap, the top corner triangle, the back plane, the small shadow on an overlapped canvas | shadow gaps, frames that stand out        |
+| **D Data for materials** | A     | `along`, `across`, `halfLength`; baking an unrolled frame                                                                 | textured and traditional frames           |
 
 **Two things are fixed in stage A, so that later stages only add to it:**
 

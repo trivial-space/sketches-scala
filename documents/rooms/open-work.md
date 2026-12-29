@@ -18,8 +18,8 @@ done.
   art as `sketchlib.gallery.*`, a second DSL layer for the domain. Replaces
   `src/utils/room/`. Its _Steps_ give the order across all these plans.
 - **Passages between rooms** — `../feature-plans/room-passages-plan.md`.
-  Openings in walls, connected by a door frame or tunnel. Builds on the geometry
-  core.
+  Openings in walls, connected by a door frame or tunnel. Builds on the gallery
+  library.
 - **View-dependent arris fade in the shared code** —
   `../feature-plans/view-dependent-arris-plan.md`. Moves `columns`' mechanism
   into the gallery library, generalizes it to any face angle, and migrates the
@@ -33,11 +33,12 @@ done.
   templates; its remaining-work list is superseded by this page. Needs its own
   feature plan.
 - **Animated hangs in a template.** The technical side of animating a piece —
-  `Painting.moveBy`, re-compositing the wall per frame, with and without a frame
-  — is shown by a template (an existing one or a new one), not by `canvases`.
-  Today every template hangs static pieces.
+  moving it (`Painting.moveBy` today, the `model` of a `Piece` in the gallery
+  library), re-compositing the wall per frame, with and without a frame — is
+  shown by a template (an existing one or a new one), not by `canvases`. Today
+  every template hangs static pieces.
 - **Canvas sides and frames** — `../feature-plans/canvas-frames-plan.md`. A
-  toolkit in `Hanging`: soft canvas edges, and frames ranging from slim
+  toolkit in `gallery.art`: soft canvas edges, and frames ranging from slim
   contemporary to large historic ones. The look stays in the sketch; the plan
   collects options for traditional frames made with noise. Whether `canvases`
   uses frames is its own curatorial choice.
@@ -75,7 +76,7 @@ done.
 
 | Candidate                                   | Where it is duplicated                           | Note                                                                                        |
 | ------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `form(Arr[Quad[RoomVertex]])` → `Form`      | all four templates, `columns`                    | identical wrapper around `toBufferedGeometry`; tiny, so only if it earns its place          |
+| `form(Arr[Quad[RoomVertex]])` → `Form`      | all four templates, `columns`                    | one call by now, `facesToBufferedGeometryWithNormal`; `surface.form` in the gallery plan    |
 | `texSize` + a `maxTextureDimension2D` check | all four templates; `columns` has `checkTexSize` | two pitfalls are silent oversize textures; a shared size helper that warns would catch both |
 
 ## Gaps in the shared code (each waits for a room that needs it)

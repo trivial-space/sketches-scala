@@ -1,6 +1,8 @@
 # Room surface pass — what geometry must provide for screen-space effects
 
-**Status: plan, 2026-12-25. Nothing built.**
+**Status: plan, 2026-12-25; the normal comes from the geometry since 2026-12-30.
+Nothing built.** Comes after step 5 of `gallery-api-plan.md`. Nothing is missing
+in trivalibs for it.
 
 ## Goal
 
@@ -37,10 +39,10 @@ cheap. Step 2 measures it.
 One panel at canvas size, depth-tested, not multisampled, two `Rgba16Float`
 targets:
 
-| Target    | xyz                                 | w                                 |
-| --------- | ----------------------------------- | --------------------------------- |
-| `surface` | position **relative to the eye**    | distance from the eye, in meters  |
-| `facing`  | world normal, turned toward the eye | `artwork`: 0 = room … 1 = artwork |
+| Target    | xyz                              | w                                 |
+| --------- | -------------------------------- | --------------------------------- |
+| `surface` | position **relative to the eye** | distance from the eye, in meters  |
+| `facing`  | world normal                     | `artwork`: 0 = room … 1 = artwork |
 
 - **Relative to the eye**, because half floats lose precision with size: about 2
   mm at 2–4 m and 8 mm at 8–16 m. World position is `surface.xyz + eye`. Full
@@ -68,16 +70,21 @@ buffer then shows whatever stands behind it.
 | attribute `position: Vec3`              | required; meters; world space, or local space together with `model`                            |
 | attribute `uv: Vec2`                    | only where `artwork` comes from a texture                                                      |
 | attribute `behindFront: Float`          | only canvases and frames, see _Canvas sides and frames_                                        |
-| attribute `normal: Vec3`                | only for **curved** surfaces; flat faces need none                                             |
-| other attributes (`edgeInfo`, `sides`…) | allowed, ignored                                                                               |
+| attribute `normal: Vec3`                | required; points to the visible side                                                           |
+| other attributes (`edges`, `along`…)    | allowed, ignored                                                                               |
 | same form, same `cullMode` as the scene | otherwise scene and buffer disagree about what is visible                                      |
 | opaque                                  | if the scene shade discards a pixel, the surface shade has to discard it by the same condition |
 
-**Flat faces need no normal attribute.** The fragment shade derives the normal
-from how the position changes between neighboring pixels, which is exact on a
-plane, and turns it toward the eye. Walls, beams, floors, canvases, frames and
-square columns therefore qualify with the geometry they have today, whatever
-their winding.
+**The normal is already there.** The gallery library builds every form with it,
+because baking needs it, and every face there looks to its visible side. One
+shade reads `position` and `normal` by name from any of these forms, flat or
+curved. With a `model`, the normal is rotated by it.
+
+_Earlier idea:_ flat faces without a normal. The shade would have derived it
+from how the position changes between neighboring pixels (`dpdx`, `dpdy`, still
+missing in the shader DSL) and turned it toward the eye. That was made for
+geometry whose faces point the wrong way. It stays the way for a form that has
+no normals.
 
 ### Uniforms
 
@@ -92,15 +99,15 @@ once and both passes follow.
 
 ### What each part of a room writes
 
-| Part                          | normal             | artwork                                          | Change needed                                            |
-| ----------------------------- | ------------------ | ------------------------------------------------ | -------------------------------------------------------- |
-| wall, floor, beams, partition | derived            | 0                                                | none                                                     |
-| light plane                   | zero               | 0                                                | none                                                     |
-| hung canvas                   | derived            | alpha of its image at `uv`                       | none: the sketch has its form and image                  |
-| canvas sides                  | derived            | fades from artwork to room with `behindFront`    | the planned canvas geometry, see below                   |
-| frame                         | derived            | 0: it is part of the room                        | own form and shape, sharing the canvas's `model` binding |
-| artwork on a wall or floor    | derived            | alpha of the artwork texture, 0 outside its rect | the sketch writes this shade, see below                  |
-| round column, sculpture       | `normal` attribute | the sketch's choice                              | build the form with a `…WithNormal` buffer type          |
+| Part                          | normal      | artwork                                          | Change needed                                            |
+| ----------------------------- | ----------- | ------------------------------------------------ | -------------------------------------------------------- |
+| wall, floor, beams, partition | of the form | 0                                                | none                                                     |
+| light plane                   | zero        | 0                                                | none                                                     |
+| hung canvas                   | of the form | alpha of its image at `uv`                       | none: the sketch has its form and image                  |
+| canvas sides                  | of the form | fades from artwork to room with `behindFront`    | the planned canvas geometry, see below                   |
+| frame                         | of the form | 0: it is part of the room                        | own form and shape, sharing the canvas's `model` binding |
+| artwork on a wall or floor    | of the form | alpha of the artwork texture, 0 outside its rect | the sketch writes this shade, see below                  |
+| round column, sculpture       | of the form | the sketch's choice                              | none, with smooth normals from a `Mesh`                  |
 
 ### Canvas sides and frames
 
@@ -118,11 +125,13 @@ than a pixel.
 
 ## Shared code
 
-`src/utils/room/SurfacePass.scala`. It knows nothing about effects.
+`SurfacePass` in `sketchlib.gallery.shading`. It knows nothing about effects.
+(First planned in `src/utils/room/`, which the gallery plan removes.)
 
 - **The panel**, its `vp` / `eye` bindings and `paint()`.
 - **Ready shapes** for the common cases: `room(form)`, `emitter(form)`,
-  `piece(painting)`.
+  `piece(form, model, image)`. They take a form with any further fields, so they
+  are `inline`, like `TextureBaker.prepare`.
 - **A shader helper** that writes the two targets from position, normal and
   `artwork`. A sketch with its own case writes its own shade and calls it. That
   is the house pattern: more inputs to a shade you write, never more parameters
@@ -131,10 +140,10 @@ than a pixel.
 
 ### Needed in trivalibs
 
-1. **Derivatives (`dpdx`, `dpdy`) in the shader DSL.** Missing today.
-2. **One shade for forms with different attributes**, see
-   `form-attributes-plan.md`. Today a shade that reads only `position` cannot
-   draw a form that also holds `uv`.
+Nothing. One shade for forms with different attributes is done
+(`form-attributes-plan.md`), and derivatives are not needed anymore, see
+_Geometry_. A shade that writes both targets from `position` and `normal`
+compiles, for a class vertex and for a named tuple with different fields.
 
 ## Where it sits in the frame
 
@@ -166,7 +175,7 @@ glow of its old brightness. Bloom takes the effect's result as its `scene`.
 
 | #   | Step                                                                                        | Check                                                                                              |
 | --- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 1   | `form-attributes-plan.md`, and derivatives in trivalibs                                     | tests; one shade draws two forms with different attributes                                         |
+| 1   | **Done.** trivalibs: steps 1 to 3 of `form-attributes-plan.md`                              | see there                                                                                          |
 | 2   | `SurfacePass` and a test sketch: walls, beams, light plane, one still and one moving canvas | debug view per channel: flat normals, zero on the light plane, mask follows the canvas; frame time |
 | 3   | A simple background darkening in the test sketch                                            | canvas edges darken the wall, not the canvas; no false edges on a floor seen at a low angle        |
 | 4   | Wall artwork with alpha, as in `columns`                                                    | mask matches the paint, soft edges included                                                        |
