@@ -1,9 +1,19 @@
 # A geometry library in trivalibs, under the rooms
 
-**Status: plan, 2026-12-28. Nothing built.** The foundation is decided: one
+**Status: approved 2026-12-29, in progress.** The foundation is decided: one
 polygon family, built directly in trivalibs. The layer above it, a gallery
 library, is `gallery-api-plan.md`. Passages between rooms are a follow-up,
-`room-passages-plan.md`.
+`room-passages-plan.md`. When finished, this plan is archived in
+`trivalibs/documents/done/`.
+
+| Step (see _Steps_)                                         | Status           |
+| ---------------------------------------------------------- | ---------------- |
+| 1 types, regions, 2D builders, `docs/guide/geometry.md`    | done, 2026-12-29 |
+| 2 face lists without a `Mesh`                              | open             |
+| 3 the order of the points, `flip`, `flipVertical`, `quads` | open             |
+| 4 guide complete, line in `trivalibs/CLAUDE.md`            | open             |
+
+What was found and decided on the way is in the _Dev log_ at the end.
 
 ## Goal
 
@@ -748,3 +758,67 @@ give the order across all plans.
 - **`view-dependent-arris-plan.md`** comes after the gallery plan, which builds
   on this.
 - **`form-attributes-plan.md`** is independent.
+
+---
+
+## Dev log
+
+### Step 1, 2026-12-29
+
+**Where it is:** `polygon.scala` (polygon, 2D builders), `region.scala`,
+`segment.scala`, `frame.scala`, `Pos2d` / `Pos3d` in `package.scala`, `perp` and
+`cross` in `math/vec2.scala`. Tests: `Positions`, `Outline` and `Region` in
+`trivalibs/test/geometry/`.
+
+**The cost of reading a position**, measured first, nearest edge of 24, ns per
+call, with several vertex types in one program:
+
+| Instance for `Vec2`                               | Node | Bun |
+| ------------------------------------------------- | ---- | --- |
+| plain array access, for comparison                | 102  | 135 |
+| a copy, both ends read per edge (like `Position`) | 125  | 532 |
+| the vector itself, both ends read per edge        | 150  | 263 |
+| a copy, every vertex read once                    | 114  | 308 |
+| **the vector itself, every vertex read once**     | 128  | 170 |
+
+So the instances for `Vec2` and `Vec3` return the vector itself, and every loop
+keeps the last vertex as numbers. The rule that follows, never change a vector
+that was read, is in the guide and in the doc comments.
+
+**Decided while building**
+
+- **`clipLine` walks along the line and counts the regions it is in**, instead
+  of testing the middle of every part like today. A line exactly through a
+  corner or along an edge has a defined result, and it agrees with `contains`.
+- **A line that only touches an outline stays in one piece.** Today's code
+  splits it there. Apart from that the results are the same.
+- **Parts of a line without an end are left out**, as around an object in the
+  open, because a segment cannot hold them. The plan did not say. It is in the
+  doc comment and the guide.
+- **`hatchLines` with a spacing of 0 is an error**, it would never end.
+- **`Polygon(a, b, …)` takes 3 to 12 points**, more go through an `Arr`. Varargs
+  would pull in the Scala collections.
+- **`perp` and `cross` are CPU only for now.** No shader needs them yet.
+- **`Position` is gone**, without an alias.
+
+**Checked**
+
+- All tests of trivalibs, and those of `test/room/`. Four lines in
+  `Raster.test.scala` read a face as an array and now use `vertices`. All
+  sketches, examples and benchmarks compile without a change.
+- Against today's room code, in a test that was not kept: 80,000 points for
+  `closest`, `contains` and `keepInside`, 20,000 for `clearOf`, corners, normals
+  and 48 beam grids are the same.
+- `full` link with `smallestmodules`: wrapping links to `return a`, a loop over
+  `polygon(i)` to the same loop as over the array, builders stay calls. The only
+  objects created in a loop are the segments that are returned.
+- With 24 edges, `closest` takes 0.1 to 0.2 µs, `keepInside` 0.5 to 0.7 µs.
+- Every snippet of the guide compiles and runs.
+
+**For the next steps**
+
+- The guide describes only what exists. Step 3 adds turning a face and the
+  guideline about the intuitive and the precise way of thinking, whose example
+  is `flipVertical`.
+- `subdivideH`, `subdivideV` and `splitByPlane` do not work for named tuples,
+  because they have no `Lerp`. That is the entry in _Later_; the guide says so.

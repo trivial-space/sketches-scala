@@ -2,7 +2,8 @@
 
 **Status: plan, 2026-12-27. Nothing built.** A change to the painter in
 trivalibs. Steps 1 to 3 are part of step 2 of `gallery-api-plan.md`. Steps 4 and
-5 happen there, when the sketches move to the gallery library.
+5 happen there, when the sketches move to the gallery library. When finished, it
+is archived in `trivalibs/documents/done/`.
 
 ## Goal
 

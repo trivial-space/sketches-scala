@@ -407,7 +407,9 @@ becomes the house style before anyone decided it should be.
 ## Documents
 
 - `documents/feature-plans/` — one plan per milestone. Moved to
-  `feature-plans/done/` when finished; archived plans are not updated.
+  `feature-plans/done/` when finished; archived plans are not updated. A plan
+  about trivalibs is archived in `trivalibs/documents/done/` instead, also if it
+  was written here.
 - `documents/rooms/` — **living guide** to the room family: design rationale
   (principles, for evolving the library), usage guide (shared API in `src/` and
   copy-and-adjust template code), pitfalls, and the single list of open work.

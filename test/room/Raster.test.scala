@@ -211,7 +211,7 @@ class RasterTest extends FunSuite:
       // The soffit is flat at the beam's underside and occupies the MIDDLE
       // band.
       var i = 0
-      while i < soffit.length do
+      while i < soffit.vertices.length do
         assertEqualsDouble(soffit(i).position.y, SoffitY, 1e-9)
         val x = across(atlas, soffit(i).uv)
         assert(
@@ -223,7 +223,7 @@ class RasterTest extends FunSuite:
       // sideA: HIGHER is EARLIER in the row. Its top is across = 0, its arris
       // is across = height.
       i = 0
-      while i < sideA.length do
+      while i < sideA.vertices.length do
         val v = sideA(i)
         val expected = (SoffitY + StripH) - v.position.y
         assertEqualsDouble(
@@ -236,7 +236,7 @@ class RasterTest extends FunSuite:
       // sideB: HIGHER is LATER. Its arris is across = height + width, its top
       // is across = bandWorld.
       i = 0
-      while i < sideB.length do
+      while i < sideB.vertices.length do
         val v = sideB(i)
         val expected = (atlas.height + atlas.width) + (v.position.y - SoffitY)
         assertEqualsDouble(across(atlas, v.uv), expected, 1e-6)
@@ -301,7 +301,7 @@ class RasterTest extends FunSuite:
     while i < atlas.faces.length do
       val f = atlas.faces(i)
       var j = 0
-      while j < f.length do
+      while j < f.vertices.length do
         assert(f(j).uv.x >= -1e-9 && f(j).uv.x <= 1.0 + 1e-9, s"u = ${f(j).uv.x}")
         assert(f(j).uv.y >= -1e-9 && f(j).uv.y <= 1.0 + 1e-9, s"v = ${f(j).uv.y}")
         j += 1
