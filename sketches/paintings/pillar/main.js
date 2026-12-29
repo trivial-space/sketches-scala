@@ -1632,16 +1632,16 @@ $p.fD = (function(canvas) {
       var $x_5 = i$3;
       var x0$3 = array$3[i$3];
       var q$proxy1 = x0$3.cG;
-      var faces$proxy1 = [q$proxy1];
-      var vertexCount = $m_Ltrivalibs_graphics_geometry_buffers$package$().eM(faces$proxy1);
+      var faces = [q$proxy1];
+      var vertexCount = $m_Ltrivalibs_graphics_geometry_buffers$package$().eM(faces);
       var data = new Float32Array((vertexCount << 1));
       var vi = 0;
       var fi = 0;
-      while ((fi < (faces$proxy1.length | 0))) {
-        var arr = faces$proxy1[fi];
+      while ((fi < (faces.length | 0))) {
+        var p$2 = faces[fi];
         var si = 0;
-        while ((si < (arr.length | 0))) {
-          var arg1$2 = arr[si];
+        while ((si < (p$2.length | 0))) {
+          var arg1$2 = p$2[si];
           var arg3$2 = (vi << 1);
           data[arg3$2] = arg1$2.cM;
           data[((1 + arg3$2) | 0)] = arg1$2.cN;
@@ -1650,7 +1650,7 @@ $p.fD = (function(canvas) {
         }
         fi = ((1 + fi) | 0);
       }
-      var form = p$3.eZ(new $c_Ltrivalibs_graphics_geometry_BufferedGeometry(new $c_Ltrivalibs_graphics_buffers_VertexArray(data, vertexCount), $m_Ltrivalibs_graphics_geometry_buffers$package$().eW(faces$proxy1, vertexCount)), (void 0), (void 0), (void 0), (void 0), (void 0));
+      var form = p$3.eZ(new $c_Ltrivalibs_graphics_geometry_BufferedGeometry(new $c_Ltrivalibs_graphics_buffers_VertexArray(data, vertexCount), $m_Ltrivalibs_graphics_geometry_buffers$package$().eW(faces, vertexCount)), (void 0), (void 0), (void 0), (void 0), (void 0));
       var blendState$1 = $m_Ltrivalibs_graphics_painter_BlendState$().cW;
       var Bindable_this = p$3.fT(form, shade, (void 0), blendState$1);
       var c$proxy1 = x0$3.aL;
@@ -3466,15 +3466,15 @@ $p.cp = (function(panel) {
     i = ((1 + i) | 0);
   }
 });
-Object.defineProperty($p, "adapter", ({
-  "get": (function() {
-    return this.cX;
-  }),
-  "configurable": true
-}));
 Object.defineProperty($p, "gpu", ({
   "get": (function() {
     return this.de;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "adapter", ({
+  "get": (function() {
+    return this.cX;
   }),
   "configurable": true
 }));

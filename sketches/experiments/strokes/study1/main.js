@@ -1808,7 +1808,7 @@ $p.hf = (function(canvas) {
     var Bindable_this = p$4.h9(form, lineShade, (void 0), blendState$1);
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this, 0, new $c_Ltrivalibs_graphics_painter_BindPair("aspect", uAspect).aP);
     var clearColor$1 = $m_Ltrivalibs_graphics_math_cpu_Vec4$().hm().j(new $c_T4(0.0, 0.0, 0.0, 0.0));
-    var strokePanel = p$4.fr((void 0), (void 0), clearColor$1, (void 0), true, (void 0), (void 0), (void 0), (void 0), Bindable_this, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
+    var strokePanel = p$4.fq((void 0), (void 0), clearColor$1, (void 0), true, (void 0), (void 0), (void 0), (void 0), Bindable_this, (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0));
     var Bindable_this$5 = p$4.fj(bgShade, (void 0), (void 0), (void 0));
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$5, 0, new $c_Ltrivalibs_graphics_painter_BindPair("aspect", uAspect).aP);
     var Bindable_this$9 = p$4.fj(canvasShade, $m_Ltrivalibs_graphics_painter_BlendState$().dY, (void 0), (void 0));
@@ -1817,7 +1817,7 @@ $p.hf = (function(canvas) {
     $f_Ltrivalibs_graphics_painter_Bindable__setPanelSlot__I__Ltrivalibs_graphics_painter_PanelBinding__V(Bindable_this$9, 0, new $c_Ltrivalibs_graphics_painter_PanelBinding(e1$proxy3.aP, 0, (-1), false));
     $f_Ltrivalibs_graphics_painter_Bindable__setValueSlot__I__O__V(Bindable_this$9, 0, e2$proxy1.aP);
     var layers$2 = [Bindable_this$5, Bindable_this$9];
-    var canvasPanel = p$4.fr((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), layers$2, (void 0), (void 0), (void 0), (void 0), (void 0));
+    var canvasPanel = p$4.fq((void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), (void 0), layers$2, (void 0), (void 0), (void 0), (void 0), (void 0));
     p$4.gK(new $c_sr_AbstractFunction2_$$Lambda$b4228bd32034ae3b2f0c5fc896319aa4b79b55f8(((p$4$1) => ((v1$2, v2$2) => {
       var w = (+v1$2);
       var h$1 = (+v2$2);
@@ -2113,13 +2113,13 @@ $p.hk = (function(line, smoothDepth, smoothAngleThreshold, smoothMinLength, tota
     var hasPrev = (i > 0);
     var hasNext = (i < ((n - 1) | 0));
     var halfWidth = (0.5 * v.g);
-    var nextNormal = $m_Ltrivalibs_graphics_geometry_line2d$package$().fq(v.e);
+    var nextNormal = $m_Ltrivalibs_graphics_geometry_line2d$package$().ft(v.e);
     var normal = nextNormal;
     var offset = halfWidth;
     if (hasPrev) {
       var prevDir = src[((i - 1) | 0)].e;
       if (((prevDir.a !== v.e.a) || (prevDir.b !== v.e.b))) {
-        var prevNormal = $m_Ltrivalibs_graphics_geometry_line2d$package$().fq(prevDir);
+        var prevNormal = $m_Ltrivalibs_graphics_geometry_line2d$package$().ft(prevDir);
         var x = (nextNormal.a + prevNormal.a);
         var y = (nextNormal.b + prevNormal.b);
         var x$1 = 0.0;
@@ -2497,8 +2497,14 @@ $p.be = (function(a, b, t, evidence$1) {
   var b$1 = b.i;
   return new $c_Ltrivalibs_graphics_geometry_LineVertex(new $c_Ltrivalibs_graphics_math_cpu_Vec2(((v.a * (1.0 - t)) + (b$1.a * t)), ((v.b * (1.0 - t)) + (b$1.b * t))), (a.g + ((b.g - a.g) * t)), 0.0, new $c_Ltrivalibs_graphics_math_cpu_Vec2(0.0, 0.0), evidence$1.fk(a.l, b.l, t));
 });
-$p.fq = (function(dir) {
-  return new $c_Ltrivalibs_graphics_math_cpu_Vec2(dir.b, (-dir.a));
+$p.ft = (function(dir) {
+  var x = (-dir.b);
+  var y = dir.a;
+  var x$1 = 0.0;
+  var y$1 = 0.0;
+  x$1 = x;
+  y$1 = y;
+  return new $c_Ltrivalibs_graphics_math_cpu_Vec2((-x$1), (-y$1));
 });
 $p.hn = (function(a, b) {
   var p$proxy8 = ((a.a * b.a) + (a.b * b.b));
@@ -3336,7 +3342,7 @@ function $p_Ltrivalibs_graphics_painter_Painter__paintPanel__Ltrivalibs_graphics
   if (panel.dp()) {
     return (void 0);
   }
-  $thiz.ft(panel);
+  $thiz.fs(panel);
 }
 function $p_Ltrivalibs_graphics_painter_Painter__renderShapeOnPass__Ltrivalibs_graphics_painter_GPURenderPassEncoder__Ltrivalibs_graphics_painter_Shape__Z__Z__sjs_js_Array__Ltrivalibs_graphics_painter_Panel__V($thiz, pass, shape, depthTest, multisample, formats, panel) {
   var fmts = ((formats !== null) ? formats : $thiz.cI);
@@ -4070,7 +4076,7 @@ $p.h9 = (function(form, shade, cullMode, blendState) {
 $p.fj = (function(shade, blendState, mipSource, mipTarget) {
   return new $c_Ltrivalibs_graphics_painter_Layer(this, shade).h6(blendState, mipSource, mipTarget);
 });
-$p.fr = (function(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha) {
+$p.fq = (function(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha) {
   return new $c_Ltrivalibs_graphics_painter_Panel(this).h4(width, height, clearColor, depthTest, multisample, mipLevels, mips, format, formats, shape, shapes, layer, layers, source, sourceBlend, followSurface, flipY, premultipliedAlpha);
 });
 $p.ha = (function(panel) {
@@ -4078,7 +4084,7 @@ $p.ha = (function(panel) {
   this.fW(encoder, panel, this.al.g4(), this.bE);
   this.al.gS(encoder);
 });
-$p.ft = (function(panel) {
+$p.fs = (function(panel) {
   var msaa = panel.am;
   var encoder = this.f.createCommandEncoder();
   var panelFormats = panel.aJ();
@@ -4353,15 +4359,15 @@ $p.df = (function(panel) {
     i = ((1 + i) | 0);
   }
 });
-Object.defineProperty($p, "adapter", ({
-  "get": (function() {
-    return this.e3;
-  }),
-  "configurable": true
-}));
 Object.defineProperty($p, "gpu", ({
   "get": (function() {
     return this.ek;
+  }),
+  "configurable": true
+}));
+Object.defineProperty($p, "adapter", ({
+  "get": (function() {
+    return this.e3;
   }),
   "configurable": true
 }));
@@ -4929,7 +4935,7 @@ $p.h4 = (function(width, height, clearColor, depthTest, multisample, mipLevels, 
   if (this.dp()) {
     this.dd(0, 0);
     if ((!this.c0())) {
-      this.v.ft(this);
+      this.v.fs(this);
     }
   }
   return this;
@@ -5692,7 +5698,7 @@ $p.gD = (function() {
   }
   return this.eI;
 });
-$p.fs = (function() {
+$p.fr = (function() {
   if ((!this.eL)) {
     this.eK = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().at(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("noise_permute_3", "fn noise_permute_3(x: vec3<f32>) -> vec3<f32> {\n  return noise_mod289_3(((x * 34.0) + 10.0) * x);\n}", $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().F()), new $c_sjsr_WrappedVarArgs([this.gD()]));
     this.eL = true;
@@ -5781,14 +5787,14 @@ function $h_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$() {
 $h_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$.prototype = $p;
 $p.gH = (function() {
   if ((!this.eV)) {
-    this.eS = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().at(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_noise_2d", (("fn simplex_noise_2d(v: vec2<f32>) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__body2__Z__T(this, false)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().F()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().fo(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().fs()]));
+    this.eS = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().at(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_noise_2d", (("fn simplex_noise_2d(v: vec2<f32>) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__body2__Z__T(this, false)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().F()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().fo(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().fr()]));
     this.eV = true;
   }
   return this.eS;
 });
 $p.gI = (function() {
   if ((!this.eU)) {
-    this.eT = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().at(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_noise_2d_so", (("fn simplex_noise_2d_so(v: vec2<f32>, so: vec2<f32>) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__body2__Z__T(this, true)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().F()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().fo(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().fs()]));
+    this.eT = $m_Ltrivalibs_graphics_shader_dsl_fn$package$WgslFn$().at(new $c_Ltrivalibs_graphics_shader_dsl_WgslFnData("simplex_noise_2d_so", (("fn simplex_noise_2d_so(v: vec2<f32>, so: vec2<f32>) -> f32 {\n" + $p_Ltrivalibs_graphics_shader_lib_noise_Simplex$wgsl$__body2__Z__T(this, true)) + "\n}"), $m_Ltrivalibs_graphics_shader_dsl_WgslFnData$().F()), new $c_sjsr_WrappedVarArgs([$m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().fo(), $m_Ltrivalibs_graphics_shader_lib_noise_NoiseCommon$().fr()]));
     this.eU = true;
   }
   return this.eT;
