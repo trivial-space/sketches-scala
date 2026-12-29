@@ -372,8 +372,7 @@ class Hanging(
     * unchanged ambience and the instances redraw at their new rects. A wall
     * whose pieces are all static is painted once, here.
     *
-    * `width`/`height` are passed rather than read off `base` because a panel
-    * does not expose its size; they should be the size `base` was baked at.
+    * `width`/`height` should be the size `base` was baked at.
     */
   def composite(
       base: Panel,
@@ -403,6 +402,7 @@ class Hanging(
       val panel = p.panel(
         width = width,
         height = height,
+        format = TextureFormat.Rgba8Unorm,
         mips = true,
         layers = Arr(copy, shadow),
       )

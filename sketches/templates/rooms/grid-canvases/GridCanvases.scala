@@ -1257,7 +1257,6 @@ def roomsGridCanvases(canvas: HTMLCanvasElement): Unit =
 
     val scenePanel = p
       .panel(
-        format = TextureFormat.Rgba16Float,
         clearColor = (0.5, 0.6, 0.7, 1.0),
         depthTest = true,
         multisample = true,

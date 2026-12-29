@@ -1013,7 +1013,6 @@ def openSpaceWall(canvas: HTMLCanvasElement): Unit =
 
     val scenePanel = p
       .panel(
-        format = TextureFormat.Rgba16Float,
         // THE BACKGROUND IS THE EMITTER. Above the bloom threshold, so the
         // empty parts of the frame are what glows — see `EnvColor`.
         clearColor = (EnvColor.x, EnvColor.y, EnvColor.z, 1.0),

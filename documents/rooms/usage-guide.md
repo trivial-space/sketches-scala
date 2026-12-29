@@ -580,8 +580,8 @@ def wallAmbience(
 
 Options worth knowing:
 
-- **`format = TextureFormat.Rgba16Float`** for everything that glows. The
-  default format ends at 1.0.
+- **`format = TextureFormat.Rgba16Float`** for everything that glows. A bake is
+  8-bit by default and ends at 1.0.
 - **`clearColor`** for a texture that holds many small faces, like the beams.
   Texels that no face covers bleed into their neighbors; give them the material
   color instead of black.
@@ -1120,7 +1120,10 @@ long the wall is.
 
 `BasicFirstPersonCameraController` handles WASD or arrow keys, dragging to look,
 and touch. `speed` is in meters per second; used: 1.0 in rooms, 2.0 in
-`open-space`, 3.2 in `columns`.
+`open-space`, 3.2 in `columns`. One frame moves the camera by at most
+`speed × maxFrameTime` (a parameter of `animate`) per direction. That must stay
+below `WallClearance`, otherwise a slow frame can carry the visitor through a
+thin partition.
 
 Two functions keep the visitor off the walls. Call one of them each frame, after
 the controller:
@@ -1144,12 +1147,12 @@ needs a top that you add yourself.
 ### Bloom
 
 Bloom makes everything brighter than `threshold` glow. It also maps the bright
-colors softly to the screen. For it, the scene panel must be HDR:
+colors softly to the screen. For it, the scene panel must be float, as panels
+are by default:
 
 ```scala
 val scenePanel = p
   .panel(
-    format = TextureFormat.Rgba16Float,
     clearColor = (0.5, 0.6, 0.7, 1.0),
     depthTest = true,
     multisample = true,

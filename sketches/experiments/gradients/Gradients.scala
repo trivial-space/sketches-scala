@@ -511,7 +511,6 @@ def gradientWall(canvas: HTMLCanvasElement): Unit =
 
     val scenePanel = p
       .panel(
-        format = TextureFormat.Rgba16Float,
         clearColor = (EnvColor.x, EnvColor.y, EnvColor.z, 1.0),
         depthTest = true,
         multisample = true,

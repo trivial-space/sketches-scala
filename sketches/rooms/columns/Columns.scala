@@ -659,6 +659,7 @@ def roomsColumns(canvas: HTMLCanvasElement): Unit =
       val panel = p.panel(
         width = px.w,
         height = px.h,
+        format = TextureFormat.Rgba8Unorm,
         clearColor = (0.0, 0.0, 0.0, 0.0),
         multisample = true,
         mips = true,
@@ -984,7 +985,6 @@ def roomsColumns(canvas: HTMLCanvasElement): Unit =
 
     val scenePanel = p
       .panel(
-        format = TextureFormat.Rgba16Float,
         clearColor = (0.9, 0.95, 0.99, 1.0),
         depthTest = true,
         multisample = true,

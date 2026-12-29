@@ -81,7 +81,6 @@ def bloom(canvas: HTMLCanvasElement): Unit =
         )
 
     val scenePanel = p.panel(
-      format = TextureFormat.Rgba16Float,
       layer = p.layer(sceneShade).bind("res" := uRes, "time" := uTime),
     )
 

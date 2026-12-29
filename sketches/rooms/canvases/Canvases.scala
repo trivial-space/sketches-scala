@@ -471,6 +471,7 @@ def roomsCanvases(canvas: HTMLCanvasElement): Unit =
         p.panel(
           width = ww,
           height = wh,
+          format = TextureFormat.Rgba8Unorm,
           mips = true,
           layers = Arr(copy, shadow),
         )
@@ -692,7 +693,6 @@ def roomsCanvases(canvas: HTMLCanvasElement): Unit =
 
     val scenePanel = p
       .panel(
-        format = TextureFormat.Rgba16Float,
         clearColor = (0.5, 0.6, 0.7, 1.0),
         depthTest = true,
         multisample = true,

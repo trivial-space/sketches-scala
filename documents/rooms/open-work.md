@@ -101,12 +101,6 @@ done.
 - **`toneKnee` sits below the brightest room surface** (beam tops at 1.0 vs.
   knee 0.9, ~9 % compression). The lever with room in it is `toneWhite`, not the
   knee.
-- **`animate` jumps after a pause.** After a background tab or a long hitch, the
-  next frame gets the whole pause as `tpf`: animations jump, and a walking
-  camera can skip through a thin partition. Limit `tpf` to a new parameter
-  `maxFrameTime`, 100 ms by default; slower frames then slow the animation down
-  instead. `animate: tpf =>` stays, `animate(maxFrameTime = 250.0): tpf =>` is
-  added. For walking, `speed × maxFrameTime` must stay below `WallClearance`.
 - **The glow of `Bloom` depends on the resolution.** Its width is about the same
   number of pixels on every screen, so on 4K it looks half as wide as on 1080
   lines. Give the width in percent of the image height, like `blurStrength` of
@@ -131,37 +125,10 @@ done.
   ```
 
   The noise has to be added before the image is reduced to 8 bits, afterwards it
-  has no effect. So every panel up to `p.show` has to be float, see the next
-  entry. New shared code: `ditherShade`. Half a step of 1/255 is right for an
+  has no effect. So every panel up to `p.show` has to be float, which is the
+  default. New shared code: `ditherShade`. Half a step of 1/255 is right for an
   8-bit surface only. Without bloom, the panel reads the scene directly.
   Compiled and calculated, not rendered.
-
-- **Float as the default panel format, chosen per sketch.** Today a panel
-  without a `format` takes the format of the surface, which is 8-bit. New: the
-  painter has a default panel format, `Rgba16Float` unless the sketch says
-  otherwise. Only `p.show` converts to the surface.
-
-  ```scala
-  Painter.init(canvas): p => // float
-  Painter.init(canvas, panelFormat = TextureFormat.Surface): p => // as today
-  ```
-
-  - `TextureFormat.Surface` is new and means "the format of the surface", since
-    a sketch cannot know whether that is `Rgba8Unorm` or `Bgra8Unorm`. It also
-    works for a single panel, and is resolved in one place, `effectiveFormats`.
-  - Every form of `Painter.init` takes `panelFormat`.
-  - Panels with an image or pixel source keep the format of the source.
-    `TextureBaker` keeps `Rgba8Unorm`: bakes are large.
-  - `Bloom` gets an optional `format` for its result, by default the one of the
-    painter. Only needed when the painter's default is not float.
-  - Float does not mean linear: shaders write finished display values and
-    `p.show` copies them unchanged, as today.
-  - Costs twice the memory per panel. In the room templates only the result of
-    `Bloom` and small helper panels change.
-  - Values are no longer cut off at 0 and 1 between two panels. Sketches that
-    add up brightness or draw over themselves need a look, mainly `paintings/`
-    and `experiments/strokes`; `TextureFormat.Surface` brings back the old
-    result.
 
 - **Other color spaces and HDR screens**, once a sketch needs them.
   `CanvasSurface` takes a `format` already; `colorSpace` (such as `display-p3`)

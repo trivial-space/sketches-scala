@@ -1,7 +1,7 @@
 # One form for many shades
 
-**Status, 2026-12-29: steps 1 to 3 are built; the images of the sketches still
-have to be compared.** A change to the painter in trivalibs. Steps 1 to 3 are
+**Status, 2026-12-29: steps 1 to 3 are done, which is everything in trivalibs;
+steps 4 and 5 are open.** A change to the painter in trivalibs. Steps 1 to 3 are
 part of step 2 of `gallery-api-plan.md`. Steps 4 and 5 happen there, when the
 sketches move to the gallery library. When finished, it is archived in
 `trivalibs/documents/done/`.
@@ -125,7 +125,7 @@ today.
   0.6 KB more when compressed.
 - **All sketches, examples and the first room of the usage guide compile**, and
   the example `shared_form` draws both boxes.
-- **Not checked:** the images of the sketches, before and after.
+- **The sketches look the same** as before, compared by eye.
 
 ## Steps
 

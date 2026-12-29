@@ -92,8 +92,8 @@ object Bloom:
     * @param p
     *   The painter that owns the GPU device and frame loop.
     * @param scene
-    *   The HDR scene panel to bloom (use `TextureFormat.Rgba16Float` so values
-    *   above 1.0 survive to trip the threshold). Read by both the threshold and
+    *   The HDR scene panel to bloom. It needs a float format, the default of a
+    *   panel, so values above 1.0 survive to trip the threshold. Read by both the threshold and
     *   the final composite passes — so call [[Bloom.paint]] after this panel is
     *   painted.
     * @param intensity
@@ -122,6 +122,9 @@ object Bloom:
     *   approaches 1.0 asymptotically, which is what keeps a strong bloom from
     *   flattening into a plateau. Larger ⇒ gentler compression, so a wider HDR
     *   range stays distinguishable and the emitter reads dimmer.
+    * @param format
+    *   Format of `resultPanel`, by default the painter's `panelFormat`. The
+    *   glow itself is always float.
     * @return
     *   a [[Bloom]] exposing `resultPanel` (present this) and `bloomPanel` (raw
     *   glow), plus `paint` / `setIntensity` / `setBlurRadius`.
@@ -137,6 +140,7 @@ object Bloom:
       mipLevels: Int = 5,
       toneKnee: Double = 1.0,
       toneWhite: Double = 2.0,
+      format: Maybe[TextureFormat] = Maybe.Not,
   ): Bloom =
     if mipLevels < 2 then
       throw jsError(s"bloom mipLevels must be >= 2 (got $mipLevels)")
@@ -293,6 +297,7 @@ object Bloom:
         )
 
     val resultP = p.panel(
+      format = format,
       layer = p
         .layer(compositeShade)
         .bind(

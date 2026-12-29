@@ -300,6 +300,7 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
         p.panel(
           width = w,
           height = h,
+          format = TextureFormat.Rgba8Unorm,
           mips = true,
           shape = p.shape(meshForm(faces), shade, cullMode = CullMode.None),
         )
@@ -583,7 +584,6 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
       val fogColor = Vec3(0.48, 0.49, 0.50)
       val scenePanel = p
         .panel(
-          format = TextureFormat.Rgba16Float,
           clearColor = Vec4(fogColor, 1.0),
           depthTest = true,
           multisample = true,
@@ -632,7 +632,6 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
       // without mutating it (cf. Bloom / MirrorReflection). The copy pass is the
       // small cost of that decoupling.
       val fadeBlurPanel = p.panel(
-        format = TextureFormat.Rgba16Float,
         mipLevels = fadeMips,
         layers = fadeLayers,
       )
@@ -667,7 +666,6 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
           )
 
       val fadePanel = p.panel(
-        format = TextureFormat.Rgba16Float,
         layer = p
           .layer(resolveShade)
           .bind(

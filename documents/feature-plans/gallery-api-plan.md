@@ -1,9 +1,9 @@
 # A gallery library on top of the geometry
 
-**Status: plan, 2026-12-27. Nothing built.** Decided: the three packages and
-everything in them. Names are looked at again once there is a working
-implementation in use. Builds on the geometry library in trivalibs, which is
-done: `../../trivalibs/docs/guide/geometry.md`, plan in
+**Status: plan, 2026-12-27. Steps 1 and 2 are done.** Decided: the three
+packages and everything in them. Names are looked at again once there is a
+working implementation in use. Builds on the geometry library in trivalibs,
+which is done: `../../trivalibs/docs/guide/geometry.md`, plan in
 `../../trivalibs/documents/done/geometry-core-plan.md`.
 
 ## Goal
@@ -21,7 +21,7 @@ of a sketch should read like a description of the space.
 | Package                     | Contains                                                                     | May use                            |
 | --------------------------- | ---------------------------------------------------------------------------- | ---------------------------------- |
 | `sketchlib.gallery.space`   | `Room`, `Block`, `Wall`, `Surface`, `Beam`, walking, passages: geometry only | trivalibs' math and geometry       |
-| `sketchlib.gallery.shading` | edge fades, grime, baking a surface, atlases                                 | `space`, the painter, `utils.bake` |
+| `sketchlib.gallery.shading` | edge fades, grime, baking a surface, atlases, `repeating`                    | `space`, the painter, `utils.bake` |
 | `sketchlib.gallery.art`     | hung pieces and their shadows                                                | `space`, the painter, `utils.bake` |
 
 - **`space` never uses the other two**, and never the painter or the shader DSL.
@@ -586,9 +586,13 @@ corners of columns by less than 13 mm. The fades of `columns` are 30 cm wide.
 
 ### Open spaces
 
-- **Repeating textures:** `snapScale` moves to trivalibs, next to the noise, as
+- **Repeating textures:** `snapScale` moves to `gallery.shading` as
   `repeating(wantedScale, tileSize)`. It returns the scale and the period with
-  which a noise repeats without a seam. Materials stay in the sketch.
+  which a noise repeats without a seam:
+  `period = (tileSize * wantedScale).round.toInt.max(1)`,
+  `scale = period / tileSize`. In 2D the extended noise needs an even period
+  along y. It is not in trivalibs, because only baked surfaces need it.
+  Materials stay in the sketch.
 - **Fading into the distance stays in the sketch.** It is a look decision and a
   few lines. Hung pieces can fade as well, because their shade is in the sketch.
 - **Light that depends on the place stays in the sketch**, as a function like
@@ -775,12 +779,13 @@ Stays in the sketch, there is no layout function. This is curating.
 
 ### Needed in trivalibs
 
-- **`transpose` for matrices in the shader DSL.** It is missing today.
+Both are done:
+
+- **`transpose` for matrices in the shader DSL.**
 - **`panel.width` and `panel.height`**, readable. They return the size the panel
   has **the next time it is painted**: the size it was given, else that of its
   source, else the current one of the canvas. So they are right before the first
-  paint and directly after the canvas was resized. The size that is allocated
-  today would be 0 in the first case and outdated in the second.
+  paint and directly after the canvas was resized.
 
 ### Checked
 
@@ -800,7 +805,7 @@ working, and tests can compare old and new code directly.
 | #   | Step                                                                                                                                                                            | Check                                                                                                                                                                 |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | **Done.** trivalibs: all of `geometry-core-plan.md`                                                                                                                             | see there                                                                                                                                                             |
-| 2   | trivalibs: steps 1 to 3 of `form-attributes-plan.md`, and the small additions below                                                                                             | see there; the additions have tests; after `panelFormat`, a look at every sketch                                                                                      |
+| 2   | **Done.** trivalibs: steps 1 to 3 of `form-attributes-plan.md`, and the small additions below                                                                                   | see there; the additions have tests; after `panelFormat`, a look at every sketch                                                                                      |
 | 3   | `gallery.space` with tests                                                                                                                                                      | the five rooms of the table above: the same walls, beams and walking as `utils/room`, apart from the corrections; every face looks into the room, no `uv` is mirrored |
 | 4   | `gallery.shading`, `gallery.art`; `bake`, `bakeWith` and the size check in `TextureBaker`; `Compositor`                                                                         | tests for everything without a GPU; the snippets of this plan compile; a small sketch in `sketches/tests/` for `SurfaceAtlas`                                         |
 | 5   | The sketches, one at a time: `grid-canvases`, `l-room`, `hex-partitions`, `open-space`, `gradients`, `columns`                                                                  | each looks the same as before, apart from the noise on floors and ceilings and the shadow edge above hung pieces                                                      |
@@ -809,15 +814,14 @@ working, and tests can compare old and new code directly.
 | 8   | Docs: `usage-guide.md`, `design-rationale.md`, `open-work.md`, the `src/` section of `CLAUDE.md`                                                                                | snippets of the guide compile                                                                                                                                         |
 | –   | The mirror, see below. Independent of the others, at any time after step 2                                                                                                      | reflections look the same                                                                                                                                             |
 
-**Small additions in trivalibs** (step 2):
+**Small additions in trivalibs** (step 2), all done:
 
-| Addition                                                     | For                                                                     |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `panelFormat` and `TextureFormat.Surface`                    | float panels by default, chosen per sketch; see `../rooms/open-work.md` |
-| `fly` in the camera controller                               | walking without changing the height                                     |
-| `transpose` in the shader DSL, `panel.width`, `panel.height` | hung pieces and their shadows                                           |
-| `repeating(wantedScale, tileSize)`                           | materials that repeat without a seam                                    |
-| `screenUv(clip)`                                             | the mirror                                                              |
+| Addition                                                     | For                                        |
+| ------------------------------------------------------------ | ------------------------------------------ |
+| `panelFormat` and `TextureFormat.Surface`                    | float panels by default, chosen per sketch |
+| `fly` in the camera controller                               | walking without changing the height        |
+| `transpose` in the shader DSL, `panel.width`, `panel.height` | hung pieces and their shadows              |
+| `screenUv(clip)`                                             | the mirror                                 |
 
 **Wall numbers change where a builder replaces written points** (step 5).
 `Quad.rectFromCenter` starts at the wall with the smallest x, `grid-canvases`
