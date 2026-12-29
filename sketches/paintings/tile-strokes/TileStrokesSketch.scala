@@ -220,7 +220,7 @@ def tileStrokes(canvas: HTMLCanvasElement): Unit =
 
     // One form, refilled per tile — its buffers are reused whenever the next
     // tile's geometry fits, which is what makes hundreds of uploads cheap.
-    val form = p.form(topology = PrimitiveTopology.TriangleStrip)
+    val form = p.form[LineAttribs](topology = PrimitiveTopology.TriangleStrip)
 
     val lineShape = p
       .shape(

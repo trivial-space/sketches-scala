@@ -202,7 +202,7 @@ def oneLine(canvas: HTMLCanvasElement): Unit =
 
     // One form, refilled per pass — its buffers are reused whenever the next
     // pass's geometry fits.
-    val form = p.form(topology = PrimitiveTopology.TriangleStrip)
+    val form = p.form[LineAttribs](topology = PrimitiveTopology.TriangleStrip)
 
     val lineShape = p
       .shape(

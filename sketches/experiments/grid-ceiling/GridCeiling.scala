@@ -242,7 +242,9 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
       // --- bake shade: lay the UV atlas flat, sample the noise volume at the
       //     surface's true world position with a tiling FBM. Parameterized by the
       //     base integer domain period (plain Scala vals baked in — no uniform). ---
-      def bakeShade(domainPeriod: Int): Shade[EmptyTuple, EmptyTuple] =
+      def bakeShade(
+          domainPeriod: Int,
+      ): Shade[GridVertex, EmptyTuple, EmptyTuple] =
         // Tiling FBM: octave o samples at frequency 2^o with period base·2^o, so
         // every octave (and the sum) tiles at the same world period.
         def fbm(domainPos: Vec3Expr): FloatExpr =
@@ -284,7 +286,7 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
       // One shade for the one shared noise volume — used by grid, plane and box.
       val noiseBakeShade = bakeShade(noisePeriod)
 
-      def meshForm(faces: Arr[Quad[GridVertex]]): Form =
+      def meshForm(faces: Arr[Quad[GridVertex]]): Form[GridVertex] =
         p.form(geometry =
           toBufferedGeometry(Mesh(faces), MeshBufferType.FaceVertices),
         )
@@ -293,7 +295,7 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
           w: Int,
           h: Int,
           faces: Arr[Quad[GridVertex]],
-          shade: Shade[EmptyTuple, EmptyTuple],
+          shade: Shade[GridVertex, EmptyTuple, EmptyTuple],
       ): Panel =
         p.panel(
           width = w,

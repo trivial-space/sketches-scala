@@ -116,7 +116,7 @@ def myRoom(canvas: HTMLCanvasElement): Unit =
     val floorBnd = footprint.floorBoundary
     val bounds = footprint.bounds
 
-    def form(faces: Arr[Quad[RoomVertex]]): Form =
+    def form(faces: Arr[Quad[RoomVertex]]): Form[BakeVertex] =
       p.form(geometry =
         toBufferedGeometry(
           Mesh(faces),
@@ -172,7 +172,7 @@ def myRoom(canvas: HTMLCanvasElement): Unit =
           program.frag: ctx =>
             ctx.out.color := ctx.textures.tex(ctx.in.uv, ctx.bindings.samp)
 
-    def surface(f: Form, tex: Panel) =
+    def surface(f: Form[BakeVertex], tex: Panel) =
       p.shape(f, surfaceShade, cullMode = CullMode.None)
         .bind("samp" := p.samplerLinear, "tex" := tex)
 
@@ -563,7 +563,11 @@ val wallBaker = TextureBaker[WallU](p): ctx =>
     ),
   )
 
-def wallAmbience(wall: Wall, wallForm: Form, openTop: Boolean): Panel =
+def wallAmbience(
+    wall: Wall,
+    wallForm: Form[BakeVertex],
+    openTop: Boolean,
+): Panel =
   val (w, h) = texSize(wall.width, wall.height)
   val bake = wallBaker.prepare(wallForm, w, h)
   bake.shape.bind(

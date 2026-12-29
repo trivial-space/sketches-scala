@@ -53,7 +53,7 @@ def textureBake(canvas: HTMLCanvasElement): Unit =
     // appended (WithNormal) so the buffer matches `BakeVertex`.
     type FaceVertex = (position: Vec3, uv: Vec2)
 
-    def faceForm(q: Quad[Vec3]): Form =
+    def faceForm(q: Quad[Vec3]): Form[BakeVertex] =
       def v(pos: Vec3, u: Double, w: Double): FaceVertex =
         (position = pos, uv = Vec2(u, w))
       val face = Quad(

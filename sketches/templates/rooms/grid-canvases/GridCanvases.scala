@@ -637,7 +637,7 @@ def roomsGridCanvases(canvas: HTMLCanvasElement): Unit =
     // Geometry
     // -----------------------------------------------------------------------
 
-    def form(faces: Arr[Quad[RoomVertex]]): Form =
+    def form(faces: Arr[Quad[RoomVertex]]): Form[BakeVertex] =
       p.form(geometry =
         toBufferedGeometry(
           Mesh(faces),
@@ -1073,7 +1073,12 @@ def roomsGridCanvases(canvas: HTMLCanvasElement): Unit =
     /** The ambience bake for one wall. Split out from the composite because a
       * wall with nothing on it wants exactly this and no second panel.
       */
-    def wallAmbience(wallForm: Form, wall: Wall, w: Int, h: Int): Panel =
+    def wallAmbience(
+        wallForm: Form[BakeVertex],
+        wall: Wall,
+        w: Int,
+        h: Int,
+    ): Panel =
       val bake = wallBaker.prepare(wallForm, w, h)
       bake.shape.bind("topY" := wall.height)
       p.paint(bake.panel)
@@ -1086,7 +1091,11 @@ def roomsGridCanvases(canvas: HTMLCanvasElement): Unit =
       * and nothing at all at the shade, and a wall with no pieces gets the bake
       * straight back rather than paying for an empty pass.
       */
-    def wallTex(wallForm: Form, wall: Wall, pieces: Arr[Painting]): Panel =
+    def wallTex(
+        wallForm: Form[BakeVertex],
+        wall: Wall,
+        pieces: Arr[Painting],
+    ): Panel =
       val (w, h) = texSize(wall.width, wall.height)
       hanging.composite(wallAmbience(wallForm, wall, w, h), w, h, pieces)
 

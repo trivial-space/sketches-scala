@@ -248,7 +248,7 @@ def gradientWall(canvas: HTMLCanvasElement): Unit =
     // Geometry
     // -----------------------------------------------------------------------
 
-    def form(faces: Arr[Quad[RoomVertex]]): Form =
+    def form(faces: Arr[Quad[RoomVertex]]): Form[BakeVertex] =
       p.form(geometry =
         toBufferedGeometry(
           Mesh(faces),
@@ -413,7 +413,11 @@ def gradientWall(canvas: HTMLCanvasElement): Unit =
       botFadeMul = ShadowBotFadeMul,
     )
 
-    def wallTex(wallForm: Form, wall: Wall, pieces: Arr[Painting]): Panel =
+    def wallTex(
+        wallForm: Form[BakeVertex],
+        wall: Wall,
+        pieces: Arr[Painting],
+    ): Panel =
       val (w, h) = texSize(wall.width, wall.height)
       hanging.composite(wallBaker(wallForm, w, h), w, h, pieces)
 

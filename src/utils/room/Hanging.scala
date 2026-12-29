@@ -168,7 +168,7 @@ extension (spec: PaintingSpec)
     * depends on is in the spec, so this stays readable and movable — the only
     * reason it is not pure is that a `Form` is a GPU buffer.
     */
-  def form(p: Painter): Form =
+  def form(p: Painter): Form[RoomVertex] =
     val hw = spec.width / 2.0
     val hh = spec.height / 2.0
     val hd = spec.depth / 2.0

@@ -422,7 +422,10 @@ object GaussianMirrorReflection:
         "invVp" := uInvVp,
       )
 
-    def blurLayer(shade: Shade[BlurU, BlurP], passScale: Double): AnyLayer =
+    def blurLayer(
+        shade: Shade[EmptyTuple, BlurU, BlurP],
+        passScale: Double,
+    ): AnyLayer =
       p.layer(shade)
         .bind(
           "blurStrength" := uBlurStrength,

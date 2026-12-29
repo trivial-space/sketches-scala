@@ -7,10 +7,11 @@ done.
 
 ## Planned
 
-- **One form for many shades** — `../feature-plans/form-attributes-plan.md`. A
-  shade takes the vertex attributes it needs by name, and the compiler checks
-  that the form has them. A change to the painter, before the shading part of
-  the gallery library.
+- **One form for many shades, the rest** —
+  `../feature-plans/form-attributes-plan.md`, steps 4 and 5. The painter matches
+  attributes by name now, but the scene and floor shades of the rooms still list
+  the `normal` they do not read, and `columns` still has two vertex types for
+  its walls. Changes with the move to the gallery library.
 - **A gallery library on top of that and of the geometry library in trivalibs**
   (`../../trivalibs/docs/guide/geometry.md`) —
   `../feature-plans/gallery-api-plan.md`. Rooms, walls, beams, shading and hung

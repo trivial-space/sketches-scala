@@ -54,7 +54,7 @@ def roomsBase(canvas: HTMLCanvasElement): Unit =
     def vert(c: Vec3, u: Double, v: Double): RoomVertex =
       (position = c, uv = Vec2(u, v))
 
-    def form(faces: Arr[Quad[RoomVertex]]): Form =
+    def form(faces: Arr[Quad[RoomVertex]]): Form[BakeVertex] =
       p.form(geometry =
         toBufferedGeometry(
           Mesh(faces),
@@ -207,7 +207,7 @@ def roomsBase(canvas: HTMLCanvasElement): Unit =
     // The reflection flips triangle winding, so the shared shapes can't keep
     // `CullMode.Front`; draw both faces (`None`). Bind only `samp` +
     // `tex`; `vp` is supplied per-panel.
-    def wallShape(form: Form, tex: Panel) =
+    def wallShape(form: Form[BakeVertex], tex: Panel) =
       p.shape(form, wallShade, cullMode = CullMode.None)
         .bind("samp" := texSampler, "tex" := tex)
 

@@ -629,7 +629,7 @@ def openSpaceWall(canvas: HTMLCanvasElement): Unit =
     // Geometry
     // -----------------------------------------------------------------------
 
-    def form(faces: Arr[Quad[RoomVertex]]): Form =
+    def form(faces: Arr[Quad[RoomVertex]]): Form[BakeVertex] =
       p.form(geometry =
         toBufferedGeometry(
           Mesh(faces),
@@ -904,7 +904,11 @@ def openSpaceWall(canvas: HTMLCanvasElement): Unit =
       * with nothing on it gets the bare bake straight back rather than paying
       * for an empty pass.
       */
-    def wallTex(wallForm: Form, wall: Wall, pieces: Arr[Painting]): Panel =
+    def wallTex(
+        wallForm: Form[BakeVertex],
+        wall: Wall,
+        pieces: Arr[Painting],
+    ): Panel =
       val (w, h) = texSize(wall.width, wall.height)
       hanging.composite(wallBaker(wallForm, w, h), w, h, pieces)
 

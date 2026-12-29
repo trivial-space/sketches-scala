@@ -1,9 +1,16 @@
 # One form for many shades
 
-**Status: plan, 2026-12-27. Nothing built.** A change to the painter in
-trivalibs. Steps 1 to 3 are part of step 2 of `gallery-api-plan.md`. Steps 4 and
-5 happen there, when the sketches move to the gallery library. When finished, it
-is archived in `trivalibs/documents/done/`.
+**Status, 2026-12-29: steps 1 to 3 are built; the images of the sketches still
+have to be compared.** A change to the painter in trivalibs. Steps 1 to 3 are
+part of step 2 of `gallery-api-plan.md`. Steps 4 and 5 happen there, when the
+sketches move to the gallery library. When finished, it is archived in
+`trivalibs/documents/done/`.
+
+It replaces the to-do "Type `Form` by its vertex attribute schema" of
+`trivalibs/documents/independent-todos.md`. That one only wanted the check, and
+compared layouts without names, so that `pos` would fit `position`. Here names
+count, because attributes are matched by them. No sketch or example needed a
+rename for it.
 
 ## Goal
 
@@ -21,14 +28,15 @@ p.shape(form, colorShade) // needs color: compile error
 ```
 
 **One buffer, uploaded once.** Baking, the scene, the mirror and further passes
-all read from it. Today a second set of attributes means a second buffer that
-repeats most of the data.
+all read from it. Before, a second set of attributes meant a second buffer that
+repeated most of the data.
 
-## Today
+## Before
 
-The byte layout of the vertices comes from the attribute type of the shade, and
-the form does not know its own. So a shade has to list exactly the attributes of
-the form, in the same order. Nothing checks this; a mismatch draws garbage.
+The byte layout of the vertices came from the attribute type of the shade, and
+the form did not know its own. So a shade had to list exactly the attributes of
+the form, in the same order. Nothing checked this: a shade with a smaller vertex
+drew garbage, one with a larger vertex also read past the end of the buffer.
 
 | Place                              | What follows from it                                                                             |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -57,7 +65,7 @@ today.
 
 ### Types
 
-| Today         | New              |
+| Before        | Now              |
 | ------------- | ---------------- |
 | `Form`        | `Form[A]`        |
 | `Shade[U, P]` | `Shade[A, U, P]` |
@@ -66,11 +74,14 @@ today.
 - `A` in front, as in `p.shade[A, V, U, P]`. For a layer it is `EmptyTuple`.
 - `p.shape` checks the pair. After that nobody needs `A`, so `Shape`,
   `AnyShape`, instances and `bind` stay as they are.
-- About 30 places in `src/`, the sketches and the examples name the type `Form`,
-  6 name `Shade`.
 - **Generic code has to know its vertex type** at the call of `p.shape`. A
   function for any form is `inline`, as `TextureBaker.prepare` is already, or
-  takes the finished shape.
+  takes the finished shape. Code that creates forms of any type takes
+  `[A: VertexFields]`.
+- **`p.form` is not `inline`.** It gets the attributes of `A` from the type
+  class `VertexFields`. As an `inline` function it did not compile with an
+  annotated result: in `val f: Form[BakeVertex] = p.form(geometry = …)` the
+  compiler no longer resolved the generated normal (`WithNormal`).
 
 ### Rules
 
@@ -81,7 +92,7 @@ today.
   on the GPU.
 - **Vertices without names fit by order**, and then have to match exactly: a
   mesh of plain `Vec3` with a generated normal still fits a shade with
-  `(position: Vec3, normal: Vec3)`. Unlike today this is checked.
+  `(position: Vec3, normal: Vec3)`. Unlike before, this is checked.
 - **A form keeps its layout.** `form.set` takes new geometry of the same type
   only.
 - **An empty form names its type:** `p.form[LineAttribs](topology = …)`, as
@@ -97,15 +108,19 @@ today.
 
 ## Checked
 
-- **On the GPU** (software driver, without the painter): one shader module with
-  two layouts, the second in another order and with two more attributes. The
-  same image, no validation errors.
-- **In the compiler**, with the real geometry types: fewer attributes and
-  another order compile. The messages for the other two cases:
+- **On the GPU**, headless tests: two shades read different attributes of one
+  form, in another order; forms with the same layout share a pipeline, others do
+  not.
+- **In the compiler**, `VertexFit.test.scala`: fewer attributes, another order,
+  `Float` against `Double`, vertices without names, and everything that must not
+  compile. The two messages one meets most:
   - `The shade needs the attribute "color", the form does not have it`
   - `The attribute "uv" has another type in the form than in the shade`
-- **Not checked:** vertices without names, `Float` against `Double`, bundle
-  size.
+- **Bundle size** of `hex-partitions`, release build: 643,045 → 647,039 bytes,
+  0.6 KB more when compressed.
+- **All sketches, examples and the first room of the usage guide compile**, and
+  the example `shared_form` draws both boxes.
+- **Not checked:** the images of the sketches, before and after.
 
 ## Steps
 
@@ -126,6 +141,8 @@ today.
 - **`room-surface-pass-plan.md`**: answers its question about the vertex layout.
 - **`canvas-frames-plan.md`**: one form per frame for the scene and for that
   pass.
+- **`vertex-lerp-plan.md`**: its step 3, classes as vertices, comes after steps
+  1 to 3 here. A class then gives its attributes as a named tuple.
 - **`geometry-core-plan.md`** (done, in `trivalibs/documents/done/`):
   independent. Its functions that turn faces into geometry already keep the
   vertex type.

@@ -45,7 +45,8 @@ import scala.NamedTuple
 // ---------------------------------------------------------------------------
 
 /** Vertex attributes the baker requires: `(position, uv, normal)`. Build a
-  * `Form` for it with `toBufferedGeometry(mesh, MeshBufferType.*WithNormal)`.
+  * `Form` for it with `toBufferedGeometry(mesh, MeshBufferType.*WithNormal)`. A
+  * form with further attributes, or another order, bakes as well.
   */
 type BakeVertex = (position: Vec3, uv: Vec2, normal: Vec3)
 
@@ -84,7 +85,7 @@ class TextureBaker[
     U <: NamedTuple.AnyNamedTuple,
 ] @annotation.publicInBinary private (
     val painter: Painter,
-    shade: Shade[BakeBindings[U], EmptyTuple],
+    shade: Shade[BakeVertex, BakeBindings[U], EmptyTuple],
 ):
   /** Build the bake panel for `form` (own model binding, the shared shade
     * attached as its sole shape) WITHOUT painting it, and hand back the shape
@@ -102,10 +103,9 @@ class TextureBaker[
     *
     * The shape, not the panel, is what carries the bindings: `Shape.bind` is
     * the typechecked one (a wrong name or value type is a COMPILE error),
-    * whereas `Panel.bind`
-    * writes into a string-keyed dict with no checks at all. Routing a typed
-    * uniform schema through the unchecked path would throw away most of what
-    * the `U` parameter buys.
+    * whereas `Panel.bind` writes into a string-keyed dict with no checks at
+    * all. Routing a typed uniform schema through the unchecked path would throw
+    * away most of what the `U` parameter buys.
     *
     * Painting is the caller's job here, as it always was for `prepare` — a
     * uniform-free bake that wants it done for it uses [[apply]] instead.
@@ -113,8 +113,8 @@ class TextureBaker[
     * Parameters mirror [[apply]] — see there for the uniform-scaling constraint
     * on `transform`.
     */
-  inline def prepare(
-      form: Form,
+  inline def prepare[A](
+      form: Form[A],
       width: Int,
       height: Int,
       transform: Maybe[Mat4] = Maybe.Not,
@@ -182,14 +182,38 @@ extension (baker: TextureBaker[NoUniforms])
     * So for an atlas bake, pass the material's own average color. The bleed
     * still happens; it just becomes invisible.
     */
-  def apply(
-      form: Form,
+  inline def apply[A](
+      form: Form[A],
       width: Int,
       height: Int,
       transform: Maybe[Mat4] = Maybe.Not,
       format: Maybe[TextureFormat] = Maybe.Not,
       mips: Boolean = true,
       clearColor: Maybe[Opt[ClearColor]] = Maybe.Not,
+  ): Panel =
+    // The check needs the vertex type of the call; the rest is one plain call.
+    // The cast is safe: a form carries its real layout at runtime.
+    VertexFit.check[A, BakeVertex]
+    baker.bakeChecked(
+      form.asInstanceOf[Form[BakeVertex]],
+      width,
+      height,
+      transform,
+      format,
+      mips,
+      clearColor,
+    )
+
+  /** [[apply]] without its vertex check. Public only because `apply` is inline.
+    */
+  def bakeChecked(
+      form: Form[BakeVertex],
+      width: Int,
+      height: Int,
+      transform: Maybe[Mat4],
+      format: Maybe[TextureFormat],
+      mips: Boolean,
+      clearColor: Maybe[Opt[ClearColor]],
   ): Panel =
     val r =
       baker.prepare(form, width, height, transform, format, mips, clearColor)
@@ -324,9 +348,9 @@ object TextureBaker:
     new TextureBaker[NoUniforms](p, shade)
 
   /** One-shot: build an expression-form baker and bake `form` immediately. */
-  inline def bake(
+  inline def bake[A](
       p: Painter,
-      form: Form,
+      form: Form[A],
       width: Int,
       height: Int,
       transform: Maybe[Mat4] = Maybe.Not,
@@ -340,9 +364,9 @@ object TextureBaker:
       .apply(form, width, height, transform, format, mips, clearColor)
 
   /** One-shot: build a block-form baker and bake `form` immediately. */
-  inline def bakeBlock(
+  inline def bakeBlock[A](
       p: Painter,
-      form: Form,
+      form: Form[A],
       width: Int,
       height: Int,
       transform: Maybe[Mat4] = Maybe.Not,

@@ -484,7 +484,7 @@ def roomsColumns(canvas: HTMLCanvasElement): Unit =
 
     // ---- geometry ----
 
-    def form(faces: Arr[Quad[RoomVertex]]): Form =
+    def form(faces: Arr[Quad[RoomVertex]]): Form[BakeVertex] =
       p.form(geometry =
         toBufferedGeometry(
           Mesh(faces),
@@ -492,7 +492,7 @@ def roomsColumns(canvas: HTMLCanvasElement): Unit =
         ),
       )
 
-    def wallForm(faces: Arr[Quad[WallVertex]]): Form =
+    def wallForm(faces: Arr[Quad[WallVertex]]): Form[WithNormal[WallVertex]] =
       p.form(geometry =
         toBufferedGeometry(
           Mesh(faces),
@@ -523,7 +523,12 @@ def roomsColumns(canvas: HTMLCanvasElement): Unit =
 
     val ambienceClear = (0.87, 0.87, 0.5, 0.5)
 
-    def bakeAmbience(label: String, f: Form, w: Int, h: Int): Panel =
+    def bakeAmbience(
+        label: String,
+        f: Form[BakeVertex],
+        w: Int,
+        h: Int,
+    ): Panel =
       checkTexSize(label, w, h)
       ambienceBaker(f, w, h, clearColor = ambienceClear)
 

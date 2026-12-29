@@ -125,7 +125,7 @@ case class Wall(
     height: Double,
     rotY: Double,
     inwardNormal: Vec3,
-    form: Form,
+    form: Form[BakeVertex],
     paintings: Arr[Painting] = Arr(),
 )
 
@@ -159,7 +159,7 @@ def roomsCanvases(canvas: HTMLCanvasElement): Unit =
     def vert(c: Vec3, u: Double, v: Double): RoomVertex =
       (position = c, uv = Vec2(u, v))
 
-    def form(faces: Arr[Quad[RoomVertex]]): Form =
+    def form(faces: Arr[Quad[RoomVertex]]): Form[BakeVertex] =
       p.form(geometry =
         toBufferedGeometry(
           Mesh(faces),
@@ -329,7 +329,7 @@ def roomsCanvases(canvas: HTMLCanvasElement): Unit =
       * the side back edges. (M1: always includes the back face — no frames
       * yet.)
       */
-    def paintingForm(spec: PaintingSpec): Form =
+    def paintingForm(spec: PaintingSpec): Form[RoomVertex] =
       val hw = spec.width / 2.0
       val hh = spec.height / 2.0
       val hd = spec.depth / 2.0
