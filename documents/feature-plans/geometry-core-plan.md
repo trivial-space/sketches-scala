@@ -9,8 +9,8 @@ library, is `gallery-api-plan.md`. Passages between rooms are a follow-up,
 | Step (see _Steps_)                                         | Status           |
 | ---------------------------------------------------------- | ---------------- |
 | 1 types, regions, 2D builders, `docs/guide/geometry.md`    | done, 2026-12-29 |
-| 2 face lists without a `Mesh`                              | open             |
-| 3 the order of the points, `flip`, `flipVertical`, `quads` | open             |
+| 2 face lists without a `Mesh`                              | done, 2026-12-29 |
+| 3 the order of the points, `flip`, `flipVertical`, `quads` | done, 2026-12-29 |
 | 4 guide complete, line in `trivalibs/CLAUDE.md`            | open             |
 
 What was found and decided on the way is in the _Dev log_ at the end.
@@ -204,7 +204,8 @@ kept in a `val`.
 - `clipLine(through, dir)` and `hatchLines` return `Arr[Segment[Vec2]]`.
   `hatchLines` puts one line through the point `through`.
 - `bounds` is `(min, max)`. For a list it is the rectangle that all its `inside`
-  outlines share. Without one it is an error, because the space is open.
+  outlines share. Without one it is an error, because the space is open. If they
+  share nothing it is an error too, because the plan has no points.
 
 ### Rules for names and results
 
@@ -584,19 +585,20 @@ not part of this plan.
 Roughly noted, not designed. Each is built when something needs it, in the plan
 that needs it.
 
-| Addition                                                                                                | What is known already                                                                                                                         | Waits for                                |
-| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| a polygon divided into triangles, faces of a region in a frame, `Lerp` for vertices with several fields | in `room-passages-plan.md`. Until then a polygon with more than 4 points cannot go into a `Form`                                              | passages                                 |
-| `normal` for any polygon in 3D, `edges` for any polygon                                                 | `normal` follows _The order of the points_. `edges` of a polygon only follow the path and face nothing                                        | faces that are not built in place        |
-| operations for 2D and 3D: center, perimeter, 3D `bounds`                                                | one body per dimension; a `transparent inline` extension picks one, as in `graphics/lib`. "Center" has to say of what: the points or the area | a model that needs them                  |
-| nearest point on a surface in 3D                                                                        | not the same as `closest` on an outline, so it needs its own name                                                                             | physics                                  |
-| `signedDist(p)` for regions, on the CPU and in shaders                                                  | positive inside, like `Plane.signedDist` on the front side; for a list the smallest value. Then `edgeDist` and `signedEdgeDist` move here     | a second use besides the gallery         |
-| an exact `keepInside` for sharp corners                                                                 | only calculated where the two passes were not enough, so the usual case costs the same                                                        | such a corner, or physics                |
-| 2D builders with a vertex function (`uv`), like the 3D ones                                             | then also one naming scheme for both                                                                                                          | flat drawings                            |
-| `rectFromDiagonal(min, max)`                                                                            |                                                                                                                                               | a use                                    |
-| `clean`: without repeated points and points on a straight side                                          | never called automatically                                                                                                                    | generated or imported outlines           |
-| the methods of `Plane` as extensions                                                                    | to follow the conventions                                                                                                                     | the next change to `Plane`               |
-| `frame.at` for any 2D vertex, keeping its other fields                                                  | see below                                                                                                                                     | outlines whose vertices have more fields |
+| Addition                                                                                                | What is known already                                                                                                                                                                                | Waits for                                |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| a polygon divided into triangles, faces of a region in a frame, `Lerp` for vertices with several fields | in `room-passages-plan.md`. Until then a polygon with more than 4 points cannot go into a `Form`                                                                                                     | passages                                 |
+| `normal` for any polygon in 3D, `edges` for any polygon                                                 | `normal` follows _The order of the points_. `edges` of a polygon only follow the path and face nothing                                                                                               | faces that are not built in place        |
+| operations for 2D and 3D: center, perimeter, 3D `bounds`                                                | one body per dimension; a `transparent inline` extension picks one, as in `graphics/lib`. "Center" has to say of what: the points or the area                                                        | a model that needs them                  |
+| nearest point on a surface in 3D                                                                        | not the same as `closest` on an outline, so it needs its own name                                                                                                                                    | physics                                  |
+| `signedDist(p)` for regions, on the CPU and in shaders                                                  | positive inside, like `Plane.signedDist` on the front side; for a list the smallest value. Then `edgeDist` and `signedEdgeDist` move here                                                            | a second use besides the gallery         |
+| `clip(segment)` for regions and lists                                                                   | the parts of a line with a start and an end. Always complete, also in open space, where `clipLine` leaves out the parts without an end. Start and end are two more limits on the walk along the line | a line in open space                     |
+| an exact `keepInside` for sharp corners                                                                 | only calculated where the two passes were not enough, so the usual case costs the same                                                                                                               | such a corner, or physics                |
+| 2D builders with a vertex function (`uv`), like the 3D ones                                             | then also one naming scheme for both                                                                                                                                                                 | flat drawings                            |
+| `rectFromDiagonal(min, max)`                                                                            |                                                                                                                                                                                                      | a use                                    |
+| `clean`: without repeated points and points on a straight side                                          | never called automatically                                                                                                                                                                           | generated or imported outlines           |
+| the methods of `Plane` as extensions                                                                    | to follow the conventions                                                                                                                                                                            | the next change to `Plane`               |
+| `frame.at` for any 2D vertex, keeping its other fields                                                  | see below                                                                                                                                                                                            | outlines whose vertices have more fields |
 
 **`frame.at` for any 2D vertex.** The type class knows the 3D version of its
 vertex, so `quad.map(frame.at)` turns a `Quad[(position: Vec2, uv: Vec2)]` into
@@ -793,8 +795,11 @@ that was read, is in the guide and in the doc comments.
 - **A line that only touches an outline stays in one piece.** Today's code
   splits it there. Apart from that the results are the same.
 - **Parts of a line without an end are left out**, as around an object in the
-  open, because a segment cannot hold them. The plan did not say. It is in the
-  doc comment and the guide.
+  open, because a segment cannot hold them. The plan did not say; confirmed
+  afterwards. An error instead would also take away the parts between two
+  objects. It is in the doc comment and the guide.
+- **`bounds` of `inside` regions that share nothing is an error**, not a
+  rectangle with `min` larger than `max`.
 - **`hatchLines` with a spacing of 0 is an error**, it would never end.
 - **`Polygon(a, b, …)` takes 3 to 12 points**, more go through an `Arr`. Varargs
   would pull in the Scala collections.
@@ -822,3 +827,39 @@ that was read, is in the guide and in the doc comments.
   is `flipVertical`.
 - `subdivideH`, `subdivideV` and `splitByPlane` do not work for named tuples,
   because they have no `Lerp`. That is the entry in _Later_; the guide says so.
+
+### Step 2, 2026-12-29
+
+`facesToBufferedGeometryWithNormal` is in `buffers.scala`. The face normals of a
+`Mesh` are written by the same loop now, with the normals the mesh already has.
+
+- **The data is the same as through a `Mesh`** for quads, triangles and both
+  mixed, with and without fields, and for a box whose mesh got its normals from
+  the box.
+- **Docs:** `geometry.md`, `sketch-authoring-guide.md`, the `write-sketch` skill
+  and the doc comments name lists of faces as the default.
+- **The to-do in trivalibs stays open.** It now lists only the `Mesh(faces)`
+  that the sketches still contain. They, and the comment in `Bake.scala`, are
+  changed in steps 5 and 7 of `gallery-api-plan.md`.
+
+### Step 3, 2026-12-29
+
+`flip` and `flipVertical` are in `polygon.scala`, the rule and turning a face in
+`geometry.md`, _The front of a face_. The tests are in
+`trivalibs/test/geometry/Front.test.scala`: one per builder and per function
+that returns faces.
+
+- **All builders and functions followed the rule already.** Only the places in
+  the table of _The order of the points_ had to change.
+- **`box.faces` returns only the quads now**, no longer pairs of a quad and its
+  normal. The plan did not have this. Every use outside the tests threw the
+  normal away, `face.normal` gives the same, and a normal next to a face can
+  contradict its points. Changed with it: one line in
+  `sketches/tests/texture-bake`.
+- **Own normals** are a field of the vertex, set with `map`, or per face given
+  to a `Mesh`. So `facesToBufferedGeometryWithNormal` has no variant that takes
+  them. The normal of `addFace` may be another one than that of the front, other
+  than the table says; the doc comments say that it is used as it is.
+- **`mesh.map(_.flip)` works** for a mesh of quads and triangles mixed.
+- **`normalOf` in `line2d.scala` is `rightOf`** now.
+- **Open:** a look at the examples on the screen.

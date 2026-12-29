@@ -129,7 +129,7 @@ def textureBake(canvas: HTMLCanvasElement): Unit =
     val faces = box.faces
     val shapes = Arr[AnyShape]()
     for face <- faces do
-      val form = faceForm(face._1)
+      val form = faceForm(face)
       // A baker carrying uniforms has no one-call `apply` — deliberately, since
       // `apply` paints immediately and would bake before anything could bind.
       // So: prepare, bind, paint. Binding is on the SHAPE, which is the
