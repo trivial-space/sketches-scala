@@ -2,7 +2,9 @@
 
 **Status: plan, 2026-12-27. Nothing built.** Decided: the three packages and
 everything in them. Names are looked at again once there is a working
-implementation in use. Builds on `geometry-core-plan.md`.
+implementation in use. Builds on the geometry library in trivalibs, which is
+done: `../../trivalibs/docs/guide/geometry.md`, plan in
+`../../trivalibs/documents/done/geometry-core-plan.md`.
 
 ## Goal
 
@@ -125,7 +127,7 @@ block never decides about the beams. Today it does, which is wrong for a column;
 `room.walkable` is the plan plus the `outside` regions of the blocks. It
 replaces `floorBoundary`. `room.plan` replaces `ceilingBoundary`.
 
-**Blocks may touch, overlap, or reach into a wall** (`geometry-core-plan.md`,
+**Blocks may touch, overlap, or reach into a wall** (trivalibs' `geometry.md`,
 _Several regions_). Two things to know:
 
 - A partition that joins a wall should reach a little into it. If it ends
@@ -797,7 +799,7 @@ working, and tests can compare old and new code directly.
 
 | #   | Step                                                                                                                                                                            | Check                                                                                                                                                                 |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | trivalibs: all of `geometry-core-plan.md`                                                                                                                                       | see there                                                                                                                                                             |
+| 1   | **Done.** trivalibs: all of `geometry-core-plan.md`                                                                                                                             | see there                                                                                                                                                             |
 | 2   | trivalibs: steps 1 to 3 of `form-attributes-plan.md`, and the small additions below                                                                                             | see there; the additions have tests; after `panelFormat`, a look at every sketch                                                                                      |
 | 3   | `gallery.space` with tests                                                                                                                                                      | the five rooms of the table above: the same walls, beams and walking as `utils/room`, apart from the corrections; every face looks into the room, no `uv` is mirrored |
 | 4   | `gallery.shading`, `gallery.art`; `bake`, `bakeWith` and the size check in `TextureBaker`; `Compositor`                                                                         | tests for everything without a GPU; the snippets of this plan compile; a small sketch in `sketches/tests/` for `SurfaceAtlas`                                         |
@@ -876,8 +878,8 @@ promise, because it only holds data and every part can be built without it.
 
 ## Relation to other plans
 
-- **`geometry-core-plan.md`** is step 1, **`form-attributes-plan.md`** part of
-  step 2.
+- **`geometry-core-plan.md`** is step 1 and done, **`form-attributes-plan.md`**
+  part of step 2.
 - **`room-passages-plan.md`** builds on `Room`, `Wall` and `Surface`, so it
   comes after step 5.
 - **`canvas-frames-plan.md`** comes after step 5: a frame shares the `model` of

@@ -97,8 +97,8 @@ roof (German: Luke).
 the shape. A family of parallel ceiling [beams](#beam) is a hatch of the floor
 plan, with a beam along each line.
 
-**In code:** `hatchLines`, planned in
-[geometry-core-plan.md](feature-plans/geometry-core-plan.md).
+**In code:** `hatchLines`, see
+[geometry.md](../trivalibs/docs/guide/geometry.md#regions).
 
 ## notch
 

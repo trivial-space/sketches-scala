@@ -1,8 +1,9 @@
 # Passages between rooms
 
-**Status: plan, 2026-12-26. Nothing built.** Builds on `geometry-core-plan.md`,
-which comes first. The core ideas were tried in a throwaway prototype, see _What
-the prototype showed_.
+**Status: plan, 2026-12-26. Nothing built.** Builds on the geometry library in
+trivalibs, which is done: `../../trivalibs/docs/guide/geometry.md`, plan in
+`../../trivalibs/documents/done/geometry-core-plan.md`. The core ideas were
+tried in a throwaway prototype, see _What the prototype showed_.
 
 ## Goal
 
@@ -195,7 +196,7 @@ and how it looks in motion.
 
 ## Relation to other plans
 
-- **`geometry-core-plan.md`** comes first.
+- **`geometry-core-plan.md`** came first and is done, see the top.
 - **`view-dependent-arris-plan.md`**: an opening adds outer edges in the middle
   of a wall, which that plan does not cover yet. Their neighbor is the passage's
   side wall.

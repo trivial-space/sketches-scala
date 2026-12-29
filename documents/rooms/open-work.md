@@ -7,18 +7,15 @@ done.
 
 ## Planned
 
-- **A geometry library in trivalibs** —
-  `../feature-plans/geometry-core-plan.md`. Plain geometry moves from the room
-  code to trivalibs, as one polygon family. Only what the gallery library uses;
-  its section _Later_ lists the rest. Comes first.
 - **One form for many shades** — `../feature-plans/form-attributes-plan.md`. A
   shade takes the vertex attributes it needs by name, and the compiler checks
   that the form has them. A change to the painter, before the shading part of
   the gallery library.
-- **A gallery library on top of both** — `../feature-plans/gallery-api-plan.md`.
-  Rooms, walls, beams, shading and hung art as `sketchlib.gallery.*`, a second
-  DSL layer for the domain. Replaces `src/utils/room/`. Its _Steps_ give the
-  order across all these plans.
+- **A gallery library on top of that and of the geometry library in trivalibs**
+  (`../../trivalibs/docs/guide/geometry.md`) —
+  `../feature-plans/gallery-api-plan.md`. Rooms, walls, beams, shading and hung
+  art as `sketchlib.gallery.*`, a second DSL layer for the domain. Replaces
+  `src/utils/room/`. Its _Steps_ give the order across all these plans.
 - **Passages between rooms** — `../feature-plans/room-passages-plan.md`.
   Openings in walls, connected by a door frame or tunnel. Builds on the geometry
   core.
