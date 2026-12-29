@@ -82,6 +82,9 @@ today.
   class `VertexFields`. As an `inline` function it did not compile with an
   annotated result: in `val f: Form[BakeVertex] = p.form(geometry = …)` the
   compiler no longer resolved the generated normal (`WithNormal`).
+- **The vertex type is inferred from any known geometry**: faces, meshes, single
+  polygons, raw vertices, one or several, also in a helper without a result
+  type. Only a form created empty names it.
 
 ### Rules
 
@@ -90,9 +93,11 @@ today.
   made.
 - **The format counts, not the Scala type:** `Float` and `Double` are the same
   on the GPU.
-- **Vertices without names fit by order**, and then have to match exactly: a
-  mesh of plain `Vec3` with a generated normal still fits a shade with
-  `(position: Vec3, normal: Vec3)`. Unlike before, this is checked.
+- **The default names are `position`, `uv` and `normal`.** Geometry made of bare
+  vectors gets the field `position` when it goes into a buffer, so a mesh of
+  `Vec3` with a generated normal is `(position: Vec3, normal: Vec3)`.
+- **Vertices without names fit by order**, and then have to match exactly. Only
+  plain tuples are left without names.
 - **A form keeps its layout.** `form.set` takes new geometry of the same type
   only.
 - **An empty form names its type:** `p.form[LineAttribs](topology = …)`, as
