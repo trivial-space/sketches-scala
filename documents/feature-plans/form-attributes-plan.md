@@ -146,8 +146,8 @@ today.
 - **`room-surface-pass-plan.md`**: answers its question about the vertex layout.
 - **`canvas-frames-plan.md`**: one form per frame for the scene and for that
   pass.
-- **`vertex-lerp-plan.md`**: its step 3, classes as vertices, comes after steps
-  1 to 3 here. A class then gives its attributes as a named tuple.
+- **`vertex-lerp-plan.md`** (done, in `trivalibs/documents/done/`): a vertex can
+  also be a plain class. Its form has the named tuple of its fields.
 - **`geometry-core-plan.md`** (done, in `trivalibs/documents/done/`):
   independent. Its functions that turn faces into geometry already keep the
   vertex type.

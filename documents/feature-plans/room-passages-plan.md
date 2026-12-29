@@ -101,8 +101,7 @@ background can show through between them. A ray tracer never has to know about
 holes: what is left are flat quads.
 
 **Vertices with several fields** (`position`, `uv`, …) need a `Lerp` to be cut.
-trivalibs has one for vectors only. `vertex-lerp-plan.md` derives it for any
-named tuple whose fields have one; its step 2 comes first.
+Named tuples and plain classes have one if all their fields have one.
 
 ## How each part of a room sees a passage
 
@@ -187,7 +186,7 @@ and how it looks in motion.
 
 | #   | Step                                                                                                                                                                                                          | Check                                                                                                                             |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Core: `at`, `gridAt`, `cutOut`. Needs step 2 of `vertex-lerp-plan.md`                                                                                                                                         | unit tests: areas add up, shared corners, `uv` correct, several openings                                                          |
+| 1   | Core: `at`, `gridAt`, `cutOut`                                                                                                                                                                                | unit tests: areas add up, shared corners, `uv` correct, several openings                                                          |
 | 2   | `Opening`, `Passage`, `join`, `quadsAround`, `openingDist`                                                                                                                                                    | unit tests: rotated rooms, walls that do not face each other throw, door in a partition, three rooms in a circle, walking through |
 | 3   | New template `templates/rooms/connected-rooms`: a room with beam grid, one with a flat ceiling, a tunnel with a piece in it, a partition with a thin door                                                     | walk through; look at the opening's edges and through the beams near the neighbor                                                 |
 | 4   | Core: outline to triangles, `region.faces`, for floors and flat ceilings; the template's second room becomes an L-shape                                                                                       | its floor does not flicker next to the passage                                                                                    |
@@ -196,8 +195,8 @@ and how it looks in motion.
 ## Relation to other plans
 
 - **`geometry-core-plan.md`** came first and is done, see the top.
-- **`vertex-lerp-plan.md`**, step 2, comes before this: cutting a wall needs new
-  vertices with `position` and `uv`.
+- **`vertex-lerp-plan.md`** (done, in `trivalibs/documents/done/`) came before
+  this: cutting a wall needs new vertices with `position` and `uv`.
 - **`view-dependent-arris-plan.md`**: an opening adds outer edges in the middle
   of a wall, which that plan does not cover yet. Their neighbor is the passage's
   side wall.
