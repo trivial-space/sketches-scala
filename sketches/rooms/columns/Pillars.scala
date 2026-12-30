@@ -118,7 +118,7 @@ class DriftingColors(
 
   private def swapCandidates(index: Int): Arr[Vec3] =
     candidates.filter: c =>
-      c == selection(index) || !selection.contains(c)
+      c == selection(index) || selection.indexOf(c) < 0
 
   def next(): Arr[Vec3] =
     for _ <- 0 until swapsPerPillar do

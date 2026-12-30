@@ -34,23 +34,23 @@ import trivalibs.utils.numbers.NumExt.given
   * staggered against each other, which is what keeps their soffits from being
   * coplanar where they cross.
   */
-case class Beam(
-    a: Vec2,
-    b: Vec2,
-    width: Double,
-    height: Double,
-    soffitY: Double,
+class Beam(
+    val a: Vec2,
+    val b: Vec2,
+    val width: Double,
+    val height: Double,
+    val soffitY: Double,
 )
 
 /** A family of parallel beams covering the plan. `dir` is the direction the
   * beams run; the family's lines are spaced along its perpendicular, offset by
   * `phase`.
   */
-case class BeamFamily(
-    dir: Vec2,
-    spacing: Double,
-    phase: Double,
-    width: Double,
+class BeamFamily(
+    val dir: Vec2,
+    val spacing: Double,
+    val phase: Double,
+    val width: Double,
 )
 
 /** The field raster for one family, clipped to the plan.

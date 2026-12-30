@@ -66,10 +66,10 @@ object Facing:
   * a restructuring one: a partition is an `Outward` ring that stops below the
   * ceiling, an O-shape's inner box is the same thing at full height.
   */
-case class Ring(
-    points: Arr[Vec2], // XZ; `.x` is world X, `.y` is world Z
-    facing: Facing,
-    height: Double,
+class Ring(
+    val points: Arr[Vec2], // XZ; `.x` is world X, `.y` is world Z
+    val facing: Facing,
+    val height: Double,
 )
 
 object Ring:
@@ -115,7 +115,7 @@ object Ring:
   * to the room being built and is passed where it is needed. [[Ring.height]]
   * stays, because a ring genuinely does extrude to one.
   */
-case class Footprint(rings: Arr[Ring]) // rings(0) is the Inward outer boundary
+class Footprint(val rings: Arr[Ring]) // rings(0) is the Inward outer boundary
 
 /** One boundary segment `a → b` in XZ, with the room-side normal already
   * resolved from its ring's facing, and the vertex at `a` already classified.
@@ -138,11 +138,11 @@ case class Footprint(rings: Arr[Ring]) // rings(0) is the Inward outer boundary
   * wall near its edge. An arris wants a rounding, measured in the width of a
   * broken edge, not a blend.
   */
-case class Edge(
-    a: Vec2,
-    b: Vec2,
-    inwardNormal: Vec2,
-    arrisAtA: Boolean = false,
+class Edge(
+    val a: Vec2,
+    val b: Vec2,
+    val inwardNormal: Vec2,
+    val arrisAtA: Boolean = false,
 )
 
 /** Rotate a 2D direction 90°. `perp(dir)` points into a counter-clockwise loop

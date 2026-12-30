@@ -28,11 +28,11 @@ type RoomVertex = (position: Vec3, uv: Vec2)
   * or tested apart from one. [[Beam]] is pure the same way; the form is built
   * at the use site from [[quad]].
   */
-case class Wall(
-    center: Vec3,
-    width: Double,
-    height: Double,
-    inwardNormal: Vec3,
+class Wall(
+    val center: Vec3,
+    val width: Double,
+    val height: Double,
+    val inwardNormal: Vec3,
 )
 
 extension (w: Wall)

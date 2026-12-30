@@ -278,10 +278,8 @@ class PlanTest extends FunSuite:
     assertEquals(arrises(partition.boundary).size, 4)
     // And the same points read as a room instead — `facing` alone flips every
     // one of them, which is the invariant that makes this derivable at all.
-    assertEquals(
-      arrises(partition.copy(facing = Facing.Inward).boundary).size,
-      0,
-    )
+    val room = Ring(partition.points, Facing.Inward, partition.height)
+    assertEquals(arrises(room.boundary).size, 0)
 
   test("a room and a partition are classified independently in one boundary"):
     val room = Ring(

@@ -35,12 +35,12 @@ import trivalibs.utils.numbers.NumExt.given
   * exhibition's concern, and the stage never looks. `sideStretch` is the
   * front:side texel-density ratio; a thin UV margin wraps each side.
   */
-case class PaintingSpec(
-    width: Double,
-    height: Double,
-    depth: Double,
-    image: Panel,
-    sideStretch: Double = 3.0,
+class PaintingSpec(
+    val width: Double,
+    val height: Double,
+    val depth: Double,
+    val image: Panel,
+    val sideStretch: Double = 3.0,
 )
 
 /** A piece hung on a wall: the shape to draw, and the wall-local rect its
@@ -63,15 +63,15 @@ case class PaintingSpec(
   * decisions and belong to the sketch; this provides the coupling, and the
   * sketch drives it per frame.
   */
-case class Painting(
-    wall: Wall,
-    shape: AnyShape,
-    model: BufferBinding[Mat4],
-    shadowRect: BufferBinding[Vec4], // UV (centerU, centerV, halfU, halfV)
-    shadowFade: Vec2, // per-axis penumbra width, in UV
-    shadowStrength: Double, // center darkening, already dimmed for this piece
-    basePos: Vec3, // resting world position
-    baseRect: Vec4, // resting shadow rect
+class Painting(
+    val wall: Wall,
+    val shape: AnyShape,
+    val model: BufferBinding[Mat4],
+    val shadowRect: BufferBinding[Vec4], // UV (centerU, centerV, halfU, halfV)
+    val shadowFade: Vec2, // per-axis penumbra width, in UV
+    val shadowStrength: Double, // center darkening, already dimmed for this piece
+    val basePos: Vec3, // resting world position
+    val baseRect: Vec4, // resting shadow rect
 )
 
 extension (pt: Painting)

@@ -180,18 +180,18 @@ def freeColumnRings: Arr[Ring] =
   for
     ix <- 1 until BaysX
     iz <- 1 until BaysZ
-    if ix == 1 || ix == BaysX - 1 || iz == 1 || iz == BaysZ - 1
   do
-    rings.push(
-      Ring.rect(
-        center = Vec2(ix * ColSpace - HalfX, iz * ColSpace - HalfZ),
-        dir = Vec2(1.0, 0.0),
-        length = ColWidth,
-        thickness = ColWidth,
-        facing = Facing.Outward,
-        height = SoffitY,
-      ),
-    )
+    if ix == 1 || ix == BaysX - 1 || iz == 1 || iz == BaysZ - 1 then
+      rings.push(
+        Ring.rect(
+          center = Vec2(ix * ColSpace - HalfX, iz * ColSpace - HalfZ),
+          dir = Vec2(1.0, 0.0),
+          length = ColWidth,
+          thickness = ColWidth,
+          facing = Facing.Outward,
+          height = SoffitY,
+        ),
+      )
   rings
 
 def balkClip: Boundary =
@@ -222,7 +222,7 @@ def balksWithin(clip: Boundary): Arr[Beam] =
 
 type WallVertex = (position: Vec3, uv: Vec2, edgeInfo: Vec4, tangent: Vec3)
 
-case class Face(wall: Wall, leftArris: Boolean, rightArris: Boolean)
+class Face(val wall: Wall, val leftArris: Boolean, val rightArris: Boolean)
 
 def ringFaces(r: Ring): Arr[Face] =
   val bnd = r.boundary

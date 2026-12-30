@@ -81,12 +81,12 @@ def shadowMask(uv: Vec2Expr, rect: Vec4Expr, fade: Vec2Expr): FloatExpr =
   * consumer's concern). `sideStretch` is the front:side texel-density ratio — a
   * thin UV margin `depth / (sideStretch * size)` wraps each side.
   */
-case class PaintingSpec(
-    width: Double,
-    height: Double,
-    depth: Double,
-    image: Panel,
-    sideStretch: Double = 3.0,
+class PaintingSpec(
+    val width: Double,
+    val height: Double,
+    val depth: Double,
+    val image: Panel,
+    val sideStretch: Double = 3.0,
 )
 
 /** A painting hung on a wall: its scene shape, its per-painting `model` matrix
@@ -95,38 +95,38 @@ case class PaintingSpec(
   * own model matrix and move its shadow with it each frame. `basePos` /
   * `baseRect` are the resting values the sway offsets from.
   */
-case class Painting(
-    model: BufferBinding[Mat4],
-    shape: AnyShape,
-    shadowRect: BufferBinding[Vec4], // UV (centerX, centerY, halfW, halfH)
-    shadowFade: Vec2, // per-axis penumbra width in UV
-    basePos: Vec3, // resting world position (sway offsets Y from here)
-    baseRect: Vec4, // resting shadow rect (sway moves centerY)
-    rotY: Double, // wall orientation about Y
-    wallHeight: Double, // for mapping a world Y offset → UV shadow move
+class Painting(
+    val model: BufferBinding[Mat4],
+    val shape: AnyShape,
+    val shadowRect: BufferBinding[Vec4], // UV (centerX, centerY, halfW, halfH)
+    val shadowFade: Vec2, // per-axis penumbra width in UV
+    val basePos: Vec3, // resting world position (sway offsets Y from here)
+    val baseRect: Vec4, // resting shadow rect (sway moves centerY)
+    val rotY: Double, // wall orientation about Y
+    val wallHeight: Double, // for mapping a world Y offset → UV shadow move
 )
 
 /** A painting animated in a vertical sine rhythm: distinct `phase` and a
   * slightly varying `speed` per painting, `amp` metres of travel.
   */
-case class Sway(
-    painting: Painting,
-    phase: Double,
-    speed: Double,
-    amp: Double,
+class Sway(
+    val painting: Painting,
+    val phase: Double,
+    val speed: Double,
+    val amp: Double,
 )
 
 /** One wall side: its quad geometry (local UV [0,1], v down) and the paintings
   * hung on it.
   */
-case class Wall(
-    center: Vec3,
-    width: Double,
-    height: Double,
-    rotY: Double,
-    inwardNormal: Vec3,
-    form: Form[BakeVertex],
-    paintings: Arr[Painting] = Arr(),
+class Wall(
+    val center: Vec3,
+    val width: Double,
+    val height: Double,
+    val rotY: Double,
+    val inwardNormal: Vec3,
+    val form: Form[BakeVertex],
+    val paintings: Arr[Painting] = Arr(),
 )
 
 type RoomVertex = (position: Vec3, uv: Vec2)
