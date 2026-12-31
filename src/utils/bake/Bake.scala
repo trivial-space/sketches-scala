@@ -269,8 +269,7 @@ object TextureBaker:
         ctx.out.normal :=
           (ModelMat * vec4(ctx.in.normal, 0.0)).xyz.normalize,
         ctx.out.uv := uv,
-        ctx.out.position :=
-          vec4(vec2(uv.x, 1.0 - uv.y).fit0111, 0.0, 1.0),
+        ctx.out.position := vec4(uv.flipY.fit0111, 0.0, 1.0),
       )
 
   /** Build a baker whose fragment is an expression of `(worldPos, normal, uv)`

@@ -269,12 +269,7 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
             val uv = ctx.in.uv
             Block(
               ctx.out.worldPos := ctx.in.position,
-              ctx.out.position := vec4(
-                uv.x.fit0111,
-                (1.0 - uv.y).fit0111,
-                0.0,
-                1.0,
-              ),
+              ctx.out.position := vec4(uv.flipY.fit0111, 0.0, 1.0),
             )
           program.frag: ctx =>
             val n = LetFloat("n")
@@ -652,7 +647,7 @@ def roomsGridCeiling(canvas: HTMLCanvasElement): Unit =
           val col = LetVec3("col")
           Block(
             d := ctx.textures.depth.load(ivec2(ctx.fragCoord.xy)),
-            ndc := vec3(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, d),
+            ndc := vec3(uv.flipY.fit0111, d),
             worldH := ctx.bindings.invVp * vec4(ndc, 1),
             worldPos := worldH.xyz / worldH.w,
             dist := (worldPos - ctx.bindings.camPos).length,

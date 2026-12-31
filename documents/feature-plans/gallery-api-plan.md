@@ -886,7 +886,6 @@ working, and tests can compare old and new code directly.
 | `panelFormat` and `TextureFormat.Surface`                    | float panels by default, chosen per sketch |
 | `fly` in the camera controller                               | walking without changing the height        |
 | `transpose` in the shader DSL, `panel.width`, `panel.height` | hung pieces and their shadows              |
-| `screenUv(clip)`                                             | the mirror                                 |
 
 **Regions as rectangles** (step 3a). A flat drawing with right angles is divided
 at every corner into the rectangles that lie in it:
@@ -945,10 +944,9 @@ between (`room-surface-pass-plan.md`). What is bound to a whole panel is called
 
 **The mirror** stays in `utils.mirror` and gets simpler to use:
 
-- **`screenUv(clip)`** in trivalibs instead of `fragCoord / res`: the vertex
-  shader passes its position on, the fragment shader calculates the place on the
-  screen from it. The uniform `res` and the binding `canvasRes` disappear, and
-  the scene panel can have any size.
+- **Each sketch chooses how it gets the screen `uv`:** from `fragCoord` and the
+  size of the panel, or from the clip position, see the shader DSL guide of
+  trivalibs. The mirror prescribes neither.
 - **Front stays front.** A reflection turns every face around, so everything
   reflected needs `CullMode.None` today. Drawn flipped left to right and flipped
   back when cropping, the faces are right again, and `CullMode.Back` works.
@@ -958,7 +956,7 @@ between (`room-surface-pass-plan.md`). What is bound to a whole panel is called
 - **`MirrorReflection` is removed.** Only `base` and `grid-ceiling` use it. They
   will look slightly different, so both need a look.
 
-`screenUv` compiles in a floor shade; the flip is checked with numbers only.
+The flip is checked with numbers only.
 
 ### `Room` and the design rationale
 

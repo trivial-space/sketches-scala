@@ -363,7 +363,7 @@ object MirrorReflection:
           // Depth at this pixel (1:1 point read), then reconstruct the original
           // world position via the inverse reflected view-projection.
           d := ctx.textures.depth.load(ivec2(ctx.fragCoord.xy)),
-          ndc := vec3(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, d),
+          ndc := vec3(uv.flipY.fit0111, d),
           worldH := ctx.bindings.invVp * vec4(ndc, 1.0),
           worldPos := worldH.xyz / worldH.w,
           // Signed distance from the (baked) mirror plane, normalized.
