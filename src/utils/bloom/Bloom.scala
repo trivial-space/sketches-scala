@@ -143,7 +143,7 @@ object Bloom:
       format: Maybe[TextureFormat] = Maybe.Not,
   ): Bloom =
     if mipLevels < 2 then
-      throw jsError(s"bloom mipLevels must be >= 2 (got $mipLevels)")
+      throwError(s"bloom mipLevels must be >= 2 (got $mipLevels)")
 
     // ----- bindings --------------------------------------------------------
     val uBlurRadius = p.binding(blurRadius)

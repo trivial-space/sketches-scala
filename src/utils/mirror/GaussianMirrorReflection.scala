@@ -239,17 +239,17 @@ object GaussianMirrorReflection:
       clearColor: Vec4 = Vec4(0.0),
   ): GaussianMirrorReflection =
     if scaleFactor <= 0.0 || scaleFactor >= 1.0 then
-      throw jsError(
+      throwError(
         s"GaussianMirrorReflection scaleFactor must be in (0, 1) " +
           s"(got $scaleFactor)",
       )
     if resolutionScale <= 0.0 then
-      throw jsError(
+      throwError(
         s"GaussianMirrorReflection resolutionScale must be > 0 " +
           s"(got $resolutionScale)",
       )
     if overscan < 0.0 then
-      throw jsError(
+      throwError(
         s"GaussianMirrorReflection overscan must be >= 0 (got $overscan)",
       )
 

@@ -276,9 +276,9 @@ object MirrorReflection:
       clearColor: Vec4 = Vec4(0.0),
   ): MirrorReflection =
     if mipLevels < 2 then
-      throw jsError(s"MirrorReflection mipLevels must be >= 2 (got $mipLevels)")
+      throwError(s"MirrorReflection mipLevels must be >= 2 (got $mipLevels)")
     if overscan < 0.0 then
-      throw jsError(s"MirrorReflection overscan must be >= 0 (got $overscan)")
+      throwError(s"MirrorReflection overscan must be >= 0 (got $overscan)")
 
     val reflMat = mirror.reflectionMat
     // Max blur radius the pyramid can reach, in mip-0 pixels: each mip level
