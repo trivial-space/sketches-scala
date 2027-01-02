@@ -430,7 +430,7 @@ Sketches import from the `trivalibs.*` namespace:
 
 - `trivalibs.graphics.math` — Vec2–4, Mat2–4
 - `trivalibs.graphics.shader` / `.shader.dsl` / `.shader.lib.*` — shader DSL
-- `trivalibs.graphics.buffers` — typed buffer bindings
+- `trivalibs.graphics.buffers` — f32 buffer data: vertex arrays, uniform arrays
 - `trivalibs.graphics.geometry` / `.scene` — geometry + scene graph
 - `trivalibs.graphics.painter` — the Painter abstraction (incl. WebGPU facades)
 - `trivalibs.utils.*` — JS helpers, numeric extensions, `animate`, bufferdata

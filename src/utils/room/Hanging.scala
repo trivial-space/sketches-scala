@@ -1,6 +1,5 @@
 package sketchlib.utils.room
 
-import trivalibs.graphics.buffers.BufferBinding
 import trivalibs.graphics.geometry.{*, given}
 import trivalibs.graphics.math.cpu.{*, given}
 import trivalibs.graphics.math.gpu.{*, given}
